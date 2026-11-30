@@ -15,7 +15,7 @@
 --   song       uma música do Spotify (moldura com o leitor)                (payload: {"spotify": "código ou endereço da música", "button": "…"})
 --   tap        um toque para continuar                                     (payload: {"button": "…", "style": "plain|dim|glow", "word": "SEMPRE"})
 --              plain com {"lines": ["…", "…"]}: frases que aparecem uma a uma (uma introdução); dim com {"visual": "waves"}: ondas
---   celebrate  o fim (animação e a tua mensagem)                           (payload: {"message": "…"})
+--   celebrate  o fim (animação e a tua mensagem)                           (payload: {"counter": {"label": "Dia", "to": 1}} mostra "Dia 01"; ou {"headline": "…", "message": "…"})
 -- "letter" é a letra que se acende ao resolver o passo. "hints": [{"after": 2, "text": "…"}] é a pista a partir de N erros.
 -- Respostas: sem acentos, maiúsculas nem pontuação importam (ver guide_norm).
 

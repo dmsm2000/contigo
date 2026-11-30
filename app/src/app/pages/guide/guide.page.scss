@@ -26,15 +26,26 @@ app-guide-ambience {
 .guide {
   position: relative;
   z-index: 1;
-  min-height: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
   box-sizing: border-box;
   max-width: 460px;
   margin: 0 auto;
-  padding: calc(66px + env(safe-area-inset-top)) 24px calc(40px + env(safe-area-inset-bottom));
+  // Em cima e em baixo o mesmo espaço: o conteúdo fica no meio do ecrã.
+  padding: calc(64px + env(safe-area-inset-top)) 24px calc(64px + env(safe-area-inset-bottom));
   display: flex;
   flex-direction: column;
   align-items: center;
   text-align: center;
+}
+
+// O bloco do passo (com as letras por cima) centra-se na vertical; se for mais alto que o ecrã, rola desde o topo.
+.stage {
+  margin: auto 0;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 }
 
 // ---- por cima de tudo: o progresso, a seta e o som
@@ -72,21 +83,22 @@ app-guide-ambience {
   height: 44px;
   border: none;
   border-radius: 22px;
-  background: transparent;
   color: var(--g-mu);
   font-size: 22px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  opacity: 0.7;
+  opacity: 0.75;
+  background: rgba(255, 255, 255, 0.05);
 
-  &.back {
-    left: 8px;
+  // A seta de sair tinha o mesmo nome (`back`) que a face das letras e herdava o virar-se ao contrário: agora é só dela.
+  &.exit {
+    left: 10px;
   }
 
   &.sound {
-    right: 8px;
+    right: 10px;
   }
 }
 

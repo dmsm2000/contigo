@@ -8,7 +8,7 @@
   align-items: center;
   justify-content: center;
   width: 100%;
-  min-height: 80vh;
+  min-height: 60vh;
 }
 
 // ---- a explosão de pétalas, uma vez
@@ -114,9 +114,46 @@
   animation: g-enter 2s ease 4.5s forwards;
 }
 
+.label {
+  margin: 0;
+  font: 700 22px var(--ion-font-family);
+  letter-spacing: 0.5em;
+  padding-left: 0.5em;
+  text-transform: uppercase;
+  color: #ffe2a3;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.85), 0 0 24px rgba(238, 187, 77, 0.7);
+  opacity: 0;
+  animation: g-enter 1600ms ease 1200ms forwards;
+}
+
+.count {
+  margin: 4px 0 0;
+  display: flex;
+  justify-content: center;
+  gap: 0.04em;
+  font: 700 clamp(110px, 38vw, 180px) / 1 ui-serif, 'New York', Georgia, serif;
+  color: #ffe2a3;
+  font-variant-numeric: tabular-nums;
+  text-shadow:
+    0 0 40px rgba(238, 187, 77, 0.9),
+    0 0 120px rgba(238, 187, 77, 0.5);
+  opacity: 0;
+  animation: g-enter 1800ms ease 1400ms forwards;
+}
+
+.digit {
+  display: inline-block;
+  animation: roll 700ms cubic-bezier(0.3, 1.4, 0.5, 1);
+}
+
+// Fica sempre ao fundo do ecrã: não empurra o resto nem estraga o centrar.
 .restart {
-  position: relative;
-  margin-top: 60px;
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: calc(20px + env(safe-area-inset-bottom));
+  margin: 0 auto;
+  width: max-content;
   padding: 10px 16px;
   border: none;
   background: transparent;
@@ -125,6 +162,14 @@
   opacity: 0;
   animation: faint-in 2s ease 8s forwards;
   cursor: pointer;
+}
+
+@keyframes roll {
+  from {
+    opacity: 0;
+    transform: translateY(40%) scale(0.7);
+    filter: blur(8px);
+  }
 }
 
 @keyframes explode {

@@ -15,7 +15,7 @@ import { shakeWhenWrong } from './shake';
     }
     <form class="form" (ngSubmit)="send()" [class.shake]="shaking()" [class.ok]="solved()">
       <label class="field">
-        <input #field name="answer" type="text" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" [placeholder]="'guide.answerPlaceholder' | transloco" [(ngModel)]="value" (ngModelChange)="typed.emit()" [readonly]="solved()" />
+        <input #field name="answer" type="text" [attr.inputmode]="keyboard()" [attr.pattern]="keyboard() === 'numeric' ? '[0-9]*' : null" enterkeyhint="go" autocomplete="off" [attr.autocapitalize]="keyboard() === 'text' ? 'sentences' : 'none'" autocorrect="off" spellcheck="false" [placeholder]="'guide.answerPlaceholder' | transloco" [(ngModel)]="value" (ngModelChange)="typed.emit()" [readonly]="solved()" />
         <span class="line" aria-hidden="true"></span>
       </label>
       <button class="go" type="submit" [disabled]="busy() || !value.trim() || solved()">{{ 'guide.confirm' | transloco }}</button>
@@ -37,6 +37,8 @@ export class GuideTextStep implements OnInit {
   protected readonly shaking = signal(false);
   protected readonly photoUrl = signal<string | null>(null);
   protected readonly blur = computed(() => blurFor(this.state().fails));
+  /** O teclado que acompanha a resposta: números para números, texto para o resto. */
+  protected readonly keyboard = computed(() => this.state().payload.keyboard ?? 'text');
 
   constructor() {
     shakeWhenWrong(this.wrong, this.shaking, () => this.field()?.nativeElement.select());

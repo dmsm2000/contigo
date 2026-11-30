@@ -19,7 +19,6 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  min-height: 70vh;
   justify-content: center;
   gap: 18px;
 }
@@ -43,7 +42,6 @@
 
 // ---- ouvir e ficar quieta
 .dim {
-  min-height: 72vh;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -116,7 +114,6 @@
 
 // ---- a palavra que brilha
 .glow {
-  min-height: 74vh;
   display: flex;
   flex-direction: column;
   align-items: center;

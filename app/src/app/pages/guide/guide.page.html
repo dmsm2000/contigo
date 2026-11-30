@@ -6,7 +6,7 @@
       <!-- O progresso, sempre à vista: uma linha fina no topo que vai enchendo. -->
       <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" [attr.aria-valuenow]="progress() * 100"><span [style.width.%]="progress() * 100"></span></div>
     }
-    <button class="icon back" type="button" [disabled]="leavingApp()" (click)="back()" [attr.aria-label]="'guide.back' | transloco">
+    <button class="icon exit" type="button" [disabled]="leavingApp()" (click)="back()" [attr.aria-label]="'guide.back' | transloco">
       <ion-icon name="chevron-back-outline" aria-hidden="true"></ion-icon>
     </button>
     <button class="icon sound" type="button" (click)="fx.toggleMute()" [attr.aria-label]="(fx.muted() ? 'guide.soundOn' : 'guide.soundOff') | transloco" [attr.aria-pressed]="!fx.muted()">
@@ -18,6 +18,8 @@
   </div>
 
   <main class="guide">
+    <!-- Tudo o que se vê (letras + passo) fica num bloco centrado na vertical. -->
+    <div class="stage">
     @if (showLetters()) {
       <header class="head">
         <!-- A fila de letras: cada camada descascada acende uma. Carregar uns segundos abre o salto secreto. -->
@@ -115,9 +117,13 @@
     @if (puzzle.offline() && view()) {
       <p class="offline-note inline" role="status">{{ 'guide.offline' | transloco }}</p>
     }
+    </div>
   </main>
 
   @if (reveal(); as r) {
     <app-guide-reveal slot="fixed" [text]="r.text" [line]="r.line" (done)="revealDone()" />
+  }
+  @if (join(); as j) {
+    <app-guide-join slot="fixed" [top]="j.top" [bottom]="j.bottom" [from]="j.from" (done)="joinDone()" />
   }
 </ion-content>

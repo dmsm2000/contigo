@@ -24,6 +24,10 @@ export interface GuidePayload {
   word?: string;
   /** celebrate: o título grande. */
   headline?: string;
+  /** celebrate: um contador ("Dia 01") que sobe de 0 até `to`. */
+  counter?: { label: string; to: number };
+  /** text/photo/word: o teclado do telemóvel (`numeric` para números). Por defeito, texto. */
+  keyboard?: 'text' | 'numeric' | 'decimal';
   /** text: `counter` troca o campo por um girassol que ganha pétalas com + e −. word: `tiles` monta a palavra com as letras acesas. */
   input?: 'counter' | 'tiles';
   /** song: a música (o endereço do Spotify, ou só o código dela). */

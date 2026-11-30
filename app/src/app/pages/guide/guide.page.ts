@@ -11,6 +11,7 @@ import { GuideFx } from '../../core/guide-fx.service';
 import { GuidePuzzleService } from '../../core/guide-puzzle.service';
 import { ANSWER_KINDS, cheerKey, earnedLetter, GuideState, layerOf, letterSlots, progressOf } from '../../core/guide.logic';
 import { GuideAmbience } from './parts/ambience.component';
+import { GuideJoin } from './parts/join.component';
 import { GuideReveal } from './parts/reveal.component';
 import { GuideSongStep } from './steps/song-step.component';
 import { GuideTypewriter, typingTime } from './parts/typewriter.component';
@@ -51,6 +52,7 @@ const sleep = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve,
     TranslocoPipe,
     GuideAmbience,
     GuideReveal,
+    GuideJoin,
     GuideTypewriter,
     GuideTextStep,
     GuideCounterStep,
@@ -88,11 +90,14 @@ export class GuidePage implements OnDestroy {
   protected readonly leaving = signal(false);
   /** A letra (ou a palavra) a nascer no meio do ecrã. */
   protected readonly reveal = signal<{ text: string; line: string } | null>(null);
+  /** A palavra a juntar-se às letras do topo (CONTIGO + SEMPRE). */
+  protected readonly join = signal<{ top: string; bottom: string; from: DOMRect[] } | null>(null);
   protected readonly leavingApp = signal(false);
   protected readonly leaveOffline = signal(false);
 
   private transitioning = false;
   private revealResolve: (() => void) | null = null;
+  private joinResolve: (() => void) | null = null;
   private tryAgainTimer: ReturnType<typeof setTimeout> | undefined;
 
   // ---- o que se mostra à volta do passo
@@ -235,7 +240,14 @@ export class GuidePage implements OnDestroy {
   private async moveTo(next: GuideState, before: GuideState | null): Promise<void> {
     const letter = earnedLetter(before, next);
     const wordDone = before?.kind === 'word';
-    if (letter || wordDone) {
+    const joined = wordDone ? this.joinPlan(before) : null;
+    if (joined) {
+      // A palavra acertada junta-se às letras do topo: "Contigo" aparece e o "Sempre" desce até ela.
+      await new Promise<void>((resolve) => {
+        this.joinResolve = resolve;
+        this.join.set(joined);
+      });
+    } else if (letter || wordDone) {
       const text = letter ?? before?.payload.reveal ?? next.letters.join('');
       const line = this.transloco.translate(letter ? cheerKey(next) : 'guide.cheer.word');
       this.fx.sparkle();
@@ -250,6 +262,22 @@ export class GuidePage implements OnDestroy {
     this.resetStepUi();
     this.view.set(next);
     this.transitioning = false;
+  }
+
+  /** O que o conteúdo manda mostrar ao acertar (ex.: "Contigo sempre"): a última palavra é a das letras do topo. */
+  private joinPlan(before: GuideState | null): { top: string; bottom: string; from: DOMRect[] } | null {
+    const words = (before?.payload.reveal ?? '').trim().split(/\s+/).filter(Boolean);
+    if (words.length < 2) return null;
+    const bottom = words[words.length - 1].toUpperCase();
+    const top = words.slice(0, -1).join(' ').toUpperCase();
+    const from = [...document.querySelectorAll('.letters .tile .back')].map((el) => el.getBoundingClientRect());
+    return from.length === bottom.length ? { top, bottom, from } : null;
+  }
+
+  protected joinDone(): void {
+    this.join.set(null);
+    this.joinResolve?.();
+    this.joinResolve = null;
   }
 
   protected revealDone(): void {

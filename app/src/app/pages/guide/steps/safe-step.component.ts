@@ -1,4 +1,4 @@
-import { Component, inject, input, OnInit, output, signal } from '@angular/core';
+import { Component, ElementRef, inject, input, OnInit, output, signal, viewChild } from '@angular/core';
 import { IonIcon } from '@ionic/angular';
 import { TranslocoPipe } from '@jsverse/transloco';
 import { addIcons } from 'ionicons';
@@ -13,12 +13,14 @@ import { shakeWhenWrong } from './shake';
   imports: [IonIcon, TranslocoPipe],
   template: `
     <div class="safe" [class.open]="solved()" [class.shake]="shaking()">
-      <svg class="lock" viewBox="0 0 64 76" aria-hidden="true">
+      <svg class="lock" viewBox="-14 -16 92 104" aria-hidden="true">
         <path class="shackle" d="M17 34 V22 a15 15 0 0 1 30 0 V34" />
         <rect class="body" x="7" y="32" width="50" height="40" rx="10" />
         <circle class="hole" cx="32" cy="49" r="5" />
         <rect class="hole" x="30" y="51" width="4" height="11" rx="2" />
       </svg>
+      <!-- O teclado numérico (do telemóvel) também preenche as rodas: tocar num número abre-o. -->
+      <input #keys class="keys" type="text" inputmode="numeric" pattern="[0-9]*" enterkeyhint="done" autocomplete="off" [attr.maxlength]="digits().length" [value]="digits().join('')" (input)="typeDigits($event)" [attr.aria-label]="'guide.codeKeyboard' | transloco" />
       <div class="wheels">
         @for (digit of digits(); track $index; let i = $index) {
           <div class="wheel">
@@ -53,6 +55,7 @@ export class GuideSafeStep implements OnInit {
   protected readonly moves = signal<number[]>([]);
   protected readonly shaking = signal(false);
   protected swipeY: number | null = null;
+  private readonly keys = viewChild<ElementRef<HTMLInputElement>>('keys');
 
   constructor() {
     addIcons({ chevronDownOutline, chevronUpOutline });
@@ -74,6 +77,17 @@ export class GuideSafeStep implements OnInit {
     this.typed.emit();
   }
 
+  /** O que se escreve no teclado numérico passa para as rodas (só dígitos, até ao tamanho do código). */
+  protected typeDigits(event: Event): void {
+    const input = event.target as HTMLInputElement;
+    const typed = input.value.replace(/\D/g, '').slice(0, this.digits().length);
+    this.digits.set(this.digits().map((_, index) => (typed[index] ? Number(typed[index]) : 0)));
+    this.moves.set(this.moves().map(() => 0));
+    input.value = this.digits().join('');
+    this.fx.tick();
+    this.typed.emit();
+  }
+
   protected swipeStart(event: PointerEvent): void {
     this.swipeY = event.clientY;
   }
@@ -83,7 +97,11 @@ export class GuideSafeStep implements OnInit {
     if (this.swipeY === null) return;
     const dy = event.clientY - this.swipeY;
     this.swipeY = null;
-    if (Math.abs(dy) < 16) return;
+    // Um toque (sem deslizar) abre o teclado numérico.
+    if (Math.abs(dy) < 16) {
+      this.keys()?.nativeElement.focus();
+      return;
+    }
     const steps = Math.min(5, Math.max(1, Math.round(Math.abs(dy) / 40)));
     for (let step = 0; step < steps; step++) this.turn(index, dy < 0 ? 1 : -1);
   }

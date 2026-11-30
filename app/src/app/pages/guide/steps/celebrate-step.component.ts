@@ -1,4 +1,4 @@
-import { Component, inject, input, OnDestroy, OnInit, output, signal } from '@angular/core';
+import { Component, computed, inject, input, OnDestroy, OnInit, output, signal } from '@angular/core';
 import { TranslocoPipe } from '@jsverse/transloco';
 import { GuideFx } from '../../../core/guide-fx.service';
 import { GuideState } from '../../../core/guide.logic';
@@ -44,6 +44,12 @@ const BIG_PETALS = Array.from({ length: 20 }, (_, index) => index);
       }
     </div>
     <div class="text">
+      @if (counter(); as c) {
+        <p class="label">{{ c.label }}</p>
+        <p class="count" aria-live="polite" [attr.aria-label]="c.label + ' ' + shown()">
+          @for (d of digits(); track d.key) {<span class="digit">{{ d.ch }}</span>}
+        </p>
+      }
       @if (state().payload.headline) {
         <h1 class="headline"><app-guide-typewriter [text]="state().payload.headline!" [speed]="75" [start]="1300" /></h1>
       }
@@ -67,8 +73,27 @@ export class GuideCelebrateStep implements OnInit, OnDestroy {
   protected readonly asked = signal(false);
   private timers: ReturnType<typeof setTimeout>[] = [];
 
+  /** O contador do fim ("Dia 01"): começa em 0 e sobe até ao valor. */
+  protected readonly counter = computed(() => {
+    const c = this.state().payload.counter;
+    return c ? { label: c.label, to: Math.max(0, Math.floor(c.to)) } : null;
+  });
+  protected readonly shown = signal(0);
+  protected readonly digits = computed(() => String(this.shown()).padStart(2, '0').split('').map((ch, index) => ({ ch, key: `${index}:${ch}` })));
+
   ngOnInit(): void {
     this.timers.push(setTimeout(() => this.fx.bloom(), 250));
+    const to = this.counter()?.to ?? 0;
+    // Depois da explosão, o número sobe até ao dia.
+    for (let n = 1; n <= to; n++) {
+      this.timers.push(
+        setTimeout(() => {
+          this.shown.set(n);
+          this.fx.chime();
+          this.fx.haptic('success');
+        }, 2300 + (n - 1) * 800),
+      );
+    }
   }
 
   ngOnDestroy(): void {

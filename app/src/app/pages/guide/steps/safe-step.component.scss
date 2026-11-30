@@ -10,6 +10,7 @@
 }
 
 .safe {
+  position: relative;
   margin-top: 22px;
   padding: 22px 18px 20px;
   border-radius: 28px;
@@ -35,9 +36,11 @@
 }
 
 .lock {
-  width: 46px;
-  height: 56px;
-  margin-bottom: 14px;
+  width: 64px;
+  height: 72px;
+  margin-bottom: 6px;
+  // O cadeado abre-se para fora da caixa: não pode ficar cortado.
+  overflow: visible;
 
   .shackle {
     fill: none;
@@ -168,4 +171,14 @@
     transform: translateY(-60%);
     opacity: 0;
   }
+}
+
+// O campo do teclado numérico não se vê, mas existe (o telemóvel só abre o teclado certo num campo verdadeiro).
+.keys {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+  font-size: 16px;
 }
