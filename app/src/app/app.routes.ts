@@ -1,11 +1,17 @@
 import { Routes } from '@angular/router';
-import { authGuard, guestGuard } from './core/guards';
+import { authGuard, guestGuard, guideGuard } from './core/guards';
 
 export const routes: Routes = [
   {
     path: 'login',
     canActivate: [guestGuard],
     loadComponent: () => import('./pages/login/login.page').then((m) => m.LoginPage),
+  },
+  {
+    // A conta do guia (só para o puzzle) vive aqui, fora da app dos dois.
+    path: 'guide',
+    canActivate: [guideGuard],
+    loadComponent: () => import('./pages/guide/guide.page').then((m) => m.GuidePage),
   },
   {
     path: '',

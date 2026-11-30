@@ -19,12 +19,17 @@
           inputmode="email"
           required
           [(ngModel)]="email"
-          (ngModelChange)="clearError()"
+          (ngModelChange)="emailChanged()"
+          (blur)="refreshHint()"
           [placeholder]="'login.emailPlaceholder' | transloco"
           [attr.aria-invalid]="error() ? true : null"
           aria-describedby="login-error"
         />
       </label>
+
+      @if (hint(); as text) {
+        <p class="hint" role="note">{{ text }}</p>
+      }
 
       <label class="field">
         <span class="field-label">{{ 'login.password' | transloco }}</span>

@@ -87,8 +87,22 @@ input {
   }
 }
 
-.field + .field {
+.field + .field,
+.hint + .field {
   margin-top: 14px;
+}
+
+// A pista da conta do guia: por cima da palavra-passe, a chamar a atenção sem parecer um erro.
+.hint {
+  margin: 14px 0 0;
+  padding: 12px 14px;
+  border-radius: 16px;
+  background: var(--ct-acs);
+  color: var(--ct-act);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.4;
+  animation: ct-rise var(--ct-dur) var(--ct-ease) both;
 }
 
 .password {

@@ -1220,5 +1220,8 @@
       "wish_added": "{{who}} añadió {{name}} a los sitios pendientes",
       "idea_added": "{{who}} dejó una idea: «{{body}}»"
     }
+  },
+  "guide": {
+    "soon": "En construcción…"
   }
 }

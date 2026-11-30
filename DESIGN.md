@@ -221,6 +221,16 @@ O roteiro deixou de ter o passo "aceitar" e passou a poder mudar-se depois de ex
 - "Apagar roteiro" fica sempre visível no fim, com confirmação. Sem roteiro, o ecrã explica os três passos: pedir, colar, ajustar.
 - Migração `20261201100000_itinerary_request.sql` (manual: `roteiro-editavel.sql`). Antes de se correr, a app guarda o roteiro sem o ritmo e o pedido em vez de falhar.
 
+## Conta do guia (o puzzle)
+
+Uma terceira conta que só serve para o puzzle: ao entrar, a app abre o **guia** (`/guide`, fora da app dos dois, sem menu nem saída) em vez do Início.
+- A conta é marcada à mão na tabela `guide_accounts` (sem políticas de escrita: ninguém a muda pela app; ver `supabase/manual/conta-guia.sql`, que também diz como a criar). **Esta conta é sempre o guia: nunca volta à app normal**, nem quando o puzzle acabar (o fim do puzzle será um ecrã do próprio guia). Nada de emails no código: o repositório é público.
+- `GuideService.isGuide()` pergunta uma vez por conta (e lembra a resposta no telemóvel, para abrir no sítio certo sem rede). `authGuard` manda a conta do guia para `/guide`; `guideGuard` devolve as outras ao Início.
+- **O servidor também a fecha:** `is_guide()` mais uma política restritiva `guia: sem acesso` em todas as tabelas (e em `storage.objects`, exceto num bucket `guide` para as imagens do puzzle) deixam a conta sem ler nem escrever nada dos dois. Os perfis: os dois não veem o do guia, e o guia só vê o seu (por isso não entra nas contas da cebola nem em "Nós"). **Tabelas novas da app dos dois não ficam protegidas sozinhas:** volta-se a correr o ciclo do `conta-guia.sql` (é repetível) depois de as criar.
+- **Pistas no ecrã de entrada:** ao escrever o email do guia, aparece por cima da palavra-passe uma pista; com 2 tentativas falhadas, a seguinte (`guide_login_hints`, função `guide_login_hint(email, falhas)`, ver `supabase/manual/pistas-do-guia.sql`). As pistas vivem na base de dados: a função só responde para o email do guia (para os outros vem vazia) e a tabela não se lê diretamente. As tentativas falhadas contam-se na página (recomeçam ao recarregar). **A palavra-passe do guia nunca fica no repositório.** O Supabase exige um tamanho mínimo de palavra-passe (8): por isso a palavra-passe do guia no Supabase é a palavra escrita duas vezes, e o ecrã de entrada completa o que a pessoa escreve (`guidePassword`: sem espaços, em minúsculas, repetido) **só quando o email é o do guia** (`is_guide_email`); para todos os outros a palavra-passe vai como foi escrita.
+- Por agora o guia é só a casa vazia ("Em construção…"); o puzzle entra depois, com as pistas e as respostas na base de dados (não no código) e o progresso guardado lá.
+- Conta de teste local: `guia@contigo.test` (criada por `scripts/create-local-users.mjs`, que a marca como guia).
+
 ## Documentos da viagem
 
 - No detalhe da viagem, a secção **Documentos** (a seguir ao Roteiro) tem **post-its** (texto até 600 caracteres, 5 cores, fixar no topo) e **ficheiros** (PDF e imagens até 10 MB: bilhetes, reservas, seguros).

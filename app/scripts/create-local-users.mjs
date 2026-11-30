@@ -1,4 +1,4 @@
-// Cria as duas contas de teste no Supabase LOCAL (supabase start). Nunca corre contra o projeto na nuvem.
+// Cria as contas de teste no Supabase LOCAL (supabase start). Nunca corre contra o projeto na nuvem.
 // A palavra-passe abaixo só vale na base de dados local, na tua máquina.
 import { execSync } from 'node:child_process';
 import { createClient } from '@supabase/supabase-js';
@@ -8,6 +8,8 @@ const LOCAL_PASSWORD = 'contigo-local-2026';
 const ACCOUNTS = [
   { email: 'tu@contigo.test', name: 'Tu' },
   { email: 'ela@contigo.test', name: 'Ela' },
+  // A conta do guia (só para o puzzle): ao entrar, a app abre o guia.
+  { email: 'guia@contigo.test', name: 'Guia', guide: true },
 ];
 
 const status = JSON.parse(execSync('supabase status -o json', { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }));
@@ -40,6 +42,17 @@ for (const account of ACCOUNTS) {
     if (error) throw error;
     console.log(`${account.email}: criada`);
   }
+}
+
+// Marca a conta do guia (a base de dados só deixa o dono da base fazê-lo, por isso é com a chave de serviço).
+const { data: users, error: usersError } = await supabase.auth.admin.listUsers({ perPage: 200 });
+if (usersError) throw usersError;
+for (const account of ACCOUNTS.filter((item) => item.guide)) {
+  const user = users.users.find((item) => item.email === account.email);
+  if (!user) continue;
+  const { error } = await supabase.from('guide_accounts').upsert({ user_id: user.id });
+  if (error) throw error;
+  console.log(`${account.email}: marcada como guia`);
 }
 
 console.log('Pronto. A palavra-passe de teste está em scripts/create-local-users.mjs.');
