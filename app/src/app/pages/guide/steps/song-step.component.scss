@@ -1,0 +1,66 @@
+@use '../guide-base' as g;
+@include g.keyframes;
+
+:host {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+}
+
+.song {
+  width: 100%;
+  min-height: 66vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.title {
+  margin: 0;
+  font: 700 32px/1.2 ui-serif, 'New York', Georgia, serif;
+  color: var(--g-tx);
+}
+
+.prompt {
+  margin: 14px 0 0;
+  font: italic 500 20px/1.5 ui-serif, 'New York', Georgia, serif;
+  color: var(--g-mu);
+  opacity: 0;
+  animation: g-enter 1200ms ease forwards;
+}
+
+.card {
+  width: 100%;
+  margin-top: 30px;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 24px 60px -24px rgba(0, 0, 0, 0.9), 0 0 50px -10px rgba(238, 187, 77, 0.25);
+  opacity: 0;
+  animation: g-enter 1200ms ease forwards;
+
+  iframe {
+    display: block;
+    border: 0;
+  }
+}
+
+.open {
+  margin-top: 14px;
+  font-size: 13px;
+  color: var(--g-mu);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  opacity: 0;
+  animation: g-enter 900ms ease forwards;
+}
+
+.go {
+  @include g.primary;
+  margin-top: 28px;
+  opacity: 0;
+  animation:
+    g-enter 900ms ease forwards,
+    g-shimmer 3.8s linear infinite;
+}

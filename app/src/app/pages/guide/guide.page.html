@@ -1,153 +1,123 @@
 <ion-content>
-  <button class="back" type="button" [disabled]="leaving()" (click)="back()" [attr.aria-label]="'guide.back' | transloco">
-    <ion-icon name="chevron-back-outline" aria-hidden="true"></ion-icon>
-  </button>
-  @if (leaveOffline()) {
-    <p class="offline-note" role="status">{{ 'guide.offline' | transloco }}</p>
-  }
+  <app-guide-ambience [mood]="mood()" />
+
+  <div slot="fixed" class="chrome">
+    @if (showHeader()) {
+      <!-- O progresso, sempre à vista: uma linha fina no topo que vai enchendo. -->
+      <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" [attr.aria-valuenow]="progress() * 100"><span [style.width.%]="progress() * 100"></span></div>
+    }
+    <button class="icon back" type="button" [disabled]="leavingApp()" (click)="back()" [attr.aria-label]="'guide.back' | transloco">
+      <ion-icon name="chevron-back-outline" aria-hidden="true"></ion-icon>
+    </button>
+    <button class="icon sound" type="button" (click)="fx.toggleMute()" [attr.aria-label]="(fx.muted() ? 'guide.soundOn' : 'guide.soundOff') | transloco" [attr.aria-pressed]="!fx.muted()">
+      <ion-icon [name]="fx.muted() ? 'volume-mute-outline' : 'volume-high-outline'" aria-hidden="true"></ion-icon>
+    </button>
+    @if (leaveOffline()) {
+      <p class="offline-note" role="status">{{ 'guide.offline' | transloco }}</p>
+    }
+  </div>
 
   <main class="guide">
     @if (showLetters()) {
-      <!-- O progresso, sempre à vista: uma linha fina no topo que vai enchendo. -->
-      <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" [attr.aria-valuenow]="progress() * 100"><span [style.width.%]="progress() * 100"></span></div>
-      <!-- A fila de letras: cada passo resolvido acende uma. Carregar uns segundos abre o salto secreto. -->
-      <div class="letters" role="img" [attr.aria-label]="'guide.letters' | transloco" (pointerdown)="lettersDown()" (pointerup)="lettersUp()" (pointercancel)="lettersUp()" (pointerleave)="lettersUp()" (contextmenu)="$event.preventDefault()">
-        @for (slot of slots(); track $index) {
-          <span class="slot" [class.lit]="slot !== null">{{ slot ?? '' }}</span>
+      <header class="head">
+        <!-- A fila de letras: cada camada descascada acende uma. Carregar uns segundos abre o salto secreto. -->
+        <div class="letters" role="img" [attr.aria-label]="'guide.letters' | transloco" (pointerdown)="lettersDown()" (pointerup)="lettersUp()" (pointercancel)="lettersUp()" (pointerleave)="lettersUp()" (contextmenu)="$event.preventDefault()">
+          @for (slot of slots(); track $index) {
+            <span class="tile" [class.lit]="slot !== null">
+              <span class="face front"></span>
+              <span class="face back">{{ slot ?? '' }}</span>
+            </span>
+          }
+        </div>
+        @if (skipOpen()) {
+          <form class="skip" (ngSubmit)="skip()">
+            <input name="skip" type="password" inputmode="numeric" autocomplete="off" [(ngModel)]="skipCode" [attr.aria-label]="'guide.skip' | transloco" />
+            <button type="submit">OK</button>
+          </form>
         }
-      </div>
-      @if (skipOpen()) {
-        <form class="skip" (ngSubmit)="skip()">
-          <input name="skip" type="password" autocomplete="off" [(ngModel)]="skipCode" [attr.aria-label]="'guide.skip' | transloco" />
-          <button type="submit">OK</button>
-        </form>
-      }
+      </header>
     }
 
-    @for (s of views(); track s.step) {
-      <section class="step" [class.dim]="s.payload.style === 'dim'" [class.glow]="s.payload.style === 'glow'" [class.wrong]="wrong()">
-        @switch (s.kind) {
-          @case ('photo') {
-            <h1 class="title">{{ s.title }}</h1>
-            <p class="prompt">{{ s.prompt }}</p>
-            <div class="photo">
-              @if (photoUrl(); as url) {
-                <img [src]="url" alt="" [style.filter]="'blur(' + blur() + 'px)'" />
-              }
-            </div>
-            <ng-container *ngTemplateOutlet="textForm; context: { s: s }"></ng-container>
+    @for (v of views(); track v.step) {
+      <section class="step" [class.leaving]="leaving()" [style.--after.ms]="titleEnd(v) + 500">
+        @if (hasHeading(v)) {
+          @if (layer(); as l) {
+            <p class="layer">{{ l === 'last' ? ('guide.layerLast' | transloco) : ('guide.layer' | transloco: l) }}</p>
           }
+          <h1 class="title"><app-guide-typewriter [text]="v.title" [speed]="titleSpeed" [start]="titleStart" /></h1>
+          @if (v.prompt) {
+            <p class="prompt" [style.animation-delay.ms]="titleEnd(v)">{{ v.prompt }}</p>
+          }
+        }
+
+        @switch (v.kind) {
           @case ('text') {
-            <h1 class="title">{{ s.title }}</h1>
-            <p class="prompt">{{ s.prompt }}</p>
-            <ng-container *ngTemplateOutlet="textForm; context: { s: s }"></ng-container>
-          }
-          @case ('word') {
-            <h1 class="title">{{ s.title }}</h1>
-            <p class="prompt">{{ s.prompt }}</p>
-            <ng-container *ngTemplateOutlet="textForm; context: { s: s }"></ng-container>
-          }
-          @case ('choice') {
-            <h1 class="title">{{ s.title }}</h1>
-            <p class="prompt">{{ s.prompt }}</p>
-            <ul class="choices" role="radiogroup" [attr.aria-label]="s.prompt">
-              @for (option of s.payload.options ?? []; track option) {
-                <li>
-                  <button type="button" role="radio" [class.on]="answer === option" [attr.aria-checked]="answer === option" (click)="answer = option">{{ option }}</button>
-                </li>
-              }
-            </ul>
-            <button class="primary" type="button" [disabled]="puzzle.busy() || !answer" (click)="submit()">{{ 'guide.confirm' | transloco }}</button>
-            <ng-container *ngTemplateOutlet="feedback; context: { s: s }"></ng-container>
-          }
-          @case ('safe') {
-            <h1 class="title">{{ s.title }}</h1>
-            <p class="prompt">{{ s.prompt }}</p>
-            <form class="form" (ngSubmit)="submit()">
-              <input #answerField class="code" name="answer" type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" [attr.maxlength]="s.payload.digits ?? 4" [placeholder]="'guide.codePlaceholder' | transloco" [(ngModel)]="answer" />
-              <button class="primary" type="submit" [disabled]="puzzle.busy() || !answer.trim()">{{ 'guide.confirm' | transloco }}</button>
-            </form>
-            <ng-container *ngTemplateOutlet="feedback; context: { s: s }"></ng-container>
-          }
-          @case ('order') {
-            <h1 class="title">{{ s.title }}</h1>
-            <p class="prompt">{{ s.prompt }}</p>
-            <ol class="cards">
-              @for (card of cards(); track card.id; let i = $index; let first = $first; let last = $last) {
-                <li class="card">
-                  <span class="card-text">{{ card.text }}</span>
-                  <span class="card-move">
-                    <button type="button" [disabled]="first" (click)="move(i, -1)" [attr.aria-label]="'guide.moveUp' | transloco"><ion-icon name="chevron-up-outline" aria-hidden="true"></ion-icon></button>
-                    <button type="button" [disabled]="last" (click)="move(i, 1)" [attr.aria-label]="'guide.moveDown' | transloco"><ion-icon name="chevron-down-outline" aria-hidden="true"></ion-icon></button>
-                  </span>
-                </li>
-              }
-            </ol>
-            <button class="primary" type="button" [disabled]="puzzle.busy()" (click)="submitOrder()">{{ 'guide.confirm' | transloco }}</button>
-            <ng-container *ngTemplateOutlet="feedback; context: { s: s }"></ng-container>
-          }
-          @case ('hold') {
-            <h1 class="title">{{ s.title }}</h1>
-            <p class="prompt">{{ s.prompt }}</p>
-            <!-- O dedo pousado: o texto aparece palavra a palavra e desvanece se se largar. -->
-            <div class="hold" [class.on]="held() > 0" (pointerdown)="holdStart($event)" (pointerup)="holdEnd()" (pointercancel)="holdEnd()" (contextmenu)="$event.preventDefault()" role="button" tabindex="0" [attr.aria-label]="s.prompt">
-              <span class="hold-ring" [style.--p]="held()"></span>
-              <p class="hold-text">
-                @for (word of words(); track $index) {
-                  <span class="word" [class.shown]="$index < shownWords()">{{ word }} </span>
-                }
-              </p>
-            </div>
-          }
-          @case ('tap') {
-            @if (s.payload.style === 'glow') {
-              <button class="glow-word" type="button" [disabled]="puzzle.busy()" (click)="tap()" [attr.aria-label]="s.payload.word ?? s.title">{{ s.payload.word ?? s.title }}</button>
-              @if (s.title) {<h1 class="title soft">{{ s.title }}</h1>}
+            @if (v.payload.input === 'counter') {
+              <app-guide-counter-step [state]="v" [busy]="puzzle.busy()" [wrong]="wrongTick()" [solved]="solved()" (answer)="submit($event)" (typed)="clearTryAgain()" />
             } @else {
-              <h1 class="title">{{ s.title }}</h1>
-              @if (s.prompt) {<p class="prompt">{{ s.prompt }}</p>}
-              @if (s.payload.style === 'dim') {<span class="orb" aria-hidden="true"></span>}
-              <button class="primary" [class.faint]="s.payload.style === 'dim'" type="button" [disabled]="puzzle.busy()" (click)="tap()">{{ s.payload.button ?? ('guide.continue' | transloco) }}</button>
+              <app-guide-text-step [state]="v" [busy]="puzzle.busy()" [wrong]="wrongTick()" [solved]="solved()" (answer)="submit($event)" (typed)="clearTryAgain()" />
             }
           }
+          @case ('photo') {
+            <app-guide-text-step [state]="v" [busy]="puzzle.busy()" [wrong]="wrongTick()" [solved]="solved()" (answer)="submit($event)" (typed)="clearTryAgain()" />
+          }
+          @case ('word') {
+            @if (v.payload.input === 'tiles' && v.letters.length > 1) {
+              <app-guide-word-step [state]="v" [busy]="puzzle.busy()" [wrong]="wrongTick()" [solved]="solved()" (answer)="submit($event)" (typed)="clearTryAgain()" />
+            } @else {
+              <app-guide-text-step [state]="v" [busy]="puzzle.busy()" [wrong]="wrongTick()" [solved]="solved()" (answer)="submit($event)" (typed)="clearTryAgain()" />
+            }
+          }
+          @case ('choice') {
+            <app-guide-choice-step [state]="v" [busy]="puzzle.busy()" [wrong]="wrongTick()" [solved]="solved()" (answer)="submit($event)" (typed)="clearTryAgain()" />
+          }
+          @case ('safe') {
+            <app-guide-safe-step [state]="v" [busy]="puzzle.busy()" [wrong]="wrongTick()" [solved]="solved()" (answer)="submit($event)" (typed)="clearTryAgain()" />
+          }
+          @case ('order') {
+            <app-guide-order-step [state]="v" [busy]="puzzle.busy()" [wrong]="wrongTick()" [solved]="solved()" (answer)="submit($event)" (typed)="clearTryAgain()" />
+          }
+          @case ('hold') {
+            <app-guide-hold-step [state]="v" [busy]="puzzle.busy()" (advance)="advance()" />
+          }
+          @case ('tap') {
+            <app-guide-tap-step [state]="v" [busy]="puzzle.busy()" (advance)="advance()" />
+          }
+          @case ('song') {
+            <app-guide-song-step [state]="v" [busy]="puzzle.busy()" (advance)="advance()" />
+          }
           @case ('celebrate') {
-            <div class="petals" aria-hidden="true">
-              @for (n of petals; track n) {
-                <span class="petal" [style.--x.%]="(n * 37) % 100" [style.--d.s]="(n % 7) * 0.7" [style.--s.px]="18 + ((n * 5) % 16)">🌻</span>
-              }
-            </div>
-            @if (s.payload.headline) {<h1 class="headline">{{ s.payload.headline }}</h1>}
-            @if (s.payload.message) {<p class="message">{{ s.payload.message }}</p>}
-            <!-- Discreto, e com um segundo toque para confirmar: no fim há sempre como voltar ao princípio. -->
-            <button class="restart" type="button" [disabled]="puzzle.busy()" (click)="restart()">{{ (restartAsked() ? 'guide.restartSure' : 'guide.restart') | transloco }}</button>
+            <app-guide-celebrate-step [state]="v" [busy]="puzzle.busy()" (restart)="restart()" />
           }
           @default {
-            <p class="prompt">{{ (puzzle.offline() ? 'guide.offline' : 'guide.soon') | transloco }}</p>
+            <p class="prompt plain">{{ (puzzle.offline() ? 'guide.offline' : 'guide.soon') | transloco }}</p>
           }
+        }
+
+        @if (hasHeading(v)) {
+          <div class="feedback" aria-live="polite">
+            @if (tryAgain()) {
+              <p class="try-again" role="alert">{{ 'guide.tryAgain' | transloco }}</p>
+            }
+            @if (v.hint) {
+              <p class="hint"><ion-icon name="sparkles-outline" aria-hidden="true"></ion-icon>{{ v.hint }}</p>
+            }
+          </div>
         }
       </section>
     } @empty {
-      <p class="prompt loading">{{ (puzzle.offline() ? 'guide.offline' : 'guide.loading') | transloco }}</p>
+      <p class="prompt plain loading">{{ (puzzle.offline() ? 'guide.offline' : 'guide.loading') | transloco }}</p>
       @if (puzzle.offline()) {
-        <button class="primary retry" type="button" (click)="puzzle.load()">{{ 'guide.retry' | transloco }}</button>
+        <button class="retry" type="button" (click)="puzzle.load()">{{ 'guide.retry' | transloco }}</button>
       }
     }
 
-    @if (puzzle.offline() && state()) {
+    @if (puzzle.offline() && view()) {
       <p class="offline-note inline" role="status">{{ 'guide.offline' | transloco }}</p>
     }
   </main>
+
+  @if (reveal(); as r) {
+    <app-guide-reveal slot="fixed" [text]="r.text" [line]="r.line" (done)="revealDone()" />
+  }
 </ion-content>
-
-<ng-template #textForm let-s="s">
-  <form class="form" (ngSubmit)="submit()">
-    <input #answerField class="text" name="answer" type="text" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" [placeholder]="'guide.answerPlaceholder' | transloco" [(ngModel)]="answer" />
-    <button class="primary" type="submit" [disabled]="puzzle.busy() || !answer.trim()">{{ 'guide.confirm' | transloco }}</button>
-  </form>
-  <ng-container *ngTemplateOutlet="feedback; context: { s: s }"></ng-container>
-</ng-template>
-
-<ng-template #feedback let-s="s">
-  @if (wrong()) {<p class="try-again" role="alert">{{ 'guide.tryAgain' | transloco }}</p>}
-  @if (s.hint) {<p class="hint" role="note">{{ s.hint }}</p>}
-</ng-template>

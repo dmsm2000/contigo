@@ -1,0 +1,161 @@
+@use '../guide-base' as g;
+@include g.keyframes;
+
+:host {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  --p: 0;
+  @include g.enter;
+}
+
+.stage {
+  position: relative;
+  width: 260px;
+  height: 260px;
+  margin-top: 20px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  touch-action: none;
+  -webkit-tap-highlight-color: transparent;
+  outline: none;
+}
+
+// A luz que cresce à volta.
+.aura {
+  position: absolute;
+  inset: -40%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 196, 90, 0.55), rgba(233, 140, 60, 0.15) 40%, transparent 68%);
+  opacity: calc(0.15 + var(--p) * 0.85);
+  transform: scale(calc(0.6 + var(--p) * 0.7));
+  transition:
+    opacity 900ms ease,
+    transform 900ms ease;
+}
+
+.on .aura,
+.on .petal {
+  transition-duration: 120ms;
+}
+
+// O coração: um anel que pulsa enquanto o dedo está pousado.
+.pulse {
+  position: absolute;
+  inset: 18%;
+  border-radius: 50%;
+  border: 2px solid rgba(233, 184, 76, 0.5);
+  opacity: 0;
+}
+
+.on .pulse {
+  animation: heart 950ms ease-out infinite;
+}
+
+.flower {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  animation: turn 40s linear infinite;
+}
+
+.petal {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 30px;
+  height: 84px;
+  margin: -84px 0 0 -15px;
+  border-radius: 50% 50% 45% 45% / 62% 62% 38% 38%;
+  background: linear-gradient(to top, #b5761a, #f2c14e 55%, #ffe39a);
+  transform-origin: 50% 100%;
+  // Fechado (p = 0): pétalas pequenas e juntas. Aberto (p = 1): grandes e abertas.
+  transform: rotate(calc(var(--k) * 22.5deg)) scale(calc(0.32 + var(--p) * 0.68), calc(0.4 + var(--p) * 0.6));
+  opacity: calc(0.55 + var(--p) * 0.45);
+  box-shadow: 0 0 calc(var(--p) * 18px) rgba(255, 200, 90, 0.5);
+  transition:
+    transform 900ms cubic-bezier(0.3, 1.2, 0.5, 1),
+    opacity 900ms ease;
+}
+
+.disc {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 78px;
+  height: 78px;
+  margin: -39px 0 0 -39px;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 35% 30%, rgba(255, 255, 255, 0.14), transparent 40%),
+    repeating-radial-gradient(circle, #4a2a0f 0 3px, #3a1f0b 3px 6px);
+  box-shadow: 0 0 24px rgba(0, 0, 0, 0.6);
+}
+
+.done .flower {
+  animation-duration: 18s;
+}
+
+.done .aura {
+  animation: g-breathe 4s ease-in-out infinite;
+}
+
+.message {
+  margin: 26px 0 0;
+  min-height: 120px;
+  font: italic 500 22px/1.6 ui-serif, 'New York', Georgia, serif;
+  color: var(--g-tx);
+  text-shadow: 0 0 18px rgba(0, 0, 0, 0.6);
+}
+
+.word {
+  opacity: 0;
+  filter: blur(4px);
+  transition:
+    opacity 900ms ease,
+    filter 900ms ease;
+
+  &.shown {
+    opacity: 1;
+    filter: none;
+  }
+}
+
+.cue {
+  margin: 0;
+  font-size: 15px;
+  color: var(--g-mu);
+  animation: g-breathe 2.6s ease-in-out infinite;
+}
+
+.go {
+  @include g.primary;
+  margin-top: 10px;
+  opacity: 0;
+  animation:
+    g-enter 900ms ease 1400ms forwards,
+    g-shimmer 3.8s linear infinite;
+}
+
+@keyframes heart {
+  0% {
+    transform: scale(0.9);
+    opacity: 0.8;
+  }
+  100% {
+    transform: scale(1.6);
+    opacity: 0;
+  }
+}
+
+@keyframes turn {
+  to {
+    transform: rotate(360deg);
+  }
+}

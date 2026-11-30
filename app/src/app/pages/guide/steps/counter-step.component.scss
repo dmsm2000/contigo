@@ -1,0 +1,135 @@
+@use '../guide-base' as g;
+@include g.keyframes;
+
+:host {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  @include g.enter;
+}
+
+.flower {
+  position: relative;
+  width: 250px;
+  height: 250px;
+  margin-top: 18px;
+
+  &.ok {
+    animation: spin 1.4s cubic-bezier(0.2, 0.7, 0.2, 1);
+
+    .petal {
+      box-shadow: 0 0 22px rgba(255, 200, 90, 0.8);
+    }
+  }
+}
+
+.petal-wrap {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 0;
+  height: 0;
+  transition: transform 500ms cubic-bezier(0.3, 1.4, 0.5, 1);
+}
+
+.petal {
+  position: absolute;
+  left: -15px;
+  top: -112px;
+  width: 30px;
+  height: 72px;
+  border-radius: 50% 50% 45% 45% / 62% 62% 38% 38%;
+  background: linear-gradient(to top, #c98a1c, #f2c14e 55%, #ffe08a);
+  transform-origin: 50% 100%;
+  animation: grow 420ms cubic-bezier(0.3, 1.5, 0.5, 1) both;
+}
+
+.disc {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 96px;
+  height: 96px;
+  margin: -48px 0 0 -48px;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 35% 30%, rgba(255, 255, 255, 0.12), transparent 40%),
+    radial-gradient(circle, #5a3413 0%, #3a1f0b 70%);
+  box-shadow:
+    inset 0 0 0 3px rgba(0, 0, 0, 0.25),
+    0 0 30px rgba(0, 0, 0, 0.6);
+  display: grid;
+  place-items: center;
+}
+
+.count {
+  font: 700 38px/1 ui-serif, 'New York', Georgia, serif;
+  color: #ffe9b8;
+  font-variant-numeric: tabular-nums;
+}
+
+.controls {
+  display: flex;
+  gap: 40px;
+  margin-top: 22px;
+}
+
+.round {
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  border: 1.5px solid var(--g-ln);
+  background: var(--g-sf);
+  color: var(--g-ac);
+  font: 300 38px/1 var(--ion-font-family);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  transition:
+    transform 120ms,
+    border-color 300ms;
+
+  &:active {
+    transform: scale(0.9);
+    border-color: var(--g-ac);
+  }
+
+  &:disabled {
+    opacity: 0.3;
+  }
+}
+
+.go {
+  @include g.primary;
+  margin-top: 28px;
+}
+
+.flower.shake {
+  animation: g-shake 520ms ease;
+}
+
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+
+@keyframes grow {
+  from {
+    transform: scale(0);
+    opacity: 0;
+  }
+}
+
+@keyframes spin {
+  50% {
+    transform: rotate(25deg) scale(1.08);
+  }
+}

@@ -11,8 +11,9 @@ create table if not exists public.guide_steps (
   position smallint primary key check (position >= 1),
   -- photo: foto que se revela com os erros + resposta escrita; text: resposta escrita; choice: escolher uma de várias;
   -- safe: código de dígitos;
-  -- order: cartões por ordem; hold: pousar o dedo e manter; word: a palavra final; tap: só um toque; celebrate: o fim.
-  kind text not null check (kind in ('photo', 'text', 'choice', 'safe', 'order', 'hold', 'word', 'tap', 'celebrate')),
+  -- order: cartões por ordem; hold: pousar o dedo e manter; word: a palavra final; tap: só um toque; song: uma música
+  -- do Spotify; celebrate: o fim.
+  kind text not null check (kind in ('photo', 'text', 'choice', 'safe', 'order', 'hold', 'word', 'tap', 'song', 'celebrate')),
   title text not null default '',
   prompt text not null default '',
   -- O que o ecrã precisa de mostrar (imagem, cartões, texto do botão…). Nunca a resposta.
@@ -41,7 +42,7 @@ create table if not exists public.guide_settings (
 -- Quem já tinha a tabela sem o tipo "choice": põe-se a regra nova.
 alter table public.guide_steps drop constraint if exists guide_steps_kind_check;
 alter table public.guide_steps add constraint guide_steps_kind_check
-  check (kind in ('photo', 'text', 'choice', 'safe', 'order', 'hold', 'word', 'tap', 'celebrate'));
+  check (kind in ('photo', 'text', 'choice', 'safe', 'order', 'hold', 'word', 'tap', 'song', 'celebrate'));
 
 alter table public.guide_steps enable row level security;
 alter table public.guide_progress enable row level security;
@@ -124,7 +125,7 @@ begin
   insert into public.guide_progress (user_id) values (v_user) on conflict (user_id) do nothing;
   select * into v_prog from public.guide_progress where user_id = v_user for update;
   select * into v_step from public.guide_steps where position = v_prog.step;
-  if v_step.kind is null or v_step.kind in ('hold', 'tap', 'celebrate') then
+  if v_step.kind is null or v_step.kind in ('hold', 'tap', 'song', 'celebrate') then
     raise exception 'this step takes no answer' using errcode = '22023';
   end if;
 
@@ -167,7 +168,7 @@ begin
   insert into public.guide_progress (user_id) values (v_user) on conflict (user_id) do nothing;
   select * into v_prog from public.guide_progress where user_id = v_user for update;
   select kind into v_kind from public.guide_steps where position = v_prog.step;
-  if v_kind is null or v_kind not in ('hold', 'tap') then
+  if v_kind is null or v_kind not in ('hold', 'tap', 'song') then
     raise exception 'this step must be answered' using errcode = '22023';
   end if;
   update public.guide_progress set step = step + 1, fails = 0, updated_at = now() where user_id = v_user;

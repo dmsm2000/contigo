@@ -1,48 +1,93 @@
 // O guia é sempre escuro e quente (luz amena do quarto), seja qual for o tema da app: sem branco puro, devagar.
+// As cores ficam aqui, em variáveis, e passam para todos os passos.
+@use 'guide-base' as g;
+@include g.keyframes;
+
 :host {
-  --g-bg: #15100c;
+  --g-bg: #120d09;
   --g-sf: #211a13;
-  --g-ln: #3a2f22;
-  --g-tx: #f3e6cf;
-  --g-mu: #b09c80;
-  --g-ac: #e9b84c;
-  --g-ac-soft: rgba(233, 184, 76, 0.16);
+  --g-ln: #3e3224;
+  --g-tx: #f6ead4;
+  --g-mu: #b9a486;
+  --g-ac: #eebb4d;
+  --g-ac-soft: rgba(238, 187, 77, 0.16);
   display: block;
 }
 
 ion-content {
-  --background: var(--g-bg);
+  --background: transparent;
   color: var(--g-tx);
 }
 
+app-guide-ambience {
+  z-index: 0;
+}
+
 .guide {
+  position: relative;
+  z-index: 1;
   min-height: 100%;
   box-sizing: border-box;
   max-width: 460px;
   margin: 0 auto;
-  padding: calc(64px + env(safe-area-inset-top)) 24px calc(32px + env(safe-area-inset-bottom));
+  padding: calc(66px + env(safe-area-inset-top)) 24px calc(40px + env(safe-area-inset-bottom));
   display: flex;
   flex-direction: column;
   align-items: center;
   text-align: center;
 }
 
-.back {
+// ---- por cima de tudo: o progresso, a seta e o som
+.chrome {
   position: absolute;
-  z-index: 2;
+  inset: 0 0 auto;
+  z-index: 5;
+  pointer-events: none;
+
+  > * {
+    pointer-events: auto;
+  }
+}
+
+.progress {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+
+  span {
+    display: block;
+    height: 100%;
+    background: linear-gradient(90deg, #b5761a, var(--g-ac));
+    box-shadow: 0 0 14px rgba(238, 187, 77, 0.8);
+    transition: width 1400ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+}
+
+.icon {
+  position: absolute;
   top: calc(8px + env(safe-area-inset-top));
-  left: 8px;
   width: 44px;
   height: 44px;
   border: none;
   border-radius: 22px;
   background: transparent;
   color: var(--g-mu);
-  font-size: 24px;
+  font-size: 22px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
+  opacity: 0.7;
+
+  &.back {
+    left: 8px;
+  }
+
+  &.sound {
+    right: 8px;
+  }
 }
 
 .offline-note {
@@ -52,10 +97,9 @@ ion-content {
 
   &:not(.inline) {
     position: absolute;
-    z-index: 2;
-    top: calc(18px + env(safe-area-inset-top));
+    top: calc(20px + env(safe-area-inset-top));
     left: 60px;
-    right: 16px;
+    right: 60px;
   }
 
   &.inline {
@@ -63,98 +107,74 @@ ion-content {
   }
 }
 
-// ---- o progresso: uma linha fina no topo da página
-.progress {
-  position: fixed;
-  z-index: 1;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 3px;
-  background: transparent;
-
-  span {
-    display: block;
-    height: 100%;
-    background: var(--g-ac);
-    box-shadow: 0 0 12px rgba(233, 184, 76, 0.6);
-    transition: width 1200ms cubic-bezier(0.2, 0.7, 0.2, 1);
-  }
+// ---- a fila de letras: cada uma vira como uma carta quando se acende
+.head {
+  margin-bottom: 26px;
 }
 
-// ---- as opções de um passo de escolha
-.choices {
-  list-style: none;
-  margin: 26px 0 22px;
-  padding: 0;
-  width: 100%;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-
-  button {
-    width: 100%;
-    min-height: 60px;
-    border-radius: 20px;
-    border: 1.5px solid var(--g-ln);
-    background: var(--g-sf);
-    color: var(--g-tx);
-    font: 600 22px var(--ion-font-family);
-    cursor: pointer;
-    transition:
-      border-color 300ms,
-      background-color 300ms,
-      transform 160ms;
-
-    &:active {
-      transform: scale(0.98);
-    }
-
-    &.on {
-      border-color: var(--g-ac);
-      background: var(--g-ac-soft);
-      color: var(--g-ac);
-    }
-  }
-}
-
-// ---- a fila de letras
 .letters {
   display: flex;
-  gap: 10px;
+  gap: 9px;
   justify-content: center;
-  margin-bottom: 34px;
   user-select: none;
+  -webkit-user-select: none;
   -webkit-touch-callout: none;
   touch-action: manipulation;
+  perspective: 600px;
 }
 
-.slot {
-  width: 38px;
-  height: 46px;
-  border-bottom: 2px solid var(--g-ln);
-  display: grid;
-  place-items: end center;
-  padding-bottom: 4px;
-  font: 700 26px/1 var(--ion-font-family);
-  letter-spacing: 0;
-  color: transparent;
-  transition:
-    color 900ms ease,
-    border-color 900ms ease,
-    text-shadow 900ms ease;
+.tile {
+  position: relative;
+  width: 40px;
+  height: 50px;
+  transform-style: preserve-3d;
+  transition: transform 1100ms cubic-bezier(0.3, 1.3, 0.5, 1);
 
   &.lit {
-    color: var(--g-ac);
-    border-color: var(--g-ac);
-    text-shadow: 0 0 18px rgba(233, 184, 76, 0.55);
+    transform: rotateY(180deg);
   }
+}
+
+.face {
+  position: absolute;
+  inset: 0;
+  border-radius: 12px;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  display: grid;
+  place-items: center;
+}
+
+.front {
+  border: 1px solid var(--g-ln);
+  background: rgba(255, 255, 255, 0.025);
+
+  // Um ponto a respirar onde a letra vai nascer.
+  &::after {
+    content: '';
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--g-ln);
+    animation: g-breathe 3s ease-in-out infinite;
+  }
+}
+
+.back {
+  transform: rotateY(180deg);
+  border: 1px solid rgba(238, 187, 77, 0.6);
+  background: linear-gradient(160deg, #3d2d16, #241a0e);
+  color: var(--g-ac);
+  font: 700 26px/1 ui-serif, 'New York', Georgia, serif;
+  text-shadow: 0 0 14px rgba(238, 187, 77, 0.8);
+  box-shadow: 0 0 18px rgba(238, 187, 77, 0.25);
 }
 
 .skip {
   display: flex;
+  justify-content: center;
   gap: 8px;
-  margin: -14px 0 22px;
+  margin-top: 14px;
 
   input {
     width: 110px;
@@ -184,400 +204,108 @@ ion-content {
   display: flex;
   flex-direction: column;
   align-items: center;
-  animation: g-in 1100ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation: g-enter 1200ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  transition:
+    opacity 650ms ease,
+    transform 650ms ease,
+    filter 650ms ease;
 
-  &.wrong .form {
-    animation: g-shake 420ms ease;
+  &.leaving {
+    opacity: 0;
+    transform: translateY(-16px) scale(0.98);
+    filter: blur(8px);
   }
+}
+
+.layer {
+  margin: 0 0 10px;
+  font: 600 12px var(--ion-font-family);
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--g-ac);
+  opacity: 0.85;
 }
 
 .title {
   margin: 0;
-  font: 700 30px/1.2 var(--ion-font-family);
+  font: 700 34px/1.2 ui-serif, 'New York', Georgia, serif;
   color: var(--g-tx);
-
-  &.soft {
-    margin-top: 30px;
-    font-size: 17px;
-    font-weight: 500;
-    color: var(--g-mu);
-  }
 }
 
 .prompt {
-  margin: 12px 0 0;
+  margin: 14px 0 0;
   font-size: 18px;
   line-height: 1.5;
   color: var(--g-mu);
   white-space: pre-line;
+  opacity: 0;
+  animation: g-enter 900ms ease forwards;
+
+  &.plain {
+    opacity: 1;
+    animation: none;
+  }
 
   &.loading {
-    margin-top: 80px;
+    margin-top: 30vh;
+    font: italic 500 20px ui-serif, 'New York', Georgia, serif;
   }
 }
 
-.form {
-  width: 100%;
-  margin-top: 26px;
+.feedback {
   display: flex;
   flex-direction: column;
-  gap: 12px;
-
-  input {
-    height: 56px;
-    border-radius: 18px;
-    border: 1.5px solid var(--g-ln);
-    background: var(--g-sf);
-    color: var(--g-tx);
-    padding: 0 18px;
-    text-align: center;
-    font: 500 20px var(--ion-font-family);
-    outline: none;
-    transition: border-color 300ms;
-
-    &:focus {
-      border-color: var(--g-ac);
-    }
-
-    &::placeholder {
-      color: var(--g-ln);
-    }
-
-    &.code {
-      font-size: 30px;
-      letter-spacing: 0.5em;
-      padding-left: calc(18px + 0.5em);
-      font-variant-numeric: tabular-nums;
-    }
-  }
-}
-
-.primary {
-  min-height: 54px;
-  padding: 0 28px;
-  border: none;
-  border-radius: 27px;
-  background: var(--g-ac);
-  color: #2a1d08;
-  font: 700 17px var(--ion-font-family);
-  cursor: pointer;
-  transition:
-    transform 160ms ease,
-    opacity 300ms ease;
-
-  &:active {
-    transform: scale(0.97);
-  }
-
-  &:disabled {
-    opacity: 0.4;
-  }
-
-  &.faint {
-    background: transparent;
-    color: var(--g-mu);
-    border: 1px solid var(--g-ln);
-    font-weight: 500;
-    font-size: 15px;
-    opacity: 0.8;
-  }
-
-  &.retry {
-    margin-top: 18px;
-  }
+  align-items: center;
+  width: 100%;
 }
 
 .try-again {
-  margin: 16px 0 0;
-  font-size: 15px;
-  color: var(--g-mu);
-  animation: g-in 500ms ease both;
+  margin: 20px 0 0;
+  font: italic 600 19px ui-serif, 'New York', Georgia, serif;
+  color: #f0a27f;
+  animation: g-enter 500ms ease both;
 }
 
+// A pista: um papelinho que entra a rodar ligeiramente.
 .hint {
-  margin: 14px 0 0;
-  padding: 12px 16px;
-  border-radius: 16px;
-  background: var(--g-ac-soft);
-  color: var(--g-ac);
-  font-size: 16px;
-  font-weight: 600;
-  line-height: 1.4;
-  animation: g-in 700ms ease both;
-}
-
-// ---- foto que se revela
-.photo {
-  width: 100%;
-  aspect-ratio: 4 / 3;
-  margin-top: 22px;
-  border-radius: 22px;
-  overflow: hidden;
-  background: var(--g-sf);
-
-  img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    transition: filter 1400ms ease;
-    transform: scale(1.12);
-  }
-}
-
-// ---- ordenar
-.cards {
-  list-style: none;
-  margin: 24px 0 22px;
-  padding: 0;
-  width: 100%;
   display: flex;
-  flex-direction: column;
+  align-items: flex-start;
   gap: 10px;
-}
-
-.card {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 14px 14px 14px 18px;
+  margin: 18px 0 0;
+  padding: 14px 18px;
   border-radius: 18px;
-  background: var(--g-sf);
-  border: 1px solid var(--g-ln);
+  background: linear-gradient(160deg, rgba(238, 187, 77, 0.2), rgba(238, 187, 77, 0.08));
+  border: 1px solid rgba(238, 187, 77, 0.35);
+  color: var(--g-ac);
+  font: italic 500 17px/1.45 ui-serif, 'New York', Georgia, serif;
   text-align: left;
-}
+  animation: note-in 900ms cubic-bezier(0.3, 1.4, 0.5, 1) both;
 
-.card-text {
-  flex: 1;
-  font-size: 17px;
-  line-height: 1.35;
-}
-
-.card-move {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-
-  button {
-    width: 40px;
-    height: 32px;
-    border: none;
-    border-radius: 10px;
-    background: var(--g-bg);
-    color: var(--g-mu);
+  ion-icon {
+    flex: none;
+    margin-top: 3px;
     font-size: 18px;
-    display: grid;
-    place-items: center;
-
-    &:disabled {
-      opacity: 0.25;
-    }
   }
 }
 
-// ---- dedo mantido
-.hold {
-  position: relative;
-  width: 100%;
-  min-height: 300px;
-  margin-top: 26px;
-  border-radius: 28px;
-  background: var(--g-sf);
-  border: 1px solid var(--g-ln);
-  display: grid;
-  place-items: center;
-  padding: 28px 24px;
-  user-select: none;
-  -webkit-user-select: none;
-  -webkit-touch-callout: none;
-  touch-action: none;
-  cursor: pointer;
-  transition:
-    border-color 500ms,
-    box-shadow 800ms;
-
-  &.on {
-    border-color: var(--g-ac);
-    box-shadow: 0 0 40px rgba(233, 184, 76, 0.2);
-  }
+.retry {
+  @include g.primary;
+  margin-top: 18px;
 }
 
-.hold-ring {
-  position: absolute;
-  inset: 0;
-  border-radius: 28px;
-  // Enche de baixo para cima, como um copo, enquanto o dedo está pousado.
-  background: linear-gradient(to top, var(--g-ac-soft) calc(var(--p, 0) * 100%), transparent 0);
-  pointer-events: none;
-}
-
-.hold-text {
-  position: relative;
-  margin: 0;
-  font: 500 21px/1.6 var(--ion-font-family);
-}
-
-.word {
-  opacity: 0;
-  transition: opacity 700ms ease;
-
-  &.shown {
-    opacity: 1;
-  }
-}
-
-// ---- passos de ouvir e de ficar quieta
-.step.dim {
-  min-height: 70vh;
-  justify-content: center;
-
-  .title {
-    font-weight: 500;
-    color: var(--g-mu);
-  }
-
-  // Pouca luz, mas legível: as instruções têm de se ler sem esforço.
-  .prompt {
-    color: var(--g-mu);
-    opacity: 0.85;
-  }
-}
-
-.orb {
-  width: 120px;
-  height: 120px;
-  margin: 46px 0;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(233, 184, 76, 0.4), rgba(233, 184, 76, 0) 70%);
-  animation: g-breathe 5.5s ease-in-out infinite;
-}
-
-.step.glow {
-  min-height: 70vh;
-  justify-content: center;
-}
-
-.glow-word {
-  border: none;
-  background: transparent;
-  color: var(--g-ac);
-  font: 700 48px/1.2 var(--ion-font-family);
-  letter-spacing: 0.12em;
-  text-shadow: 0 0 36px rgba(233, 184, 76, 0.7);
-  animation: g-breathe 4.5s ease-in-out infinite;
-  cursor: pointer;
-  padding: 24px 8px;
-}
-
-// ---- o fim
-.petals {
-  position: fixed;
-  inset: 0;
-  overflow: hidden;
-  pointer-events: none;
-}
-
-.petal {
-  position: absolute;
-  top: -40px;
-  left: var(--x);
-  font-size: var(--s);
-  opacity: 0;
-  animation: g-fall 9s linear infinite;
-  animation-delay: var(--d);
-}
-
-.headline {
-  margin: 16vh 0 0;
-  font: 700 clamp(30px, 9vw, 52px) / 1.15 var(--ion-font-family);
-  color: var(--g-ac);
-  text-shadow: 0 0 40px rgba(233, 184, 76, 0.55);
-  animation: g-in 2000ms ease both;
-}
-
-.message {
-  position: relative;
-  margin: 30vh 0 0;
-  font-size: 20px;
-  line-height: 1.6;
-  white-space: pre-line;
-  animation: g-in 2600ms ease 800ms both;
-}
-
-// No fim: pequeno e apagado, para não estragar o momento, mas sempre ali.
-.restart {
-  position: relative;
-  margin-top: 48px;
-  padding: 10px 16px;
-  border: none;
-  background: transparent;
-  color: var(--g-mu);
-  opacity: 0.45;
-  font: 500 13px var(--ion-font-family);
-  cursor: pointer;
-  animation: g-in 3000ms ease 2500ms both;
-}
-
-// Com um título grande por cima, a mensagem fica logo abaixo dele.
-.headline + .message {
-  margin-top: 24px;
-}
-
-@keyframes g-in {
+@keyframes note-in {
   from {
     opacity: 0;
-    transform: translateY(14px);
-  }
-}
-
-@keyframes g-shake {
-  20%,
-  60% {
-    transform: translateX(-7px);
-  }
-  40%,
-  80% {
-    transform: translateX(7px);
-  }
-}
-
-@keyframes g-breathe {
-  0%,
-  100% {
-    opacity: 0.45;
-    transform: scale(0.94);
-  }
-  50% {
-    opacity: 1;
-    transform: scale(1.06);
-  }
-}
-
-@keyframes g-fall {
-  0% {
-    opacity: 0;
-    transform: translateY(0) rotate(0deg);
-  }
-  10% {
-    opacity: 0.9;
-  }
-  100% {
-    opacity: 0;
-    transform: translateY(110vh) rotate(260deg);
+    transform: translateY(14px) rotate(-3deg) scale(0.92);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .step,
-  .orb,
-  .glow-word,
-  .petal,
-  .headline,
-  .message {
+  .prompt,
+  .hint,
+  .try-again {
     animation: none;
-  }
-
-  .message,
-  .headline {
     opacity: 1;
   }
 }

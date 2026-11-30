@@ -1,0 +1,128 @@
+:host {
+  // Fica dentro da área que rola, mas preso ao ecrã e por trás do conteúdo.
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background: var(--g-bg);
+  transition: background-color 2s ease;
+}
+
+.blob {
+  position: absolute;
+  width: 80vmax;
+  height: 80vmax;
+  border-radius: 50%;
+  filter: blur(60px);
+  opacity: 0.55;
+  transition: opacity 2.4s ease;
+  will-change: transform;
+}
+
+.b1 {
+  left: -35vmax;
+  top: -30vmax;
+  background: radial-gradient(circle, rgba(233, 150, 60, 0.45), transparent 65%);
+  animation: drift-a 26s ease-in-out infinite alternate;
+}
+
+.b2 {
+  right: -40vmax;
+  bottom: -35vmax;
+  background: radial-gradient(circle, rgba(190, 70, 60, 0.38), transparent 65%);
+  animation: drift-b 32s ease-in-out infinite alternate;
+}
+
+.b3 {
+  left: 10vmax;
+  bottom: -50vmax;
+  background: radial-gradient(circle, rgba(233, 184, 76, 0.3), transparent 60%);
+  animation: drift-c 22s ease-in-out infinite alternate;
+}
+
+.mote {
+  position: absolute;
+  bottom: -10px;
+  border-radius: 50%;
+  background: #ffd98a;
+  box-shadow: 0 0 8px 2px rgba(255, 200, 110, 0.55);
+  opacity: 0;
+  animation-name: rise;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+.vignette {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at center, transparent 45%, rgba(0, 0, 0, 0.55) 100%);
+}
+
+// Ouvir: quase às escuras, só uma luz muito baixa.
+:host(.dim) {
+  .blob {
+    opacity: 0.18;
+  }
+
+  .mote {
+    animation-duration: 40s !important;
+  }
+}
+
+:host(.glow) .b3 {
+  opacity: 0.9;
+}
+
+:host(.celebrate) .blob {
+  opacity: 0.9;
+}
+
+@keyframes drift-a {
+  to {
+    transform: translate(18vmax, 14vmax) scale(1.15);
+  }
+}
+
+@keyframes drift-b {
+  to {
+    transform: translate(-16vmax, -12vmax) scale(1.1);
+  }
+}
+
+@keyframes drift-c {
+  to {
+    transform: translate(10vmax, -18vmax) scale(0.9);
+  }
+}
+
+@keyframes rise {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0);
+  }
+  12% {
+    opacity: 0.85;
+  }
+  50% {
+    transform: translate(var(--sway, 0), -55vh);
+  }
+  85% {
+    opacity: 0.6;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(0, -110vh);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .blob,
+  .mote {
+    animation: none;
+  }
+
+  .mote {
+    display: none;
+  }
+}

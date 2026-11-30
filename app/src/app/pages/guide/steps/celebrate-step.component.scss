@@ -1,0 +1,191 @@
+@use '../guide-base' as g;
+@include g.keyframes;
+
+:host {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 80vh;
+}
+
+// ---- a explosão de pétalas, uma vez
+.burst {
+  position: fixed;
+  top: 45%;
+  left: 50%;
+  pointer-events: none;
+
+  span {
+    position: absolute;
+    margin: -6px;
+    border-radius: 50% 50% 45% 45% / 62% 62% 38% 38%;
+    background: linear-gradient(to top, #c98a1c, #ffe08a);
+    box-shadow: 0 0 12px rgba(255, 200, 90, 0.7);
+    opacity: 0;
+    animation: explode 1.8s cubic-bezier(0.1, 0.8, 0.2, 1) forwards;
+  }
+}
+
+// ---- o girassol enorme por trás do texto
+.sun {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  opacity: 0;
+  animation:
+    sun-in 3s cubic-bezier(0.2, 0.7, 0.2, 1) 300ms forwards,
+    turn 90s linear infinite;
+  pointer-events: none;
+}
+
+.petal {
+  position: absolute;
+  left: -26px;
+  top: -190px;
+  width: 52px;
+  height: 140px;
+  border-radius: 50% 50% 45% 45% / 62% 62% 38% 38%;
+  background: linear-gradient(to top, rgba(181, 118, 26, 0.5), rgba(242, 193, 78, 0.45) 55%, rgba(255, 227, 154, 0.4));
+  transform-origin: 50% 190px;
+  transform: rotate(calc(var(--k) * 18deg));
+}
+
+.disc {
+  position: absolute;
+  left: -62px;
+  top: -62px;
+  width: 124px;
+  height: 124px;
+  border-radius: 50%;
+  background: repeating-radial-gradient(circle, rgba(74, 42, 15, 0.55) 0 4px, rgba(58, 31, 11, 0.55) 4px 8px);
+}
+
+// ---- pétalas a cair, sempre
+.fall {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+
+  span {
+    position: absolute;
+    top: -40px;
+    opacity: 0;
+    animation-name: fall;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+
+    &:not(.emoji) {
+      width: 10px;
+      height: 22px;
+      border-radius: 50% 50% 45% 45% / 62% 62% 38% 38%;
+      background: linear-gradient(to top, #c98a1c, #ffe08a);
+    }
+  }
+}
+
+// ---- o texto
+.text {
+  position: relative;
+  text-align: center;
+  padding: 0 8px;
+}
+
+.headline {
+  margin: 0;
+  font: italic 700 clamp(34px, 10vw, 54px) / 1.2 ui-serif, 'New York', Georgia, serif;
+  color: #ffe2a3;
+  text-shadow:
+    0 0 30px rgba(233, 184, 76, 0.9),
+    0 0 90px rgba(233, 184, 76, 0.45);
+}
+
+.message {
+  margin: 24px 0 0;
+  font: italic 500 21px/1.6 ui-serif, 'New York', Georgia, serif;
+  color: var(--g-tx);
+  white-space: pre-line;
+  opacity: 0;
+  animation: g-enter 2s ease 4.5s forwards;
+}
+
+.restart {
+  position: relative;
+  margin-top: 60px;
+  padding: 10px 16px;
+  border: none;
+  background: transparent;
+  color: var(--g-mu);
+  font: 500 13px var(--ion-font-family);
+  opacity: 0;
+  animation: faint-in 2s ease 8s forwards;
+  cursor: pointer;
+}
+
+@keyframes explode {
+  0% {
+    opacity: 1;
+    transform: rotate(var(--a)) translateY(0) scale(0.4);
+  }
+  70% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: rotate(var(--a)) translateY(calc(var(--r) * -1)) rotate(140deg) scale(1);
+  }
+}
+
+@keyframes sun-in {
+  from {
+    opacity: 0;
+    transform: scale(0.2) rotate(-40deg);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes turn {
+  to {
+    rotate: 360deg;
+  }
+}
+
+@keyframes fall {
+  0% {
+    opacity: 0;
+    transform: translateY(0) rotate(0deg);
+  }
+  10% {
+    opacity: 0.9;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(112vh) translateX(40px) rotate(320deg);
+  }
+}
+
+@keyframes faint-in {
+  to {
+    opacity: 0.45;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .burst,
+  .fall {
+    display: none;
+  }
+
+  .sun {
+    animation: none;
+    opacity: 1;
+  }
+}

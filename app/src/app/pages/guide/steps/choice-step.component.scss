@@ -1,0 +1,114 @@
+@use '../guide-base' as g;
+@include g.keyframes;
+
+:host {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+}
+
+.options {
+  list-style: none;
+  margin: 28px 0 0;
+  padding: 0;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+
+  li {
+    opacity: 0;
+    animation: g-enter 800ms cubic-bezier(0.2, 0.7, 0.2, 1) calc(var(--after, 0ms) + var(--i) * 140ms) forwards;
+  }
+
+  &.shake {
+    animation: g-shake 520ms ease;
+  }
+}
+
+button[role='radio'] {
+  position: relative;
+  width: 100%;
+  min-height: 74px;
+  border-radius: 24px;
+  border: 1.5px solid var(--g-ln);
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0));
+  color: var(--g-tx);
+  cursor: pointer;
+  overflow: hidden;
+  transition:
+    transform 400ms cubic-bezier(0.3, 1.4, 0.5, 1),
+    border-color 400ms,
+    background-color 400ms,
+    opacity 600ms,
+    filter 600ms;
+  -webkit-tap-highlight-color: transparent;
+
+  .name {
+    position: relative;
+    font: italic 500 30px/1 ui-serif, 'New York', Georgia, serif;
+    letter-spacing: 0.02em;
+  }
+
+  // Um brilho que nasce no centro quando se escolhe.
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at center, rgba(233, 184, 76, 0.35), transparent 70%);
+    opacity: 0;
+    transform: scale(0.4);
+    transition:
+      opacity 500ms,
+      transform 600ms;
+  }
+
+  &.on {
+    border-color: var(--g-ac);
+    color: var(--g-ac);
+    transform: scale(1.03);
+    box-shadow: 0 0 30px rgba(233, 184, 76, 0.25);
+
+    &::before {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
+  &.out {
+    opacity: 0.18;
+    filter: blur(1px);
+    transform: scale(0.96);
+    text-decoration: line-through;
+    text-decoration-color: rgba(233, 184, 76, 0.5);
+  }
+}
+
+// Certo: a escolhida brilha e as outras desaparecem.
+.options.ok {
+  button:not(.on) {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+
+  button.on {
+    transform: scale(1.08);
+    box-shadow: 0 0 60px rgba(233, 184, 76, 0.55);
+  }
+}
+
+.go {
+  @include g.primary;
+  margin-top: 26px;
+  opacity: 0;
+  transform: translateY(10px);
+  transition:
+    opacity 400ms,
+    transform 400ms;
+
+  &.ready {
+    opacity: 1;
+    transform: none;
+  }
+}

@@ -1237,6 +1237,27 @@
     "continue": "Continue",
     "retry": "Try again",
     "restart": "Start over",
-    "restartSure": "Are you sure? Tap again."
+    "restartSure": "Are you sure? Tap again.",
+    "layer": "Layer {{n}} of {{total}}",
+    "layerLast": "The last layer",
+    "counterSubmit": "That many",
+    "choiceSubmit": "This one",
+    "open": "Open",
+    "digitUp": "Digit up",
+    "digitDown": "Digit down",
+    "holdCue": "Rest your finger on the sunflower",
+    "tapWord": "Tap the word",
+    "soundOn": "Turn sound on",
+    "soundOff": "Mute",
+    "cheer": {
+      "1": "I knew you knew.",
+      "2": "One more layer.",
+      "3": "You are doing so well.",
+      "4": "Almost there.",
+      "5": "Just one more.",
+      "last": "The last letter.",
+      "word": "Keep this word."
+    },
+    "songOpen": "Open in Spotify"
   }
 }

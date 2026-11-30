@@ -1237,6 +1237,27 @@
     "continue": "Continuar",
     "retry": "Tentar outra vez",
     "restart": "Voltar ao início",
-    "restartSure": "Tens a certeza? Toca outra vez."
+    "restartSure": "Tens a certeza? Toca outra vez.",
+    "layer": "Camada {{n}} de {{total}}",
+    "layerLast": "A última camada",
+    "counterSubmit": "São estas",
+    "choiceSubmit": "É este",
+    "open": "Abrir",
+    "digitUp": "Subir o dígito",
+    "digitDown": "Descer o dígito",
+    "holdCue": "Pousa o dedo no girassol",
+    "tapWord": "Toca na palavra",
+    "soundOn": "Ligar o som",
+    "soundOff": "Desligar o som",
+    "cheer": {
+      "1": "Sabia que sabias.",
+      "2": "Mais uma camada.",
+      "3": "Estás a ir tão bem.",
+      "4": "Já falta pouco.",
+      "5": "Só mais uma.",
+      "last": "A última letra.",
+      "word": "Guarda esta palavra."
+    },
+    "songOpen": "Abrir no Spotify"
   }
 }

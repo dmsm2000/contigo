@@ -1,6 +1,6 @@
 // Lógica pura do puzzle do guia: o que o ecrã faz com o estado que vem do servidor. Sem Angular nem rede.
 
-export type GuideKind = 'photo' | 'text' | 'choice' | 'safe' | 'order' | 'hold' | 'word' | 'tap' | 'celebrate';
+export type GuideKind = 'photo' | 'text' | 'choice' | 'safe' | 'order' | 'hold' | 'word' | 'tap' | 'song' | 'celebrate';
 
 /** O que o passo precisa de mostrar (nunca a resposta). */
 export interface GuidePayload {
@@ -24,6 +24,16 @@ export interface GuidePayload {
   word?: string;
   /** celebrate: o título grande. */
   headline?: string;
+  /** text: `counter` troca o campo por um girassol que ganha pétalas com + e −. word: `tiles` monta a palavra com as letras acesas. */
+  input?: 'counter' | 'tiles';
+  /** song: a música (o endereço do Spotify, ou só o código dela). */
+  spotify?: string;
+  /** word: o que aparece quando acerta (por exemplo, "Contigo sempre"). */
+  reveal?: string;
+  /** tap: frases que aparecem uma a uma antes do botão (uma introdução). */
+  lines?: string[];
+  /** tap com `dim`: o desenho do ecrã (`orb`, a luz que respira; `waves`, ondas de quem está a falar). */
+  visual?: 'orb' | 'waves';
 }
 
 export interface GuideState {
@@ -80,4 +90,50 @@ export function revealedCount(wordCount: number, fraction: number): number {
 /** Quanto do puzzle já foi (0 a 1): do primeiro passo até ao último (o fim). */
 export function progressOf(step: number, total: number): number {
   return total <= 1 ? 0 : Math.min(1, Math.max(0, (step - 1) / (total - 1)));
+}
+
+/** Os passos que pedem alguma coisa (e por isso descascam uma camada). */
+export const ANSWER_KINDS: readonly GuideKind[] = ['photo', 'text', 'choice', 'safe', 'order', 'hold', 'word'];
+
+/** "Camada 2 de 6" no passo de agora, "last" na palavra final, ou nulo onde não faz sentido. */
+export function layerOf(state: Pick<GuideState, 'kind' | 'letters' | 'slots'>): { n: number; total: number } | 'last' | null {
+  if (!state.kind || !ANSWER_KINDS.includes(state.kind) || state.slots <= 0) return null;
+  const n = state.letters.length + 1;
+  return n <= state.slots ? { n, total: state.slots } : 'last';
+}
+
+/** A letra que se acendeu ao passar de um estado para o seguinte (nula se nenhuma). */
+export function earnedLetter(before: Pick<GuideState, 'letters'> | null, after: Pick<GuideState, 'letters'>): string | null {
+  if (!before || after.letters.length <= before.letters.length) return null;
+  return after.letters[after.letters.length - 1];
+}
+
+/** A frase de ânimo depois de uma letra: uma por letra, e uma especial para a última. */
+export function cheerKey(after: Pick<GuideState, 'letters' | 'slots'>): string {
+  const n = after.letters.length;
+  return n >= after.slots ? 'guide.cheer.last' : `guide.cheer.${Math.min(Math.max(n, 1), 5)}`;
+}
+
+/** As letras baralhadas (sempre da mesma maneira), para montar a palavra; nunca ficam pela ordem certa. */
+export function shuffleLetters(letters: readonly string[], seed = 7): { id: number; ch: string }[] {
+  const tiles = letters.map((ch, id) => ({ id, ch }));
+  let state = Math.max(1, seed);
+  const random = () => {
+    state = (state * 16807) % 2147483647;
+    return state / 2147483647;
+  };
+  for (let i = tiles.length - 1; i > 0; i--) {
+    const j = Math.floor(random() * (i + 1));
+    [tiles[i], tiles[j]] = [tiles[j], tiles[i]];
+  }
+  if (tiles.length > 1 && tiles.every((tile, index) => tile.ch === letters[index])) tiles.push(tiles.shift()!);
+  return tiles;
+}
+
+/** O código de uma música do Spotify, a partir do endereço ou do próprio código (22 letras e números); nulo se não for. */
+export function spotifyTrackId(input: string | undefined | null): string | null {
+  const text = (input ?? '').trim();
+  const fromUrl = /open\.spotify\.com\/(?:intl-[a-z]+\/)?(?:embed\/)?track\/([A-Za-z0-9]{22})(?:[/?#]|$)/.exec(text);
+  if (fromUrl) return fromUrl[1];
+  return /^[A-Za-z0-9]{22}$/.test(text) ? text : null;
 }
