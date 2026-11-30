@@ -1,0 +1,24 @@
+// O dia e as duas horas na mesma linha: o dia um pouco mais largo.
+.row-3 {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) minmax(0, 1fr);
+  gap: 10px;
+}
+
+select {
+  width: 100%;
+  min-width: 0;
+}
+
+.more {
+  display: block;
+  margin: 18px 0 0;
+  padding: 8px 4px;
+  border: none;
+  background: none;
+  color: var(--ct-ac);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}

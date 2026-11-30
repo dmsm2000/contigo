@@ -3,13 +3,18 @@
 
   @if (loaded()) {
     @if (draft(); as d) {
-      <!-- O rascunho: o que veio do chat. Só passa a roteiro quando se aceita. -->
+      <!-- Uma proposta do chat: o roteiro de agora fica igual até se escolher. -->
       <div class="draft">
-        <p class="draft-badge"><ion-icon name="sparkles-outline" aria-hidden="true"></ion-icon>{{ 'itinerary.draftTitle' | transloco }}</p>
-        <p class="warn" role="note">{{ 'itinerary.draftWarning' | transloco }}</p>
+        <p class="draft-badge"><ion-icon name="sparkles-outline" aria-hidden="true"></ion-icon>{{ (accepted() ? 'itinerary.proposalTitle' : 'itinerary.draftTitle') | transloco }}</p>
+        <p class="warn" role="note">{{ (accepted() ? 'itinerary.proposalText' : 'itinerary.draftWarning') | transloco }}</p>
+        @if (accepted(); as a) {
+          <p class="compare">
+            {{ 'itinerary.compare' | transloco: { items: d.items.length, days: draftDayCount(), nowItems: a.items.length, nowDays: acceptedDays().length } }}
+          </p>
+        }
         @if (d.summary) {<p class="summary">{{ d.summary }}</p>}
 
-        <ng-container *ngTemplateOutlet="days; context: { groups: draftDays(), editable: true }"></ng-container>
+        <ng-container *ngTemplateOutlet="days; context: { groups: draftDays(), editable: false }"></ng-container>
 
         @if (d.tips.length) {
           <ng-container *ngTemplateOutlet="tips; context: { list: d.tips }"></ng-container>
@@ -17,45 +22,69 @@
         <p class="total">{{ 'itinerary.estimated' | transloco: { amount: money(draftCost().total) } }}@if (draftCost().unpriced) { · {{ 'itinerary.unpriced' | transloco: { count: draftCost().unpriced } }} }</p>
 
         <div class="actions">
-          <button class="ct-btn" type="button" (click)="accept()">{{ 'itinerary.accept' | transloco }}</button>
-          <button class="ct-btn ct-btn--ghost" type="button" (click)="import()">{{ 'itinerary.pasteAnother' | transloco }}</button>
-          <button class="link-btn" type="button" (click)="discard()">{{ 'itinerary.discard' | transloco }}</button>
+          <button class="ct-btn" type="button" (click)="accept()">{{ (accepted() ? 'itinerary.useProposal' : 'itinerary.accept') | transloco }}</button>
+          <button class="ct-btn ct-btn--ghost" type="button" (click)="discard()">{{ (accepted() ? 'itinerary.keepCurrent' : 'itinerary.discard') | transloco }}</button>
         </div>
       </div>
     }
 
     @if (accepted(); as a) {
       @if (a.summary) {<p class="summary">{{ a.summary }}</p>}
-      <ng-container *ngTemplateOutlet="days; context: { groups: acceptedDays(), editable: false }"></ng-container>
+      <p class="edit-hint">{{ 'itinerary.editHint' | transloco }}</p>
+
+      <ng-container *ngTemplateOutlet="days; context: { groups: acceptedDays(), editable: true }"></ng-container>
+      @if (!a.items.length) {
+        <p class="edit-hint">{{ 'itinerary.emptyManual' | transloco }}</p>
+      }
+      @if (canAddDay()) {
+        <button class="add add--day" type="button" (click)="addItem()">
+          <ion-icon name="add-outline" aria-hidden="true"></ion-icon>{{ (a.items.length ? 'itinerary.addDay' : 'itinerary.addActivity') | transloco: { day: nextDay() } }}
+        </button>
+      }
+
       @if (a.tips.length) {
         <ng-container *ngTemplateOutlet="tips; context: { list: a.tips }"></ng-container>
       }
 
-      <div class="cost-card">
-        <strong class="cost-total">{{ 'itinerary.estimated' | transloco: { amount: money(cost().total) } }}</strong>
-        @if (cost().unpriced) {<small>{{ 'itinerary.unpriced' | transloco: { count: cost().unpriced } }}</small>}
-        <ul class="cost-rows">
-          @for (row of budgetRows(); track row.category) {
-            <li><span>{{ 'expenses.category.' + row.category | transloco }}</span><span>{{ row.text }}</span></li>
+      @if (a.items.length) {
+        <div class="cost-card">
+          <strong class="cost-total">{{ 'itinerary.estimated' | transloco: { amount: money(cost().total) } }}</strong>
+          @if (cost().unpriced) {<small>{{ 'itinerary.unpriced' | transloco: { count: cost().unpriced } }}</small>}
+          <ul class="cost-rows">
+            @for (row of budgetRows(); track row.category) {
+              <li><span>{{ 'expenses.category.' + row.category | transloco }}</span><span>{{ row.text }}</span></li>
+            }
+          </ul>
+          <small class="cost-note">{{ 'itinerary.perPerson' | transloco }}</small>
+          @if (budgetRows().length) {
+            <button class="ct-btn ct-btn--ghost" type="button" (click)="useInBudget()">{{ 'itinerary.useInBudget' | transloco }}</button>
           }
-        </ul>
-        <small class="cost-note">{{ 'itinerary.perPerson' | transloco }}</small>
-        @if (budgetRows().length) {
-          <button class="ct-btn ct-btn--ghost" type="button" (click)="useInBudget()">{{ 'itinerary.useInBudget' | transloco }}</button>
-        }
+        </div>
+      }
+
+      <!-- Mudar com a ajuda do chat: leva o roteiro de agora e o que se quer mudar. -->
+      <div class="chat-card">
+        <p class="chat-title"><ion-icon name="chatbubbles-outline" aria-hidden="true"></ion-icon>{{ 'itinerary.chatTitle' | transloco }}</p>
+        <p class="chat-text">{{ 'itinerary.chatText' | transloco }}</p>
+        <button class="ct-btn" type="button" (click)="request('changes')">{{ 'itinerary.askChanges' | transloco }}</button>
+        <button class="ct-btn ct-btn--ghost" type="button" (click)="import()">{{ 'itinerary.haveAnswer' | transloco }}</button>
+        <button class="link-btn" type="button" (click)="request('new')">{{ 'itinerary.askNew' | transloco }}</button>
       </div>
 
-      <div class="actions">
-        <button class="ct-btn ct-btn--ghost" type="button" (click)="request()">{{ 'itinerary.askAgain' | transloco }}</button>
-        <button class="link-btn" type="button" (click)="removeAccepted()">{{ 'itinerary.remove' | transloco }}</button>
-      </div>
+      <button class="link-btn danger" type="button" (click)="removeAccepted()">{{ 'itinerary.remove' | transloco }}</button>
     }
 
     @if (!draft() && !accepted()) {
       <div class="empty">
         <p>{{ 'itinerary.empty' | transloco }}</p>
-        <button class="ct-btn" type="button" (click)="request()">{{ 'itinerary.requestBtn' | transloco }}</button>
+        <ol class="how">
+          <li>{{ 'itinerary.how.ask' | transloco }}</li>
+          <li>{{ 'itinerary.how.paste' | transloco }}</li>
+          <li>{{ 'itinerary.how.adjust' | transloco }}</li>
+        </ol>
+        <button class="ct-btn" type="button" (click)="request('new')">{{ 'itinerary.requestBtn' | transloco }}</button>
         <button class="link-btn" type="button" (click)="import()">{{ 'itinerary.haveAnswer' | transloco }}</button>
+        <button class="link-btn" type="button" (click)="startEmpty()">{{ 'itinerary.manual' | transloco }}</button>
       </div>
     }
   }
@@ -67,7 +96,7 @@
       <h3>{{ 'itinerary.day' | transloco: { day: group.day } }}@if (dateOf(group.day); as date) { <span class="day-date">· {{ date }}</span> }</h3>
       <ul class="items">
         @for (item of group.items; track item.id) {
-          <li class="item">
+          <li class="item" [class.tappable]="editable" (click)="editable && editItem(item, $event)">
             <span class="item-icon" aria-hidden="true"><ion-icon [name]="icon(item.category)"></ion-icon></span>
             <div class="item-body">
               <p class="item-head">
@@ -89,11 +118,14 @@
               @if (item.link) {<a class="map-link" [href]="item.link" target="_blank" rel="noopener">{{ 'itinerary.link' | transloco }}</a>}
             </div>
             @if (editable) {
-              <button class="item-remove" type="button" (click)="removeItem(item)" [attr.aria-label]="'itinerary.removeItem' | transloco"><ion-icon name="close-outline" aria-hidden="true"></ion-icon></button>
+              <button class="item-edit" type="button" (click)="$event.stopPropagation(); editItem(item)" [attr.aria-label]="'itinerary.editItem' | transloco: { title: item.title }"><ion-icon name="create-outline" aria-hidden="true"></ion-icon></button>
             }
           </li>
         }
       </ul>
+      @if (editable) {
+        <button class="add" type="button" (click)="addItem(group.day)"><ion-icon name="add-outline" aria-hidden="true"></ion-icon>{{ 'itinerary.addActivity' | transloco }}</button>
+      }
     </div>
   }
 </ng-template>

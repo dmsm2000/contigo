@@ -36,6 +36,10 @@ export interface Itinerary {
   tips: string[];
   createdAt: string;
   items: ItineraryItem[];
+  /** O ritmo pedido ao chat (nulo nos roteiros de antes de se guardar, ou feitos à mão). */
+  pace: Pace | null;
+  /** O que os dois querem desta viagem, como se escreveu no pedido. */
+  wants: string | null;
 }
 
 export interface ItineraryRow {
@@ -45,6 +49,8 @@ export interface ItineraryRow {
   summary: string | null;
   tips: string[] | null;
   created_at: string;
+  pace?: Pace | null;
+  wants?: string | null;
 }
 
 export interface ItineraryItemRow {
@@ -99,7 +105,17 @@ export function toItineraryItem(row: ItineraryItemRow): ItineraryItem {
 }
 
 export function toItinerary(row: ItineraryRow, items: ItineraryItem[]): Itinerary {
-  return { id: row.id, tripId: row.trip_id, status: row.status, summary: row.summary, tips: row.tips ?? [], createdAt: row.created_at, items };
+  return {
+    id: row.id,
+    tripId: row.trip_id,
+    status: row.status,
+    summary: row.summary,
+    tips: row.tips ?? [],
+    createdAt: row.created_at,
+    items,
+    pace: row.pace ?? null,
+    wants: row.wants ?? null,
+  };
 }
 
 // ------------------------------------------------------------------ ler a resposta do chat
@@ -298,8 +314,8 @@ const SCHEMA = `{
   "tips": ["Dica geral 1", "Dica geral 2"]
 }`;
 
-/** O pedido completo, pronto a colar num chat. */
-export function buildRequest(input: RequestInput): string {
+/** O que a app sabe da viagem: serve ao primeiro pedido e ao pedido de alterações. */
+function contextLines(input: RequestInput): string[] {
   const when =
     input.startDate && input.endDate
       ? `de ${input.startDate} a ${input.endDate}`
@@ -307,8 +323,6 @@ export function buildRequest(input: RequestInput): string {
         ? `${input.days} dias (datas ainda por fechar)`
         : 'datas ainda por fechar (propõe 3 dias)';
   const lines = [
-    `Quero um roteiro de viagem para ${input.place}.`,
-    '',
     'O que sabes:',
     `- Quando: ${when}.`,
     `- Quem: ${input.people} pessoas (um casal).`,
@@ -322,14 +336,81 @@ export function buildRequest(input: RequestInput): string {
     lines.push('', 'O que queremos desta viagem (é o mais importante: o roteiro tem de ir ao encontro disto):', input.notes.trim());
   }
   if (input.planNote?.trim()) lines.push('', 'Notas que já temos sobre esta viagem:', input.planNote.trim().slice(0, 1500));
-  lines.push(
-    '',
+  return lines;
+}
+
+function ruleLines(language: Lang): string[] {
+  return [
     'Regras:',
-    `- Escreve os textos em ${LANGUAGE_NAME[input.language]}.`,
+    `- Escreve os textos em ${LANGUAGE_NAME[language]}.`,
     '- Usa o dia 1, 2, 3… (não datas). Dentro de cada dia, as atividades por ordem de hora, com refeições, deslocações e descanso.',
     '- Os custos (cost_eur) são por pessoa, em euros, estimados de forma realista. Usa null quando não tiveres ideia; não inventes preços.',
     '- "category" é uma destas: see (ver), eat (comer), do (fazer), move (deslocação), rest (descanso), other.',
     '- Só põe link ou morada quando tiveres a certeza. Se pesquisares na web, confirma horários e preços atuais.',
+  ];
+}
+
+/** O pedido completo, pronto a colar num chat. */
+export function buildRequest(input: RequestInput): string {
+  return [
+    `Quero um roteiro de viagem para ${input.place}.`,
+    '',
+    ...contextLines(input),
+    '',
+    ...ruleLines(input.language),
+    '- Responde só com um bloco de código JSON neste formato exato, sem mais nada:',
+    '',
+    '```json',
+    SCHEMA,
+    '```',
+  ].join('\n');
+}
+
+/** O roteiro que já existe, no mesmo formato que se pede ao chat (para ele o alterar em vez de começar do zero). */
+export function toChatJson(itinerary: Pick<Itinerary, 'summary' | 'tips' | 'items'>): string {
+  const days = groupByDay(itinerary.items).map((group) => ({
+    day: group.day,
+    activities: group.items.map((item) => {
+      const activity: Record<string, string | number | null> = { start: item.startTime, end: item.endTime, title: item.title, category: item.category };
+      // Só os campos que têm alguma coisa, para o pedido não ficar enorme.
+      const optional: [string, string | number | null][] = [
+        ['description', item.description],
+        ['place', item.placeName],
+        ['address', item.address],
+        ['cost_eur', item.costEur],
+        ['booking', item.booking],
+        ['link', item.link],
+        ['tip', item.tip],
+      ];
+      for (const [key, value] of optional) if (value !== null) activity[key] = value;
+      return activity;
+    }),
+  }));
+  return JSON.stringify({ summary: itinerary.summary, days, tips: itinerary.tips }, null, 2);
+}
+
+/** Pede ao chat que altere o roteiro de agora (com o que já se mudou à mão) e o devolva inteiro. */
+export function buildChangeRequest(input: RequestInput & { current: string; changes: string }): string {
+  const lines = [
+    `Temos um roteiro de viagem para ${input.place} e queremos alterá-lo.`,
+    '',
+    ...contextLines(input),
+    '',
+    'O roteiro que temos agora (já com o que mudámos à mão: mantém isso, a não ser que peçamos o contrário):',
+    '',
+    '```json',
+    input.current,
+    '```',
+    '',
+  ];
+  if (input.changes.trim()) {
+    lines.push('O que queremos mudar (é o mais importante):', input.changes.trim(), '');
+  } else {
+    lines.push('Revê o roteiro e melhora-o, mantendo o que já está bem.', '');
+  }
+  lines.push(
+    ...ruleLines(input.language),
+    '- Devolve o roteiro inteiro (não só o que mudou), com as alterações feitas, no mesmo formato.',
     '- Responde só com um bloco de código JSON neste formato exato, sem mais nada:',
     '',
     '```json',
@@ -337,6 +418,101 @@ export function buildRequest(input: RequestInput): string {
     '```',
   );
   return lines.join('\n');
+}
+
+// ------------------------------------------------------------------ editar à mão
+
+/** O que se escreve no formulário de uma atividade (tudo texto, como vem dos campos). */
+export interface ItemForm {
+  day: number;
+  title: string;
+  start: string;
+  end: string;
+  category: ItineraryCategory;
+  place: string;
+  address: string;
+  cost: string;
+  description: string;
+  booking: string;
+  link: string;
+  tip: string;
+}
+
+/** Os campos de uma atividade guardada, para o formulário. */
+export function toItemForm(item: ItineraryItem): ItemForm {
+  return {
+    day: item.day,
+    title: item.title,
+    start: item.startTime ?? '',
+    end: item.endTime ?? '',
+    category: item.category,
+    place: item.placeName ?? '',
+    address: item.address ?? '',
+    cost: item.costEur === null ? '' : String(item.costEur).replace('.', ','),
+    description: item.description ?? '',
+    booking: item.booking ?? '',
+    link: item.link ?? '',
+    tip: item.tip ?? '',
+  };
+}
+
+export type ItemFields = Omit<DraftItem, 'position'>;
+
+/** Valida o formulário: devolve a atividade limpa, ou a chave do erro a mostrar. */
+export function cleanItemForm(form: ItemForm): { ok: true; value: ItemFields } | { ok: false; error: string } {
+  const title = text(form.title, 120);
+  if (!title) return { ok: false, error: 'itinerary.item.errors.title' };
+  if (!Number.isInteger(form.day) || form.day < 1 || form.day > 60) return { ok: false, error: 'itinerary.item.errors.day' };
+  const startTime = form.start.trim() ? clock(form.start) : null;
+  const endTime = form.end.trim() ? clock(form.end) : null;
+  if ((form.start.trim() && !startTime) || (form.end.trim() && !endTime)) return { ok: false, error: 'itinerary.item.errors.time' };
+  let costEur: number | null = null;
+  if (form.cost.trim()) {
+    const clean = form.cost.replace(/[€\s]/g, '').replace(',', '.');
+    if (!/^\d+(\.\d{1,2})?$/.test(clean) || Number(clean) > 10000) return { ok: false, error: 'itinerary.item.errors.cost' };
+    costEur = Number(clean);
+  }
+  const url = form.link.trim();
+  if (url && !/^https?:\/\//i.test(url)) return { ok: false, error: 'itinerary.item.errors.link' };
+  return {
+    ok: true,
+    value: {
+      day: form.day,
+      startTime,
+      endTime,
+      title,
+      category: (ITINERARY_CATEGORIES as readonly string[]).includes(form.category) ? form.category : 'other',
+      description: text(form.description, 600),
+      placeName: text(form.place, 120),
+      address: text(form.address, 200),
+      costEur,
+      booking: text(form.booking, 200),
+      link: url ? url.slice(0, 500) : null,
+      tip: text(form.tip, 300),
+    },
+  };
+}
+
+/**
+ * A nova ordem de um dia: pela hora, e o que não tem hora fica onde estava, depois do que a tem. Devolve só as
+ * atividades cuja posição muda.
+ */
+export function reorderDay(items: readonly Pick<ItineraryItem, 'id' | 'startTime' | 'position'>[]): { id: string; position: number }[] {
+  return [...items]
+    .sort((a, b) => (a.startTime ?? '99:99').localeCompare(b.startTime ?? '99:99') || a.position - b.position)
+    .map((item, position) => ({ id: item.id, position, before: item.position }))
+    .filter((item) => item.position !== item.before)
+    .map(({ id, position }) => ({ id, position }));
+}
+
+/**
+ * Os dias que se podem escolher para uma atividade: com as datas fechadas, os da viagem; sem elas, os do roteiro e
+ * mais um (para se poder juntar um dia).
+ */
+export function dayChoices(tripDays: number | null, items: readonly Pick<ItineraryItem, 'day'>[]): number[] {
+  const last = items.reduce((max, item) => Math.max(max, item.day), 0);
+  const count = Math.min(60, Math.max(tripDays ?? last + 1, last, 1));
+  return Array.from({ length: count }, (_, index) => index + 1);
 }
 
 // ------------------------------------------------------------------ mostrar e somar

@@ -1,6 +1,13 @@
 import { describe, expect, it } from 'vitest';
 import {
+  buildChangeRequest,
   buildRequest,
+  cleanItemForm,
+  dayChoices,
+  ItemForm,
+  reorderDay,
+  toChatJson,
+  toItemForm,
   costSummary,
   dayDate,
   groupByDay,
@@ -144,5 +151,111 @@ describe('dias, datas e custos', () => {
     const summary = costSummary([item(1, 0, 20, 'eat'), item(1, 1, 5.5, 'see'), item(1, 2, 4.5, 'do'), item(1, 3, null, 'move'), item(2, 0, 10, 'move')]);
     expect(summary.byCategory).toEqual({ food: 20, activities: 10, transport: 10 });
     expect(summary).toMatchObject({ total: 40, unpriced: 1 });
+  });
+});
+
+describe('editar à mão', () => {
+  const form = (extra: Partial<ItemForm> = {}): ItemForm => ({
+    day: 2,
+    title: '  Jantar  especial ',
+    start: '20:30',
+    end: '',
+    category: 'eat',
+    place: 'Casa Paca',
+    address: '',
+    cost: '35,5 €',
+    description: '',
+    booking: '',
+    link: '',
+    tip: '',
+    ...extra,
+  });
+
+  it('limpa o formulário: textos, hora e custo', () => {
+    const result = cleanItemForm(form());
+    expect(result).toEqual({
+      ok: true,
+      value: expect.objectContaining({ day: 2, title: 'Jantar especial', startTime: '20:30', endTime: null, costEur: 35.5, placeName: 'Casa Paca', address: null }),
+    });
+  });
+
+  it('recusa título vazio, hora inválida, custo inválido e ligação sem http', () => {
+    expect(cleanItemForm(form({ title: '  ' }))).toEqual({ ok: false, error: 'itinerary.item.errors.title' });
+    expect(cleanItemForm(form({ start: '25:00' }))).toEqual({ ok: false, error: 'itinerary.item.errors.time' });
+    expect(cleanItemForm(form({ cost: 'caro' }))).toEqual({ ok: false, error: 'itinerary.item.errors.cost' });
+    expect(cleanItemForm(form({ link: 'www.x.pt' }))).toEqual({ ok: false, error: 'itinerary.item.errors.link' });
+    expect(cleanItemForm(form({ day: 0 }))).toEqual({ ok: false, error: 'itinerary.item.errors.day' });
+  });
+
+  it('o formulário de uma atividade guardada volta a dar a mesma atividade', () => {
+    const result = cleanItemForm(form());
+    if (!result.ok) throw new Error('form');
+    const item = { ...result.value, id: 'x', itineraryId: 'i', tripId: 't', position: 0 };
+    expect(cleanItemForm(toItemForm(item))).toEqual(result);
+  });
+
+  it('reordena o dia pela hora e só devolve o que muda', () => {
+    const items = [
+      { id: 'a', startTime: '15:00', position: 0 },
+      { id: 'b', startTime: null, position: 1 },
+      { id: 'c', startTime: '09:00', position: 2 },
+    ];
+    expect(reorderDay(items)).toEqual([
+      { id: 'c', position: 0 },
+      { id: 'a', position: 1 },
+      { id: 'b', position: 2 },
+    ]);
+    expect(reorderDay([{ id: 'a', startTime: '09:00', position: 0 }])).toEqual([]);
+  });
+
+  it('os dias a escolher: os da viagem, ou os do roteiro e mais um', () => {
+    expect(dayChoices(3, [{ day: 1 }, { day: 3 }])).toEqual([1, 2, 3]);
+    expect(dayChoices(null, [{ day: 1 }, { day: 2 }])).toEqual([1, 2, 3]);
+    expect(dayChoices(null, [])).toEqual([1]);
+    expect(dayChoices(2, [{ day: 4 }])).toEqual([1, 2, 3, 4]);
+  });
+});
+
+describe('pedir alterações', () => {
+  const items = [
+    { id: '1', itineraryId: 'i', tripId: 't', day: 1, position: 0, startTime: '10:00', endTime: null, title: 'Catedral', category: 'see' as const, description: null, placeName: 'Catedral Nueva', address: null, costEur: 10, booking: null, link: null, tip: null },
+    { id: '2', itineraryId: 'i', tripId: 't', day: 2, position: 0, startTime: null, endTime: null, title: 'Tapas', category: 'eat' as const, description: null, placeName: null, address: null, costEur: null, booking: null, link: null, tip: 'Ir cedo' },
+  ];
+
+  it('o roteiro atual vai no formato do chat e volta a ler-se igual', () => {
+    const json = toChatJson({ summary: 'Resumo', tips: ['Levar casaco'], items });
+    expect(json).not.toContain('"address"');
+    const back = parseItinerary(json);
+    expect(back.ok).toBe(true);
+    if (!back.ok) return;
+    expect(back.value.items.map((item) => [item.day, item.title, item.costEur, item.tip])).toEqual([
+      [1, 'Catedral', 10, null],
+      [2, 'Tapas', null, 'Ir cedo'],
+    ]);
+    expect(back.value.tips).toEqual(['Levar casaco']);
+  });
+
+  it('o pedido leva o roteiro, o que mudar e pede o roteiro inteiro', () => {
+    const request = buildChangeRequest({
+      place: 'Salamanca',
+      startDate: null,
+      endDate: null,
+      days: 2,
+      people: 2,
+      budgetCap: null,
+      origins: [],
+      stay: null,
+      wishes: [],
+      pace: 'relaxed',
+      notes: 'Comer bem',
+      planNote: null,
+      language: 'pt',
+      current: toChatJson({ summary: null, tips: [], items }),
+      changes: 'Tirar a catedral',
+    });
+    expect(request).toContain('Catedral Nueva');
+    expect(request).toContain('Tirar a catedral');
+    expect(request).toContain('Comer bem');
+    expect(request).toContain('roteiro inteiro');
   });
 });
