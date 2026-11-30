@@ -18,7 +18,7 @@ npm run supabase:users   # cria as contas de teste (os dois e o guia)
 npm start                # app em http://localhost:4200
 ```
 
-Para entrar, usa `tu@contigo.test` ou `ela@contigo.test` (e `guia@contigo.test` para ver a conta do puzzle, que abre o guia). A palavra-passe de teste está em `scripts/create-local-users.mjs` e só vale na base de dados local.
+Para entrar, usa `tu@contigo.test` ou `ela@contigo.test` (e `guia@contigo.test`, com a palavra `guia-local`, para ver a conta do puzzle, que abre o guia). A palavra-passe de teste está em `scripts/create-local-users.mjs` e só vale na base de dados local.
 
 O Supabase local da Contigo usa as portas 553xx (API 55321, base de dados 55322, Studio 55323), para não chocar com outros projetos Supabase na mesma máquina.
 

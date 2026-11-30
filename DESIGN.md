@@ -223,7 +223,7 @@ O roteiro deixou de ter o passo "aceitar" e passou a poder mudar-se depois de ex
 
 ## Conta do guia (o puzzle)
 
-Uma terceira conta que só serve para o puzzle: ao entrar, a app abre o **guia** (`/guide`, fora da app dos dois, sem menu nem saída) em vez do Início.
+Uma terceira conta que só serve para o puzzle: ao entrar, a app abre o **guia** (`/guide`, fora da app dos dois, sem menu; só tem uma seta no canto que volta ao ecrã de entrada, a terminar a sessão) em vez do Início.
 - A conta é marcada à mão na tabela `guide_accounts` (sem políticas de escrita: ninguém a muda pela app; ver `supabase/manual/conta-guia.sql`, que também diz como a criar). **Esta conta é sempre o guia: nunca volta à app normal**, nem quando o puzzle acabar (o fim do puzzle será um ecrã do próprio guia). Nada de emails no código: o repositório é público.
 - `GuideService.isGuide()` pergunta uma vez por conta (e lembra a resposta no telemóvel, para abrir no sítio certo sem rede). `authGuard` manda a conta do guia para `/guide`; `guideGuard` devolve as outras ao Início.
 - **O servidor também a fecha:** `is_guide()` mais uma política restritiva `guia: sem acesso` em todas as tabelas (e em `storage.objects`, exceto num bucket `guide` para as imagens do puzzle) deixam a conta sem ler nem escrever nada dos dois. Os perfis: os dois não veem o do guia, e o guia só vê o seu (por isso não entra nas contas da cebola nem em "Nós"). **Tabelas novas da app dos dois não ficam protegidas sozinhas:** volta-se a correr o ciclo do `conta-guia.sql` (é repetível) depois de as criar.

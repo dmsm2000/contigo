@@ -4,12 +4,14 @@ import { execSync } from 'node:child_process';
 import { createClient } from '@supabase/supabase-js';
 
 const LOCAL_PASSWORD = 'contigo-local-2026';
+// A conta do guia entra com uma palavra curta e a app duplica-a (ver guide-password.logic.ts): no Supabase fica a palavra duas vezes.
+const LOCAL_GUIDE_WORD = 'guia-local';
 
 const ACCOUNTS = [
   { email: 'tu@contigo.test', name: 'Tu' },
   { email: 'ela@contigo.test', name: 'Ela' },
   // A conta do guia (só para o puzzle): ao entrar, a app abre o guia.
-  { email: 'guia@contigo.test', name: 'Guia', guide: true },
+  { email: 'guia@contigo.test', name: 'Guia', guide: true, password: LOCAL_GUIDE_WORD + LOCAL_GUIDE_WORD },
 ];
 
 const status = JSON.parse(execSync('supabase status -o json', { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }));
@@ -29,13 +31,13 @@ for (const account of ACCOUNTS) {
   const found = existing.users.find((user) => user.email === account.email);
   if (found) {
     // Repõe a palavra-passe de teste (por exemplo, se a conta foi criada antes de a entrada passar a palavra-passe).
-    const { error } = await supabase.auth.admin.updateUserById(found.id, { password: LOCAL_PASSWORD });
+    const { error } = await supabase.auth.admin.updateUserById(found.id, { password: account.password ?? LOCAL_PASSWORD });
     if (error) throw error;
     console.log(`${account.email}: palavra-passe de teste reposta`);
   } else {
     const { error } = await supabase.auth.admin.createUser({
       email: account.email,
-      password: LOCAL_PASSWORD,
+      password: account.password ?? LOCAL_PASSWORD,
       email_confirm: true,
       user_metadata: { name: account.name },
     });

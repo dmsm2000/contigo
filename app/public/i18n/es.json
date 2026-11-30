@@ -1222,6 +1222,8 @@
     }
   },
   "guide": {
-    "soon": "En construcción…"
+    "soon": "En construcción…",
+    "back": "Volver",
+    "offline": "Sin conexión no se puede volver. Inténtalo de nuevo con internet."
   }
 }
