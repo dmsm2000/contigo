@@ -1224,6 +1224,19 @@
   "guide": {
     "soon": "En construcción…",
     "back": "Volver",
-    "offline": "Sin conexión no se puede volver. Inténtalo de nuevo con internet."
+    "offline": "Sin conexión no se puede volver. Inténtalo de nuevo con internet.",
+    "loading": "Preparando…",
+    "letters": "Las letras que ya has descubierto",
+    "skip": "Código",
+    "confirm": "Confirmar",
+    "tryAgain": "Todavía no. Inténtalo otra vez.",
+    "answerPlaceholder": "Tu respuesta",
+    "codePlaceholder": "····",
+    "moveUp": "Subir",
+    "moveDown": "Bajar",
+    "continue": "Continuar",
+    "retry": "Intentarlo otra vez",
+    "restart": "Volver al principio",
+    "restartSure": "¿Seguro? Toca otra vez."
   }
 }

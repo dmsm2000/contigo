@@ -1,10 +1,9 @@
-import { inject, Injectable } from '@angular/core';
+import { inject, Injectable, Injector } from '@angular/core';
 import { NavigationEnd, Router } from '@angular/router';
 import { filter, firstValueFrom } from 'rxjs';
 import { AuthService } from '../../core/auth.service';
 import { ReturnPointService } from '../../core/return-point.service';
 import { restoreSteps } from '../../core/return-point.logic';
-import { TripFlowService } from './trip-flow.service';
 
 /**
  * Ao abrir um documento fora da app (um PDF), o iPhone pode reabrir a app de raiz quando o documento se fecha, no Início.
@@ -15,7 +14,7 @@ export class ReturnToViewService {
   private readonly router = inject(Router);
   private readonly auth = inject(AuthService);
   private readonly points = inject(ReturnPointService);
-  private readonly flow = inject(TripFlowService);
+  private readonly injector = inject(Injector);
 
   constructor() {
     void this.restore();
@@ -34,7 +33,9 @@ export class ReturnToViewService {
     if (steps.openTripId) {
       // Dá tempo à página para aparecer antes de a viagem subir por cima.
       await new Promise((resolve) => setTimeout(resolve, 350));
-      await this.flow.openDetail(steps.openTripId);
+      // Só se carrega (e é pesado: traz todos os ecrãs das viagens) quando há mesmo uma viagem para reabrir.
+      const { TripFlowService } = await import('./trip-flow.service');
+      await this.injector.get(TripFlowService).openDetail(steps.openTripId);
     }
   }
 }

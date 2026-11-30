@@ -1224,6 +1224,19 @@
   "guide": {
     "soon": "Em construção…",
     "back": "Voltar",
-    "offline": "Sem rede não dá para voltar. Tenta outra vez com internet."
+    "offline": "Sem rede não dá para voltar. Tenta outra vez com internet.",
+    "loading": "A preparar…",
+    "letters": "As letras que já descobriste",
+    "skip": "Código",
+    "confirm": "Confirmar",
+    "tryAgain": "Ainda não. Tenta outra vez.",
+    "answerPlaceholder": "A tua resposta",
+    "codePlaceholder": "····",
+    "moveUp": "Subir",
+    "moveDown": "Descer",
+    "continue": "Continuar",
+    "retry": "Tentar outra vez",
+    "restart": "Voltar ao início",
+    "restartSure": "Tens a certeza? Toca outra vez."
   }
 }

@@ -1224,6 +1224,19 @@
   "guide": {
     "soon": "Under construction…",
     "back": "Back",
-    "offline": "You can't go back without a connection. Try again when you're online."
+    "offline": "You can't go back without a connection. Try again when you're online.",
+    "loading": "Getting ready…",
+    "letters": "The letters you have found",
+    "skip": "Code",
+    "confirm": "Confirm",
+    "tryAgain": "Not yet. Try again.",
+    "answerPlaceholder": "Your answer",
+    "codePlaceholder": "····",
+    "moveUp": "Move up",
+    "moveDown": "Move down",
+    "continue": "Continue",
+    "retry": "Try again",
+    "restart": "Start over",
+    "restartSure": "Are you sure? Tap again."
   }
 }
