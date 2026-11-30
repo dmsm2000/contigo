@@ -7,6 +7,7 @@ import { OfflineSyncService } from './core/offline-sync.service';
 import { ProfileService } from './core/profile.service';
 import { ThemeService } from './core/theme.service';
 import { UpdateService } from './core/update.service';
+import { ReturnToViewService } from './features/trips/return-to-view.service';
 
 @Component({
   selector: 'app-root',
@@ -33,5 +34,7 @@ export class App {
     inject(BackGestureService);
     // Guarda no telemóvel os ficheiros da viagem que aí vem, para abrirem sem rede.
     inject(OfflineSyncService);
+    // Se abrir um documento fora da app reabriu a app de raiz, volta ao sítio onde se estava.
+    inject(ReturnToViewService);
   }
 }

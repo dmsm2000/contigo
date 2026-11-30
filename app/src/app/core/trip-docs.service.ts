@@ -2,6 +2,7 @@ import { computed, effect, inject, Injectable, signal, untracked } from '@angula
 import { RealtimeChannel } from '@supabase/supabase-js';
 import { AuthService } from './auth.service';
 import { ConnectivityService } from './connectivity.service';
+import { ReturnPointService } from './return-point.service';
 import { DocCacheService } from './doc-cache.service';
 import { readSnapshot, writeSnapshot } from './offline-store';
 import { SupabaseService } from './supabase.service';
@@ -47,6 +48,7 @@ export class TripDocsService {
   private readonly auth = inject(AuthService);
   private readonly connectivity = inject(ConnectivityService);
   private readonly saved = inject(DocCacheService);
+  private readonly returnPoint = inject(ReturnPointService);
   private channel: RealtimeChannel | null = null;
 
   private readonly notes = signal<TripNote[]>([]);
@@ -215,6 +217,8 @@ export class TripDocsService {
    * abre-se esse (e funciona sem rede).
    */
   async open(doc: TripDoc): Promise<OpenResult> {
+    // No iPhone, ao fechar o documento a app pode voltar a abrir de raiz: guarda-se onde se estava para voltar lá.
+    this.returnPoint.remember(doc.tripId);
     const win = window.open('', '_blank');
     const copy = await this.saved.get(doc.id);
     let url: string | null = null;

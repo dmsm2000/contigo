@@ -231,6 +231,10 @@ Uma terceira conta que só serve para o puzzle: ao entrar, a app abre o **guia**
 - Por agora o guia é só a casa vazia ("Em construção…"); o puzzle entra depois, com as pistas e as respostas na base de dados (não no código) e o progresso guardado lá.
 - Conta de teste local: `guia@contigo.test` (criada por `scripts/create-local-users.mjs`, que a marca como guia).
 
+## Voltar de um documento (PDF) à viagem
+
+No iPhone, ao fechar um documento aberto fora da app, a PWA pode reabrir de raiz, no Início. Para voltar ao sítio onde se estava: ao abrir um documento (`TripDocsService.open`), a app guarda um **ponto de regresso** (`ReturnPointService`, no telemóvel: a página, e a viagem cujo detalhe estava aberto por cima). Se a app abre pouco depois (até 20 minutos), `ReturnToViewService` volta à página e reabre a viagem, uma única vez. Se a app não chegou a recarregar (voltou ao primeiro plano com a mesma página), o ponto apaga-se. Só repõe quando a app abriu no Início ou já na página guardada; se a pessoa já está noutro sítio, não mexe. Lógica pura em `return-point.logic.ts`.
+
 ## Documentos da viagem
 
 - No detalhe da viagem, a secção **Documentos** (a seguir ao Roteiro) tem **post-its** (texto até 600 caracteres, 5 cores, fixar no topo) e **ficheiros** (PDF e imagens até 10 MB: bilhetes, reservas, seguros).
