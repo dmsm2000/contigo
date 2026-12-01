@@ -22,8 +22,8 @@ const MAX = 40;
     </div>
     <p class="sr" aria-live="polite">{{ count() }}</p>
     <div class="controls">
-      <button class="round" type="button" [disabled]="count() === 0 || solved()" (pointerdown)="hold(-1, $event)" (pointerup)="release()" (pointerleave)="release()" (pointercancel)="release()" (keydown.enter)="change(-1)" (keydown.space)="change(-1)" aria-label="−">−</button>
-      <button class="round" type="button" [disabled]="count() === max || solved()" (pointerdown)="hold(1, $event)" (pointerup)="release()" (pointerleave)="release()" (pointercancel)="release()" (keydown.enter)="change(1)" (keydown.space)="change(1)" aria-label="+">+</button>
+      <button class="round" type="button" [disabled]="count() === 0 || solved()" (pointerdown)="hold(-1, $event)" (pointerup)="release()" (pointerleave)="release()" (pointercancel)="release()" (keydown.enter)="change(-1)" (keydown.space)="change(-1)" aria-label="−"><svg class="sign" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button>
+      <button class="round" type="button" [disabled]="count() === max || solved()" (pointerdown)="hold(1, $event)" (pointerup)="release()" (pointerleave)="release()" (pointercancel)="release()" (keydown.enter)="change(1)" (keydown.space)="change(1)" aria-label="+"><svg class="sign" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></button>
     </div>
     <button class="go" type="button" [disabled]="busy() || count() === 0 || solved()" (click)="answer.emit(count().toString())">{{ 'guide.counterSubmit' | transloco }}</button>
   `,
