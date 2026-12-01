@@ -501,7 +501,10 @@
     "togetherSince_other": "O último encontro foi há {{count}} dias",
     "togetherNow": "Estão juntos agora",
     "togetherNever": "Marquem os encontros para contar os dias juntos.",
-    "togetherTotal": "No total, {{count}} dias juntos"
+    "togetherTotal": "No total, {{count}} dias juntos",
+    "datingLabel": "O nosso namoro",
+    "datingDay_one": "dia",
+    "datingDay_other": "dias"
   },
   "login": {
     "title": "Olá de novo",

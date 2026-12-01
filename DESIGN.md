@@ -235,7 +235,17 @@ Uma terceira conta que só serve para o puzzle: ao entrar, a app abre o **guia**
 
 No iPhone, ao fechar um documento aberto fora da app, a PWA pode reabrir de raiz, no Início. Para voltar ao sítio onde se estava: ao abrir um documento (`TripDocsService.open`), a app guarda um **ponto de regresso** (`ReturnPointService`, no telemóvel: a página, e a viagem cujo detalhe estava aberto por cima). Se a app abre pouco depois (até 20 minutos), `ReturnToViewService` volta à página e reabre a viagem, uma única vez. Se a app não chegou a recarregar (voltou ao primeiro plano com a mesma página), o ponto apaga-se. Só repõe quando a app abriu no Início ou já na página guardada; se a pessoa já está noutro sítio, não mexe. Lógica pura em `return-point.logic.ts`.
 
-## O puzzle do guia
+## O guia e o pedido (versão simples)
+
+Depois de se ver o puzzle de 13 passos e achar que era artificial, o guia ficou mínimo, e o momento é falado e físico (o ramo, a carta, a música no Spotify normal, o anel). O telemóvel entra só duas vezes:
+- **No jantar:** ela descobre a palavra-passe no ecrã de entrada (pistas na base de dados; `amor`, escrito curto e completado pela app). O guia abre num **ecrã de espera** ("Até logo, amor. Logo, no quarto, tenho uma coisa para ti."), sem botões.
+- **Depois do "sim":** o dono carrega ~2,5 s no **topo do ecrã** (zona secreta) e escreve o código de salto; aparece **CONTIGO SEMPRE** a brilhar; tocar na palavra desfaz-a em faíscas e abre o fim: **DIA 01** sobre um girassol enorme, com pétalas a cair. No fim, "Voltar ao início" (discreto, com confirmação).
+- O conteúdo (3 passos: `tap` com `wait`, `tap` com `glow`, `celebrate` com `counter`) vive no `guide-content.local.sql`. O motor (foto, texto, contador de pétalas, escolha, cofre, ordem, dedo pousado, palavra, música) continua disponível para quem quiser passos, e o `guide-content.example.sql` mostra todos.
+
+### Dias de namoro (página Nós)
+O dia em que começaram a namorar marca-se **uma vez, por SQL** (`supabase/manual/namoro.sql`: tabela `couple_settings`, só de leitura para a app; a conta do guia não a vê): `insert into public.couple_settings (key, value) values ('dating_since', '2026-12-05') on conflict (key) do update set value = excluded.value;`. A página Nós mostra então "O nosso namoro: N dias" (o dia da data é o dia 1; antes da data, ou sem data, não aparece nada). Lógica pura em `couple.logic.ts`, leitura em `CoupleService`.
+
+## O puzzle do guia (motor completo)
 
 Um passo de cada vez, num único telemóvel (o do guia). Tudo o que é conteúdo vive na base de dados e nunca no código (o repositório é público): perguntas, respostas, textos, cartões e as imagens (bucket `guide`).
 - **Servidor:** `guide_steps` (conteúdo), `guide_progress` (onde vai a conta do guia) e `guide_settings` (o código de salto) não têm políticas: só se lê pelas funções `guide_state`, `guide_answer`, `guide_advance` e `guide_skip`, que só servem a conta do guia e **nunca devolvem respostas**. Cada resposta certa passa ao passo seguinte; cada errada conta um erro, e as pistas do passo aparecem a partir de N erros. As respostas de texto ignoram acentos, maiúsculas e pontuação (`guide_norm`). Migração `20261205100000_guide_puzzle.sql` (manual: `guia-puzzle.sql`; o `guia-tudo.sql` junta a conta, as pistas e o puzzle numa só corrida, pela ordem certa).

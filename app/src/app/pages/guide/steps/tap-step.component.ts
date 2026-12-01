@@ -49,7 +49,9 @@ const LINE_MS = 2200;
           @for (line of lines(); track $index; let i = $index) {
             <p class="line" [style.animation-delay.ms]="lineStart() + i * lineMs">{{ line }}</p>
           }
-          <button class="go" type="button" [style.animation-delay.ms]="lineStart() + lines().length * lineMs + 400" [disabled]="busy() || pressed()" (click)="go()">{{ state().payload.button ?? ('guide.continue' | transloco) }}</button>
+          @if (!state().payload.wait) {
+            <button class="go" type="button" [style.animation-delay.ms]="lineStart() + lines().length * lineMs + 400" [disabled]="busy() || pressed()" (click)="go()">{{ state().payload.button ?? ('guide.continue' | transloco) }}</button>
+          }
         </div>
       }
     }

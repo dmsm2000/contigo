@@ -18,6 +18,8 @@ export interface GuidePayload {
   seconds?: number;
   /** tap: o texto do botão. */
   button?: string;
+  /** tap: sem botão (um ecrã de espera: só avança pelo salto secreto). */
+  wait?: boolean;
   /** tap: o aspeto do ecrã. */
   style?: 'plain' | 'dim' | 'glow';
   /** tap com `glow`: a palavra que brilha (e se toca). */

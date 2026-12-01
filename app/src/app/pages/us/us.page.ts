@@ -7,6 +7,8 @@ import { bulbOutline, cameraOutline, chevronForwardOutline, heartOutline, settin
 import { AuthService } from '../../core/auth.service';
 import { relativeTime } from '../../core/audit.logic';
 import { todayIso } from '../../core/availability.logic';
+import { datingDay } from '../../core/couple.logic';
+import { CoupleService } from '../../core/couple.service';
 import { togetherStats } from '../../core/meetings.logic';
 import { MeetingsService } from '../../core/meetings.service';
 import { TripsService } from '../../core/trips.service';
@@ -30,10 +32,14 @@ export class UsPage {
   private readonly language = inject(LanguageService).language;
   private readonly meetings = inject(MeetingsService);
   private readonly trips = inject(TripsService);
+  private readonly couple = inject(CoupleService);
 
   protected readonly year = new Date().getFullYear();
   /** Os dias juntos este ano e há quanto tempo foi o último encontro. */
   protected readonly together = computed(() => togetherStats(this.meetings.items(), this.trips.trips(), todayIso()));
+
+  /** O dia de namoro de hoje (o da data marcada é o 1); nulo até a data estar marcada e chegar. */
+  protected readonly dating = computed(() => datingDay(this.couple.datingSince(), todayIso()));
 
   /** Quando o outro entrou pela última vez: "há 2 horas", ou "agora" se foi há menos de 2 minutos. */
   protected readonly partnerSeen = computed(() => {

@@ -190,6 +190,34 @@
   }
 }
 
+.dating {
+  margin-top: 12px;
+  padding: 18px 20px;
+  background: linear-gradient(135deg, var(--ct-acs), transparent 80%);
+}
+
+.dating-label {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ct-ac);
+}
+
+.dating-days {
+  margin: 6px 0 0;
+  font-size: 15px;
+  color: var(--ct-mu);
+
+  strong {
+    margin-right: 8px;
+    font-size: 48px;
+    line-height: 1;
+    color: var(--ct-tx);
+  }
+}
+
 .together {
   margin-top: 12px;
   padding: 16px 18px;

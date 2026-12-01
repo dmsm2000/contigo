@@ -12,6 +12,14 @@
     <button class="icon sound" type="button" (click)="fx.toggleMute()" [attr.aria-label]="(fx.muted() ? 'guide.soundOn' : 'guide.soundOff') | transloco" [attr.aria-pressed]="!fx.muted()">
       <ion-icon [name]="fx.muted() ? 'volume-mute-outline' : 'volume-high-outline'" aria-hidden="true"></ion-icon>
     </button>
+    <!-- Salto secreto (para o dono): carregar uns segundos aqui, ou na fila de letras, abre o campo do código. -->
+    <div class="secret" (pointerdown)="lettersDown()" (pointerup)="lettersUp()" (pointercancel)="lettersUp()" (pointerleave)="lettersUp()" (contextmenu)="$event.preventDefault()" aria-hidden="true"></div>
+    @if (skipOpen()) {
+      <form class="skip floating" (ngSubmit)="skip()">
+        <input name="skip" type="password" inputmode="numeric" pattern="[0-9]*" enterkeyhint="go" autocomplete="off" [(ngModel)]="skipCode" [attr.aria-label]="'guide.skip' | transloco" />
+        <button type="submit">OK</button>
+      </form>
+    }
     @if (leaveOffline()) {
       <p class="offline-note" role="status">{{ 'guide.offline' | transloco }}</p>
     }
@@ -31,12 +39,6 @@
             </span>
           }
         </div>
-        @if (skipOpen()) {
-          <form class="skip" (ngSubmit)="skip()">
-            <input name="skip" type="password" inputmode="numeric" autocomplete="off" [(ngModel)]="skipCode" [attr.aria-label]="'guide.skip' | transloco" />
-            <button type="submit">OK</button>
-          </form>
-        }
       </header>
     }
 

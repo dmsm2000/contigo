@@ -44,6 +44,17 @@
       </div>
     }
 
+    <!-- Os dias de namoro: só aparece quando a data está marcada. -->
+    @if (dating(); as day) {
+      <div class="ct-card dating ct-rise" style="--i: 3">
+        <p class="dating-label">{{ 'us.datingLabel' | transloco }}</p>
+        <p class="dating-days">
+          <strong class="ct-display">{{ day }}</strong>
+          {{ (day === 1 ? 'us.datingDay_one' : 'us.datingDay_other') | transloco }}
+        </p>
+      </div>
+    }
+
     @if (meetings.loaded() && trips.loaded()) {
       <div class="ct-card together ct-rise" style="--i: 3">
         <p class="together-days">

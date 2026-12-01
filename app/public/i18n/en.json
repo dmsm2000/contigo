@@ -501,7 +501,10 @@
     "togetherSince_other": "You last met {{count}} days ago",
     "togetherNow": "You are together now",
     "togetherNever": "Mark your meet-ups to count the days together.",
-    "togetherTotal": "In total, {{count}} days together"
+    "togetherTotal": "In total, {{count}} days together",
+    "datingLabel": "Our relationship",
+    "datingDay_one": "day",
+    "datingDay_other": "days"
   },
   "login": {
     "title": "Hello again",
