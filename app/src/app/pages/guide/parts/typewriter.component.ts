@@ -1,8 +1,8 @@
 import { Component, computed, input } from '@angular/core';
 
 /** Quanto tempo leva o texto a escrever-se (para o resto do passo aparecer depois dele). */
-export function typingTime(text: string, speed = 42, start = 0): number {
-  return start + text.length * speed + 260;
+export function typingTime(text: string | null | undefined, speed = 42, start = 0): number {
+  return start + (text?.length ?? 0) * speed + 260;
 }
 
 /**
