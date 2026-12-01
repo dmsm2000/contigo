@@ -234,3 +234,15 @@
     opacity: 1;
   }
 }
+
+// ---- o fim calmo: o texto aparece mais cedo e sem brilho de festa
+.calm {
+  .headline {
+    font-size: clamp(30px, 8.5vw, 44px);
+    text-shadow: 0 0 24px rgba(233, 184, 76, 0.5);
+  }
+
+  .message {
+    animation-delay: 2.6s;
+  }
+}

@@ -27,6 +27,7 @@ const BIG_PETALS = Array.from({ length: 20 }, (_, index) => index);
   selector: 'app-guide-celebrate-step',
   imports: [GuideTypewriter, TranslocoPipe],
   template: `
+    @if (!calm()) {
     <div class="burst" aria-hidden="true">
       @for (piece of burst; track $index) {
         <span [style.--a]="piece.angle" [style.--r]="piece.distance" [style.animation-delay]="piece.delay" [style.width]="piece.size" [style.height]="piece.size"></span>
@@ -43,7 +44,8 @@ const BIG_PETALS = Array.from({ length: 20 }, (_, index) => index);
         <span [class.emoji]="piece.emoji" [style.left]="piece.x" [style.animation-delay]="piece.delay" [style.animation-duration]="piece.duration" [style.font-size]="piece.size">{{ piece.emoji ? '🌻' : '' }}</span>
       }
     </div>
-    <div class="text">
+    }
+    <div class="text" [class.calm]="calm()">
       @if (counter(); as c) {
         <p class="label">{{ c.label }}</p>
         <p class="count" aria-live="polite" [attr.aria-label]="c.label + ' ' + shown()">
@@ -51,7 +53,7 @@ const BIG_PETALS = Array.from({ length: 20 }, (_, index) => index);
         </p>
       }
       @if (state().payload.headline) {
-        <h1 class="headline"><app-guide-typewriter [text]="state().payload.headline!" [speed]="75" [start]="1300" /></h1>
+        <h1 class="headline"><app-guide-typewriter [text]="state().payload.headline!" [speed]="75" [start]="calm() ? 500 : 1300" /></h1>
       }
       @if (state().payload.message) {<p class="message">{{ state().payload.message }}</p>}
     </div>
@@ -78,11 +80,13 @@ export class GuideCelebrateStep implements OnInit, OnDestroy {
     const c = this.state().payload.counter;
     return c ? { label: c.label, to: Math.max(0, Math.floor(c.to)) } : null;
   });
+  /** Um fim calmo: sem explosão, sem girassol e sem pétalas a cair, só o texto. */
+  protected readonly calm = computed(() => !!this.state().payload.calm);
   protected readonly shown = signal(0);
   protected readonly digits = computed(() => String(this.shown()).padStart(2, '0').split('').map((ch, index) => ({ ch, key: `${index}:${ch}` })));
 
   ngOnInit(): void {
-    this.timers.push(setTimeout(() => this.fx.bloom(), 250));
+    if (!this.calm()) this.timers.push(setTimeout(() => this.fx.bloom(), 250));
     const to = this.counter()?.to ?? 0;
     // Depois da explosão, o número sobe até ao dia.
     for (let n = 1; n <= to; n++) {

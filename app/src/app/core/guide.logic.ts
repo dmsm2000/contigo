@@ -24,6 +24,8 @@ export interface GuidePayload {
   style?: 'plain' | 'dim' | 'glow';
   /** tap com `glow`: a palavra que brilha (e se toca). */
   word?: string;
+  /** celebrate: sem explosão nem girassol, só o texto. */
+  calm?: boolean;
   /** celebrate: o título grande. */
   headline?: string;
   /** celebrate: um contador ("Dia 01") que sobe de 0 até `to`. */
