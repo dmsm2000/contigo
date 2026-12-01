@@ -1,7 +1,9 @@
-import { Component, computed, inject, input, output, signal } from '@angular/core';
+import { Component, computed, effect, inject, input, output, signal } from '@angular/core';
+import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
 import { TranslocoPipe } from '@jsverse/transloco';
 import { GuideFx } from '../../../core/guide-fx.service';
 import { GuideState } from '../../../core/guide.logic';
+import { GuideLap } from '../parts/lap.component';
 import { GuideTypewriter, typingTime } from '../parts/typewriter.component';
 
 /** Quanto tempo fica cada frase da introdução sozinha antes da seguinte. */
@@ -13,7 +15,7 @@ const LINE_MS = 2200;
  */
 @Component({
   selector: 'app-guide-tap-step',
-  imports: [GuideTypewriter, TranslocoPipe],
+  imports: [GuideLap, GuideTypewriter, TranslocoPipe],
   template: `
     @switch (look()) {
       @case ('glow') {
@@ -46,11 +48,15 @@ const LINE_MS = 2200;
       @default {
         <div class="intro">
           @if (state().title) {<h1 class="title"><app-guide-typewriter [text]="state().title" [start]="300" /></h1>}
+          @if (state().payload.visual === 'lap') {<app-guide-lap [style.--start.ms]="lineStart()" />}
           @for (line of lines(); track $index; let i = $index) {
-            <p class="line" [style.animation-delay.ms]="lineStart() + i * lineMs">{{ line }}</p>
+            <p class="line" [style.animation-delay.ms]="lineStart() + drawMs() + i * lineMs">{{ line }}</p>
+          }
+          @if (qrSvg(); as svg) {
+            <div class="qr" [style.animation-delay.ms]="lineStart() + drawMs() + lines().length * lineMs" [innerHTML]="svg" aria-hidden="true"></div>
           }
           @if (!state().payload.wait) {
-            <button class="go" type="button" [style.animation-delay.ms]="lineStart() + lines().length * lineMs + 400" [disabled]="busy() || pressed()" (click)="go()">{{ state().payload.button ?? ('guide.continue' | transloco) }}</button>
+            <button class="go" type="button" [style.animation-delay.ms]="lineStart() + drawMs() + lines().length * lineMs + 400" [disabled]="busy() || pressed()" (click)="go()">{{ state().payload.button ?? ('guide.continue' | transloco) }}</button>
           }
         </div>
       }
@@ -68,6 +74,26 @@ export class GuideTapStep {
   private readonly fx = inject(GuideFx);
   protected readonly lineMs = LINE_MS;
   protected readonly pressed = signal(false);
+  /** O QR (SVG) do endereço do passo. A biblioteca só carrega quando há um QR para desenhar. */
+  protected readonly qrSvg = signal<SafeHtml | null>(null);
+  private readonly sanitizer = inject(DomSanitizer);
+
+  constructor() {
+    effect(() => {
+      const url = this.state().payload.qr;
+      if (!url) {
+        this.qrSvg.set(null);
+        return;
+      }
+      void import('qrcode-generator').then(({ default: qrcode }) => {
+        const qr = qrcode(0, 'M');
+        qr.addData(url);
+        qr.make();
+        // O SVG é gerado aqui (só quadrados), não vem de fora: pode confiar-se.
+        this.qrSvg.set(this.sanitizer.bypassSecurityTrustHtml(qr.createSvgTag({ cellSize: 6, margin: 2, scalable: true })));
+      });
+    });
+  }
   protected readonly look = computed(() => this.state().payload.style ?? 'plain');
   protected readonly word = computed(() => this.state().payload.word ?? this.state().title);
   protected readonly letters = computed(() => [...this.word().replace(/\s+/g, '')]);
@@ -82,6 +108,8 @@ export class GuideTapStep {
   protected readonly titleEnd = computed(() => typingTime(this.state().title, 85, 400));
   /** As frases começam depois do título (se houver) ou logo; com o texto do passo como primeira frase, se não houver frases. */
   protected readonly lines = computed(() => this.state().payload.lines ?? (this.state().prompt ? [this.state().prompt] : []));
+  /** Com o desenho de "vem cá", as frases esperam que ele se desenhe quase todo. */
+  protected readonly drawMs = computed(() => (this.state().payload.visual === 'lap' ? 3600 : 0));
   protected readonly lineStart = computed(() => (this.state().title ? typingTime(this.state().title, 42, 300) : 300));
 
   protected go(): void {

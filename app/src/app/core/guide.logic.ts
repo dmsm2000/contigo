@@ -36,10 +36,12 @@ export interface GuidePayload {
   spotify?: string;
   /** word: o que aparece quando acerta (por exemplo, "Contigo sempre"). */
   reveal?: string;
+  /** tap: um código QR que abre este endereço (por exemplo, uma playlist), desenhado depois das frases. */
+  qr?: string;
   /** tap: frases que aparecem uma a uma antes do botão (uma introdução). */
   lines?: string[];
-  /** tap com `dim`: o desenho do ecrã (`orb`, a luz que respira; `waves`, ondas de quem está a falar). */
-  visual?: 'orb' | 'waves';
+  /** tap com `dim`: o desenho do ecrã (`lap` no passo normal: o desenho de "vem cá", ela sentada no colo dele) (`orb`, a luz que respira; `waves`, ondas de quem está a falar). */
+  visual?: 'orb' | 'waves' | 'lap';
 }
 
 export interface GuideState {

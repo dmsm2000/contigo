@@ -218,3 +218,20 @@
     opacity: 0;
   }
 }
+
+// ---- o código QR (fundo claro para a câmara ler, num cartão que aparece devagar)
+.qr {
+  width: 188px;
+  padding: 10px;
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 0 60px rgba(255, 214, 140, 0.25);
+  opacity: 0;
+  animation: g-enter 1600ms ease forwards;
+
+  ::ng-deep svg {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+}
