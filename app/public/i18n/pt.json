@@ -1225,6 +1225,7 @@
     }
   },
   "guide": {
+    "stepOf": "Parte {{n}} de {{total}}",
     "soon": "Em construção…",
     "back": "Voltar",
     "offline": "Sem rede não dá para voltar. Tenta outra vez com internet.",

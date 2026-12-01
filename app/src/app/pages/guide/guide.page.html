@@ -2,9 +2,13 @@
   <app-guide-ambience [mood]="mood()" />
 
   <div slot="fixed" class="chrome">
-    @if (showHeader()) {
-      <!-- O progresso, sempre à vista: uma linha fina no topo que vai enchendo. -->
-      <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" [attr.aria-valuenow]="progress() * 100"><span [style.width.%]="progress() * 100"></span></div>
+    @if (dots().length > 1) {
+      <!-- Em que parte vai: uma bolinha por passo; as feitas acesas, a de agora mais comprida e a brilhar. -->
+      <div class="dots" role="progressbar" aria-valuemin="1" [attr.aria-valuemax]="dots().length" [attr.aria-valuenow]="view()?.step" [attr.aria-label]="'guide.stepOf' | transloco: { n: view()?.step, total: dots().length }">
+        @for (d of dots(); track $index) {
+          <span [class.done]="d === 'done'" [class.now]="d === 'now'"></span>
+        }
+      </div>
     }
     <button class="icon exit" type="button" [disabled]="leavingApp()" (click)="back()" [attr.aria-label]="'guide.back' | transloco">
       <ion-icon name="chevron-back-outline" aria-hidden="true"></ion-icon>

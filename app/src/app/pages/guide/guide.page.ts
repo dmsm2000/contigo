@@ -9,7 +9,7 @@ import { AuthService } from '../../core/auth.service';
 import { FirstScreenService } from '../../core/first-screen.service';
 import { GuideFx } from '../../core/guide-fx.service';
 import { GuidePuzzleService } from '../../core/guide-puzzle.service';
-import { ANSWER_KINDS, cheerKey, earnedLetter, GuideState, layerOf, letterSlots, progressOf } from '../../core/guide.logic';
+import { ANSWER_KINDS, cheerKey, earnedLetter, GuideState, layerOf, letterSlots } from '../../core/guide.logic';
 import { GuideAmbience } from './parts/ambience.component';
 import { GuideJoin } from './parts/join.component';
 import { GuideReveal } from './parts/reveal.component';
@@ -102,7 +102,6 @@ export class GuidePage implements OnDestroy {
 
   // ---- o que se mostra à volta do passo
   protected readonly slots = computed(() => letterSlots(this.view()?.letters ?? [], this.view()?.slots ?? 0));
-  protected readonly progress = computed(() => progressOf(this.view()?.step ?? 1, this.view()?.total ?? 0));
   protected readonly layer = computed(() => {
     const v = this.view();
     return v ? layerOf(v) : null;
@@ -113,6 +112,12 @@ export class GuidePage implements OnDestroy {
     if (v?.payload.style === 'dim') return 'dim';
     if (v?.payload.style === 'glow') return 'glow';
     return 'warm';
+  });
+  /** As bolinhas do progresso: uma por passo (feita, agora ou por vir). */
+  protected readonly dots = computed(() => {
+    const v = this.view();
+    if (!v?.kind) return [];
+    return Array.from({ length: v.total }, (_, index) => (index + 1 < v.step ? 'done' : index + 1 === v.step ? 'now' : 'next'));
   });
   protected readonly showHeader = computed(() => {
     const v = this.view();

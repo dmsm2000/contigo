@@ -1225,6 +1225,7 @@
     }
   },
   "guide": {
+    "stepOf": "Part {{n}} of {{total}}",
     "soon": "Under construction…",
     "back": "Back",
     "offline": "You can't go back without a connection. Try again when you're online.",
