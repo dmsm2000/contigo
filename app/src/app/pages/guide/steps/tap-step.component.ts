@@ -50,13 +50,13 @@ const LINE_MS = 2200;
           @if (state().title) {<h1 class="title"><app-guide-typewriter [text]="state().title" [start]="300" /></h1>}
           @if (state().payload.visual === 'lap') {<app-guide-lap [style.--start.ms]="lineStart()" />}
           @for (line of lines(); track $index; let i = $index) {
-            <p class="line" [style.animation-delay.ms]="lineStart() + drawMs() + i * lineMs">{{ line }}</p>
+            <p class="line" [style.animation-delay.ms]="lineStart() + drawMs() + starts()[i]">{{ line }}</p>
           }
           @if (qrSvg(); as svg) {
-            <div class="qr" [style.animation-delay.ms]="lineStart() + drawMs() + lines().length * lineMs" [innerHTML]="svg" aria-hidden="true"></div>
+            <div class="qr" [style.animation-delay.ms]="lineStart() + drawMs() + total()" [innerHTML]="svg" aria-hidden="true"></div>
           }
           @if (!state().payload.wait) {
-            <button class="go" type="button" [style.animation-delay.ms]="lineStart() + drawMs() + lines().length * lineMs + 400" [disabled]="busy() || pressed()" (click)="go()">{{ state().payload.button ?? ('guide.continue' | transloco) }}</button>
+            <button class="go" type="button" [style.animation-delay.ms]="lineStart() + drawMs() + total() + 400" [disabled]="busy() || pressed()" (click)="go()">{{ state().payload.button ?? ('guide.continue' | transloco) }}</button>
           }
         </div>
       }
@@ -72,7 +72,17 @@ export class GuideTapStep {
   readonly advance = output<void>();
 
   private readonly fx = inject(GuideFx);
-  protected readonly lineMs = LINE_MS;
+  /** Quando entra cada frase: as compridas demoram mais a ler, por isso a seguinte espera um pouco mais. */
+  protected readonly starts = computed(() => {
+    let at = 0;
+    return this.lines().map((line) => {
+      const start = at;
+      at += Math.max(LINE_MS, line.length * 55);
+      return start;
+    });
+  });
+  /** O tempo todo das frases (o botão e o QR aparecem depois). */
+  protected readonly total = computed(() => this.lines().reduce((sum, line) => sum + Math.max(LINE_MS, line.length * 55), 0));
   protected readonly pressed = signal(false);
   /** O QR (SVG) do endereço do passo. A biblioteca só carrega quando há um QR para desenhar. */
   protected readonly qrSvg = signal<SafeHtml | null>(null);
