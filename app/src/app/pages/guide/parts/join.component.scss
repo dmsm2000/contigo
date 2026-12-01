@@ -12,7 +12,7 @@
   align-items: center;
   justify-content: center;
   padding: 24px;
-  background: radial-gradient(circle at 50% 50%, rgba(55, 34, 10, 0.94), rgba(8, 6, 4, 0.97) 75%);
+  background: radial-gradient(circle at 50% 50%, rgba(55, 20, 38, 0.94), rgba(8, 4, 6, 0.97) 75%);
   opacity: 0;
   animation: veil-in 600ms ease forwards;
   cursor: pointer;
@@ -26,7 +26,7 @@
   height: 420px;
   margin: -210px 0 0 -210px;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(238, 187, 77, 0.35), transparent 65%);
+  background: radial-gradient(circle, rgba(242, 155, 180, 0.35), transparent 65%);
   opacity: 0;
   animation: halo-in 3s ease 800ms forwards;
 }
@@ -41,10 +41,10 @@
   text-align: center;
   font: 700 clamp(40px, 13vw, 66px) / 1.1 ui-serif, 'New York', Georgia, serif;
   letter-spacing: 0.06em;
-  color: #ffe2a3;
+  color: #ffd6e2;
   text-shadow:
-    0 0 26px rgba(238, 187, 77, 0.85),
-    0 0 70px rgba(238, 187, 77, 0.4);
+    0 0 26px rgba(242, 155, 180, 0.85),
+    0 0 70px rgba(242, 155, 180, 0.4);
 }
 
 .line.bottom {
@@ -79,10 +79,10 @@
   place-items: center;
   font: 700 clamp(40px, 13vw, 66px) / 1 ui-serif, 'New York', Georgia, serif;
   letter-spacing: 0;
-  color: #ffe2a3;
+  color: #ffd6e2;
   text-shadow:
-    0 0 20px rgba(238, 187, 77, 0.95),
-    0 0 50px rgba(238, 187, 77, 0.5);
+    0 0 20px rgba(242, 155, 180, 0.95),
+    0 0 50px rgba(242, 155, 180, 0.5);
   pointer-events: none;
   will-change: transform;
 }
@@ -122,8 +122,8 @@
 @keyframes glow {
   50% {
     text-shadow:
-      0 0 40px rgba(255, 215, 130, 1),
-      0 0 110px rgba(238, 187, 77, 0.7);
+      0 0 40px rgba(255, 185, 208, 1),
+      0 0 110px rgba(242, 155, 180, 0.7);
   }
 }
 

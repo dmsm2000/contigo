@@ -1225,6 +1225,7 @@
     }
   },
   "guide": {
+    "letterNext": "Seguinte",
     "stepOf": "Parte {{n}} de {{total}}",
     "soon": "Em construção…",
     "back": "Voltar",

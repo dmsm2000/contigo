@@ -1,0 +1,67 @@
+@use '../guide-base' as g;
+@include g.keyframes;
+
+:host {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+}
+
+// O papel: texto direito (não em itálico, que cansa numa carta comprida), centrado, com linhas folgadas e largura de leitura.
+.paper {
+  width: 100%;
+  max-width: 34rem;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  text-align: center;
+}
+
+.para {
+  margin: 0;
+  font: 400 20px/1.65 ui-serif, 'New York', Georgia, serif;
+  color: var(--g-tx);
+  white-space: pre-line;
+  opacity: 0;
+  animation: g-enter 1300ms cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
+}
+
+.foot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  margin-top: 30px;
+  opacity: 0;
+  animation: g-enter 900ms ease forwards;
+}
+
+.count {
+  font: 500 12px var(--ion-font-family);
+  letter-spacing: 0.12em;
+  color: var(--g-mu);
+}
+
+.next {
+  min-height: 48px;
+  padding: 0 26px;
+  border-radius: 24px;
+  border: 1px solid var(--g-ln);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--g-tx);
+  font: 500 15px var(--ion-font-family);
+  cursor: pointer;
+}
+
+.go {
+  @include g.primary;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .para,
+  .foot {
+    animation: none;
+    opacity: 1;
+  }
+}

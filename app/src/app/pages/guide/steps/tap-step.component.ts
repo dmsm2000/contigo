@@ -4,6 +4,7 @@ import { TranslocoPipe } from '@jsverse/transloco';
 import { GuideFx } from '../../../core/guide-fx.service';
 import { GuideState } from '../../../core/guide.logic';
 import { GuideLap } from '../parts/lap.component';
+import { GuideLetter } from '../parts/letter.component';
 import { GuideTypewriter, typingTime } from '../parts/typewriter.component';
 
 /** Quanto tempo fica cada frase da introdução sozinha antes da seguinte. */
@@ -15,7 +16,7 @@ const LINE_MS = 2200;
  */
 @Component({
   selector: 'app-guide-tap-step',
-  imports: [GuideLap, GuideTypewriter, TranslocoPipe],
+  imports: [GuideLap, GuideLetter, GuideTypewriter, TranslocoPipe],
   template: `
     @switch (look()) {
       @case ('glow') {
@@ -46,6 +47,12 @@ const LINE_MS = 2200;
         </div>
       }
       @default {
+        @if (state().payload.letter; as letter) {
+          <div class="intro">
+            @if (state().title) {<h1 class="title"><app-guide-typewriter [text]="state().title" [start]="300" /></h1>}
+            <app-guide-letter [paragraphs]="letter" [button]="state().payload.button" [busy]="busy() || pressed()" (done)="go()" />
+          </div>
+        } @else {
         <div class="intro">
           @if (state().title) {<h1 class="title"><app-guide-typewriter [text]="state().title" [start]="300" /></h1>}
           @if (state().payload.visual === 'lap') {<app-guide-lap [style.--start.ms]="lineStart()" />}
@@ -59,6 +66,7 @@ const LINE_MS = 2200;
             <button class="go" type="button" [style.animation-delay.ms]="lineStart() + drawMs() + total() + 400" [disabled]="busy() || pressed()" (click)="go()">{{ state().payload.button ?? ('guide.continue' | transloco) }}</button>
           }
         </div>
+        }
       }
     }
   `,

@@ -56,7 +56,7 @@ button[role='radio'] {
     content: '';
     position: absolute;
     inset: 0;
-    background: radial-gradient(circle at center, rgba(233, 184, 76, 0.35), transparent 70%);
+    background: radial-gradient(circle at center, rgba(236, 150, 176, 0.35), transparent 70%);
     opacity: 0;
     transform: scale(0.4);
     transition:
@@ -68,7 +68,7 @@ button[role='radio'] {
     border-color: var(--g-ac);
     color: var(--g-ac);
     transform: scale(1.03);
-    box-shadow: 0 0 30px rgba(233, 184, 76, 0.25);
+    box-shadow: 0 0 30px rgba(236, 150, 176, 0.25);
 
     &::before {
       opacity: 1;
@@ -81,7 +81,7 @@ button[role='radio'] {
     filter: blur(1px);
     transform: scale(0.96);
     text-decoration: line-through;
-    text-decoration-color: rgba(233, 184, 76, 0.5);
+    text-decoration-color: rgba(236, 150, 176, 0.5);
   }
 }
 
@@ -94,7 +94,7 @@ button[role='radio'] {
 
   button.on {
     transform: scale(1.08);
-    box-shadow: 0 0 60px rgba(233, 184, 76, 0.55);
+    box-shadow: 0 0 60px rgba(236, 150, 176, 0.55);
   }
 }
 

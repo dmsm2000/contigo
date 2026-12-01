@@ -4,13 +4,13 @@
 @include g.keyframes;
 
 :host {
-  --g-bg: #120d09;
-  --g-sf: #211a13;
-  --g-ln: #3e3224;
-  --g-tx: #f6ead4;
-  --g-mu: #b9a486;
-  --g-ac: #eebb4d;
-  --g-ac-soft: rgba(238, 187, 77, 0.16);
+  --g-bg: #110a0e;
+  --g-sf: #21141b;
+  --g-ln: #44283a;
+  --g-tx: #f8e8ee;
+  --g-mu: #c4a0b0;
+  --g-ac: #f29bb4;
+  --g-ac-soft: rgba(242, 155, 180, 0.16);
   display: block;
 }
 
@@ -75,20 +75,20 @@ app-guide-ambience {
     width: 7px;
     height: 7px;
     border-radius: 4px;
-    background: rgba(255, 236, 205, 0.18);
+    background: rgba(255, 226, 236, 0.18);
     transition:
       width 700ms cubic-bezier(0.2, 0.7, 0.2, 1),
       background 700ms ease,
       box-shadow 700ms ease;
 
     &.done {
-      background: rgba(238, 187, 77, 0.75);
+      background: rgba(242, 155, 180, 0.75);
     }
 
     &.now {
       width: 22px;
       background: var(--g-ac);
-      box-shadow: 0 0 12px rgba(238, 187, 77, 0.85);
+      box-shadow: 0 0 12px rgba(242, 155, 180, 0.85);
     }
   }
 }
@@ -191,12 +191,12 @@ app-guide-ambience {
 
 .back {
   transform: rotateY(180deg);
-  border: 1px solid rgba(238, 187, 77, 0.6);
-  background: linear-gradient(160deg, #3d2d16, #241a0e);
+  border: 1px solid rgba(242, 155, 180, 0.6);
+  background: linear-gradient(160deg, #3d1a2b, #24101a);
   color: var(--g-ac);
   font: 700 26px/1 ui-serif, 'New York', Georgia, serif;
-  text-shadow: 0 0 14px rgba(238, 187, 77, 0.8);
-  box-shadow: 0 0 18px rgba(238, 187, 77, 0.25);
+  text-shadow: 0 0 14px rgba(242, 155, 180, 0.8);
+  box-shadow: 0 0 18px rgba(242, 155, 180, 0.25);
 }
 
 .secret {
@@ -325,8 +325,8 @@ app-guide-ambience {
   margin: 18px 0 0;
   padding: 14px 18px;
   border-radius: 18px;
-  background: linear-gradient(160deg, rgba(238, 187, 77, 0.2), rgba(238, 187, 77, 0.08));
-  border: 1px solid rgba(238, 187, 77, 0.35);
+  background: linear-gradient(160deg, rgba(242, 155, 180, 0.2), rgba(242, 155, 180, 0.08));
+  border: 1px solid rgba(242, 155, 180, 0.35);
   color: var(--g-ac);
   font: italic 500 17px/1.45 ui-serif, 'New York', Georgia, serif;
   text-align: left;

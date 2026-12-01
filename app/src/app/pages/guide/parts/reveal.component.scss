@@ -12,7 +12,7 @@
   align-items: center;
   justify-content: center;
   padding: 24px;
-  background: radial-gradient(circle at 50% 45%, rgba(60, 38, 12, 0.92), rgba(10, 7, 5, 0.96) 70%);
+  background: radial-gradient(circle at 50% 45%, rgba(60, 22, 42, 0.92), rgba(10, 7, 5, 0.96) 70%);
   animation: veil 3s ease forwards;
   cursor: pointer;
 }
@@ -25,7 +25,7 @@
   height: 340px;
   margin: -170px 0 0 -170px;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(233, 184, 76, 0.45), transparent 65%);
+  background: radial-gradient(circle, rgba(236, 150, 176, 0.45), transparent 65%);
   animation: halo 3s ease forwards;
 }
 
@@ -35,8 +35,8 @@
   font: 700 150px/1 ui-serif, 'New York', Georgia, serif;
   color: var(--g-ac);
   text-shadow:
-    0 0 30px rgba(233, 184, 76, 0.9),
-    0 0 80px rgba(233, 184, 76, 0.5);
+    0 0 30px rgba(236, 150, 176, 0.9),
+    0 0 80px rgba(236, 150, 176, 0.5);
   animation: letter 3s cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
 
   &.word {
@@ -69,8 +69,8 @@
     height: 6px;
     margin: -3px;
     border-radius: 50%;
-    background: #ffe3a1;
-    box-shadow: 0 0 10px 3px rgba(255, 200, 110, 0.8);
+    background: #ffd6e2;
+    box-shadow: 0 0 10px 3px rgba(255, 178, 202, 0.8);
     opacity: 0;
     animation: spark 1.3s cubic-bezier(0.1, 0.8, 0.2, 1) 250ms forwards;
   }

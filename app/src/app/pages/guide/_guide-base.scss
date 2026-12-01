@@ -59,12 +59,12 @@
   padding: 0 32px;
   border: none;
   border-radius: 28px;
-  background: linear-gradient(110deg, var(--g-ac) 40%, #fff1c9 50%, var(--g-ac) 60%) 0 0 / 250% 100%;
-  color: #2a1d08;
+  background: linear-gradient(110deg, var(--g-ac) 40%, #ffe6ee 50%, var(--g-ac) 60%) 0 0 / 250% 100%;
+  color: #2a0b18;
   font: 700 17px var(--ion-font-family);
   letter-spacing: 0.01em;
   cursor: pointer;
-  box-shadow: 0 10px 30px -12px rgba(233, 184, 76, 0.7);
+  box-shadow: 0 10px 30px -12px rgba(236, 150, 176, 0.7);
   animation: g-shimmer 3.8s linear infinite;
   transition:
     transform 160ms ease,

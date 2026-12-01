@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { blurFor, cheerKey, earnedLetter, holdFraction, layerOf, letterSlots, moveItem, progressOf, revealedCount, shuffleLetters, spotifyTrackId } from './guide.logic';
+import { blurFor, cheerKey, earnedLetter, holdFraction, layerOf, letterPages, letterSlots, moveItem, progressOf, revealedCount, shuffleLetters, spotifyTrackId } from './guide.logic';
 
 describe('letterSlots', () => {
   it('as letras acesas e o resto por acender', () => {
@@ -105,5 +105,26 @@ describe('spotifyTrackId', () => {
     expect(spotifyTrackId('javascript:alert(1)')).toBeNull();
     expect(spotifyTrackId('')).toBeNull();
     expect(spotifyTrackId(undefined)).toBeNull();
+  });
+});
+
+describe('letterPages', () => {
+  it('junta parágrafos curtos na mesma página e passa à seguinte quando não cabem', () => {
+    const a = 'a'.repeat(200);
+    const b = 'b'.repeat(200);
+    const c = 'c'.repeat(200);
+    expect(letterPages([a, b, c])).toEqual([[a, b], [c]]);
+  });
+  it('nunca parte um parágrafo: um maior que a página fica sozinho', () => {
+    const big = 'x'.repeat(900);
+    expect(letterPages(['olá', big, 'adeus'])).toEqual([['olá'], [big], ['adeus']]);
+  });
+  it('"---" força uma página nova e os vazios saem', () => {
+    expect(letterPages(['um', '', '  ', '---', 'dois'])).toEqual([['um'], ['dois']]);
+    expect(letterPages(['---', 'um', '---', '---'])).toEqual([['um']]);
+  });
+  it('sem carta, sem páginas', () => {
+    expect(letterPages(undefined)).toEqual([]);
+    expect(letterPages([])).toEqual([]);
   });
 });

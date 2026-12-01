@@ -22,8 +22,8 @@
     position: absolute;
     margin: -6px;
     border-radius: 50% 50% 45% 45% / 62% 62% 38% 38%;
-    background: linear-gradient(to top, #c98a1c, #ffe08a);
-    box-shadow: 0 0 12px rgba(255, 200, 90, 0.7);
+    background: linear-gradient(to top, #c45a82, #ffc9da);
+    box-shadow: 0 0 12px rgba(255, 175, 200, 0.7);
     opacity: 0;
     animation: explode 1.8s cubic-bezier(0.1, 0.8, 0.2, 1) forwards;
   }
@@ -50,7 +50,7 @@
   width: 52px;
   height: 140px;
   border-radius: 50% 50% 45% 45% / 62% 62% 38% 38%;
-  background: linear-gradient(to top, rgba(181, 118, 26, 0.5), rgba(242, 193, 78, 0.45) 55%, rgba(255, 227, 154, 0.4));
+  background: linear-gradient(to top, rgba(181, 118, 26, 0.5), rgba(245, 170, 190, 0.45) 55%, rgba(255, 215, 228, 0.4));
   transform-origin: 50% 190px;
   transform: rotate(calc(var(--k) * 18deg));
 }
@@ -62,7 +62,7 @@
   width: 124px;
   height: 124px;
   border-radius: 50%;
-  background: repeating-radial-gradient(circle, rgba(74, 42, 15, 0.55) 0 4px, rgba(58, 31, 11, 0.55) 4px 8px);
+  background: repeating-radial-gradient(circle, rgba(74, 26, 48, 0.55) 0 4px, rgba(58, 20, 38, 0.55) 4px 8px);
 }
 
 // ---- pétalas a cair, sempre
@@ -84,7 +84,7 @@
       width: 10px;
       height: 22px;
       border-radius: 50% 50% 45% 45% / 62% 62% 38% 38%;
-      background: linear-gradient(to top, #c98a1c, #ffe08a);
+      background: linear-gradient(to top, #c45a82, #ffc9da);
     }
   }
 }
@@ -99,10 +99,10 @@
 .headline {
   margin: 0;
   font: italic 700 clamp(34px, 10vw, 54px) / 1.2 ui-serif, 'New York', Georgia, serif;
-  color: #ffe2a3;
+  color: #ffd6e2;
   text-shadow:
-    0 0 30px rgba(233, 184, 76, 0.9),
-    0 0 90px rgba(233, 184, 76, 0.45);
+    0 0 30px rgba(236, 150, 176, 0.9),
+    0 0 90px rgba(236, 150, 176, 0.45);
 }
 
 .message {
@@ -120,8 +120,8 @@
   letter-spacing: 0.5em;
   padding-left: 0.5em;
   text-transform: uppercase;
-  color: #ffe2a3;
-  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.85), 0 0 24px rgba(238, 187, 77, 0.7);
+  color: #ffd6e2;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.85), 0 0 24px rgba(242, 155, 180, 0.7);
   opacity: 0;
   animation: g-enter 1600ms ease 1200ms forwards;
 }
@@ -132,11 +132,11 @@
   justify-content: center;
   gap: 0.04em;
   font: 700 clamp(110px, 38vw, 180px) / 1 ui-serif, 'New York', Georgia, serif;
-  color: #ffe2a3;
+  color: #ffd6e2;
   font-variant-numeric: tabular-nums;
   text-shadow:
-    0 0 40px rgba(238, 187, 77, 0.9),
-    0 0 120px rgba(238, 187, 77, 0.5);
+    0 0 40px rgba(242, 155, 180, 0.9),
+    0 0 120px rgba(242, 155, 180, 0.5);
   opacity: 0;
   animation: g-enter 1800ms ease 1400ms forwards;
 }
@@ -239,7 +239,7 @@
 .calm {
   .headline {
     font-size: clamp(30px, 8.5vw, 44px);
-    text-shadow: 0 0 24px rgba(233, 184, 76, 0.5);
+    text-shadow: 0 0 24px rgba(236, 150, 176, 0.5);
   }
 
   .message {

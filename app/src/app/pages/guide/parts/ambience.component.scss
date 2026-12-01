@@ -37,7 +37,7 @@
 .b3 {
   left: 10vmax;
   bottom: -50vmax;
-  background: radial-gradient(circle, rgba(233, 184, 76, 0.3), transparent 60%);
+  background: radial-gradient(circle, rgba(236, 150, 176, 0.3), transparent 60%);
   animation: drift-c 22s ease-in-out infinite alternate;
 }
 
@@ -45,8 +45,8 @@
   position: absolute;
   bottom: -10px;
   border-radius: 50%;
-  background: #ffd98a;
-  box-shadow: 0 0 8px 2px rgba(255, 200, 110, 0.55);
+  background: #ffc2d4;
+  box-shadow: 0 0 8px 2px rgba(255, 178, 202, 0.55);
   opacity: 0;
   animation-name: rise;
   animation-timing-function: linear;

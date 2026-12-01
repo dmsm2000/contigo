@@ -49,8 +49,8 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
       animation-delay: calc(var(--start, 400ms) + var(--d, 0) * 520ms);
     }
     .him {
-      stroke: #f2c77a;
-      filter: drop-shadow(0 0 6px rgba(242, 199, 122, 0.45));
+      stroke: #fbd3c4;
+      filter: drop-shadow(0 0 6px rgba(251, 211, 196, 0.45));
     }
     .her {
       stroke: #f0a0a8;
@@ -60,7 +60,7 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
       stroke-width: 2.4;
     }
     .ground {
-      stroke: rgba(255, 230, 200, 0.18);
+      stroke: rgba(255, 224, 234, 0.18);
       stroke-width: 1.5;
       animation-delay: 0ms;
     }

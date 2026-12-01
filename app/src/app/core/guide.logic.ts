@@ -38,6 +38,8 @@ export interface GuidePayload {
   spotify?: string;
   /** word: o que aparece quando acerta (por exemplo, "Contigo sempre"). */
   reveal?: string;
+  /** tap: uma carta comprida, em parágrafos. Divide-se em páginas e ela toca para passar à seguinte. */
+  letter?: string[];
   /** tap: um código QR que abre este endereço (por exemplo, uma playlist), desenhado depois das frases. */
   qr?: string;
   /** tap: frases que aparecem uma a uma antes do botão (uma introdução). */
@@ -146,4 +148,36 @@ export function spotifyTrackId(input: string | undefined | null): string | null 
   const fromUrl = /open\.spotify\.com\/(?:intl-[a-z]+\/)?(?:embed\/)?track\/([A-Za-z0-9]{22})(?:[/?#]|$)/.exec(text);
   if (fromUrl) return fromUrl[1];
   return /^[A-Za-z0-9]{22}$/.test(text) ? text : null;
+}
+
+/** Quantos caracteres cabem, mais ou menos, numa página da carta (no ecrã de um telemóvel, com letra grande). */
+export const LETTER_PAGE_CHARS = 420;
+
+/**
+ * Divide a carta em páginas: junta parágrafos até passar o limite, sem nunca partir um parágrafo a meio (um parágrafo
+ * maior que o limite fica numa página sozinho). Uma linha só com "---" força uma página nova. Parágrafos vazios saem.
+ */
+export function letterPages(paragraphs: readonly string[] | null | undefined, max = LETTER_PAGE_CHARS): string[][] {
+  const pages: string[][] = [];
+  let page: string[] = [];
+  let size = 0;
+  for (const raw of paragraphs ?? []) {
+    const text = raw.trim();
+    if (text === '---') {
+      if (page.length) pages.push(page);
+      page = [];
+      size = 0;
+      continue;
+    }
+    if (!text) continue;
+    if (page.length && size + text.length > max) {
+      pages.push(page);
+      page = [];
+      size = 0;
+    }
+    page.push(text);
+    size += text.length;
+  }
+  if (page.length) pages.push(page);
+  return pages;
 }
