@@ -14,7 +14,8 @@
     "add": "Add",
     "trips": "Trips",
     "expenses": "Expenses",
-    "activity": "Updates"
+    "activity": "Updates",
+    "vouchers": "Vouchers"
   },
   "add": {
     "title": "What do you want to save?",
@@ -24,7 +25,8 @@
     "place": "Place to go",
     "idea": "Idea",
     "planTrip": "Plan a trip",
-    "meeting": "Mark a meet-up"
+    "meeting": "Mark a meet-up",
+    "voucher": "Voucher"
   },
   "common": {
     "cancel": "Cancel",
@@ -1221,7 +1223,10 @@
       "photo_added_one": "{{who}} added a photo to {{trip}}",
       "photo_added_other": "{{who}} added {{count}} photos to {{trip}}",
       "wish_added": "{{who}} added {{name}} to the want-to-go list",
-      "idea_added": "{{who}} left an idea: “{{body}}”"
+      "idea_added": "{{who}} left an idea: “{{body}}”",
+      "voucher_added": "{{who}} gave you a voucher: {{emoji}} “{{title}}”",
+      "voucher_requested": "{{who}} wants to use the voucher {{emoji}} “{{title}}”",
+      "voucher_done": "{{who}} marked the voucher {{emoji}} “{{title}}” as done"
     }
   },
   "guide": {
@@ -1265,5 +1270,87 @@
     },
     "songOpen": "Open in Spotify",
     "codeKeyboard": "Type the code"
+  },
+  "vouchers": {
+    "title": "Vouchers",
+    "add": "Give a voucher",
+    "linkText": "Cards you give each other",
+    "pending_one": "{{count}} voucher asked of you",
+    "pending_other": "{{count}} vouchers asked of you",
+    "available_one": "You have {{count}} voucher to use",
+    "available_other": "You have {{count}} vouchers to use",
+    "tabs": {
+      "mine": "For me",
+      "given": "I gave"
+    },
+    "you": "you",
+    "from": "From {{name}}",
+    "for": "For {{name}}",
+    "until": "Valid until {{date}}",
+    "forever": "No expiry",
+    "expiredOn": "Expired on {{date}}",
+    "youAsked": "You asked",
+    "theyAsked": "Asked of you",
+    "use": "I want to use it",
+    "cancelRequest": "Never mind",
+    "markDone": "Done",
+    "requested": "Asked. Now you wait 😉",
+    "doneToast": "Voucher done 💗",
+    "edit": "Change the voucher",
+    "remove": "Delete",
+    "removeTitle": "Delete this voucher?",
+    "removeText": "It's gone for both of you.",
+    "removed": "Voucher deleted",
+    "history": "Already done ({{count}})",
+    "historyLine": "From {{from}} to {{to}} · {{date}}",
+    "empty": {
+      "mineTitle": "No vouchers yet",
+      "mineText": "When you get one, it shows up here for you to use whenever you like.",
+      "givenTitle": "You haven't given a voucher yet",
+      "givenText": "A massage, a dinner, a day without arguing… write it down and it's a promise.",
+      "cta": "Give a voucher"
+    },
+    "errors": {
+      "save": "Couldn't save. Try again.",
+      "remove": "Couldn't delete. Try again."
+    },
+    "templates": {
+      "massage": "A 20-minute massage",
+      "breakfast": "Breakfast in bed",
+      "dinner": "A dinner cooked by me",
+      "movie": "You pick the movie",
+      "hug": "A hug with no time limit",
+      "wish": "One wish of your choice",
+      "noArgue": "You win the next argument",
+      "dessert": "A surprise dessert"
+    },
+    "form": {
+      "title": "Give a voucher",
+      "editTitle": "Change the voucher",
+      "ideas": "Ideas",
+      "titleLabel": "What it's for",
+      "titlePlaceholder": "Good for a 20-minute massage",
+      "emoji": "Emoji",
+      "forWho": "Who it's for",
+      "forPartner": "For {{name}}",
+      "forMe": "For me",
+      "forMeHint": "A voucher someone promised you that you want written down.",
+      "details": "Details",
+      "detailsPlaceholder": "Conditions, rules, fine print…",
+      "optional": "optional",
+      "validUntil": "Valid until",
+      "noLimit": "No expiry",
+      "save": "Give the voucher",
+      "saveEdit": "Save",
+      "saved": "Voucher given 🎟️",
+      "updated": "Voucher updated",
+      "errors": {
+        "empty": "Write what the voucher is for.",
+        "tooLong": "The title is too long (up to 80 letters).",
+        "detailsTooLong": "The details are too long (up to 300 letters).",
+        "noPartner": "Choose who it's for.",
+        "save": "Couldn't save. Try again."
+      }
+    }
   }
 }

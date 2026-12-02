@@ -29,6 +29,7 @@ import {
   moonOutline,
   notificationsOutline,
   peopleOutline,
+  ticketOutline,
 } from 'ionicons/icons';
 import { ProfileService } from '../core/profile.service';
 import { TripsService } from '../core/trips.service';
@@ -76,6 +77,7 @@ export class ShellPage {
     { tab: 'availability', icon: 'calendar-outline', label: 'nav.availability' },
     { tab: 'expenses', icon: 'cash-outline', label: 'nav.expenses' },
     { tab: 'ideas', icon: 'bulb-outline', label: 'nav.ideas' },
+    { tab: 'vouchers', icon: 'ticket-outline', label: 'nav.vouchers' },
     { tab: 'activity', icon: 'notifications-outline', label: 'nav.activity' },
     { tab: 'us', icon: 'people-outline', label: 'nav.us' },
   ];
@@ -85,6 +87,7 @@ export class ShellPage {
       add,
       airplaneOutline,
       bulbOutline,
+      ticketOutline,
       calendarOutline,
       cameraOutline,
       cashOutline,
@@ -111,6 +114,7 @@ export class ShellPage {
         { text: t('add.photo'), icon: 'camera-outline', handler: () => void this.addPhotos() },
         { text: t('add.place'), icon: 'location-outline', handler: () => void this.flow.openAddWish() },
         { text: t('add.idea'), icon: 'bulb-outline', handler: () => void this.flow.openIdea() },
+        { text: t('add.voucher'), icon: 'ticket-outline', handler: () => void this.flow.openVoucher() },
         { text: t('common.cancel'), role: 'cancel' },
       ],
     });

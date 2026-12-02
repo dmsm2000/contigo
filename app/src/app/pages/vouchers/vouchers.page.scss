@@ -1,0 +1,340 @@
+.top {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+
+  .ct-page-title {
+    flex: 1;
+    margin: 8px 0 16px;
+  }
+
+  .add {
+    margin-bottom: 8px;
+    background: var(--ct-acs);
+    color: var(--ct-act);
+  }
+
+  .back {
+    margin-bottom: 8px;
+    margin-left: -8px;
+    text-decoration: none;
+  }
+}
+
+// Com o menu lateral (768 px ou mais) já não é preciso a seta de voltar.
+@media (min-width: 768px) {
+  .back {
+    display: none;
+  }
+}
+
+.tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  padding: 4px;
+  margin-bottom: 16px;
+  border-radius: 24px;
+  background: var(--ct-sf);
+}
+
+.tab {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  border: none;
+  border-radius: 20px;
+  background: transparent;
+  color: var(--ct-mu);
+  font: 600 14px var(--ion-font-family);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background-color var(--ct-dur) var(--ct-ease),
+    color var(--ct-dur) var(--ct-ease);
+
+  &.on {
+    background: var(--ct-bg);
+    color: var(--ct-tx);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--ct-ac);
+  }
+}
+
+.count {
+  min-width: 22px;
+  height: 22px;
+  padding: 0 6px;
+  box-sizing: border-box;
+  border-radius: 11px;
+  background: var(--ct-acs);
+  color: var(--ct-act);
+  font-size: 12px;
+  line-height: 22px;
+  text-align: center;
+}
+
+.list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+// ---- o bilhete: um canhoto com o emoji, um picotado e o texto. Os dois recortes redondos fazem de "destacável".
+.ticket {
+  --notch: 11px;
+  position: relative;
+  display: flex;
+  min-height: 132px;
+  border-radius: 22px;
+  background: var(--ct-sf);
+  overflow: hidden;
+  transition:
+    transform 500ms var(--ct-ease),
+    opacity 500ms var(--ct-ease),
+    max-height 500ms var(--ct-ease);
+  -webkit-mask:
+    radial-gradient(circle var(--notch) at 84px 0, transparent 98%, #000) top / 100% 51% no-repeat,
+    radial-gradient(circle var(--notch) at 84px 100%, transparent 98%, #000) bottom / 100% 51% no-repeat;
+  mask:
+    radial-gradient(circle var(--notch) at 84px 0, transparent 98%, #000) top / 100% 51% no-repeat,
+    radial-gradient(circle var(--notch) at 84px 100%, transparent 98%, #000) bottom / 100% 51% no-repeat;
+
+  &.requested {
+    background: linear-gradient(135deg, var(--ct-acs), var(--ct-sf) 70%);
+    box-shadow: inset 0 0 0 1.5px var(--ct-ac);
+  }
+
+  &.expired {
+    opacity: 0.6;
+    filter: grayscale(0.6);
+  }
+
+  // Cumprido: o bilhete sobe um bocadinho, roda e desaparece.
+  &.leaving {
+    transform: translateX(40%) rotate(6deg);
+    opacity: 0;
+  }
+}
+
+.stub {
+  flex: none;
+  width: 84px;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(160deg, var(--ct-ac), color-mix(in srgb, var(--ct-ac) 60%, #7a1f4a));
+  border-right: 2px dashed color-mix(in srgb, var(--ct-bg) 70%, transparent);
+}
+
+.emoji {
+  font-size: 36px;
+  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.25));
+}
+
+.body {
+  flex: 1;
+  min-width: 0;
+  padding: 14px 16px 12px;
+  display: flex;
+  flex-direction: column;
+}
+
+.kicker {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ct-ac);
+}
+
+.title {
+  margin: 4px 0 0;
+  font: 700 18px/1.3 var(--ion-font-family);
+  color: var(--ct-tx);
+  overflow-wrap: anywhere;
+}
+
+.details {
+  margin: 6px 0 0;
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--ct-mu);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 10px 0 0;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  padding: 0 10px;
+  border-radius: 12px;
+  background: var(--ct-bg);
+  color: var(--ct-mu);
+  font-size: 12px;
+  font-weight: 600;
+
+  &.soft {
+    color: var(--ct-mu);
+  }
+
+  &.warn {
+    background: var(--tone-morning-bg);
+    color: var(--tone-morning-tx);
+  }
+
+  &.hot {
+    background: var(--ct-ac);
+    color: #fff;
+  }
+
+  &.off {
+    text-decoration: line-through;
+  }
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.act {
+  min-height: 40px;
+  padding: 0 16px;
+  font-size: 14px;
+
+  &.ghost {
+    border: 1.5px solid var(--ct-ln);
+    border-radius: 20px;
+    background: transparent;
+    color: var(--ct-tx);
+    font: 600 14px var(--ion-font-family);
+    cursor: pointer;
+  }
+}
+
+.tools {
+  display: inline-flex;
+  margin-left: auto;
+}
+
+.tool {
+  width: 40px;
+  height: 40px;
+  border: none;
+  border-radius: 20px;
+  background: transparent;
+  color: var(--ct-mu);
+  font-size: 19px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+
+  &:focus-visible {
+    outline: 2px solid var(--ct-ac);
+  }
+}
+
+.skeleton {
+  margin-bottom: 14px;
+  background: linear-gradient(90deg, var(--ct-sf) 25%, var(--ct-ln) 50%, var(--ct-sf) 75%);
+  background-size: 200% 100%;
+  animation: ct-shimmer 1.4s linear infinite;
+}
+
+@keyframes ct-shimmer {
+  to {
+    background-position: -200% 0;
+  }
+}
+
+// ---- o histórico
+.history-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 100%;
+  min-height: 44px;
+  margin-top: 22px;
+  border: none;
+  background: none;
+  color: var(--ct-mu);
+  font: 600 14px var(--ion-font-family);
+  cursor: pointer;
+
+  ion-icon {
+    transition: transform var(--ct-dur) var(--ct-ease);
+
+    &.open {
+      transform: rotate(180deg);
+    }
+  }
+}
+
+.history {
+  list-style: none;
+  margin: 4px 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+
+  li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 12px;
+    border-radius: 16px;
+    background: var(--ct-sf);
+    opacity: 0.8;
+  }
+}
+
+.h-emoji {
+  font-size: 22px;
+}
+
+.h-text {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+
+  strong {
+    font-size: 14px;
+    text-decoration: line-through;
+    text-decoration-color: var(--ct-mu);
+  }
+
+  small {
+    font-size: 12px;
+    color: var(--ct-mu);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ticket {
+    transition: none;
+  }
+}

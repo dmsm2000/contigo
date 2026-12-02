@@ -1,0 +1,126 @@
+<ion-content>
+  <div class="ct-page">
+    <header class="top ct-rise" style="--i: 0">
+      <button class="ct-icon-btn back" type="button" appBack="/us" [attr.aria-label]="'nav.us' | transloco">
+        <ion-icon name="chevron-back-outline" aria-hidden="true"></ion-icon>
+      </button>
+      <h1 class="ct-page-title">{{ 'vouchers.title' | transloco }}</h1>
+      <button class="ct-icon-btn add" type="button" (click)="add()" [attr.aria-label]="'vouchers.add' | transloco">
+        <ion-icon name="add" aria-hidden="true"></ion-icon>
+      </button>
+    </header>
+
+    <div class="tabs ct-rise" style="--i: 1" role="tablist">
+      @for (t of tabs; track t) {
+        <button class="tab" type="button" role="tab" [class.on]="tab() === t" [attr.aria-selected]="tab() === t" (click)="tab.set(t)">
+          {{ 'vouchers.tabs.' + t | transloco }}
+          <span class="count">{{ counts()[t] }}</span>
+        </button>
+      }
+    </div>
+
+    @if (shown().length) {
+      <ul class="list">
+        @for (v of shown(); track v.id; let i = $index) {
+          <li
+            class="ticket ct-rise"
+            [style.--i]="i + 2"
+            [class.requested]="v.status === 'requested'"
+            [class.expired]="expired(v)"
+            [class.leaving]="leaving().has(v.id)"
+          >
+            <div class="stub" aria-hidden="true">
+              <span class="emoji">{{ v.emoji }}</span>
+            </div>
+            <div class="body">
+              <p class="kicker">
+                @if (tab() === 'mine') {
+                  {{ 'vouchers.from' | transloco: { name: nameOf(v.createdBy) } }}
+                } @else {
+                  {{ 'vouchers.for' | transloco: { name: nameOf(v.forUser) } }}
+                }
+              </p>
+              <h2 class="title">{{ v.title }}</h2>
+              @if (v.details) {
+                <p class="details">{{ v.details }}</p>
+              }
+
+              <p class="meta">
+                @if (expired(v)) {
+                  <span class="badge off">{{ 'vouchers.expiredOn' | transloco: { date: date(v.validUntil!) } }}</span>
+                } @else if (v.validUntil) {
+                  <span class="badge" [class.warn]="soon(v)">{{ 'vouchers.until' | transloco: { date: date(v.validUntil) } }}</span>
+                } @else {
+                  <span class="badge soft">{{ 'vouchers.forever' | transloco }}</span>
+                }
+                @if (v.status === 'requested') {
+                  <span class="badge hot">{{ (isForMe(v) ? 'vouchers.youAsked' : 'vouchers.theyAsked') | transloco }}</span>
+                }
+              </p>
+
+              <div class="actions">
+                @if (isForMe(v) && !isMine(v)) {
+                  @if (v.status === 'open' && !expired(v)) {
+                    <button class="ct-btn act" type="button" (click)="request(v)">{{ 'vouchers.use' | transloco }}</button>
+                  } @else if (v.status === 'requested') {
+                    <button class="act ghost" type="button" (click)="cancelRequest(v)">{{ 'vouchers.cancelRequest' | transloco }}</button>
+                  }
+                  <button class="act ghost" type="button" (click)="done(v)">{{ 'vouchers.markDone' | transloco }}</button>
+                } @else {
+                  <button class="act" type="button" [class.ct-btn]="v.status === 'requested'" [class.ghost]="v.status !== 'requested'" (click)="done(v)">
+                    {{ 'vouchers.markDone' | transloco }}
+                  </button>
+                }
+                @if (isMine(v)) {
+                  <span class="tools">
+                    <button class="tool" type="button" (click)="edit(v)" [attr.aria-label]="'vouchers.edit' | transloco">
+                      <ion-icon name="create-outline" aria-hidden="true"></ion-icon>
+                    </button>
+                    <button class="tool" type="button" (click)="confirmRemove(v)" [attr.aria-label]="'vouchers.remove' | transloco">
+                      <ion-icon name="trash-outline" aria-hidden="true"></ion-icon>
+                    </button>
+                  </span>
+                }
+              </div>
+            </div>
+          </li>
+        }
+      </ul>
+    } @else if (vouchers.loaded()) {
+      <div class="ct-card ct-empty ct-rise" style="--i: 2">
+        <ion-icon name="ticket-outline" aria-hidden="true"></ion-icon>
+        <h2>{{ 'vouchers.empty.' + tab() + 'Title' | transloco }}</h2>
+        <p>{{ 'vouchers.empty.' + tab() + 'Text' | transloco }}</p>
+        <button class="ct-btn" type="button" (click)="add()">{{ 'vouchers.empty.cta' | transloco }}</button>
+      </div>
+    } @else {
+      <div class="ticket skeleton" aria-hidden="true"></div>
+      <div class="ticket skeleton" aria-hidden="true"></div>
+    }
+
+    @if (history().length) {
+      <button class="history-toggle" type="button" [attr.aria-expanded]="showHistory()" (click)="showHistory.set(!showHistory())">
+        {{ 'vouchers.history' | transloco: { count: history().length } }}
+        <ion-icon name="chevron-down-outline" [class.open]="showHistory()" aria-hidden="true"></ion-icon>
+      </button>
+      @if (showHistory()) {
+        <ul class="history">
+          @for (v of history(); track v.id) {
+            <li>
+              <span class="h-emoji" aria-hidden="true">{{ v.emoji }}</span>
+              <span class="h-text">
+                <strong>{{ v.title }}</strong>
+                <small>{{ 'vouchers.historyLine' | transloco: { from: nameOf(v.createdBy), to: nameOf(v.forUser), date: date(v.doneAt ?? v.createdAt) } }}</small>
+              </span>
+              @if (isMine(v)) {
+                <button class="tool" type="button" (click)="confirmRemove(v)" [attr.aria-label]="'vouchers.remove' | transloco">
+                  <ion-icon name="trash-outline" aria-hidden="true"></ion-icon>
+                </button>
+              }
+            </li>
+          }
+        </ul>
+      }
+    }
+  </div>
+</ion-content>

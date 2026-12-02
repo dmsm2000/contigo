@@ -23,6 +23,7 @@ export const routes: Routes = [
       { path: 'expenses', loadComponent: () => import('./pages/expenses/expenses.page').then((m) => m.ExpensesPage) },
       { path: 'map', loadComponent: () => import('./pages/map/map.page').then((m) => m.MapPage) },
       { path: 'wishlist', loadComponent: () => import('./pages/wishlist/wishlist.page').then((m) => m.WishlistPage) },
+      { path: 'vouchers', loadComponent: () => import('./pages/vouchers/vouchers.page').then((m) => m.VouchersPage) },
       { path: 'ideas', loadComponent: () => import('./pages/ideas/ideas.page').then((m) => m.IdeasPage) },
       { path: 'availability', loadComponent: () => import('./pages/dates/dates.page').then((m) => m.DatesPage) },
       { path: 'settings', loadComponent: () => import('./pages/settings/settings.page').then((m) => m.SettingsPage) },

@@ -1,0 +1,104 @@
+<ion-content>
+  <div class="sheet">
+    <header class="head">
+      <h1 class="ct-display title">{{ (voucher ? 'vouchers.form.editTitle' : 'vouchers.form.title') | transloco }}</h1>
+      <button class="ct-icon-btn" type="button" (click)="close()" [attr.aria-label]="'common.close' | transloco">
+        <ion-icon name="close-outline" aria-hidden="true"></ion-icon>
+      </button>
+    </header>
+
+    <form id="voucher-form" (ngSubmit)="save()" novalidate>
+      @if (!voucher) {
+        <section class="block ct-rise" style="--i: 0">
+          <p class="label">{{ 'vouchers.form.ideas' | transloco }}</p>
+          <div class="templates">
+            @for (tpl of templates; track tpl.key) {
+              <button class="template" type="button" (click)="useTemplate(tpl.key, tpl.emoji)">
+                <span aria-hidden="true">{{ tpl.emoji }}</span> {{ 'vouchers.templates.' + tpl.key | transloco }}
+              </button>
+            }
+          </div>
+        </section>
+      }
+
+      <section class="block ct-rise" style="--i: 1">
+        <label class="label" for="voucher-title">{{ 'vouchers.form.titleLabel' | transloco }}</label>
+        <div class="title-row">
+          <span class="emoji-now" aria-hidden="true">{{ emoji() }}</span>
+          <input
+            id="voucher-title"
+            name="title"
+            type="text"
+            autocomplete="off"
+            enterkeyhint="next"
+            [attr.maxlength]="maxTitle + 20"
+            [placeholder]="'vouchers.form.titlePlaceholder' | transloco"
+            [(ngModel)]="title"
+            (ngModelChange)="error.set(null)"
+          />
+        </div>
+      </section>
+
+      <section class="block ct-rise" style="--i: 2">
+        <p class="label">{{ 'vouchers.form.emoji' | transloco }}</p>
+        <div class="emojis" role="radiogroup" [attr.aria-label]="'vouchers.form.emoji' | transloco">
+          @for (e of emojis; track e) {
+            <button class="emoji" type="button" role="radio" [class.on]="emoji() === e" [attr.aria-checked]="emoji() === e" (click)="emoji.set(e)">{{ e }}</button>
+          }
+        </div>
+      </section>
+
+      <section class="block ct-rise" style="--i: 3">
+        <p class="label">{{ 'vouchers.form.forWho' | transloco }}</p>
+        <div class="pills" role="radiogroup">
+          @if (partner(); as p) {
+            <button class="pill" type="button" role="radio" [class.on]="forUser() === p.id" [attr.aria-checked]="forUser() === p.id" (click)="forUser.set(p.id)">
+              {{ 'vouchers.form.forPartner' | transloco: { name: p.name } }}
+            </button>
+          }
+          @if (me(); as id) {
+            <button class="pill" type="button" role="radio" [class.on]="forUser() === id" [attr.aria-checked]="forUser() === id" (click)="forUser.set(id)">
+              {{ 'vouchers.form.forMe' | transloco }}
+            </button>
+          }
+        </div>
+        @if (forUser() === me()) {
+          <p class="hint">{{ 'vouchers.form.forMeHint' | transloco }}</p>
+        }
+      </section>
+
+      <section class="block ct-rise" style="--i: 4">
+        <label class="label" for="voucher-details">{{ 'vouchers.form.details' | transloco }} <em>{{ 'vouchers.form.optional' | transloco }}</em></label>
+        <textarea
+          id="voucher-details"
+          name="details"
+          rows="3"
+          [attr.maxlength]="maxDetails + 50"
+          [placeholder]="'vouchers.form.detailsPlaceholder' | transloco"
+          [(ngModel)]="details"
+          (ngModelChange)="error.set(null)"
+        ></textarea>
+      </section>
+
+      <section class="block ct-rise" style="--i: 5">
+        <label class="label" for="voucher-until">{{ 'vouchers.form.validUntil' | transloco }} <em>{{ 'vouchers.form.optional' | transloco }}</em></label>
+        <div class="until-row">
+          <input id="voucher-until" name="validUntil" type="date" [min]="today" [(ngModel)]="validUntil" />
+          @if (validUntil) {
+            <button class="clear" type="button" (click)="validUntil = ''">{{ 'vouchers.form.noLimit' | transloco }}</button>
+          }
+        </div>
+      </section>
+
+      @if (error(); as key) {
+        <p class="error" role="alert">{{ key | transloco }}</p>
+      }
+    </form>
+  </div>
+</ion-content>
+
+<ion-footer class="form-footer">
+  <button class="ct-btn save" type="submit" form="voucher-form" [disabled]="saving()">
+    {{ (saving() ? 'trip.form.saving' : voucher ? 'vouchers.form.saveEdit' : 'vouchers.form.save') | transloco }}
+  </button>
+</ion-footer>

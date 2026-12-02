@@ -292,3 +292,17 @@ mostra **o que o outro fez** (não o que fez a própria pessoa) e marca "lido" e
 da novidade mais recente (hora do servidor). Entradas: o sino com contagem e o aviso no Início, a página `/activity`
 (por dia, com o que é novo destacado) e, no computador, o menu lateral. Novidades iguais e seguidas do mesmo autor na
 mesma viagem juntam-se ("registou 3 despesas"). Lógica em `core/activity.logic.ts`.
+
+## Vales
+
+Cartões que um dá ao outro ("Vale uma massagem de 20 minutos"), em `/vouchers` (entrada na página Nós, no menu
+lateral e no "+"). Cada vale tem emoji, título, detalhes opcionais, para quem é e uma validade opcional ("Vale até"; o
+próprio dia ainda conta, e a partir de 7 dias antes fica a amarelo). Duas abas: **Para mim** (os que me deram) e **Que
+dei**. Quem tem o vale toca em "Quero usar" e o outro recebe a novidade; qualquer um dos dois o dá como **Cumprido**,
+e aí sai da lista com uma animação e passa para "Já cumpridos", em baixo. Também se pode dar um vale a si próprio (um
+vale prometido que se quer deixar escrito).
+
+Regras na base de dados (`vouchers`, `vouchers_guard()`): os dois veem todos; o título, os detalhes, o emoji, a
+validade e para quem é só os muda quem o deu; pedir (ou desistir de pedir) só o faz quem o tem; só quem deu apaga. As
+novidades `voucher_added`, `voucher_requested` e `voucher_done` vêm do gatilho `log_activity()`. A conta do guia não
+vê nada. Lógica em `core/vouchers.logic.ts`; SQL para o remoto em `supabase/manual/vales.sql`.

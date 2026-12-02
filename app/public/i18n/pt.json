@@ -14,7 +14,8 @@
     "add": "Adicionar",
     "trips": "Viagens",
     "expenses": "Despesas",
-    "activity": "Novidades"
+    "activity": "Novidades",
+    "vouchers": "Vales"
   },
   "add": {
     "title": "O que queres guardar?",
@@ -24,7 +25,8 @@
     "place": "Sítio para ir",
     "idea": "Ideia",
     "planTrip": "Planear uma viagem",
-    "meeting": "Marcar um encontro"
+    "meeting": "Marcar um encontro",
+    "voucher": "Vale"
   },
   "common": {
     "cancel": "Cancelar",
@@ -1221,7 +1223,10 @@
       "photo_added_one": "{{who}} juntou uma foto a {{trip}}",
       "photo_added_other": "{{who}} juntou {{count}} fotos a {{trip}}",
       "wish_added": "{{who}} juntou {{name}} aos sítios por ir",
-      "idea_added": "{{who}} deixou uma ideia: «{{body}}»"
+      "idea_added": "{{who}} deixou uma ideia: «{{body}}»",
+      "voucher_added": "{{who}} deu-te um vale: {{emoji}} «{{title}}»",
+      "voucher_requested": "{{who}} quer usar o vale {{emoji}} «{{title}}»",
+      "voucher_done": "{{who}} deu como cumprido o vale {{emoji}} «{{title}}»"
     }
   },
   "guide": {
@@ -1265,5 +1270,87 @@
     },
     "songOpen": "Abrir no Spotify",
     "codeKeyboard": "Escrever o código"
+  },
+  "vouchers": {
+    "title": "Vales",
+    "add": "Dar um vale",
+    "linkText": "Cartões que um dá ao outro",
+    "pending_one": "Pediram-te {{count}} vale",
+    "pending_other": "Pediram-te {{count}} vales",
+    "available_one": "Tens {{count}} vale para usar",
+    "available_other": "Tens {{count}} vales para usar",
+    "tabs": {
+      "mine": "Para mim",
+      "given": "Que dei"
+    },
+    "you": "ti",
+    "from": "De {{name}}",
+    "for": "Para {{name}}",
+    "until": "Vale até {{date}}",
+    "forever": "Sem prazo",
+    "expiredOn": "Acabou a {{date}}",
+    "youAsked": "Pediste",
+    "theyAsked": "Pediu-te",
+    "use": "Quero usar",
+    "cancelRequest": "Afinal não",
+    "markDone": "Cumprido",
+    "requested": "Pedido feito. Agora é esperar 😉",
+    "doneToast": "Vale cumprido 💗",
+    "edit": "Mudar o vale",
+    "remove": "Apagar",
+    "removeTitle": "Apagar este vale?",
+    "removeText": "Deixa de existir para os dois.",
+    "removed": "Vale apagado",
+    "history": "Já cumpridos ({{count}})",
+    "historyLine": "De {{from}} para {{to}} · {{date}}",
+    "empty": {
+      "mineTitle": "Ainda não tens vales",
+      "mineText": "Quando te derem um, aparece aqui para o usares quando quiseres.",
+      "givenTitle": "Ainda não deste nenhum vale",
+      "givenText": "Uma massagem, um jantar, um dia sem discutir… escreve, e fica prometido.",
+      "cta": "Dar um vale"
+    },
+    "errors": {
+      "save": "Não deu para guardar. Tenta outra vez.",
+      "remove": "Não deu para apagar. Tenta outra vez."
+    },
+    "templates": {
+      "massage": "Uma massagem de 20 minutos",
+      "breakfast": "Pequeno-almoço na cama",
+      "dinner": "Um jantar feito por mim",
+      "movie": "Escolhes tu o filme",
+      "hug": "Um abraço sem limite de tempo",
+      "wish": "Um desejo à tua escolha",
+      "noArgue": "Ganhas a próxima discussão",
+      "dessert": "Uma sobremesa surpresa"
+    },
+    "form": {
+      "title": "Dar um vale",
+      "editTitle": "Mudar o vale",
+      "ideas": "Ideias",
+      "titleLabel": "O que vale",
+      "titlePlaceholder": "Vale uma massagem de 20 minutos",
+      "emoji": "Emoji",
+      "forWho": "Para quem",
+      "forPartner": "Para {{name}}",
+      "forMe": "Para mim",
+      "forMeHint": "Um vale que te prometeram e queres deixar escrito.",
+      "details": "Detalhes",
+      "detailsPlaceholder": "Condições, regras, letras pequeninas…",
+      "optional": "opcional",
+      "validUntil": "Vale até",
+      "noLimit": "Sem prazo",
+      "save": "Dar o vale",
+      "saveEdit": "Guardar",
+      "saved": "Vale dado 🎟️",
+      "updated": "Vale atualizado",
+      "errors": {
+        "empty": "Escreve o que o vale vale.",
+        "tooLong": "O título é comprido demais (até 80 letras).",
+        "detailsTooLong": "Os detalhes são compridos demais (até 300 letras).",
+        "noPartner": "Escolhe para quem é.",
+        "save": "Não deu para guardar. Tenta outra vez."
+      }
+    }
   }
 }

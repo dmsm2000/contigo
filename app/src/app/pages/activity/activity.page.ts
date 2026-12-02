@@ -10,12 +10,14 @@ import {
   cameraOutline,
   cashOutline,
   checkmarkCircleOutline,
+  checkmarkDoneOutline,
   chevronBackOutline,
   chevronForwardOutline,
   createOutline,
   diceOutline,
   documentTextOutline,
   flagOutline,
+  handLeftOutline,
   heartDislikeOutline,
   heartOutline,
   imagesOutline,
@@ -24,6 +26,7 @@ import {
   navigateOutline,
   receiptOutline,
   sparklesOutline,
+  ticketOutline,
 } from 'ionicons/icons';
 import { ActivityDay, ActivityEntry, groupByDay, iconOf, isUnread, messageKey, targetOf } from '../../core/activity.logic';
 import { ActivityService } from '../../core/activity.service';
@@ -63,6 +66,7 @@ export class ActivityPage {
       airplaneOutline, bedOutline, bulbOutline, calendarOutline, cameraOutline, cashOutline, checkmarkCircleOutline,
       chevronBackOutline, chevronForwardOutline, createOutline, diceOutline, documentTextOutline, flagOutline,
       heartDislikeOutline, heartOutline, imagesOutline, mapOutline, navigateOutline, receiptOutline, sparklesOutline,
+      checkmarkDoneOutline, handLeftOutline, ticketOutline,
     });
     effect(() => {
       if (!this.activity.loaded() || this.openedAt() !== undefined) return;
@@ -120,6 +124,8 @@ export class ActivityPage {
       category: t(`expenses.category.${category}`).toLowerCase(),
       name: String(data['name'] ?? ''),
       body: String(data['body'] ?? ''),
+      title: String(data['title'] ?? ''),
+      emoji: String(data['emoji'] ?? ''),
       when: start ? formatRange(start, end ?? start, lang) : '',
       place: data['place'] ? t(`meeting.at.${String(data['place'])}`) : '',
       status: t(`activity.status.${String(data['status'] ?? '')}`),

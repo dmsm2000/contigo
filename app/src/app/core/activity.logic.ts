@@ -81,6 +81,9 @@ const PAGE_OF: Record<string, string> = {
   meeting_cancelled: '/availability',
   wish_added: '/wishlist',
   idea_added: '/ideas',
+  voucher_added: '/vouchers',
+  voucher_requested: '/vouchers',
+  voucher_done: '/vouchers',
 };
 
 /** Para onde leva tocar na novidade: a viagem, ou a página onde a coisa vive. */
@@ -112,6 +115,9 @@ const ICONS: Record<string, string> = {
   photo_added: 'camera-outline',
   wish_added: 'heart-outline',
   idea_added: 'bulb-outline',
+  voucher_added: 'ticket-outline',
+  voucher_requested: 'hand-left-outline',
+  voucher_done: 'checkmark-done-outline',
 };
 
 export function iconOf(kind: string): string {

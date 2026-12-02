@@ -87,6 +87,26 @@
       <ion-icon class="link-chevron" name="chevron-forward-outline" aria-hidden="true"></ion-icon>
     </a>
 
+    <a class="ct-card link-row ct-rise" style="--i: 4" routerLink="/vouchers">
+      <span class="link-icon" aria-hidden="true"><ion-icon name="ticket-outline"></ion-icon></span>
+      <span class="link-text">
+        <strong>{{ 'vouchers.title' | transloco }}</strong>
+        <small>
+          @if (vouchers.pending()) {
+            {{ (vouchers.pending() === 1 ? 'vouchers.pending_one' : 'vouchers.pending_other') | transloco: { count: vouchers.pending() } }}
+          } @else if (vouchers.available()) {
+            {{ (vouchers.available() === 1 ? 'vouchers.available_one' : 'vouchers.available_other') | transloco: { count: vouchers.available() } }}
+          } @else {
+            {{ 'vouchers.linkText' | transloco }}
+          }
+        </small>
+      </span>
+      @if (vouchers.pending()) {
+        <span class="link-badge" aria-hidden="true">{{ vouchers.pending() }}</span>
+      }
+      <ion-icon class="link-chevron" name="chevron-forward-outline" aria-hidden="true"></ion-icon>
+    </a>
+
     <a class="ct-card link-row ct-rise" style="--i: 4" routerLink="/ideas">
       <span class="link-icon" aria-hidden="true"><ion-icon name="bulb-outline"></ion-icon></span>
       <span class="link-text">

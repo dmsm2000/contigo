@@ -14,7 +14,8 @@
     "add": "Añadir",
     "trips": "Viajes",
     "expenses": "Gastos",
-    "activity": "Novedades"
+    "activity": "Novedades",
+    "vouchers": "Vales"
   },
   "add": {
     "title": "¿Qué quieres guardar?",
@@ -24,7 +25,8 @@
     "place": "Sitio al que ir",
     "idea": "Idea",
     "planTrip": "Planear un viaje",
-    "meeting": "Marcar un encuentro"
+    "meeting": "Marcar un encuentro",
+    "voucher": "Vale"
   },
   "common": {
     "cancel": "Cancelar",
@@ -1221,7 +1223,10 @@
       "photo_added_one": "{{who}} añadió una foto a {{trip}}",
       "photo_added_other": "{{who}} añadió {{count}} fotos a {{trip}}",
       "wish_added": "{{who}} añadió {{name}} a los sitios pendientes",
-      "idea_added": "{{who}} dejó una idea: «{{body}}»"
+      "idea_added": "{{who}} dejó una idea: «{{body}}»",
+      "voucher_added": "{{who}} te ha dado un vale: {{emoji}} «{{title}}»",
+      "voucher_requested": "{{who}} quiere usar el vale {{emoji}} «{{title}}»",
+      "voucher_done": "{{who}} ha dado por cumplido el vale {{emoji}} «{{title}}»"
     }
   },
   "guide": {
@@ -1265,5 +1270,87 @@
     },
     "songOpen": "Abrir en Spotify",
     "codeKeyboard": "Escribir el código"
+  },
+  "vouchers": {
+    "title": "Vales",
+    "add": "Dar un vale",
+    "linkText": "Tarjetas que uno le da al otro",
+    "pending_one": "Te han pedido {{count}} vale",
+    "pending_other": "Te han pedido {{count}} vales",
+    "available_one": "Tienes {{count}} vale para usar",
+    "available_other": "Tienes {{count}} vales para usar",
+    "tabs": {
+      "mine": "Para mí",
+      "given": "Que di"
+    },
+    "you": "ti",
+    "from": "De {{name}}",
+    "for": "Para {{name}}",
+    "until": "Válido hasta el {{date}}",
+    "forever": "Sin fecha",
+    "expiredOn": "Caducó el {{date}}",
+    "youAsked": "Lo pediste",
+    "theyAsked": "Te lo pidió",
+    "use": "Quiero usarlo",
+    "cancelRequest": "Mejor no",
+    "markDone": "Cumplido",
+    "requested": "Pedido hecho. Ahora a esperar 😉",
+    "doneToast": "Vale cumplido 💗",
+    "edit": "Cambiar el vale",
+    "remove": "Borrar",
+    "removeTitle": "¿Borrar este vale?",
+    "removeText": "Deja de existir para los dos.",
+    "removed": "Vale borrado",
+    "history": "Ya cumplidos ({{count}})",
+    "historyLine": "De {{from}} para {{to}} · {{date}}",
+    "empty": {
+      "mineTitle": "Aún no tienes vales",
+      "mineText": "Cuando te den uno, aparece aquí para usarlo cuando quieras.",
+      "givenTitle": "Aún no has dado ningún vale",
+      "givenText": "Un masaje, una cena, un día sin discutir… escríbelo y queda prometido.",
+      "cta": "Dar un vale"
+    },
+    "errors": {
+      "save": "No se ha podido guardar. Inténtalo otra vez.",
+      "remove": "No se ha podido borrar. Inténtalo otra vez."
+    },
+    "templates": {
+      "massage": "Un masaje de 20 minutos",
+      "breakfast": "Desayuno en la cama",
+      "dinner": "Una cena hecha por mí",
+      "movie": "Eliges tú la peli",
+      "hug": "Un abrazo sin límite de tiempo",
+      "wish": "Un deseo a tu elección",
+      "noArgue": "Ganas la próxima discusión",
+      "dessert": "Un postre sorpresa"
+    },
+    "form": {
+      "title": "Dar un vale",
+      "editTitle": "Cambiar el vale",
+      "ideas": "Ideas",
+      "titleLabel": "Qué vale",
+      "titlePlaceholder": "Vale por un masaje de 20 minutos",
+      "emoji": "Emoji",
+      "forWho": "Para quién",
+      "forPartner": "Para {{name}}",
+      "forMe": "Para mí",
+      "forMeHint": "Un vale que te prometieron y quieres dejar escrito.",
+      "details": "Detalles",
+      "detailsPlaceholder": "Condiciones, reglas, letra pequeña…",
+      "optional": "opcional",
+      "validUntil": "Válido hasta",
+      "noLimit": "Sin fecha",
+      "save": "Dar el vale",
+      "saveEdit": "Guardar",
+      "saved": "Vale dado 🎟️",
+      "updated": "Vale actualizado",
+      "errors": {
+        "empty": "Escribe lo que vale el vale.",
+        "tooLong": "El título es demasiado largo (hasta 80 letras).",
+        "detailsTooLong": "Los detalles son demasiado largos (hasta 300 letras).",
+        "noPartner": "Elige para quién es.",
+        "save": "No se ha podido guardar. Inténtalo otra vez."
+      }
+    }
   }
 }
