@@ -1,3 +1,4 @@
+import { VersionLineComponent } from '../../features/version/version-line.component';
 import { Component, computed, DestroyRef, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { IonContent, IonIcon } from '@ionic/angular';
@@ -22,7 +23,7 @@ import { AvatarComponent } from '../../features/profile/avatar.component';
 /** Nós: os dois, e a porta para o que é dos dois. O que se configura está em /settings. */
 @Component({
   selector: 'app-us',
-  imports: [LastUpdateComponent, IonContent, IonIcon, RouterLink, TranslocoPipe, AvatarComponent],
+  imports: [VersionLineComponent, LastUpdateComponent, IonContent, IonIcon, RouterLink, TranslocoPipe, AvatarComponent],
   templateUrl: './us.page.html',
   styleUrl: './us.page.scss',
 })

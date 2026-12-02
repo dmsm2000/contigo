@@ -1,3 +1,4 @@
+import { VersionLineComponent } from '../../features/version/version-line.component';
 import { Component, computed, effect, inject, signal, untracked } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
@@ -24,7 +25,7 @@ type Status = { kind: 'idle' } | { kind: 'saved' } | { kind: 'error'; message: s
 import { BackDirective } from '../../shared/back.directive';
 @Component({
   selector: 'app-settings',
-  imports: [BackDirective, LastUpdateComponent, IonContent, IonIcon, FormsModule, TranslocoPipe],
+  imports: [VersionLineComponent, BackDirective, LastUpdateComponent, IonContent, IonIcon, FormsModule, TranslocoPipe],
   templateUrl: './settings.page.html',
   styleUrl: './settings.page.scss',
 })

@@ -327,3 +327,9 @@ vê nada. Lógica em `core/vouchers.logic.ts`; SQL para o remoto em `supabase/ma
 
 - Desligado até haver notificações push (core/badge.service.ts fica pronto, mas não é usado). Quando voltar: opcional, nas Definições. O número de dias para o próximo encontro ou viagem; nas últimas 24 h, as horas (1 na última hora). Sem número enquanto estão juntos.
 - No iPhone só funciona com a app no ecrã principal e as notificações autorizadas, e o número só muda quando a app corre: não há notificações push que o atualizem com a app fechada.
+
+## Versão da app
+
+- Cada deploy carimba uma versão "1.0.<número do deploy>" (o maior.menor vem do `version` do package.json e muda-se à mão numa novidade grande; o número sobe sozinho). Guarda-se dentro da app (`core/version.ts`) e no servidor (`version.json`, escrito por `scripts/write-version.mjs` no passo "Marcar a versão" do deploy; não vai para o git).
+- Em Nós (em baixo) e nas Definições vê-se "Versão 1.0.87 · 2 dez, 14:35 · a182c3f" com um estado: **A mais recente** (verde), **Há nova: 1.0.88** (laranja, com o botão "Atualizar agora" nas Definições), **Sem rede para verificar** ou **A verificar…**.
+- A app pergunta ao servidor (sem usar a cópia guardada) ao abrir e sempre que volta ao primeiro plano. Em desenvolvimento (`npm start`) a versão é "dev" e não compara nada.

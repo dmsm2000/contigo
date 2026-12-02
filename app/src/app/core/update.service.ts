@@ -43,6 +43,19 @@ export class UpdateService {
     }
   }
 
+  /** O botão "Atualizar agora": procura e, se houver, aplica logo (recarrega). Devolve false se não havia nada. */
+  async updateNow(): Promise<boolean> {
+    if (!this.updates.isEnabled) return false;
+    try {
+      if (!this.pending && !(await this.updates.checkForUpdate())) return false;
+      await this.updates.activateUpdate();
+      this.reload();
+      return true;
+    } catch {
+      return false;
+    }
+  }
+
   private async apply(): Promise<void> {
     try {
       await this.updates.activateUpdate();

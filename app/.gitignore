@@ -51,3 +51,6 @@ supabase/.branches/
 
 # Ferramentas locais
 .claude/
+
+# Escrito no deploy (scripts/write-version.mjs)
+/public/version.json

@@ -1361,5 +1361,15 @@
     },
     "usesLeft": "{{left}} of {{uses}} left",
     "usedToast": "One down! {{left}} left 💗"
+  },
+  "version": {
+    "label": "Version",
+    "latest": "Latest",
+    "outdated": "{{version}} is out",
+    "unknown": "No network to check",
+    "dev": "Development",
+    "checking": "Checking…",
+    "update": "Update now",
+    "checkAgain": "Check again"
   }
 }

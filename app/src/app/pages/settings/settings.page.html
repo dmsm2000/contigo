@@ -157,6 +157,7 @@
     @if (signOutOffline()) {
       <p class="sign-out-note" role="alert">{{ 'us.signOutOffline' | transloco }}</p>
     }
+    <app-version-line [detail]="true" />
     <app-last-update />
   </div>
 </ion-content>

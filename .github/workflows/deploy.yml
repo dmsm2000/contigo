@@ -53,6 +53,10 @@ jobs:
           SUPABASE_URL: ${{ vars.SUPABASE_URL }}
           SUPABASE_KEY: ${{ vars.SUPABASE_KEY }}
 
+      # Carimba a versão (1.0.<número do deploy>) dentro da app e em version.json, para a app saber se é a mais recente.
+      - name: Marcar a versão
+        run: npm run version:stamp
+
       - name: Compilar
         run: npx ng build --base-href "/${{ github.event.repository.name }}/"
 
