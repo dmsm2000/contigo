@@ -12,6 +12,7 @@
             <a class="link" [routerLink]="['/', item.tab]" [class.active]="activeNav() === item.tab" [attr.aria-current]="activeNav() === item.tab ? 'page' : null">
               <ion-icon [name]="item.icon" aria-hidden="true"></ion-icon>
               <span>{{ item.label | transloco }}</span>
+              @if (item.tab === 'us' && outdated()) {<span class="update-dot inline" role="img" [attr.aria-label]="'version.bannerTitle' | transloco"></span>}
             </a>
           }
         </nav>
@@ -50,6 +51,7 @@
         </ion-tab-button>
         <ion-tab-button tab="us">
           <ion-icon name="people-outline" aria-hidden="true"></ion-icon>
+          @if (outdated()) {<span class="update-dot" role="img" [attr.aria-label]="'version.bannerTitle' | transloco"></span>}
           <ion-label>{{ 'nav.us' | transloco }}</ion-label>
         </ion-tab-button>
       </ion-tab-bar>

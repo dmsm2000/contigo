@@ -333,7 +333,7 @@ vê nada. Lógica em `core/vouchers.logic.ts`; SQL para o remoto em `supabase/ma
 ## Versão da app
 
 - Cada deploy carimba uma versão "1.0.<número do deploy>" (o maior.menor vem do `version` do package.json e muda-se à mão numa novidade grande; o número sobe sozinho). Guarda-se dentro da app (`core/version.ts`) e no servidor (`version.json`, escrito por `scripts/write-version.mjs` no passo "Marcar a versão" do deploy; não vai para o git).
-- Em Nós (em baixo) e nas Definições vê-se "Versão 1.0.87 · 2 dez, 14:35 · a182c3f" com um estado: **A mais recente** (verde), **Há nova: 1.0.88** (laranja, com o botão "Atualizar agora" em Nós e nas Definições, e um cartão no topo do Início com o mesmo botão), **Sem rede para verificar** ou **A verificar…**.
+- Em Nós (em baixo) e nas Definições vê-se "Versão 1.0.87 · 2 dez, 14:35 · a182c3f" com um estado: **A mais recente** (verde), **Há nova: 1.0.88** (laranja, com o botão "Atualizar agora" em Nós e nas Definições, um cartão no topo do Início com o mesmo botão, e um pontinho laranja no separador "Nós" e no menu lateral, para avisar mesmo noutros ecrãs), **Sem rede para verificar** ou **A verificar…**.
 - A app pergunta ao servidor (sem usar a cópia guardada) ao abrir e sempre que volta ao primeiro plano. Em desenvolvimento (`npm start`) a versão é "dev" e não compara nada.
 
 ## Notificações

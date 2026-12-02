@@ -224,6 +224,35 @@ ion-tab-button.tab-selected ion-icon {
   animation: ct-bounce 450ms var(--ct-ease-spring);
 }
 
+// O pontinho que avisa que há uma versão nova (no separador "Nós" e no menu lateral).
+ion-tab-button {
+  position: relative;
+}
+
+.update-dot {
+  position: absolute;
+  top: 6px;
+  left: calc(50% + 8px);
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #f0a030;
+  box-shadow: 0 0 0 2px var(--ct-nav, var(--ct-bg));
+  animation: ct-pop var(--ct-dur-slow) var(--ct-ease-spring) both;
+
+  &.inline {
+    position: static;
+    margin-left: auto;
+    flex: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .update-dot {
+    animation: none;
+  }
+}
+
 // A partir de 768 px (tablet e computador) o menu lateral substitui a barra de baixo.
 @media (min-width: 768px) {
   ion-tab-bar {

@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, computed, inject } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { NavigationEnd, Router, RouterLink } from '@angular/router';
 import { filter, map } from 'rxjs';
@@ -36,6 +36,7 @@ import {
 import { ProfileService } from '../core/profile.service';
 import { TripsService } from '../core/trips.service';
 import { ThemeService } from '../core/theme.service';
+import { VersionService } from '../core/version.service';
 import { PushPromptComponent } from '../features/push/push-prompt.component';
 import { TripFlowService } from '../features/trips/trip-flow.service';
 
@@ -72,6 +73,9 @@ export class ShellPage {
   private readonly trips = inject(TripsService);
   protected readonly theme = inject(ThemeService);
   private readonly router = inject(Router);
+  private readonly version = inject(VersionService);
+  /** Há uma versão nova da app: um pontinho em "Nós", onde está o botão de atualizar. */
+  protected readonly outdated = computed(() => this.version.status() === 'outdated');
   /** O item do menu lateral aceso: o ecrã de detalhe se houver ("/home/trips" → "trips"), senão o separador. */
   protected readonly activeNav = toSignal(
     this.router.events.pipe(
