@@ -8,6 +8,7 @@
           <span class="badge" aria-hidden="true">{{ activity.unread() > 9 ? '9+' : activity.unread() }}</span>
         }
       </a>
+      <app-thinking-heart />
       <button class="ct-icon-btn" type="button" (click)="toggleTheme()" [attr.aria-label]="'theme.toggle' | transloco">
         @if (theme.isDark()) {
           <ion-icon class="spin-in" name="sunny-outline" aria-hidden="true"></ion-icon>
@@ -30,9 +31,6 @@
         <ion-icon name="chevron-forward-outline" aria-hidden="true"></ion-icon>
       </a>
     }
-
-    <!-- Um toque para o outro: "estou a pensar em ti". -->
-    <app-thinking-button />
 
     <!-- Com a viagem a decorrer, o guia do dia vem primeiro: é para isso que se abre a app. -->
     @if (live(); as trip) {

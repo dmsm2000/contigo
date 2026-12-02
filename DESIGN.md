@@ -348,7 +348,8 @@ vê nada. Lógica em `core/vouchers.logic.ts`; SQL para o remoto em `supabase/ma
 
 ## Estou a pensar em ti
 
-- No topo do Início, um botão ("Estou a pensar em ti · Manda um toque a Lucía") manda um toque ao outro: sobem coraçõezinhos, e o botão descansa um minuto ("Enviado 💗 · Já a Lucía sabe 💗").
+- Um coração discreto na barra de cima do Início (entre o sino e o tema). Ao tocar, aparece uma pergunta ("Mandar um toque a Lucía? · Lucía vai receber um aviso: «Diogo está a pensar em ti 💗»") com "Agora não" e "Mandar 💗". Depois de mandar, sobem uns coraçõezinhos e aparece "Enviado 💗 Lucía já sabe".
+- Quando é a Lucía a mandar, o coração fica **preenchido e a bater** (em tempo real). Ao abrir a pergunta, ela diz "Lucía está a pensar em ti 💗 · Mandou-te um toque há 5 minutos. Queres mandar um de volta?" e o coração volta a ficar vazio (a hora do último toque visto fica guardada neste telemóvel).
 - O toque é uma novidade (`thought`): aparece no sininho do outro ("Lucía está a pensar em ti 💗"; vários seguidos juntam-se) e daí sai o aviso no telemóvel, no assunto "Toques". Quem o cria é a função `send_thought()` (manual/pensar-em-ti.sql): só um por minuto, e recusa a conta do guia.
 
 ## Barra de baixo

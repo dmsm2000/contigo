@@ -1404,10 +1404,15 @@
   },
   "thinking": {
     "button": "Thinking of you",
-    "sub": "Send {{name}} a nudge",
-    "sent": "Sent 💗",
+    "incomingLabel": "{{name}} is thinking of you",
+    "dialogTitle": "Send {{name}} a nudge?",
+    "dialogText": "{{name}} will get an alert: “{{me}} is thinking of you 💗”.",
+    "incomingTitle": "{{name}} is thinking of you 💗",
+    "incomingText": "They sent you a nudge {{ago}}. Send one back?",
+    "send": "Send 💗",
+    "cancel": "Not now",
+    "sentToast": "Sent 💗 {{name}} knows",
     "tooSoon": "You sent one a moment ago. Wait a minute.",
-    "failed": "Couldn't send it. Try again.",
-    "knows": "{{name}} knows 💗"
+    "failed": "Couldn't send it. Try again."
   }
 }

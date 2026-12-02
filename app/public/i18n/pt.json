@@ -1404,10 +1404,15 @@
   },
   "thinking": {
     "button": "Estou a pensar em ti",
-    "sub": "Manda um toque a {{name}}",
-    "sent": "Enviado 💗",
+    "incomingLabel": "{{name}} está a pensar em ti",
+    "dialogTitle": "Mandar um toque a {{name}}?",
+    "dialogText": "{{name}} vai receber um aviso: «{{me}} está a pensar em ti 💗».",
+    "incomingTitle": "{{name}} está a pensar em ti 💗",
+    "incomingText": "Mandou-te um toque {{ago}}. Queres mandar um de volta?",
+    "send": "Mandar 💗",
+    "cancel": "Agora não",
+    "sentToast": "Enviado 💗 {{name}} já sabe",
     "tooSoon": "Já mandaste um toque há pouco. Espera um minutinho.",
-    "failed": "Não deu para enviar. Tenta outra vez.",
-    "knows": "Já a {{name}} sabe 💗"
+    "failed": "Não deu para enviar. Tenta outra vez."
   }
 }
