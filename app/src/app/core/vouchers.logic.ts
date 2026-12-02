@@ -7,6 +7,8 @@ export type VoucherStatus = 'open' | 'requested' | 'done';
 export const MAX_VOUCHER_TITLE = 80;
 export const MAX_VOUCHER_DETAILS = 300;
 export const DEFAULT_VOUCHER_EMOJI = '🎟️';
+/** Quantas vezes um vale pode valer, no máximo ("10 massagens"). */
+export const MAX_VOUCHER_USES = 10;
 
 export interface VoucherRow {
   id: string;
@@ -17,6 +19,8 @@ export interface VoucherRow {
   emoji: string;
   status: VoucherStatus;
   valid_until: string | null;
+  uses: number;
+  used: number;
   requested_at: string | null;
   done_at: string | null;
   created_at: string;
@@ -32,6 +36,10 @@ export interface Voucher {
   status: VoucherStatus;
   /** "2027-02-14": o último dia em que vale. Sem data, vale para sempre. */
   validUntil: string | null;
+  /** Quantas vezes vale (1 para um vale normal). */
+  uses: number;
+  /** Quantas vezes já se usou. */
+  used: number;
   requestedAt: string | null;
   doneAt: string | null;
   createdAt: string;
@@ -47,6 +55,8 @@ export function toVoucher(row: VoucherRow): Voucher {
     emoji: row.emoji,
     status: row.status,
     validUntil: row.valid_until,
+    uses: row.uses ?? 1,
+    used: row.used ?? 0,
     requestedAt: row.requested_at,
     doneAt: row.done_at,
     createdAt: row.created_at,
@@ -133,4 +143,20 @@ export function heldBy(vouchers: readonly Voucher[], userId: string, todayIso: s
   return vouchers
     .filter((v) => v.forUser === userId && v.status !== 'done' && !isExpired(v, todayIso))
     .sort((a, b) => Number(b.status === 'requested') - Number(a.status === 'requested') || b.createdAt.localeCompare(a.createdAt));
+}
+
+/** Quantas vezes ainda se pode usar. */
+export function usesLeft(voucher: Pick<Voucher, 'uses' | 'used'>): number {
+  return Math.max(0, voucher.uses - voucher.used);
+}
+
+/**
+ * O que acontece ao dar como cumprido (o mesmo que a base de dados faz): conta uma vez e, enquanto faltarem vezes, o
+ * vale volta a estar por usar; na última, fica cumprido.
+ */
+export function afterDone(voucher: Voucher): Voucher {
+  const used = Math.min(voucher.uses, voucher.used + 1);
+  return used < voucher.uses
+    ? { ...voucher, used, status: 'open', requestedAt: null }
+    : { ...voucher, used, status: 'done', doneAt: new Date().toISOString() };
 }

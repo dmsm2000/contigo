@@ -111,6 +111,26 @@
     box-shadow: inset 0 0 0 1.5px var(--ct-ac);
   }
 
+  position: relative;
+
+  // Quantas vezes ainda vale (num vale de várias vezes).
+  .times {
+    position: absolute;
+    right: -5px;
+    bottom: -5px;
+    min-width: 16px;
+    height: 16px;
+    padding: 0 3px;
+    box-sizing: border-box;
+    border-radius: 8px;
+    background: var(--ct-ac);
+    color: #fff;
+    font-size: 10px;
+    font-weight: 700;
+    line-height: 16px;
+    text-align: center;
+  }
+
   &.more {
     font-size: 12px;
     font-weight: 700;

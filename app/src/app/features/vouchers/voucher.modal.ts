@@ -3,7 +3,7 @@ import { FormsModule } from '@angular/forms';
 import { IonContent, IonFooter, IonIcon, ModalController, ToastController } from '@ionic/angular';
 import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 import { addIcons } from 'ionicons';
-import { closeOutline } from 'ionicons/icons';
+import { add, closeOutline, remove } from 'ionicons/icons';
 import { AuthService } from '../../core/auth.service';
 import { todayIso } from '../../core/availability.logic';
 import { ProfileService } from '../../core/profile.service';
@@ -12,6 +12,7 @@ import {
   DEFAULT_VOUCHER_EMOJI,
   MAX_VOUCHER_DETAILS,
   MAX_VOUCHER_TITLE,
+  MAX_VOUCHER_USES,
   Voucher,
   VOUCHER_EMOJIS,
 } from '../../core/vouchers.logic';
@@ -39,6 +40,10 @@ export class VoucherModal implements OnInit {
   protected readonly maxTitle = MAX_VOUCHER_TITLE;
   protected readonly maxDetails = MAX_VOUCHER_DETAILS;
   protected readonly today = todayIso();
+  protected readonly maxUses = MAX_VOUCHER_USES;
+  /** Quantas vezes vale. Ao mudar um vale, nunca menos do que as vezes já usadas (nem menos de 1). */
+  protected readonly uses = signal(1);
+  protected readonly minUses = signal(1);
 
   protected title = '';
   protected details = '';
@@ -53,7 +58,7 @@ export class VoucherModal implements OnInit {
   protected readonly partner = computed(() => this.profile.partner());
 
   constructor() {
-    addIcons({ closeOutline });
+    addIcons({ add, closeOutline, remove });
   }
 
   ngOnInit(): void {
@@ -64,9 +69,15 @@ export class VoucherModal implements OnInit {
       this.validUntil = v.validUntil ?? '';
       this.emoji.set(v.emoji);
       this.forUser.set(v.forUser);
+      this.uses.set(v.uses);
+      this.minUses.set(Math.max(1, v.used));
     } else {
       this.forUser.set(this.partner()?.id ?? null);
     }
+  }
+
+  protected changeUses(by: number): void {
+    this.uses.update((n) => Math.min(MAX_VOUCHER_USES, Math.max(this.minUses(), n + by)));
   }
 
   protected close(): void {
@@ -90,6 +101,7 @@ export class VoucherModal implements OnInit {
       details: details === 'empty' ? null : details,
       emoji: this.emoji(),
       validUntil: this.validUntil || null,
+      uses: this.uses(),
     };
     try {
       if (this.voucher) await this.vouchers.edit(this.voucher.id, input);

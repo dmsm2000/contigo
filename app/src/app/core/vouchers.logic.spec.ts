@@ -7,6 +7,8 @@ import {
   expiresSoon,
   formatVoucherDate,
   heldBy,
+  afterDone,
+  usesLeft,
   isExpired,
   pendingForMe,
   toVoucher,
@@ -26,6 +28,8 @@ function v(partial: Partial<Voucher> & { id: string }): Voucher {
     emoji: '🎟️',
     status: 'open',
     validUntil: null,
+    uses: 1,
+    used: 0,
     requestedAt: null,
     doneAt: null,
     createdAt: '2026-12-01T10:00:00Z',
@@ -44,6 +48,8 @@ describe('toVoucher', () => {
       emoji: '💆',
       status: 'requested',
       valid_until: '2027-01-01',
+      uses: 3,
+      used: 1,
       requested_at: '2026-12-02T10:00:00Z',
       done_at: null,
       created_at: '2026-12-01T10:00:00Z',
@@ -57,6 +63,8 @@ describe('toVoucher', () => {
       emoji: '💆',
       status: 'requested',
       validUntil: '2027-01-01',
+      uses: 3,
+      used: 1,
       requestedAt: '2026-12-02T10:00:00Z',
       doneAt: null,
       createdAt: '2026-12-01T10:00:00Z',
@@ -142,5 +150,25 @@ describe('heldBy', () => {
     ];
     expect(heldBy(all, ELA, '2026-12-02').map((x) => x.id)).toEqual(['c', 'b', 'a']);
     expect(heldBy(all, EU, '2026-12-02').map((x) => x.id)).toEqual(['f']);
+  });
+});
+
+describe('vales de várias vezes', () => {
+  it('conta o que falta', () => {
+    expect(usesLeft({ uses: 3, used: 1 })).toBe(2);
+    expect(usesLeft({ uses: 1, used: 1 })).toBe(0);
+  });
+  it('cumprir conta uma vez e volta a "por usar" enquanto faltarem vezes', () => {
+    const next = afterDone(v({ id: 'a', uses: 3, used: 1, status: 'requested', requestedAt: '2026-12-02T10:00:00Z' }));
+    expect(next).toMatchObject({ used: 2, status: 'open', requestedAt: null });
+  });
+  it('na última vez fica cumprido', () => {
+    const next = afterDone(v({ id: 'a', uses: 3, used: 2, status: 'requested' }));
+    expect(next.used).toBe(3);
+    expect(next.status).toBe('done');
+    expect(next.doneAt).not.toBeNull();
+  });
+  it('um vale normal fica cumprido à primeira', () => {
+    expect(afterDone(v({ id: 'a' })).status).toBe('done');
   });
 });

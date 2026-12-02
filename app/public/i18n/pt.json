@@ -1233,7 +1233,8 @@
       "idea_added": "{{who}} deixou uma ideia: «{{body}}»",
       "voucher_added": "{{who}} deu-te um vale: {{emoji}} «{{title}}»",
       "voucher_requested": "{{who}} quer usar o vale {{emoji}} «{{title}}»",
-      "voucher_done": "{{who}} deu como cumprido o vale {{emoji}} «{{title}}»"
+      "voucher_done": "{{who}} deu como cumprido o vale {{emoji}} «{{title}}»",
+      "voucher_used": "{{who}} usou uma vez o vale {{emoji}} «{{title}}» (faltam {{left}})"
     }
   },
   "guide": {
@@ -1346,7 +1347,14 @@
         "detailsTooLong": "Os detalhes são compridos demais (até 300 letras).",
         "noPartner": "Escolhe para quem é.",
         "save": "Não deu para guardar. Tenta outra vez."
-      }
-    }
+      },
+      "uses": "Quantas vezes",
+      "usesOnce": "vez",
+      "usesMany": "vezes",
+      "usesLess": "Menos uma vez",
+      "usesMore": "Mais uma vez"
+    },
+    "usesLeft": "Faltam {{left}} de {{uses}}",
+    "usedToast": "Menos uma! Faltam {{left}} 💗"
   }
 }

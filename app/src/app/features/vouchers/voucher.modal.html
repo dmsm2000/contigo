@@ -36,6 +36,22 @@
       </section>
 
       <section class="block ct-rise" style="--i: 3">
+        <p class="label" id="voucher-uses-label">{{ 'vouchers.form.uses' | transloco }}</p>
+        <div class="uses" role="group" aria-labelledby="voucher-uses-label">
+          <button class="step" type="button" (click)="changeUses(-1)" [disabled]="uses() <= minUses()" [attr.aria-label]="'vouchers.form.usesLess' | transloco">
+            <ion-icon name="remove" aria-hidden="true"></ion-icon>
+          </button>
+          <span class="uses-value" aria-live="polite">
+            <strong>{{ uses() }}</strong>
+            <small>{{ (uses() === 1 ? 'vouchers.form.usesOnce' : 'vouchers.form.usesMany') | transloco: { count: uses() } }}</small>
+          </span>
+          <button class="step" type="button" (click)="changeUses(1)" [disabled]="uses() >= maxUses" [attr.aria-label]="'vouchers.form.usesMore' | transloco">
+            <ion-icon name="add" aria-hidden="true"></ion-icon>
+          </button>
+        </div>
+      </section>
+
+      <section class="block ct-rise" style="--i: 3">
         <p class="label">{{ 'vouchers.form.forWho' | transloco }}</p>
         <div class="pills" role="radiogroup">
           @if (partner(); as p) {

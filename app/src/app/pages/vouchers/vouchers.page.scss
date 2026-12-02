@@ -163,6 +163,43 @@
   overflow-wrap: anywhere;
 }
 
+// Um vale de várias vezes: uma bolinha por vez, as usadas apagadas.
+.uses {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.dots {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--ct-ac);
+  box-shadow: 0 0 6px color-mix(in srgb, var(--ct-ac) 50%, transparent);
+  transition:
+    background-color var(--ct-dur) var(--ct-ease),
+    transform var(--ct-dur) var(--ct-ease-spring);
+
+  &.used {
+    background: transparent;
+    box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--ct-mu) 70%, transparent);
+    transform: scale(0.85);
+  }
+}
+
+.uses-text {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ct-mu);
+}
+
 .details {
   margin: 6px 0 0;
   font-size: 14px;

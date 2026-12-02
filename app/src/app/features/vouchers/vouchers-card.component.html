@@ -21,7 +21,7 @@
         @if (row.held.length) {
           <span class="v-emojis" aria-hidden="true">
             @for (v of row.held.slice(0, 6); track v.id) {
-              <span class="v-chip" [class.asked]="v.status === 'requested'">{{ v.emoji }}</span>
+              <span class="v-chip" [class.asked]="v.status === 'requested'">{{ v.emoji }}@if (v.uses - v.used > 1) {<span class="times">×{{ v.uses - v.used }}</span>}</span>
             }
             @if (row.held.length > 6) {
               <span class="v-chip more">+{{ row.held.length - 6 }}</span>

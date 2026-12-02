@@ -1233,7 +1233,8 @@
       "idea_added": "{{who}} left an idea: “{{body}}”",
       "voucher_added": "{{who}} gave you a voucher: {{emoji}} “{{title}}”",
       "voucher_requested": "{{who}} wants to use the voucher {{emoji}} “{{title}}”",
-      "voucher_done": "{{who}} marked the voucher {{emoji}} “{{title}}” as done"
+      "voucher_done": "{{who}} marked the voucher {{emoji}} “{{title}}” as done",
+      "voucher_used": "{{who}} used the voucher {{emoji}} “{{title}}” once ({{left}} left)"
     }
   },
   "guide": {
@@ -1346,7 +1347,14 @@
         "detailsTooLong": "The details are too long (up to 300 letters).",
         "noPartner": "Choose who it's for.",
         "save": "Couldn't save. Try again."
-      }
-    }
+      },
+      "uses": "How many times",
+      "usesOnce": "time",
+      "usesMany": "times",
+      "usesLess": "One time fewer",
+      "usesMore": "One more time"
+    },
+    "usesLeft": "{{left}} of {{uses}} left",
+    "usedToast": "One down! {{left}} left 💗"
   }
 }

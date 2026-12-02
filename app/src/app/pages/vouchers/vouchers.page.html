@@ -41,6 +41,16 @@
                 }
               </p>
               <h2 class="title">{{ v.title }}</h2>
+              @if (v.uses > 1) {
+                <div class="uses" [attr.aria-label]="'vouchers.usesLeft' | transloco: { left: left(v), uses: v.uses }">
+                  <span class="dots" aria-hidden="true">
+                    @for (used of dots(v); track $index) {
+                      <span class="dot" [class.used]="used"></span>
+                    }
+                  </span>
+                  <span class="uses-text" aria-hidden="true">{{ 'vouchers.usesLeft' | transloco: { left: left(v), uses: v.uses } }}</span>
+                </div>
+              }
               @if (v.details) {
                 <p class="details">{{ v.details }}</p>
               }
@@ -109,7 +119,7 @@
             <li>
               <span class="h-emoji" aria-hidden="true">{{ v.emoji }}</span>
               <span class="h-text">
-                <strong>{{ v.title }}</strong>
+                <strong>{{ v.title }}@if (v.uses > 1) { · {{ v.uses }}× }</strong>
                 <small>{{ 'vouchers.historyLine' | transloco: { from: nameOf(v.createdBy), to: nameOf(v.forUser), date: date(v.doneAt ?? v.createdAt) } }}</small>
               </span>
               @if (isMine(v)) {

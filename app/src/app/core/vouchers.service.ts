@@ -2,7 +2,7 @@ import { computed, effect, inject, Injectable, signal, untracked } from '@angula
 import { RealtimeChannel } from '@supabase/supabase-js';
 import { AuthService } from './auth.service';
 import { todayIso } from './availability.logic';
-import { availableToMe, pendingForMe, toVoucher, Voucher, VoucherRow, VoucherStatus } from './vouchers.logic';
+import { afterDone, availableToMe, pendingForMe, toVoucher, Voucher, VoucherRow, VoucherStatus } from './vouchers.logic';
 import { SupabaseService } from './supabase.service';
 
 export interface VoucherInput {
@@ -11,6 +11,7 @@ export interface VoucherInput {
   details: string | null;
   emoji: string;
   validUntil: string | null;
+  uses: number;
 }
 
 /** Os vales dos dois. Atualizam-se sozinhos quando o outro cria, pede, cumpre ou apaga algum. */
@@ -52,7 +53,7 @@ export class VouchersService {
     if (this.auth.stale()) return;
     const { data, error } = await this.supabase
       .from('vouchers')
-      .select('id, created_by, for_user, title, details, emoji, status, valid_until, requested_at, done_at, created_at')
+      .select('id, created_by, for_user, title, details, emoji, status, valid_until, uses, used, requested_at, done_at, created_at')
       .order('created_at', { ascending: false })
       .returns<VoucherRow[]>();
     if (error || !data) {
@@ -71,6 +72,7 @@ export class VouchersService {
       details: input.details,
       emoji: input.emoji,
       valid_until: input.validUntil,
+      uses: input.uses,
     });
     if (error) throw error;
     await this.load();
@@ -80,23 +82,36 @@ export class VouchersService {
   async edit(id: string, input: VoucherInput): Promise<void> {
     const { error } = await this.supabase
       .from('vouchers')
-      .update({ for_user: input.forUser, title: input.title, details: input.details, emoji: input.emoji, valid_until: input.validUntil })
+      .update({
+        for_user: input.forUser,
+        title: input.title,
+        details: input.details,
+        emoji: input.emoji,
+        valid_until: input.validUntil,
+        uses: input.uses,
+      })
       .eq('id', id);
     if (error) throw error;
     await this.load();
   }
 
-  /** Pedir (só quem o tem), desistir de pedir, ou dar como cumprido. */
-  async setStatus(id: string, status: VoucherStatus): Promise<void> {
+  /**
+   * Pedir (só quem o tem), desistir de pedir, ou dar como cumprido. Num vale de várias vezes, cumprir conta uma vez e
+   * o vale volta a "por usar" até à última. Devolve o vale como fica.
+   */
+  async setStatus(id: string, status: VoucherStatus): Promise<Voucher | null> {
     // Muda logo no ecrã e volta atrás se a base de dados recusar.
     const before = this.items();
-    this.items.update((items) => items.map((v) => (v.id === id ? { ...v, status } : v)));
+    const change = (v: Voucher): Voucher => (status === 'done' ? afterDone(v) : { ...v, status });
+    const updated = before.find((v) => v.id === id);
+    this.items.update((items) => items.map((v) => (v.id === id ? change(v) : v)));
     const { error } = await this.supabase.from('vouchers').update({ status }).eq('id', id);
     if (error) {
       this.items.set(before);
       throw error;
     }
     await this.load();
+    return updated ? change(updated) : null;
   }
 
   async remove(id: string): Promise<void> {

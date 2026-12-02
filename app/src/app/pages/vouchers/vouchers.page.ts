@@ -7,7 +7,7 @@ import { AuthService } from '../../core/auth.service';
 import { todayIso } from '../../core/availability.logic';
 import { LanguageService } from '../../core/language.service';
 import { ProfileService } from '../../core/profile.service';
-import { activeVouchers, doneVouchers, expiresSoon, formatVoucherDate, isExpired, Voucher, VoucherStatus, VoucherTab } from '../../core/vouchers.logic';
+import { activeVouchers, doneVouchers, expiresSoon, formatVoucherDate, isExpired, usesLeft, Voucher, VoucherStatus, VoucherTab } from '../../core/vouchers.logic';
 import { VouchersService } from '../../core/vouchers.service';
 import { TripFlowService } from '../../features/trips/trip-flow.service';
 import { BackDirective } from '../../shared/back.directive';
@@ -75,6 +75,15 @@ export class VouchersPage {
     return expiresSoon(v, this.today);
   }
 
+  protected left(v: Voucher): number {
+    return usesLeft(v);
+  }
+
+  /** As bolinhas de um vale de várias vezes: as usadas apagadas, as que faltam acesas. */
+  protected dots(v: Voucher): boolean[] {
+    return Array.from({ length: v.uses }, (_, index) => index < v.used);
+  }
+
   protected date(iso: string): string {
     return formatVoucherDate(iso, this.language.language());
   }
@@ -94,6 +103,16 @@ export class VouchersPage {
   }
 
   protected async done(v: Voucher): Promise<void> {
+    // Ainda faltam vezes: conta esta e o bilhete fica, com uma bolinha a menos.
+    if (usesLeft(v) > 1) {
+      try {
+        await this.vouchers.setStatus(v.id, 'done');
+        await this.toast('vouchers.usedToast', { left: usesLeft(v) - 1 });
+      } catch {
+        await this.toast('vouchers.errors.save');
+      }
+      return;
+    }
     this.leaving.update((set) => new Set(set).add(v.id));
     // Deixa a animação de saída acabar antes de o tirar da lista.
     await new Promise((resolve) => setTimeout(resolve, 520));
@@ -136,8 +155,8 @@ export class VouchersPage {
     }
   }
 
-  private async toast(key: string): Promise<void> {
-    const toast = await this.toasts.create({ message: this.transloco.translate(key), duration: 2200, position: 'top' });
+  private async toast(key: string, params?: Record<string, unknown>): Promise<void> {
+    const toast = await this.toasts.create({ message: this.transloco.translate(key, params), duration: 2200, position: 'top' });
     await toast.present();
   }
 }

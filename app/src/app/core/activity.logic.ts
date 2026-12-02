@@ -83,6 +83,7 @@ const PAGE_OF: Record<string, string> = {
   idea_added: '/ideas',
   voucher_added: '/vouchers',
   voucher_requested: '/vouchers',
+  voucher_used: '/vouchers',
   voucher_done: '/vouchers',
 };
 
@@ -117,6 +118,7 @@ const ICONS: Record<string, string> = {
   idea_added: 'bulb-outline',
   voucher_added: 'ticket-outline',
   voucher_requested: 'hand-left-outline',
+  voucher_used: 'checkmark-outline',
   voucher_done: 'checkmark-done-outline',
 };
 

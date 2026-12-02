@@ -72,3 +72,55 @@
   font: 600 14px var(--ion-font-family);
   cursor: pointer;
 }
+
+// Quantas vezes vale: − 3 vezes +
+.uses {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 6px;
+  border-radius: 18px;
+  background: var(--ct-sf);
+}
+
+.step {
+  flex: none;
+  width: 46px;
+  height: 46px;
+  border: none;
+  border-radius: 14px;
+  background: var(--ct-bg);
+  color: var(--ct-tx);
+  font-size: 20px;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: transform var(--ct-dur-fast) var(--ct-ease);
+
+  &:active:not(:disabled) {
+    transform: scale(0.92);
+  }
+
+  &:disabled {
+    opacity: 0.35;
+    cursor: default;
+  }
+}
+
+.uses-value {
+  flex: 1;
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 6px;
+
+  strong {
+    font-size: 24px;
+    font-weight: 700;
+  }
+
+  small {
+    font-size: 14px;
+    color: var(--ct-mu);
+  }
+}

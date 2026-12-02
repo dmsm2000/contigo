@@ -303,6 +303,12 @@ dei**. Quem tem o vale toca em "Quero usar" e o outro recebe a novidade; qualque
 e aí sai da lista com uma animação e passa para "Já cumpridos", em baixo. Também se pode dar um vale a si próprio (um
 vale prometido que se quer deixar escrito).
 
+Um vale pode valer **várias vezes** ("3 massagens", até 10): o bilhete mostra uma bolinha por vez e "Faltam 2 de 3", e
+no Início o emoji leva "×2". Cada "Cumprido" conta uma vez e o vale volta a "por usar"; só na última fica cumprido.
+Quem conta as vezes é a base de dados (`used` só o gatilho muda), e quem deu não pode baixar as vezes para menos do que
+as já usadas. Cada vez usada gera a novidade `voucher_used` ("usou uma vez… faltam 2"). SQL para o remoto em
+`supabase/manual/vales-varias-vezes.sql`.
+
 Regras na base de dados (`vouchers`, `vouchers_guard()`): os dois veem todos; o título, os detalhes, o emoji, a
 validade e para quem é só os muda quem o deu; pedir (ou desistir de pedir) só o faz quem o tem; só quem deu apaga. As
 novidades `voucher_added`, `voucher_requested` e `voucher_done` vêm do gatilho `log_activity()`. A conta do guia não
