@@ -90,6 +90,32 @@
       </div>
     </section>
 
+    <!-- Notificações -->
+    <h2 class="group-title ct-rise" style="--i: 3">{{ 'push.title' | transloco }}</h2>
+    <section class="setting ct-rise" style="--i: 3">
+      @switch (push.state()) {
+        @case ('on') {
+          <p class="row-hint ok">{{ 'push.on' | transloco }}</p>
+          <div class="topics" role="group" [attr.aria-label]="'push.title' | transloco">
+            @for (topic of pushTopics; track topic) {
+              <button type="button" class="topic" [class.on]="push.topics().includes(topic)" [attr.aria-pressed]="push.topics().includes(topic)" (click)="push.setTopic(topic, !push.topics().includes(topic))">
+                {{ 'push.' + topic | transloco }}
+              </button>
+            }
+          </div>
+          <button class="ct-btn ct-btn--ghost off" type="button" [disabled]="push.busy()" (click)="push.disable()">{{ 'push.disable' | transloco }}</button>
+        }
+        @case ('off') {
+          <button class="ct-btn" type="button" [disabled]="push.busy()" (click)="push.enable()">{{ 'push.enable' | transloco }}</button>
+          @if (push.failed()) {<p class="status status--error" role="alert">{{ 'push.failed' | transloco }}</p>}
+        }
+        @case ('blocked') { <p class="row-hint">{{ 'push.blocked' | transloco }}</p> }
+        @case ('needsInstall') { <p class="row-hint">{{ 'push.needsInstall' | transloco }}</p> }
+        @default { <p class="row-hint">{{ 'push.unsupported' | transloco }}</p> }
+      }
+      @if (push.state() === 'off' || push.state() === 'on') {<p class="row-hint">{{ 'push.hint' | transloco }}</p>}
+    </section>
+
     <!-- Perfil -->
     <h2 class="group-title ct-rise" style="--i: 4">{{ 'settings.profile' | transloco }}</h2>
     <section class="setting ct-rise" style="--i: 4">

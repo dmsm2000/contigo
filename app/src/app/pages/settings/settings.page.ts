@@ -1,6 +1,8 @@
 import { VersionLineComponent } from '../../features/version/version-line.component';
 import { Component, computed, effect, inject, signal, untracked } from '@angular/core';
 import { FormsModule } from '@angular/forms';
+import { PUSH_TOPICS } from '../../core/push-config';
+import { PushService } from '../../core/push.service';
 import { Router } from '@angular/router';
 import { IonContent, IonIcon } from '@ionic/angular';
 import { TranslocoPipe } from '@jsverse/transloco';
@@ -38,6 +40,8 @@ export class SettingsPage {
   protected readonly theme = inject(ThemeService);
   protected readonly settings = inject(SettingsService);
   protected readonly backfill = inject(PlaceImageBackfillService);
+  protected readonly push = inject(PushService);
+  protected readonly pushTopics = PUSH_TOPICS;
 
   protected readonly languages = LANGUAGES;
   protected readonly themes: readonly ThemePreference[] = ['system', 'light', 'dark'];

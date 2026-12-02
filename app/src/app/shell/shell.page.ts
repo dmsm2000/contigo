@@ -36,6 +36,7 @@ import {
 import { ProfileService } from '../core/profile.service';
 import { TripsService } from '../core/trips.service';
 import { ThemeService } from '../core/theme.service';
+import { PushPromptComponent } from '../features/push/push-prompt.component';
 import { TripFlowService } from '../features/trips/trip-flow.service';
 
 interface NavItem {
@@ -56,6 +57,7 @@ interface NavItem {
     IonIcon,
     IonLabel,
     RouterLink,
+    PushPromptComponent,
     TranslocoPipe,
   ],
   templateUrl: './shell.page.html',

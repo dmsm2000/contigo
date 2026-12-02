@@ -1371,5 +1371,23 @@
     "checking": "Checking…",
     "update": "Update now",
     "checkAgain": "Check again"
+  },
+  "push": {
+    "title": "Notifications",
+    "on": "On for this phone",
+    "off": "Off",
+    "enable": "Turn on notifications",
+    "disable": "Turn off",
+    "hint": "Alerts on your phone when your partner gives you a voucher, plans a meet-up or logs an expense. Applies to this phone only.",
+    "blocked": "Notifications are blocked. Allow them in the iPhone Settings, under Notifications › Conti·GO.",
+    "needsInstall": "On iPhone, notifications only work with the app installed: in Safari, tap Share › Add to Home Screen, and open the app from there.",
+    "unsupported": "This browser doesn't support notifications.",
+    "failed": "Couldn't turn them on. Try again.",
+    "vouchers": "Vouchers",
+    "meetings": "Meet-ups",
+    "expenses": "Expenses",
+    "promptTitle": "Don't miss a thing",
+    "promptText": "Get a heads-up on your phone when your partner gives you a voucher, plans a meet-up or logs an expense.",
+    "later": "Not now"
   }
 }

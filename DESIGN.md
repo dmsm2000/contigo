@@ -333,3 +333,13 @@ vê nada. Lógica em `core/vouchers.logic.ts`; SQL para o remoto em `supabase/ma
 - Cada deploy carimba uma versão "1.0.<número do deploy>" (o maior.menor vem do `version` do package.json e muda-se à mão numa novidade grande; o número sobe sozinho). Guarda-se dentro da app (`core/version.ts`) e no servidor (`version.json`, escrito por `scripts/write-version.mjs` no passo "Marcar a versão" do deploy; não vai para o git).
 - Em Nós (em baixo) e nas Definições vê-se "Versão 1.0.87 · 2 dez, 14:35 · a182c3f" com um estado: **A mais recente** (verde), **Há nova: 1.0.88** (laranja, com o botão "Atualizar agora" nas Definições), **Sem rede para verificar** ou **A verificar…**.
 - A app pergunta ao servidor (sem usar a cópia guardada) ao abrir e sempre que volta ao primeiro plano. Em desenvolvimento (`npm start`) a versão é "dev" e não compara nada.
+
+## Notificações (fase 1)
+
+- Cada novidade (tabela `activity`) dispara um gatilho (`activity_push`) que chama a Edge Function `send-push` através do pg_net. A função marca a novidade como enviada (`push_sent_at`, uma vez cada), escolhe o texto na língua de quem recebe (`supabase/functions/_shared/push-message.ts`) e envia ao outro membro do casal, só aos telemóveis com esse assunto ligado. Se o serviço de push diz 404/410, a subscrição é apagada.
+- Assuntos: vales, encontros (marcado/cancelado) e despesas. Escolhe-se por telemóvel, em Definições › Notificações.
+- O service worker do Angular mostra o aviso e, ao tocar, abre a página (`navigateLastFocusedOrOpen`, relativo ao âmbito da app).
+- No iPhone só funciona com a app instalada no ecrã principal, e a autorização só se pede a partir de um toque (botão "Ativar notificações").
+- A chave pública (VAPID) está em `core/push-config.ts`; a privada e o contacto estão nos segredos do Supabase (`VAPID_PRIVATE_KEY`, `VAPID_SUBJECT`).
+- Ao abrir a app, se este telemóvel ainda pode ligar os avisos (estado "off"), aparece um cartão em baixo ("Não percas nenhum aviso") com "Ativar notificações" e "Agora não" (volta a aparecer ao fim de 7 dias). Só aparece na app instalada e com permissão por pedir; o toque é que pede a autorização.
+- Fase 2 (por fazer): contagem diária / marcos e número no ícone.

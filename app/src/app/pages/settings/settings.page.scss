@@ -217,3 +217,36 @@
     padding: 0 20px;
   }
 }
+
+// ---- notificações
+.topics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 8px 0 12px;
+}
+
+.topic {
+  min-height: 40px;
+  padding: 0 16px;
+  border: 1.5px solid var(--ct-ln);
+  border-radius: 20px;
+  background: transparent;
+  color: var(--ct-mu);
+  font: 600 14px var(--ion-font-family);
+  cursor: pointer;
+  transition:
+    background-color var(--ct-dur) var(--ct-ease),
+    color var(--ct-dur) var(--ct-ease);
+
+  &.on {
+    border-color: transparent;
+    background: var(--ct-acs);
+    color: var(--ct-act);
+  }
+}
+
+.row-hint.ok {
+  color: var(--ct-ac);
+  font-weight: 600;
+}
