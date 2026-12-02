@@ -171,13 +171,23 @@ ion-tab-button {
   }
 }
 
-.add-button {
+// O lugar do "+" dentro da barra (o botão em si está fora dela).
+.fab-gap {
   flex: none;
+  width: 68px;
+}
+
+// O "+" fica fora da barra, por cima dela, a meio. Dentro da barra, com o fundo meio transparente, no modo claro o fundo
+// deixava de ser pintado na coluna do botão e via-se um retângulo cinzento.
+.add-button {
+  position: fixed;
+  z-index: 20;
+  left: 50%;
+  // Sobe 12px acima da barra (64px + a margem de segurança do iPhone).
+  bottom: calc(env(safe-area-inset-bottom, 0px) + 20px);
   width: 56px;
   height: 56px;
-  margin: 0 6px;
-  // Sobe 12px acima da barra, sem depender do alinhamento da barra.
-  transform: translateY(-12px);
+  transform: translateX(-50%);
   border: none;
   border-radius: 28px;
   background: var(--ct-grad);
@@ -199,7 +209,7 @@ ion-tab-button {
 
   // Ao carregar, encolhe um pouco e o + roda, como se abrisse.
   &:active {
-    transform: translateY(-12px) scale(0.9);
+    transform: translateX(-50%) scale(0.9);
 
     ion-icon {
       transform: rotate(90deg);
@@ -214,7 +224,7 @@ ion-tab-button {
 
 @media (hover: hover) {
   .add-button:hover {
-    transform: translateY(-15px);
+    transform: translateX(-50%) translateY(-3px);
     box-shadow: 0 10px 22px rgba(194, 48, 111, 0.45);
   }
 }
@@ -255,7 +265,8 @@ ion-tab-button {
 
 // A partir de 768 px (tablet e computador) o menu lateral substitui a barra de baixo.
 @media (min-width: 768px) {
-  ion-tab-bar {
+  ion-tab-bar,
+  .add-button {
     display: none;
   }
 }

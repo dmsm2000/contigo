@@ -42,9 +42,8 @@
           <ion-icon name="map-outline" aria-hidden="true"></ion-icon>
           <ion-label>{{ 'nav.map' | transloco }}</ion-label>
         </ion-tab-button>
-        <button class="add-button" type="button" (click)="openAdd()" [attr.aria-label]="'nav.add' | transloco">
-          <ion-icon name="add" aria-hidden="true"></ion-icon>
-        </button>
+        <!-- O "+" fica fora da barra (ver .add-button): só se guarda o lugar dele. -->
+        <span class="fab-gap" aria-hidden="true"></span>
         <ion-tab-button tab="availability">
           <ion-icon name="calendar-outline" aria-hidden="true"></ion-icon>
           <ion-label>{{ 'nav.dates' | transloco }}</ion-label>
@@ -56,6 +55,9 @@
         </ion-tab-button>
       </ion-tab-bar>
     </ion-tabs>
+    <button class="add-button" type="button" (click)="openAdd()" [attr.aria-label]="'nav.add' | transloco">
+      <ion-icon name="add" aria-hidden="true"></ion-icon>
+    </button>
   </div>
 </ion-split-pane>
 <app-push-prompt />

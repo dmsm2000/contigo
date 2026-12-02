@@ -42,8 +42,9 @@ const SHOW_AFTER_MS = 2500;
       padding: 16px;
       border-radius: 24px;
       background: var(--ct-sf);
+      /* A sombra acompanha a cor do texto e é leve: no modo claro, uma sombra preta pesada parecia uma mancha. */
       box-shadow:
-        0 12px 40px rgba(0, 0, 0, 0.28),
+        0 8px 28px color-mix(in srgb, var(--ct-tx) 14%, transparent),
         inset 0 0 0 1px var(--ct-ln);
       animation: up 500ms var(--ct-ease-spring, cubic-bezier(0.2, 0.9, 0.3, 1.2)) both;
     }

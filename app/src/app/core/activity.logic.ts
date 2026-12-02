@@ -23,7 +23,7 @@ export function toActivity(row: ActivityRow): ActivityItem {
 }
 
 /** Os tipos de novidade que se juntam quando acontecem seguidos ("registou 3 despesas"). */
-const MERGEABLE = new Set(['expense', 'photo_added', 'doc_added', 'note_added']);
+const MERGEABLE = new Set(['expense', 'photo_added', 'doc_added', 'note_added', 'thought']);
 /** Quanto tempo no máximo entre duas novidades iguais para ficarem numa só. */
 const MERGE_WINDOW_MS = 30 * 60_000;
 
@@ -120,6 +120,7 @@ const ICONS: Record<string, string> = {
   voucher_requested: 'hand-left-outline',
   voucher_used: 'checkmark-outline',
   voucher_done: 'checkmark-done-outline',
+  thought: 'heart-outline',
 };
 
 export function iconOf(kind: string): string {

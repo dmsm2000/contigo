@@ -1239,7 +1239,9 @@
       "voucher_added": "{{who}} gave you a voucher: {{emoji}} “{{title}}”",
       "voucher_requested": "{{who}} wants to use the voucher {{emoji}} “{{title}}”",
       "voucher_done": "{{who}} marked the voucher {{emoji}} “{{title}}” as done",
-      "voucher_used": "{{who}} used the voucher {{emoji}} “{{title}}” once ({{left}} left)"
+      "voucher_used": "{{who}} used the voucher {{emoji}} “{{title}}” once ({{left}} left)",
+      "thought_one": "{{who}} is thinking of you 💗",
+      "thought_other": "{{who}} thought of you {{count}} times 💗"
     }
   },
   "guide": {
@@ -1397,6 +1399,15 @@
     "trips": "Trips",
     "ideas": "Ideas and places",
     "choose": "Choose which alerts",
-    "countOf": "{{on}} of {{total}} on"
+    "countOf": "{{on}} of {{total}} on",
+    "thoughts": "Nudges"
+  },
+  "thinking": {
+    "button": "Thinking of you",
+    "sub": "Send {{name}} a nudge",
+    "sent": "Sent 💗",
+    "tooSoon": "You sent one a moment ago. Wait a minute.",
+    "failed": "Couldn't send it. Try again.",
+    "knows": "{{name}} knows 💗"
   }
 }

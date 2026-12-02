@@ -46,6 +46,10 @@ describe('messageFor', () => {
     expect(messageFor({ kind: 'idea_added', data: { body: 'Ir de comboio' } }, ctx, 'pt')).toMatchObject({ topic: 'ideas', body: 'Lucía deixou uma ideia: «Ir de comboio»', url: 'us/ideas' });
     expect(messageFor({ kind: 'wish_added', data: { name: 'Lisboa' } }, ctx, 'pt')).toMatchObject({ topic: 'ideas', url: 'us/wishlist' });
   });
+  it('um toque "estou a pensar em ti"', () => {
+    expect(messageFor({ kind: 'thought', data: {} }, ctx, 'pt')).toEqual({ topic: 'thoughts', title: 'Um toque 💗', body: 'Lucía está a pensar em ti 💗', url: 'home' });
+    expect(messageFor({ kind: 'thought', data: {} }, ctx, 'en')?.body).toBe('Lucía is thinking of you 💗');
+  });
   it('sem nome, usa "A outra pessoa"', () => {
     expect(messageFor({ kind: 'voucher_done', data: { title: 'X', emoji: '🎁' } }, '', 'pt')?.body).toBe('A outra pessoa deu como cumprido o vale 🎁 «X»');
   });

@@ -31,6 +31,9 @@
       </a>
     }
 
+    <!-- Um toque para o outro: "estou a pensar em ti". -->
+    <app-thinking-button />
+
     <!-- Com a viagem a decorrer, o guia do dia vem primeiro: é para isso que se abre a app. -->
     @if (live(); as trip) {
       <app-trip-live [trip]="trip" />

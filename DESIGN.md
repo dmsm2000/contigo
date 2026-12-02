@@ -345,3 +345,12 @@ vê nada. Lógica em `core/vouchers.logic.ts`; SQL para o remoto em `supabase/ma
 - O service worker abre a página certa ao tocar (`navigateLastFocusedOrOpen`, relativo ao âmbito da app).
 - No iPhone só funciona com a app instalada no ecrã principal, e a autorização só se pede a partir de um toque. Ao abrir a app, se este telemóvel ainda pode ligar os avisos, aparece um cartão em baixo (\"Não percas nenhum aviso\") com \"Ativar notificações\" e \"Agora não\" (volta ao fim de 7 dias).
 - A chave pública (VAPID) está em `core/push-config.ts`; a privada e o contacto estão nos segredos do Supabase (`VAPID_PRIVATE_KEY`, `VAPID_SUBJECT`).
+
+## Estou a pensar em ti
+
+- No topo do Início, um botão ("Estou a pensar em ti · Manda um toque a Lucía") manda um toque ao outro: sobem coraçõezinhos, e o botão descansa um minuto ("Enviado 💗 · Já a Lucía sabe 💗").
+- O toque é uma novidade (`thought`): aparece no sininho do outro ("Lucía está a pensar em ti 💗"; vários seguidos juntam-se) e daí sai o aviso no telemóvel, no assunto "Toques". Quem o cria é a função `send_thought()` (manual/pensar-em-ti.sql): só um por minuto, e recusa a conta do guia.
+
+## Barra de baixo
+
+- O botão "+" fica **fora** da barra (fixo, por cima dela, a meio): dentro dela, com o fundo meio transparente, no modo claro a coluna do botão ficava sem fundo e via-se um retângulo cinzento. A barra guarda o lugar dele (`.fab-gap`).

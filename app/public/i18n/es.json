@@ -1239,7 +1239,9 @@
       "voucher_added": "{{who}} te ha dado un vale: {{emoji}} «{{title}}»",
       "voucher_requested": "{{who}} quiere usar el vale {{emoji}} «{{title}}»",
       "voucher_done": "{{who}} ha dado por cumplido el vale {{emoji}} «{{title}}»",
-      "voucher_used": "{{who}} ha usado una vez el vale {{emoji}} «{{title}}» (quedan {{left}})"
+      "voucher_used": "{{who}} ha usado una vez el vale {{emoji}} «{{title}}» (quedan {{left}})",
+      "thought_one": "{{who}} está pensando en ti 💗",
+      "thought_other": "{{who}} ha pensado en ti {{count}} veces 💗"
     }
   },
   "guide": {
@@ -1397,6 +1399,15 @@
     "trips": "Viajes",
     "ideas": "Ideas y sitios",
     "choose": "Elegir qué avisos",
-    "countOf": "{{on}} de {{total}} activados"
+    "countOf": "{{on}} de {{total}} activados",
+    "thoughts": "Toques"
+  },
+  "thinking": {
+    "button": "Estoy pensando en ti",
+    "sub": "Manda un toque a {{name}}",
+    "sent": "Enviado 💗",
+    "tooSoon": "Ya mandaste un toque hace un momento. Espera un minutito.",
+    "failed": "No se pudo enviar. Inténtalo otra vez.",
+    "knows": "{{name}} ya lo sabe 💗"
   }
 }
