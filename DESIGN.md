@@ -373,3 +373,9 @@ vê nada. Lógica em `core/vouchers.logic.ts`; SQL para o remoto em `supabase/ma
 
 - Agora `apple-mobile-web-app-status-bar-style` é `default` (em vez de `black-translucent`): a barra de estado do iPhone tem texto escuro numa barra da cor da página, e o iPhone deixa de pôr o degradê cinzento atrás das horas. Segue o modo do **telemóvel**, não o da app. Só vale depois de apagar e voltar a instalar a app.
 - Se correr mal (por exemplo, app escura com o telemóvel claro), voltar a `black-translucent` no `index.html`.
+
+## A carta (leitura)
+
+- Cada página abre com um pequeno enfeite (um losango rosé entre dois pontos) e a **primeira frase tem letra capitular** (a primeira letra grande e cor-de-rosa). Os parágrafos têm mais espaço entre si e quebram de forma equilibrada (sem linhas órfãs, e uma palavra com hífen, como "escolhi-te", nunca se parte entre linhas).
+- **Frases curtas** (até 32 letras: "Não é.", "Mas sei que sinto.", "Para sempre.") ficam maiores e cor-de-rosa, como um suspiro.
+- No conteúdo (`guide-content.local.sql`), cada frase é um parágrafo, e `---` marca onde acaba uma página. As palavras são do dono; só se arruma a estrutura.

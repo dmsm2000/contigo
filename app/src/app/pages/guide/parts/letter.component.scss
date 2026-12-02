@@ -10,21 +10,58 @@
 
 // O papel: texto direito (não em itálico, que cansa numa carta comprida), centrado, com linhas folgadas e largura de leitura.
 .paper {
+  position: relative;
   width: 100%;
-  max-width: 34rem;
+  max-width: 32rem;
   display: flex;
   flex-direction: column;
-  gap: 18px;
+  gap: 26px;
+  padding-top: 34px;
   text-align: center;
+
+  // Um pequeno enfeite em cima de cada página: um fio que desvanece e um losango.
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 7px;
+    height: 7px;
+    transform: translateX(-50%) rotate(45deg);
+    background: var(--g-ac);
+    opacity: 0.8;
+    box-shadow:
+      -22px 0 0 -2px var(--g-ac-soft),
+      22px 0 0 -2px var(--g-ac-soft);
+  }
 }
 
 .para {
   margin: 0;
-  font: 400 20px/1.65 ui-serif, 'New York', Georgia, serif;
+  font: 400 21px/1.72 ui-serif, 'New York', Georgia, serif;
+  letter-spacing: 0.004em;
   color: var(--g-tx);
   white-space: pre-line;
+  // Sem linhas órfãs: as frases quebram de forma equilibrada.
+  text-wrap: pretty;
+  hyphens: none;
   opacity: 0;
   animation: g-enter 1300ms cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
+}
+
+// Frases curtas ("Não é.", "Contigo, sempre."): ficam maiores e cor-de-rosa, como um suspiro.
+.para.short {
+  font: 600 30px/1.3 var(--ct-font-display, ui-serif);
+  color: var(--g-ac);
+  letter-spacing: 0.01em;
+  text-wrap: balance;
+}
+
+// Letra capitular: a primeira letra do primeiro parágrafo da página, grande e cor-de-rosa.
+.para.cap::first-letter {
+  font: 600 3.1em/0.9 var(--ct-font-display, ui-serif);
+  color: var(--g-ac);
+  padding-right: 0.04em;
 }
 
 .foot {
