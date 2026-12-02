@@ -1,5 +1,4 @@
-import { Component, computed, effect, inject, input, output, signal } from '@angular/core';
-import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
+import { Component, computed, inject, input, output, signal } from '@angular/core';
 import { TranslocoPipe } from '@jsverse/transloco';
 import { GuideFx } from '../../../core/guide-fx.service';
 import { GuideState } from '../../../core/guide.logic';
@@ -59,9 +58,6 @@ const LINE_MS = 2200;
           @for (line of lines(); track $index; let i = $index) {
             <p class="line" [style.animation-delay.ms]="lineStart() + drawMs() + starts()[i]">{{ line }}</p>
           }
-          @if (qrSvg(); as svg) {
-            <div class="qr" [style.animation-delay.ms]="lineStart() + drawMs() + total()" [innerHTML]="svg" aria-hidden="true"></div>
-          }
           @if (!state().payload.wait) {
             <button class="go" type="button" [style.animation-delay.ms]="lineStart() + drawMs() + total() + 400" [disabled]="busy() || pressed()" (click)="go()">{{ state().payload.button ?? ('guide.continue' | transloco) }}</button>
           }
@@ -89,29 +85,9 @@ export class GuideTapStep {
       return start;
     });
   });
-  /** O tempo todo das frases (o botão e o QR aparecem depois). */
+  /** O tempo todo das frases (o botão aparece depois). */
   protected readonly total = computed(() => this.lines().reduce((sum, line) => sum + Math.max(LINE_MS, line.length * 55), 0));
   protected readonly pressed = signal(false);
-  /** O QR (SVG) do endereço do passo. A biblioteca só carrega quando há um QR para desenhar. */
-  protected readonly qrSvg = signal<SafeHtml | null>(null);
-  private readonly sanitizer = inject(DomSanitizer);
-
-  constructor() {
-    effect(() => {
-      const url = this.state().payload.qr;
-      if (!url) {
-        this.qrSvg.set(null);
-        return;
-      }
-      void import('qrcode-generator').then(({ default: qrcode }) => {
-        const qr = qrcode(0, 'M');
-        qr.addData(url);
-        qr.make();
-        // O SVG é gerado aqui (só quadrados), não vem de fora: pode confiar-se.
-        this.qrSvg.set(this.sanitizer.bypassSecurityTrustHtml(qr.createSvgTag({ cellSize: 6, margin: 2, scalable: true })));
-      });
-    });
-  }
   protected readonly look = computed(() => this.state().payload.style ?? 'plain');
   protected readonly word = computed(() => this.state().payload.word ?? this.state().title);
   protected readonly letters = computed(() => [...this.word().replace(/\s+/g, '')]);

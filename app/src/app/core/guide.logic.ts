@@ -40,8 +40,6 @@ export interface GuidePayload {
   reveal?: string;
   /** tap: uma carta comprida, em parágrafos. Divide-se em páginas e ela toca para passar à seguinte. */
   letter?: string[];
-  /** tap: um código QR que abre este endereço (por exemplo, uma playlist), desenhado depois das frases. */
-  qr?: string;
   /** tap: frases que aparecem uma a uma antes do botão (uma introdução). */
   lines?: string[];
   /** tap com `dim`: o desenho do ecrã (`lap` no passo normal: o desenho de "vem cá", ela sentada no colo dele) (`orb`, a luz que respira; `waves`, ondas de quem está a falar). */
