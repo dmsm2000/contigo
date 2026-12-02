@@ -82,18 +82,22 @@
       } @else if (heroDate(); as date) {
         <!-- Com data: a folha do calendário à esquerda e o texto ao lado dela, tudo na mesma linha de leitura. -->
         <div class="hero-row">
-          <span class="leaf" [class.leaf--clock]="date.leaf.clock" aria-hidden="true">
-            <span class="leaf-month">{{ date.leaf.translate ? (date.leaf.month | transloco) : date.leaf.month }}</span>
-            <span class="leaf-day">{{ date.leaf.day }}</span>
-          </span>
+          @if (date.leaf.count) {
+            <app-count-leaf [value]="+date.leaf.day" [unit]="date.leaf.month | transloco" [near]="+date.leaf.day <= 3" />
+          } @else {
+            <span class="leaf" [class.leaf--clock]="date.leaf.clock" aria-hidden="true">
+              <span class="leaf-month">{{ date.leaf.translate ? (date.leaf.month | transloco) : date.leaf.month }}</span>
+              <span class="leaf-day">{{ date.leaf.day }}</span>
+            </span>
+          }
           <div class="hero-main">
             @if (encounter(); as enc) {
               @if (enc.kind === 'meeting') {
-                <p class="eyebrow">{{ 'home.nextMeeting' | transloco }} · {{ date.countdown.key | transloco: date.countdown.params }}</p>
+                <p class="eyebrow">{{ 'home.nextMeeting' | transloco }}@if (!date.leaf.count) { · {{ date.countdown.key | transloco: date.countdown.params }} }</p>
                 <h1 class="ct-display hero-title hero-title--window">{{ 'meeting.at.' + enc.meeting.place | transloco }}</h1>
                 <p class="hero-text">{{ meetingDate(enc.meeting) }}@if (enc.meeting.note) { · {{ enc.meeting.note }} }</p>
               } @else {
-                <p class="eyebrow">{{ 'home.nextMeeting' | transloco }} · {{ date.countdown.key | transloco: date.countdown.params }}</p>
+                <p class="eyebrow">{{ 'home.nextMeeting' | transloco }}@if (!date.leaf.count) { · {{ date.countdown.key | transloco: date.countdown.params }} }</p>
                 <h1 class="ct-display hero-title hero-title--window">{{ enc.trip.place.name }}</h1>
                 <p class="hero-text">
                   {{ labels.date(enc.trip) }}
@@ -101,7 +105,7 @@
                 </p>
               }
             } @else if (draws.active(); as active) {
-              <p class="eyebrow">{{ 'home.nextTrip' | transloco }} · {{ date.countdown.key | transloco: date.countdown.params }}</p>
+              <p class="eyebrow">{{ 'home.nextTrip' | transloco }}@if (!date.leaf.count) { · {{ date.countdown.key | transloco: date.countdown.params }} }</p>
               <h1 class="ct-display hero-title hero-title--window">{{ active.place.name }}</h1>
               <p class="hero-text">
                 {{ active.datesConfirmed ? labels.date(active) : ('home.pendingNudge' | transloco) }}

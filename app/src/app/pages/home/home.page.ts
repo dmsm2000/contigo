@@ -27,6 +27,7 @@ import { TripLiveComponent } from '../../features/trips/live/trip-live.component
 import { TripFlowService } from '../../features/trips/trip-flow.service';
 import { TripLabels } from '../../features/trips/trip-labels.service';
 import { AvatarComponent } from '../../features/profile/avatar.component';
+import { CountLeafComponent } from '../../features/home/count-leaf.component';
 import { VouchersCardComponent } from '../../features/vouchers/vouchers-card.component';
 import { StarsComponent } from '../../features/wishlist/stars.component';
 
@@ -42,7 +43,7 @@ const DISCOVER_SHOWN = 8;
 
 @Component({
   selector: 'app-home',
-  imports: [LastUpdateComponent, IonContent, IonIcon, RouterLink, TranslocoPipe, StarsComponent, AvatarComponent, TripLiveComponent, VouchersCardComponent],
+  imports: [LastUpdateComponent, IonContent, IonIcon, RouterLink, TranslocoPipe, StarsComponent, AvatarComponent, CountLeafComponent, TripLiveComponent, VouchersCardComponent],
   templateUrl: './home.page.html',
   styleUrl: './home.page.scss',
 })
@@ -141,7 +142,7 @@ export class HomePage {
       if (count.phase === 'before') {
         const key = count.days === 1 ? 'home.tomorrow' : 'home.inDays_other';
         return {
-          leaf: { month: count.days === 1 ? 'home.leafDay_one' : 'home.leafDay_other', day: count.days, translate: true, clock: false },
+          leaf: { month: count.days === 1 ? 'home.leafDay_one' : 'home.leafDay_other', day: count.days, translate: true, clock: false, count: true },
           countdown: { key, params: { count: count.days } },
           live: false,
         };
