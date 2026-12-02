@@ -362,7 +362,7 @@
     "vouchersMine_other": "Tienes {{count}} vales",
     "vouchersTheirs_one": "{{name}} tiene {{count}} vale",
     "vouchersTheirs_other": "{{name}} tiene {{count}} vales",
-    "vouchersNoneMine": "Aún nadie te ha dado un vale",
+    "vouchersNoneMine": "Aún no tienes ningún vale",
     "vouchersNoneTheirs": "¿Y si le das uno?"
   },
   "map": {
