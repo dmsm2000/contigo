@@ -7,7 +7,7 @@ import { Router } from '@angular/router';
 import { IonContent, IonIcon } from '@ionic/angular';
 import { TranslocoPipe } from '@jsverse/transloco';
 import { addIcons } from 'ionicons';
-import { chevronBackOutline, logOutOutline } from 'ionicons/icons';
+import { chevronBackOutline, chevronDownOutline, logOutOutline } from 'ionicons/icons';
 import { AuthService } from '../../core/auth.service';
 import { MAX_EXPENSE, parseAmount } from '../../core/expenses.logic';
 import { ExpensesService } from '../../core/expenses.service';
@@ -42,6 +42,8 @@ export class SettingsPage {
   protected readonly backfill = inject(PlaceImageBackfillService);
   protected readonly push = inject(PushService);
   protected readonly pushTopics = PUSH_TOPICS;
+  /** A lista dos avisos (por assunto) está fechada até se abrir. */
+  protected readonly topicsOpen = signal(false);
 
   protected readonly languages = LANGUAGES;
   protected readonly themes: readonly ThemePreference[] = ['system', 'light', 'dark'];
@@ -72,7 +74,7 @@ export class SettingsPage {
   protected confirmPassword = '';
 
   constructor() {
-    addIcons({ chevronBackOutline, logOutOutline });
+    addIcons({ chevronBackOutline, chevronDownOutline, logOutOutline });
     void this.backfill.count();
 
     // Mostra o que já está guardado, enquanto a pessoa não começar a escrever.

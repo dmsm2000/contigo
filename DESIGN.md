@@ -323,12 +323,12 @@ vê nada. Lógica em `core/vouchers.logic.ts`; SQL para o remoto em `supabase/ma
 - As páginas carregam-se em segundo plano depois do arranque, para o primeiro toque não esperar pela rede.
 - O ecrã de abertura sai assim que a app está pronta (sem tempo mínimo; no Início espera pelos dados no máximo 1,2 s).
 
-## Dias no ícone da app
+## Aviso diário da contagem
 
-- O ícone só pode mostrar um número (o iPhone não deixa pôr "3d" ou "5h"): são os **dias** que faltam para o próximo encontro ou viagem. A unidade vem no texto do aviso da manhã ("Faltam 3 dias") e, dentro da app, no Início (dias, horas e minutos).
-- Com a app fechada, quem o atualiza é o aviso da manhã: a função `daily-countdown` corre de hora a hora (pg_cron, aos 5 minutos) e, a cada pessoa com o assunto "Contagem" ligado, manda um aviso por dia, a partir das 9h da casa dela (Porto: Lisboa, Madrid: Madrid; não depois das 21h). O service worker (`public/sw.js`) põe no ícone o número que vem no aviso. O iPhone obriga a que todo o aviso seja visível, por isso não há atualizações em silêncio.
-- No próprio dia sai "Hoje é o dia! 🎉" e o número apaga-se; durante o encontro e sem nada marcado, não há aviso. Com a app aberta, `BadgeService` mantém o número certo (e apaga-o à meia-noite do dia do encontro).
-- Só com os avisos ligados neste telemóvel. Depois de mexer nas funções: `node scripts/bundle-functions.mjs` gera os ficheiros para colar no painel (`supabase/manual/*.painel.ts`).
+- Todas as manhãs, a partir das 9h da casa de cada um (Porto: hora de Lisboa, Madrid: hora de Madrid; nunca depois das 21h), chega um aviso: "Faltam 3 dias · Para o vosso encontro (5 dez)". No próprio dia, "Hoje é o dia! 🎉". Já a decorrer ou sem nada marcado, não há aviso. Um por dia, por pessoa.
+- A função `daily-countdown` corre de hora a hora (pg_cron, aos 5 minutos) e escolhe o próximo encontro ou viagem com data confirmada, como o Início. É o quarto assunto das notificações ("Contagem"), que se liga ou desliga por telemóvel em Definições › Notificações.
+- O aviso da contagem **não mexe no número do ícone** (o iPhone só deixa pôr um número no canto, nunca trocar o logótipo pelos dias): o número é o das novidades por ver. Uma contagem em grande só se faz com um widget (por exemplo, a app Scriptable a ler um endereço da app).
+- Depois de mexer nas funções: `node scripts/bundle-functions.mjs` gera os ficheiros para colar no painel (`supabase/manual/*.painel.ts`).
 
 ## Versão da app
 
@@ -336,12 +336,12 @@ vê nada. Lógica em `core/vouchers.logic.ts`; SQL para o remoto em `supabase/ma
 - Em Nós (em baixo) e nas Definições vê-se "Versão 1.0.87 · 2 dez, 14:35 · a182c3f" com um estado: **A mais recente** (verde), **Há nova: 1.0.88** (laranja, com o botão "Atualizar agora" nas Definições), **Sem rede para verificar** ou **A verificar…**.
 - A app pergunta ao servidor (sem usar a cópia guardada) ao abrir e sempre que volta ao primeiro plano. Em desenvolvimento (`npm start`) a versão é "dev" e não compara nada.
 
-## Notificações (fase 1)
+## Notificações
 
-- Cada novidade (tabela `activity`) dispara um gatilho (`activity_push`) que chama a Edge Function `send-push` através do pg_net. A função marca a novidade como enviada (`push_sent_at`, uma vez cada), escolhe o texto na língua de quem recebe (`supabase/functions/_shared/push-message.ts`) e envia ao outro membro do casal, só aos telemóveis com esse assunto ligado. Se o serviço de push diz 404/410, a subscrição é apagada.
-- Assuntos: vales, encontros (marcado/cancelado) e despesas. Escolhe-se por telemóvel, em Definições › Notificações.
-- O service worker do Angular mostra o aviso e, ao tocar, abre a página (`navigateLastFocusedOrOpen`, relativo ao âmbito da app).
-- No iPhone só funciona com a app instalada no ecrã principal, e a autorização só se pede a partir de um toque (botão "Ativar notificações").
+- **Tudo o que está no sininho (Novidades) vira um aviso no telemóvel**, com a mesma frase. Cada novidade (tabela `activity`) dispara um gatilho (`activity_push`) que chama a Edge Function `send-push` através do pg_net. A função marca a novidade como enviada (`push_sent_at`, uma vez cada), escolhe o texto na língua de quem recebe e envia ao outro membro do casal, só aos telemóveis com esse assunto ligado. Se o serviço de push diz 404/410, a subscrição é apagada. Avisos do mesmo tipo substituem-se uns aos outros (`tag`), para uma rajada não encher o ecrã de bloqueio.
+- As frases vêm das traduções das novidades (`public/i18n`): `node scripts/make-push-texts.mjs` gera `supabase/functions/_shared/push-texts.ts`, e `node scripts/bundle-functions.mjs` gera os ficheiros para colar no painel (`supabase/manual/*.painel.ts`).
+- Assuntos, ligados ou desligados por telemóvel em Definições › Notificações (uma linha "Escolher que avisos · 6 de 6 ligados" que abre uma lista com um interruptor por assunto): Vales, Encontros, Despesas (despesas e cebola), Viagens (tudo o que é de uma viagem: planos, alojamentos, transportes, roteiro, documentos, post-its, fotos), Ideias e sítios, e Contagem (ver abaixo).
+- **O número no ícone é o do sininho**: as novidades por ver. Cada aviso leva esse número e o service worker (`public/sw.js`: o do Angular mais um `setAppBadge`) põe-no no ícone; com a app aberta, `BadgeService` mantém-no certo e apaga-o quando se veem as novidades. O aviso da contagem não mexe no número. O iPhone só mostra o número com as notificações autorizadas, e só muda quando chega um aviso ou se abre a app.
+- O service worker abre a página certa ao tocar (`navigateLastFocusedOrOpen`, relativo ao âmbito da app).
+- No iPhone só funciona com a app instalada no ecrã principal, e a autorização só se pede a partir de um toque. Ao abrir a app, se este telemóvel ainda pode ligar os avisos, aparece um cartão em baixo (\"Não percas nenhum aviso\") com \"Ativar notificações\" e \"Agora não\" (volta ao fim de 7 dias).
 - A chave pública (VAPID) está em `core/push-config.ts`; a privada e o contacto estão nos segredos do Supabase (`VAPID_PRIVATE_KEY`, `VAPID_SUBJECT`).
-- Ao abrir a app, se este telemóvel ainda pode ligar os avisos (estado "off"), aparece um cartão em baixo ("Não percas nenhum aviso") com "Ativar notificações" e "Agora não" (volta a aparecer ao fim de 7 dias). Só aparece na app instalada e com permissão por pedir; o toque é que pede a autorização.
-- Quarto assunto: a contagem diária (ver "Dias no ícone da app").

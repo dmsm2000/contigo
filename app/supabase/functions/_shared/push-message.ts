@@ -1,7 +1,11 @@
-// O texto e o destino de cada aviso. Sem Deno nem rede, para se testar com o resto (src/app/core/push-message.spec.ts).
+// O texto e o destino de cada aviso: tudo o que está no sininho (Novidades) vira um aviso no telemóvel, com a mesma frase.
+// Sem Deno nem rede, para se testar com o resto (src/app/core/push-message.spec.ts). As frases vêm de push-texts.ts
+// (gerado das traduções da app: node scripts/make-push-texts.mjs).
+import { PUSH_TEXTS } from './push-texts.ts';
 
 export type Lang = 'pt' | 'es' | 'en';
-export type Topic = 'vouchers' | 'meetings' | 'expenses';
+/** Os assuntos que se ligam e desligam nas Definições (a contagem diária é à parte). */
+export type Topic = 'vouchers' | 'meetings' | 'expenses' | 'trips' | 'ideas';
 
 export interface PushActivity {
   kind: string;
@@ -16,6 +20,14 @@ export interface PushMessage {
   url: string;
 }
 
+/** Os dados de fora da novidade que entram na frase. */
+export interface PushContext {
+  /** O nome de quem fez (vazio se não se sabe). */
+  actorName: string;
+  /** O sítio da viagem a que a novidade diz respeito. */
+  tripName?: string | null;
+}
+
 const TOPIC_OF: Record<string, Topic> = {
   voucher_added: 'vouchers',
   voucher_requested: 'vouchers',
@@ -24,44 +36,33 @@ const TOPIC_OF: Record<string, Topic> = {
   meeting_added: 'meetings',
   meeting_cancelled: 'meetings',
   expense: 'expenses',
+  deposit: 'expenses',
+  wish_added: 'ideas',
+  idea_added: 'ideas',
 };
+// Tudo o que é de uma viagem.
+for (const kind of [
+  'trip_planned', 'trip_past', 'trip_drawn', 'trip_status', 'trip_dates', 'stay_added', 'stay_chosen', 'leg_added',
+  'leg_chosen', 'plan_approved', 'itinerary_accepted', 'itinerary_draft', 'doc_added', 'note_added', 'photo_added',
+]) {
+  TOPIC_OF[kind] = 'trips';
+}
 
-const URL_OF: Record<Topic, string> = { vouchers: 'us/vouchers', meetings: 'availability', expenses: 'us/expenses' };
-
-const BODY: Record<Lang, Record<string, string>> = {
-  pt: {
-    voucher_added: '{name} deu-te um vale: {emoji} {title}',
-    voucher_requested: '{name} quer usar o vale: {emoji} {title}',
-    voucher_used: '{name} deu o vale como usado: {emoji} {title}',
-    voucher_done: '{name} deu o vale como cumprido: {emoji} {title}',
-    meeting_added: '{name} marcou um encontro: {when}',
-    meeting_cancelled: '{name} cancelou o encontro de {when}',
-    expense: '{name} registou uma despesa de {amount}',
-  },
-  es: {
-    voucher_added: '{name} te ha dado un vale: {emoji} {title}',
-    voucher_requested: '{name} quiere usar el vale: {emoji} {title}',
-    voucher_used: '{name} ha marcado el vale como usado: {emoji} {title}',
-    voucher_done: '{name} ha marcado el vale como cumplido: {emoji} {title}',
-    meeting_added: '{name} ha marcado un encuentro: {when}',
-    meeting_cancelled: '{name} ha cancelado el encuentro de {when}',
-    expense: '{name} ha registrado un gasto de {amount}',
-  },
-  en: {
-    voucher_added: '{name} gave you a voucher: {emoji} {title}',
-    voucher_requested: '{name} wants to use the voucher: {emoji} {title}',
-    voucher_used: '{name} marked the voucher as used: {emoji} {title}',
-    voucher_done: '{name} marked the voucher as done: {emoji} {title}',
-    meeting_added: '{name} planned a meet-up: {when}',
-    meeting_cancelled: '{name} cancelled the meet-up on {when}',
-    expense: '{name} logged an expense of {amount}',
-  },
+const URL_OF: Record<string, string> = {
+  vouchers: 'us/vouchers',
+  meetings: 'availability',
+  expenses: 'us/expenses',
+  trips: 'us/trips',
+  ideas: 'us/ideas',
+  wish_added: 'us/wishlist',
 };
 
 const TITLE: Record<Topic, Record<Lang, string>> = {
   vouchers: { pt: 'Vales', es: 'Vales', en: 'Vouchers' },
   meetings: { pt: 'Encontros', es: 'Encuentros', en: 'Meet-ups' },
   expenses: { pt: 'Despesas', es: 'Gastos', en: 'Expenses' },
+  trips: { pt: 'Viagens', es: 'Viajes', en: 'Trips' },
+  ideas: { pt: 'Ideias e sítios', es: 'Ideas y sitios', en: 'Ideas and places' },
 };
 
 const MONTHS: Record<Lang, string[]> = {
@@ -89,22 +90,48 @@ function parse(value: unknown): { y: number; m: number; d: number } | null {
 function money(amount: unknown, lang: Lang): string {
   const n = Number(amount);
   if (!Number.isFinite(n)) return '';
-  const text = n.toFixed(2).replace(/\.00$/, '');
+  const text = n.toFixed(2);
   return lang === 'en' ? `€${text}` : `${text.replace('.', ',')} €`;
 }
 
+/** Procura uma etiqueta traduzida ("transport" → "Transporte"); se não existe, devolve o valor tal como veio. */
+function label(group: Readonly<Record<string, string>>, key: unknown, fallback: string): string {
+  return group[String(key ?? '')] ?? fallback;
+}
+
 /** O aviso para uma novidade, ou null se esse tipo de novidade não dá aviso. */
-export function messageFor(activity: PushActivity, actorName: string, lang: Lang): PushMessage | null {
+export function messageFor(activity: PushActivity, context: PushContext | string, lang: Lang): PushMessage | null {
   const topic = TOPIC_OF[activity.kind];
-  if (!topic) return null;
+  const texts = PUSH_TEXTS[lang];
+  const template = (texts.kinds as Record<string, string | undefined>)[activity.kind];
+  if (!topic || !template) return null;
+  const ctx: PushContext = typeof context === 'string' ? { actorName: context } : context;
   const d = activity.data ?? {};
   const values: Record<string, string> = {
-    name: actorName || (lang === 'en' ? 'Your partner' : lang === 'es' ? 'Tu amor' : 'O teu amor'),
-    title: String(d['title'] ?? ''),
-    emoji: String(d['emoji'] ?? '🎟️'),
-    when: shortDate(d['start'], d['end'], lang),
+    who: ctx.actorName || texts.theOther,
+    trip: ctx.tripName || texts.aTrip,
     amount: money(d['amount'], lang),
+    category: label(texts.category, d['category'], texts.category.other).toLowerCase(),
+    name: String(d['name'] ?? ''),
+    body: String(d['body'] ?? ''),
+    title: String(d['title'] ?? ''),
+    emoji: String(d['emoji'] ?? ''),
+    left: String(Math.max(0, Number(d['uses'] ?? 1) - Number(d['used'] ?? 0))),
+    when: shortDate(d['start'], d['end'], lang),
+    place: label(texts.at, d['place'], ''),
+    status: label(texts.status, d['status'], ''),
+    mode: label(texts.mode, d['mode'], texts.mode.other).toLowerCase(),
+    direction: label(texts.direction, d['direction'] ?? 'out', texts.direction.out),
   };
-  const body = BODY[lang][activity.kind].replace(/\{(\w+)\}/g, (_, key: string) => values[key] ?? '').replace(/\s+/g, ' ').trim();
-  return { topic, title: TITLE[topic][lang], body, url: URL_OF[topic] };
+  const body = template.replace(/\{(\w+)\}/g, (_, key: string) => values[key] ?? '').replace(/\s+/g, ' ').trim();
+  return { topic, title: TITLE[topic][lang], body, url: URL_OF[activity.kind] ?? URL_OF[topic] };
+}
+
+/** As novidades por ver de uma pessoa: as dos outros, desde a última vez que abriu as novidades (o número do sininho). */
+export function unreadFor(
+  items: readonly { actor: string | null; created_at: string }[],
+  me: string,
+  readAt: string | null,
+): number {
+  return items.filter((item) => item.actor !== me && (readAt === null || item.created_at > readAt)).length;
 }

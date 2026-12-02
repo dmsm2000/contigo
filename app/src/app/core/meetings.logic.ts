@@ -176,14 +176,3 @@ export function clockParts(ms: number): { h: number; m: number; s: number } {
   const total = Math.max(0, Math.floor(ms / 1000));
   return { h: Math.floor(total / 3600), m: Math.floor((total % 3600) / 60), s: total % 60 };
 }
-
-/**
- * O número para o ícone da app: os dias de calendário que faltam para o próximo encontro (ou viagem), igual ao aviso da
- * manhã que o servidor manda ("Faltam 3 dias"). Nada no próprio dia nem enquanto estão juntos, ou se não há nada marcado.
- */
-export function badgeNumber(encounter: NextEncounter | null, now: Date): number | null {
-  if (!encounter) return null;
-  const start = encounter.kind === 'meeting' ? encounter.meeting.startDate : encounter.trip.startDate;
-  const days = daysUntil(start, todayIso(now));
-  return days > 0 ? days : null;
-}

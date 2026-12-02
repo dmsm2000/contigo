@@ -3,7 +3,7 @@
 // novidades que existem, uma vez cada (marca push_sent_at antes de enviar), e só ao outro membro do casal.
 import { createClient } from 'npm:@supabase/supabase-js@2';
 import webpush from 'npm:web-push@3.6.7';
-import { type Lang, messageFor } from '../_shared/push-message.ts';
+import { type Lang, messageFor, unreadFor } from '../_shared/push-message.ts';
 
 const admin = createClient(Deno.env.get('SUPABASE_URL')!, Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!);
 
@@ -21,23 +21,32 @@ Deno.serve(async (request) => {
     .update({ push_sent_at: new Date().toISOString() })
     .eq('id', activity_id)
     .is('push_sent_at', null)
-    .select('actor, kind, data')
+    .select('actor, kind, data, trip_id')
     .maybeSingle();
   if (!claimed) return json({ skipped: 'já enviada ou inexistente' });
 
-  const { data: profiles } = await admin.from('profiles').select('id, name, language');
+  const { data: profiles } = await admin.from('profiles').select('id, name, language, activity_read_at');
+  // A viagem a que a novidade diz respeito (para dizer "Salamanca" em vez de "a viagem").
+  const { data: trip } = claimed.trip_id
+    ? await admin.from('trips').select('places(name)').eq('id', claimed.trip_id).maybeSingle()
+    : { data: null };
+  const tripName = (trip?.places as unknown as { name?: string } | null)?.name ?? null;
   const actor = profiles?.find((p) => p.id === claimed.actor);
   const recipients = (profiles ?? []).filter((p) => p.id !== claimed.actor);
   let sent = 0;
 
   for (const recipient of recipients) {
-    const message = messageFor(claimed, actor?.name ?? '', (recipient.language as Lang) ?? 'pt');
+    const message = messageFor(claimed, { actorName: actor?.name ?? '', tripName }, (recipient.language as Lang) ?? 'pt');
     if (!message) continue;
     const { data: subscriptions } = await admin
       .from('push_subscriptions')
       .select('id, endpoint, p256dh, auth, topics')
       .eq('user_id', recipient.id)
       .contains('topics', [message.topic]);
+
+    // O número do sininho (as novidades por ver) vai no aviso, e o service worker da app põe-no no ícone.
+    const { data: recent } = await admin.from('activity').select('actor, created_at').order('created_at', { ascending: false }).limit(200);
+    const badge = unreadFor(recent ?? [], recipient.id, recipient.activity_read_at);
 
     // Formato que o service worker da app (Angular) mostra e abre sozinho.
     const payload = JSON.stringify({
@@ -48,6 +57,7 @@ Deno.serve(async (request) => {
         tag: claimed.kind,
         data: { onActionClick: { default: { operation: 'navigateLastFocusedOrOpen', url: message.url } } },
       },
+      badge,
     });
 
     for (const sub of subscriptions ?? []) {

@@ -96,13 +96,23 @@
       @switch (push.state()) {
         @case ('on') {
           <p class="row-hint ok">{{ 'push.on' | transloco }}</p>
-          <div class="topics" role="group" [attr.aria-label]="'push.title' | transloco">
-            @for (topic of pushTopics; track topic) {
-              <button type="button" class="topic" [class.on]="push.topics().includes(topic)" [attr.aria-pressed]="push.topics().includes(topic)" (click)="push.setTopic(topic, !push.topics().includes(topic))">
-                {{ 'push.' + topic | transloco }}
-              </button>
-            }
-          </div>
+          <button class="topics-toggle" type="button" [attr.aria-expanded]="topicsOpen()" aria-controls="push-topics" (click)="topicsOpen.set(!topicsOpen())">
+            <span class="tt-text">
+              <strong>{{ 'push.choose' | transloco }}</strong>
+              <small>{{ 'push.countOf' | transloco: { on: push.topics().length, total: pushTopics.length } }}</small>
+            </span>
+            <ion-icon name="chevron-down-outline" aria-hidden="true" [class.open]="topicsOpen()"></ion-icon>
+          </button>
+          @if (topicsOpen()) {
+            <ul class="topic-list" id="push-topics">
+              @for (topic of pushTopics; track topic) {
+                <li>
+                  <span class="t-name">{{ 'push.' + topic | transloco }}</span>
+                  <button type="button" class="sw" role="switch" [class.on]="push.topics().includes(topic)" [attr.aria-checked]="push.topics().includes(topic)" [attr.aria-label]="'push.' + topic | transloco" (click)="push.setTopic(topic, !push.topics().includes(topic))"><span></span></button>
+                </li>
+              }
+            </ul>
+          }
           <button class="ct-btn ct-btn--ghost off" type="button" [disabled]="push.busy()" (click)="push.disable()">{{ 'push.disable' | transloco }}</button>
         }
         @case ('off') {

@@ -1,6 +1,6 @@
 // FICHEIRO GERADO por scripts/bundle-functions.mjs (a partir de functions/daily-countdown/index.ts e functions/_shared). Para colar
 // no editor do painel do Supabase. Não editar aqui: muda-se nos originais e gera-se outra vez.
-// A contagem diária ("Faltam 3 dias") e o número no ícone. Corre todas as horas (agendada na base de dados, ver
+// A contagem diária ("Faltam 3 dias"). Corre todas as horas (agendada na base de dados, ver
 // notificacoes-contagem.sql) e a cada pessoa só manda uma vez por dia, a partir das 9h da casa dela. Publica-se com
 // --no-verify-jwt: quem a chama é a base de dados, sem sessão. Chamá-la a mais não faz mal: não repete o aviso do dia.
 import { createClient } from 'npm:@supabase/supabase-js@2';
@@ -23,8 +23,6 @@ interface Candidate {
 interface CountdownMessage {
   title: string;
   body: string;
-  /** O número para o ícone da app: os dias que faltam; 0 apaga-o (hoje é o dia). */
-  badge: number;
 }
 
 const DAY_MS = 86_400_000;
@@ -98,13 +96,12 @@ function countdownMessage(next: Candidate | null, today: string, lang: Countdown
   const t = TEXT[lang];
   const place = next.kind === 'trip' && next.place ? t.in.replace('{place}', next.place) : '';
   if (days === 0) {
-    return { title: t.today, body: (next.kind === 'trip' ? t.todayTrip : t.todayMeeting).replace('{place}', place), badge: 0 };
+    return { title: t.today, body: (next.kind === 'trip' ? t.todayTrip : t.todayMeeting).replace('{place}', place) };
   }
   const date = dayMonth(next.start, lang);
   return {
     title: days === 1 ? t.one : t.many.replace('{n}', String(days)),
     body: next.kind === 'trip' ? t.trip.replace('{place}', place).replace('{date}', date) : t.meeting.replace('{date}', date),
-    badge: days,
   };
 }
 
@@ -180,7 +177,7 @@ Deno.serve(async () => {
       .maybeSingle();
     if (!claimed) continue;
 
-    // O service worker da app (sw.js) mostra o aviso e põe o número no ícone.
+    // O service worker da app mostra o aviso e, ao tocar, abre o Início. Não mexe no número do ícone.
     const payload = JSON.stringify({
       notification: {
         title: message.title,
@@ -189,7 +186,6 @@ Deno.serve(async () => {
         tag: 'countdown',
         data: { onActionClick: { default: { operation: 'navigateLastFocusedOrOpen', url: 'home' } } },
       },
-      badge: message.badge,
     });
     for (const sub of subscriptions) {
       try {

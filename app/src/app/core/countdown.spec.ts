@@ -24,15 +24,15 @@ describe('nextCandidate', () => {
 
 describe('countdownMessage', () => {
   it('os dias que faltam, no plural e no singular', () => {
-    expect(countdownMessage(meeting('2026-12-14'), '2026-12-02', 'pt')).toEqual({ title: 'Faltam 12 dias', body: 'Para o vosso encontro (14 dez).', badge: 12 });
+    expect(countdownMessage(meeting('2026-12-14'), '2026-12-02', 'pt')).toEqual({ title: 'Faltam 12 dias', body: 'Para o vosso encontro (14 dez).' });
     expect(countdownMessage(meeting('2026-12-03'), '2026-12-02', 'pt')?.title).toBe('Falta 1 dia');
   });
   it('uma viagem diz para onde', () => {
-    expect(countdownMessage(trip('2026-12-05', '2026-12-07'), '2026-12-02', 'pt')).toEqual({ title: 'Faltam 3 dias', body: 'Para a viagem a Salamanca (5 dez).', badge: 3 });
+    expect(countdownMessage(trip('2026-12-05', '2026-12-07'), '2026-12-02', 'pt')).toEqual({ title: 'Faltam 3 dias', body: 'Para a viagem a Salamanca (5 dez).' });
     expect(countdownMessage(trip('2026-12-05', null), '2026-12-02', 'en')?.body).toBe('Until your trip to Salamanca (5 Dec).');
   });
   it('no próprio dia, apaga o número', () => {
-    expect(countdownMessage(meeting('2026-12-02'), '2026-12-02', 'pt')).toEqual({ title: 'Hoje é o dia! 🎉', body: 'O vosso encontro é hoje.', badge: 0 });
+    expect(countdownMessage(meeting('2026-12-02'), '2026-12-02', 'pt')).toEqual({ title: 'Hoje é o dia! 🎉', body: 'O vosso encontro é hoje.' });
     expect(countdownMessage(trip('2026-12-02', null), '2026-12-02', 'es')?.body).toBe('El viaje a Salamanca empieza hoy.');
   });
   it('sem nada marcado, ou já a decorrer, não há aviso', () => {

@@ -1,4 +1,4 @@
-// A contagem diária ("Faltam 3 dias") e o número no ícone. Corre todas as horas (agendada na base de dados, ver
+// A contagem diária ("Faltam 3 dias"). Corre todas as horas (agendada na base de dados, ver
 // notificacoes-contagem.sql) e a cada pessoa só manda uma vez por dia, a partir das 9h da casa dela. Publica-se com
 // --no-verify-jwt: quem a chama é a base de dados, sem sessão. Chamá-la a mais não faz mal: não repete o aviso do dia.
 import { createClient } from 'npm:@supabase/supabase-js@2';
@@ -55,7 +55,7 @@ Deno.serve(async () => {
       .maybeSingle();
     if (!claimed) continue;
 
-    // O service worker da app (sw.js) mostra o aviso e põe o número no ícone.
+    // O service worker da app mostra o aviso e, ao tocar, abre o Início. Não mexe no número do ícone.
     const payload = JSON.stringify({
       notification: {
         title: message.title,
@@ -64,7 +64,6 @@ Deno.serve(async () => {
         tag: 'countdown',
         data: { onActionClick: { default: { operation: 'navigateLastFocusedOrOpen', url: 'home' } } },
       },
-      badge: message.badge,
     });
     for (const sub of subscriptions) {
       try {

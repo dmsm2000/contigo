@@ -1,43 +1,29 @@
-import { computed, effect, inject, Injectable, signal } from '@angular/core';
-import { todayIso } from './availability.logic';
-import { DrawService } from './draw.service';
-import { badgeNumber, nextEncounter } from './meetings.logic';
-import { MeetingsService } from './meetings.service';
+import { computed, effect, inject, Injectable } from '@angular/core';
+import { ActivityService } from './activity.service';
 import { PushService } from './push.service';
 
 /**
- * O número no ícone da app: os dias que faltam para o próximo encontro. Com a app fechada, quem o muda é o aviso da
- * manhã (sw.js); com a app aberta, atualiza-se aqui. O ícone só tem um número: a unidade (dias) vem no texto do aviso.
- *
- * Só com os avisos ligados neste telemóvel (o iPhone exige a autorização das notificações para mostrar o número) e
- * com o assunto "Contagem" ativo.
+ * O número no ícone da app: as novidades por ver, o mesmo número do sininho. Com a app fechada, quem o muda é cada aviso
+ * que chega (public/sw.js, o número vem no aviso); com a app aberta, acerta-se aqui, e fica a zero quando se veem as
+ * novidades. Só com os avisos ligados neste telemóvel (o iPhone exige a autorização das notificações para mostrar o número).
  */
 @Injectable({ providedIn: 'root' })
 export class BadgeService {
-  private readonly meetings = inject(MeetingsService);
-  private readonly draws = inject(DrawService);
+  private readonly activity = inject(ActivityService);
   private readonly push = inject(PushService);
 
-  /** O telemóvel sabe pôr números no ícone. */
   private readonly supported = typeof navigator !== 'undefined' && 'setAppBadge' in navigator;
-  private readonly now = signal(Date.now());
-
-  private readonly enabled = computed(() => this.push.state() === 'on' && this.push.topics().includes('countdown'));
-  readonly value = computed(() => {
-    const now = new Date(this.now());
-    return badgeNumber(nextEncounter(this.meetings.items(), this.draws.active(), todayIso(now)), now);
-  });
+  private readonly enabled = computed(() => this.push.state() === 'on');
 
   constructor() {
     if (!this.supported) return;
-    // De minuto a minuto e sempre que a app volta ao primeiro plano (a meia-noite muda o número).
-    setInterval(() => this.now.set(Date.now()), 60_000);
-    document.addEventListener('visibilitychange', () => this.now.set(Date.now()));
     effect(() => {
-      const value = this.value();
+      // Só depois de as novidades carregarem: antes disso o número seria 0 e apagava o que lá está.
+      if (!this.activity.loaded()) return;
+      const value = this.enabled() ? this.activity.unread() : 0;
       const nav = navigator as Navigator & { setAppBadge(n: number): Promise<void>; clearAppBadge(): Promise<void> };
-      if (!this.enabled() || !value) void nav.clearAppBadge().catch(() => undefined);
-      else void nav.setAppBadge(value).catch(() => undefined);
+      if (value > 0) void nav.setAppBadge(value).catch(() => undefined);
+      else void nav.clearAppBadge().catch(() => undefined);
     });
   }
 }

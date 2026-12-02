@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { badgeNumber, clockParts, Meeting, meetingCountdown, nextEncounter, pastMeetings, soonUntilDay, togetherStats, upcomingMeetings } from './meetings.logic';
+import { clockParts, Meeting, meetingCountdown, nextEncounter, pastMeetings, soonUntilDay, togetherStats, upcomingMeetings } from './meetings.logic';
 import { Trip } from './trips.logic';
 
 const meeting = (id: string, startDate: string, endDate: string | null = null): Meeting => ({
@@ -145,19 +145,5 @@ describe('pastMeetings', () => {
   it('só os que já acabaram, do mais recente para o mais antigo', () => {
     const list = [meeting('a', '2026-10-01'), meeting('b', '2026-11-10', '2026-11-12'), meeting('c', '2026-12-01'), meeting('d', '2026-11-14', '2026-11-16')];
     expect(pastMeetings(list, '2026-11-15').map((m) => m.id)).toEqual(['b', 'a']);
-  });
-});
-
-describe('badgeNumber', () => {
-  const at = (iso: string) => new Date(iso);
-  it('os dias de calendário que faltam', () => {
-    expect(badgeNumber({ kind: 'meeting', meeting: meeting('a', '2026-12-14') }, at('2026-12-02T10:00:00'))).toBe(12);
-    expect(badgeNumber({ kind: 'meeting', meeting: { ...meeting('a', '2026-12-03'), startTime: '09:00' } }, at('2026-12-02T20:30:00'))).toBe(1);
-    expect(badgeNumber({ kind: 'trip', trip: trip('2026-12-10', '2026-12-12') }, at('2026-12-02T18:00:00'))).toBe(8);
-  });
-  it('no próprio dia, juntos, ou sem nada marcado, não há número', () => {
-    expect(badgeNumber({ kind: 'meeting', meeting: meeting('a', '2026-12-02') }, at('2026-12-02T08:00:00'))).toBeNull();
-    expect(badgeNumber({ kind: 'trip', trip: trip('2026-12-01', '2026-12-05') }, at('2026-12-02T18:00:00'))).toBeNull();
-    expect(badgeNumber(null, at('2026-12-02T18:00:00'))).toBeNull();
   });
 });

@@ -15,8 +15,6 @@ export interface Candidate {
 export interface CountdownMessage {
   title: string;
   body: string;
-  /** O número para o ícone da app: os dias que faltam; 0 apaga-o (hoje é o dia). */
-  badge: number;
 }
 
 const DAY_MS = 86_400_000;
@@ -90,13 +88,12 @@ export function countdownMessage(next: Candidate | null, today: string, lang: Co
   const t = TEXT[lang];
   const place = next.kind === 'trip' && next.place ? t.in.replace('{place}', next.place) : '';
   if (days === 0) {
-    return { title: t.today, body: (next.kind === 'trip' ? t.todayTrip : t.todayMeeting).replace('{place}', place), badge: 0 };
+    return { title: t.today, body: (next.kind === 'trip' ? t.todayTrip : t.todayMeeting).replace('{place}', place) };
   }
   const date = dayMonth(next.start, lang);
   return {
     title: days === 1 ? t.one : t.many.replace('{n}', String(days)),
     body: next.kind === 'trip' ? t.trip.replace('{place}', place).replace('{date}', date) : t.meeting.replace('{date}', date),
-    badge: days,
   };
 }
 

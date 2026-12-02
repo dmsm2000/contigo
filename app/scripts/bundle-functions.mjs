@@ -4,7 +4,7 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 
 const FUNCTIONS = {
-  'send-push': ['push-message'],
+  'send-push': ['push-texts', 'push-message'],
   'daily-countdown': ['countdown'],
 };
 
@@ -14,7 +14,7 @@ for (const [name, shared] of Object.entries(FUNCTIONS)) {
   const imports = lines.filter((l) => l.startsWith('import ') && !l.includes('_shared/'));
   const header = lines.filter((l, i) => l.startsWith('//') && i < 6);
   const body = lines.filter((l) => !(l.startsWith('import ') || (l.startsWith('//') && lines.indexOf(l) < 6))).join('\n').trim();
-  const parts = shared.map((file) => readFileSync(`supabase/functions/_shared/${file}.ts`, 'utf8').replace(/^export /gm, '').trim());
+  const parts = shared.map((file) => readFileSync(`supabase/functions/_shared/${file}.ts`, 'utf8').replace(/^import .*from '\.\/.*';\n/gm, '').replace(/^export /gm, '').trim());
   const out =
     `// FICHEIRO GERADO por scripts/bundle-functions.mjs (a partir de functions/${name}/index.ts e functions/_shared). Para colar\n` +
     `// no editor do painel do Supabase. Não editar aqui: muda-se nos originais e gera-se outra vez.\n` +

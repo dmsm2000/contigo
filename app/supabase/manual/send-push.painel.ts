@@ -6,10 +6,203 @@
 import { createClient } from 'npm:@supabase/supabase-js@2';
 import webpush from 'npm:web-push@3.6.7';
 
-// O texto e o destino de cada aviso. Sem Deno nem rede, para se testar com o resto (src/app/core/push-message.spec.ts).
+// GERADO por scripts/make-push-texts.mjs a partir de public/i18n. Não editar à mão.
+const PUSH_TEXTS = {
+  "pt": {
+    "kinds": {
+      "expense": "{who} registou {amount} em {category} ({trip})",
+      "deposit": "{who} pôs {amount} na cebola",
+      "meeting_added": "{who} marcou um encontro: {place}, {when}",
+      "meeting_cancelled": "{who} cancelou o encontro de {when}",
+      "trip_planned": "{who} começou a planear {trip}",
+      "trip_past": "{who} registou a viagem a {trip}",
+      "trip_drawn": "{who} sorteou {trip}",
+      "trip_status": "{who} passou {trip} a «{status}»",
+      "trip_dates": "{who} confirmou as datas de {trip}: {when}",
+      "stay_added": "{who} juntou um alojamento a {trip}: {name}",
+      "stay_chosen": "{who} escolheu o alojamento «{name}» para {trip}",
+      "leg_added": "{who} juntou {direction} de {mode} a {trip}",
+      "leg_chosen": "{who} escolheu {direction} de {mode} para {trip}",
+      "plan_approved": "{who} aprovou o plano de {trip}",
+      "itinerary_accepted": "{who} atualizou o roteiro de {trip}",
+      "itinerary_draft": "{who} propôs uma nova versão do roteiro de {trip}",
+      "doc_added": "{who} juntou um documento a {trip}: {name}",
+      "note_added": "{who} deixou um post-it em {trip}: «{body}»",
+      "photo_added": "{who} juntou uma foto a {trip}",
+      "wish_added": "{who} juntou {name} aos sítios por ir",
+      "idea_added": "{who} deixou uma ideia: «{body}»",
+      "voucher_added": "{who} deu-te um vale: {emoji} «{title}»",
+      "voucher_requested": "{who} quer usar o vale {emoji} «{title}»",
+      "voucher_done": "{who} deu como cumprido o vale {emoji} «{title}»",
+      "voucher_used": "{who} usou uma vez o vale {emoji} «{title}» (faltam {left})"
+    },
+    "category": {
+      "transport": "Transporte",
+      "stay": "Alojamento",
+      "food": "Comida",
+      "activities": "Atividades",
+      "other": "Outros"
+    },
+    "mode": {
+      "car": "Carro",
+      "train": "Comboio",
+      "bus": "Autocarro",
+      "flight": "Avião",
+      "other": "Outro"
+    },
+    "status": {
+      "planned": "a planear",
+      "drawn": "sorteada",
+      "prepared": "preparada",
+      "ongoing": "a decorrer",
+      "past": "feita",
+      "closed": "fechada"
+    },
+    "direction": {
+      "out": "a ida",
+      "back": "a volta"
+    },
+    "at": {
+      "porto": "No Porto",
+      "madrid": "Em Madrid",
+      "other": "Noutro sítio"
+    },
+    "aTrip": "a viagem",
+    "theOther": "A outra pessoa"
+  },
+  "es": {
+    "kinds": {
+      "expense": "{who} registró {amount} en {category} ({trip})",
+      "deposit": "{who} puso {amount} en la cebolla",
+      "meeting_added": "{who} marcó un encuentro: {place}, {when}",
+      "meeting_cancelled": "{who} canceló el encuentro de {when}",
+      "trip_planned": "{who} empezó a planear {trip}",
+      "trip_past": "{who} registró el viaje a {trip}",
+      "trip_drawn": "{who} sorteó {trip}",
+      "trip_status": "{who} pasó {trip} a «{status}»",
+      "trip_dates": "{who} confirmó las fechas de {trip}: {when}",
+      "stay_added": "{who} añadió un alojamiento a {trip}: {name}",
+      "stay_chosen": "{who} eligió el alojamiento «{name}» para {trip}",
+      "leg_added": "{who} añadió {direction} de {mode} a {trip}",
+      "leg_chosen": "{who} eligió {direction} de {mode} para {trip}",
+      "plan_approved": "{who} aprobó el plan de {trip}",
+      "itinerary_accepted": "{who} actualizó el itinerario de {trip}",
+      "itinerary_draft": "{who} propuso una nueva versión del itinerario de {trip}",
+      "doc_added": "{who} añadió un documento a {trip}: {name}",
+      "note_added": "{who} dejó un post-it en {trip}: «{body}»",
+      "photo_added": "{who} añadió una foto a {trip}",
+      "wish_added": "{who} añadió {name} a los sitios pendientes",
+      "idea_added": "{who} dejó una idea: «{body}»",
+      "voucher_added": "{who} te ha dado un vale: {emoji} «{title}»",
+      "voucher_requested": "{who} quiere usar el vale {emoji} «{title}»",
+      "voucher_done": "{who} ha dado por cumplido el vale {emoji} «{title}»",
+      "voucher_used": "{who} ha usado una vez el vale {emoji} «{title}» (quedan {left})"
+    },
+    "category": {
+      "transport": "Transporte",
+      "stay": "Alojamiento",
+      "food": "Comida",
+      "activities": "Actividades",
+      "other": "Otros"
+    },
+    "mode": {
+      "car": "Coche",
+      "train": "Tren",
+      "bus": "Autobús",
+      "flight": "Avión",
+      "other": "Otro"
+    },
+    "status": {
+      "planned": "en planificación",
+      "drawn": "sorteado",
+      "prepared": "preparado",
+      "ongoing": "en curso",
+      "past": "hecho",
+      "closed": "cerrado"
+    },
+    "direction": {
+      "out": "la ida",
+      "back": "la vuelta"
+    },
+    "at": {
+      "porto": "En Oporto",
+      "madrid": "En Madrid",
+      "other": "En otro sitio"
+    },
+    "aTrip": "el viaje",
+    "theOther": "La otra persona"
+  },
+  "en": {
+    "kinds": {
+      "expense": "{who} logged {amount} on {category} ({trip})",
+      "deposit": "{who} put {amount} in the onion",
+      "meeting_added": "{who} set up a meet-up: {place}, {when}",
+      "meeting_cancelled": "{who} cancelled the meet-up on {when}",
+      "trip_planned": "{who} started planning {trip}",
+      "trip_past": "{who} logged the trip to {trip}",
+      "trip_drawn": "{who} drew {trip}",
+      "trip_status": "{who} moved {trip} to “{status}”",
+      "trip_dates": "{who} confirmed the dates for {trip}: {when}",
+      "stay_added": "{who} added a stay to {trip}: {name}",
+      "stay_chosen": "{who} chose the stay “{name}” for {trip}",
+      "leg_added": "{who} added {direction} by {mode} to {trip}",
+      "leg_chosen": "{who} chose {direction} by {mode} for {trip}",
+      "plan_approved": "{who} approved the plan for {trip}",
+      "itinerary_accepted": "{who} updated the itinerary for {trip}",
+      "itinerary_draft": "{who} proposed a new version of the itinerary for {trip}",
+      "doc_added": "{who} added a document to {trip}: {name}",
+      "note_added": "{who} left a post-it on {trip}: “{body}”",
+      "photo_added": "{who} added a photo to {trip}",
+      "wish_added": "{who} added {name} to the want-to-go list",
+      "idea_added": "{who} left an idea: “{body}”",
+      "voucher_added": "{who} gave you a voucher: {emoji} “{title}”",
+      "voucher_requested": "{who} wants to use the voucher {emoji} “{title}”",
+      "voucher_done": "{who} marked the voucher {emoji} “{title}” as done",
+      "voucher_used": "{who} used the voucher {emoji} “{title}” once ({left} left)"
+    },
+    "category": {
+      "transport": "Transport",
+      "stay": "Stay",
+      "food": "Food",
+      "activities": "Activities",
+      "other": "Other"
+    },
+    "mode": {
+      "car": "Car",
+      "train": "Train",
+      "bus": "Bus",
+      "flight": "Flight",
+      "other": "Other"
+    },
+    "status": {
+      "planned": "planning",
+      "drawn": "drawn",
+      "prepared": "ready",
+      "ongoing": "under way",
+      "past": "done",
+      "closed": "closed"
+    },
+    "direction": {
+      "out": "the outbound",
+      "back": "the return"
+    },
+    "at": {
+      "porto": "In Porto",
+      "madrid": "In Madrid",
+      "other": "Somewhere else"
+    },
+    "aTrip": "the trip",
+    "theOther": "The other person"
+  }
+} as const;
+
+// O texto e o destino de cada aviso: tudo o que está no sininho (Novidades) vira um aviso no telemóvel, com a mesma frase.
+// Sem Deno nem rede, para se testar com o resto (src/app/core/push-message.spec.ts). As frases vêm de push-texts.ts
+// (gerado das traduções da app: node scripts/make-push-texts.mjs).
 
 type Lang = 'pt' | 'es' | 'en';
-type Topic = 'vouchers' | 'meetings' | 'expenses';
+/** Os assuntos que se ligam e desligam nas Definições (a contagem diária é à parte). */
+type Topic = 'vouchers' | 'meetings' | 'expenses' | 'trips' | 'ideas';
 
 interface PushActivity {
   kind: string;
@@ -24,6 +217,14 @@ interface PushMessage {
   url: string;
 }
 
+/** Os dados de fora da novidade que entram na frase. */
+interface PushContext {
+  /** O nome de quem fez (vazio se não se sabe). */
+  actorName: string;
+  /** O sítio da viagem a que a novidade diz respeito. */
+  tripName?: string | null;
+}
+
 const TOPIC_OF: Record<string, Topic> = {
   voucher_added: 'vouchers',
   voucher_requested: 'vouchers',
@@ -32,44 +233,33 @@ const TOPIC_OF: Record<string, Topic> = {
   meeting_added: 'meetings',
   meeting_cancelled: 'meetings',
   expense: 'expenses',
+  deposit: 'expenses',
+  wish_added: 'ideas',
+  idea_added: 'ideas',
 };
+// Tudo o que é de uma viagem.
+for (const kind of [
+  'trip_planned', 'trip_past', 'trip_drawn', 'trip_status', 'trip_dates', 'stay_added', 'stay_chosen', 'leg_added',
+  'leg_chosen', 'plan_approved', 'itinerary_accepted', 'itinerary_draft', 'doc_added', 'note_added', 'photo_added',
+]) {
+  TOPIC_OF[kind] = 'trips';
+}
 
-const URL_OF: Record<Topic, string> = { vouchers: 'us/vouchers', meetings: 'availability', expenses: 'us/expenses' };
-
-const BODY: Record<Lang, Record<string, string>> = {
-  pt: {
-    voucher_added: '{name} deu-te um vale: {emoji} {title}',
-    voucher_requested: '{name} quer usar o vale: {emoji} {title}',
-    voucher_used: '{name} deu o vale como usado: {emoji} {title}',
-    voucher_done: '{name} deu o vale como cumprido: {emoji} {title}',
-    meeting_added: '{name} marcou um encontro: {when}',
-    meeting_cancelled: '{name} cancelou o encontro de {when}',
-    expense: '{name} registou uma despesa de {amount}',
-  },
-  es: {
-    voucher_added: '{name} te ha dado un vale: {emoji} {title}',
-    voucher_requested: '{name} quiere usar el vale: {emoji} {title}',
-    voucher_used: '{name} ha marcado el vale como usado: {emoji} {title}',
-    voucher_done: '{name} ha marcado el vale como cumplido: {emoji} {title}',
-    meeting_added: '{name} ha marcado un encuentro: {when}',
-    meeting_cancelled: '{name} ha cancelado el encuentro de {when}',
-    expense: '{name} ha registrado un gasto de {amount}',
-  },
-  en: {
-    voucher_added: '{name} gave you a voucher: {emoji} {title}',
-    voucher_requested: '{name} wants to use the voucher: {emoji} {title}',
-    voucher_used: '{name} marked the voucher as used: {emoji} {title}',
-    voucher_done: '{name} marked the voucher as done: {emoji} {title}',
-    meeting_added: '{name} planned a meet-up: {when}',
-    meeting_cancelled: '{name} cancelled the meet-up on {when}',
-    expense: '{name} logged an expense of {amount}',
-  },
+const URL_OF: Record<string, string> = {
+  vouchers: 'us/vouchers',
+  meetings: 'availability',
+  expenses: 'us/expenses',
+  trips: 'us/trips',
+  ideas: 'us/ideas',
+  wish_added: 'us/wishlist',
 };
 
 const TITLE: Record<Topic, Record<Lang, string>> = {
   vouchers: { pt: 'Vales', es: 'Vales', en: 'Vouchers' },
   meetings: { pt: 'Encontros', es: 'Encuentros', en: 'Meet-ups' },
   expenses: { pt: 'Despesas', es: 'Gastos', en: 'Expenses' },
+  trips: { pt: 'Viagens', es: 'Viajes', en: 'Trips' },
+  ideas: { pt: 'Ideias e sítios', es: 'Ideas y sitios', en: 'Ideas and places' },
 };
 
 const MONTHS: Record<Lang, string[]> = {
@@ -97,24 +287,50 @@ function parse(value: unknown): { y: number; m: number; d: number } | null {
 function money(amount: unknown, lang: Lang): string {
   const n = Number(amount);
   if (!Number.isFinite(n)) return '';
-  const text = n.toFixed(2).replace(/\.00$/, '');
+  const text = n.toFixed(2);
   return lang === 'en' ? `€${text}` : `${text.replace('.', ',')} €`;
 }
 
+/** Procura uma etiqueta traduzida ("transport" → "Transporte"); se não existe, devolve o valor tal como veio. */
+function label(group: Readonly<Record<string, string>>, key: unknown, fallback: string): string {
+  return group[String(key ?? '')] ?? fallback;
+}
+
 /** O aviso para uma novidade, ou null se esse tipo de novidade não dá aviso. */
-function messageFor(activity: PushActivity, actorName: string, lang: Lang): PushMessage | null {
+function messageFor(activity: PushActivity, context: PushContext | string, lang: Lang): PushMessage | null {
   const topic = TOPIC_OF[activity.kind];
-  if (!topic) return null;
+  const texts = PUSH_TEXTS[lang];
+  const template = (texts.kinds as Record<string, string | undefined>)[activity.kind];
+  if (!topic || !template) return null;
+  const ctx: PushContext = typeof context === 'string' ? { actorName: context } : context;
   const d = activity.data ?? {};
   const values: Record<string, string> = {
-    name: actorName || (lang === 'en' ? 'Your partner' : lang === 'es' ? 'Tu amor' : 'O teu amor'),
-    title: String(d['title'] ?? ''),
-    emoji: String(d['emoji'] ?? '🎟️'),
-    when: shortDate(d['start'], d['end'], lang),
+    who: ctx.actorName || texts.theOther,
+    trip: ctx.tripName || texts.aTrip,
     amount: money(d['amount'], lang),
+    category: label(texts.category, d['category'], texts.category.other).toLowerCase(),
+    name: String(d['name'] ?? ''),
+    body: String(d['body'] ?? ''),
+    title: String(d['title'] ?? ''),
+    emoji: String(d['emoji'] ?? ''),
+    left: String(Math.max(0, Number(d['uses'] ?? 1) - Number(d['used'] ?? 0))),
+    when: shortDate(d['start'], d['end'], lang),
+    place: label(texts.at, d['place'], ''),
+    status: label(texts.status, d['status'], ''),
+    mode: label(texts.mode, d['mode'], texts.mode.other).toLowerCase(),
+    direction: label(texts.direction, d['direction'] ?? 'out', texts.direction.out),
   };
-  const body = BODY[lang][activity.kind].replace(/\{(\w+)\}/g, (_, key: string) => values[key] ?? '').replace(/\s+/g, ' ').trim();
-  return { topic, title: TITLE[topic][lang], body, url: URL_OF[topic] };
+  const body = template.replace(/\{(\w+)\}/g, (_, key: string) => values[key] ?? '').replace(/\s+/g, ' ').trim();
+  return { topic, title: TITLE[topic][lang], body, url: URL_OF[activity.kind] ?? URL_OF[topic] };
+}
+
+/** As novidades por ver de uma pessoa: as dos outros, desde a última vez que abriu as novidades (o número do sininho). */
+function unreadFor(
+  items: readonly { actor: string | null; created_at: string }[],
+  me: string,
+  readAt: string | null,
+): number {
+  return items.filter((item) => item.actor !== me && (readAt === null || item.created_at > readAt)).length;
 }
 
 const admin = createClient(Deno.env.get('SUPABASE_URL')!, Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!);
@@ -133,23 +349,32 @@ Deno.serve(async (request) => {
     .update({ push_sent_at: new Date().toISOString() })
     .eq('id', activity_id)
     .is('push_sent_at', null)
-    .select('actor, kind, data')
+    .select('actor, kind, data, trip_id')
     .maybeSingle();
   if (!claimed) return json({ skipped: 'já enviada ou inexistente' });
 
-  const { data: profiles } = await admin.from('profiles').select('id, name, language');
+  const { data: profiles } = await admin.from('profiles').select('id, name, language, activity_read_at');
+  // A viagem a que a novidade diz respeito (para dizer "Salamanca" em vez de "a viagem").
+  const { data: trip } = claimed.trip_id
+    ? await admin.from('trips').select('places(name)').eq('id', claimed.trip_id).maybeSingle()
+    : { data: null };
+  const tripName = (trip?.places as unknown as { name?: string } | null)?.name ?? null;
   const actor = profiles?.find((p) => p.id === claimed.actor);
   const recipients = (profiles ?? []).filter((p) => p.id !== claimed.actor);
   let sent = 0;
 
   for (const recipient of recipients) {
-    const message = messageFor(claimed, actor?.name ?? '', (recipient.language as Lang) ?? 'pt');
+    const message = messageFor(claimed, { actorName: actor?.name ?? '', tripName }, (recipient.language as Lang) ?? 'pt');
     if (!message) continue;
     const { data: subscriptions } = await admin
       .from('push_subscriptions')
       .select('id, endpoint, p256dh, auth, topics')
       .eq('user_id', recipient.id)
       .contains('topics', [message.topic]);
+
+    // O número do sininho (as novidades por ver) vai no aviso, e o service worker da app põe-no no ícone.
+    const { data: recent } = await admin.from('activity').select('actor, created_at').order('created_at', { ascending: false }).limit(200);
+    const badge = unreadFor(recent ?? [], recipient.id, recipient.activity_read_at);
 
     // Formato que o service worker da app (Angular) mostra e abre sozinho.
     const payload = JSON.stringify({
@@ -160,6 +385,7 @@ Deno.serve(async (request) => {
         tag: claimed.kind,
         data: { onActionClick: { default: { operation: 'navigateLastFocusedOrOpen', url: message.url } } },
       },
+      badge,
     });
 
     for (const sub of subscriptions ?? []) {

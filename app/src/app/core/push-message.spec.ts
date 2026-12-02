@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { messageFor, shortDate } from '../../../supabase/functions/_shared/push-message';
+import { messageFor, shortDate, unreadFor } from '../../../supabase/functions/_shared/push-message';
 
 describe('shortDate', () => {
   it('um dia, vários dias e meses diferentes', () => {
@@ -11,30 +11,61 @@ describe('shortDate', () => {
 });
 
 describe('messageFor', () => {
-  it('um vale dado', () => {
-    expect(messageFor({ kind: 'voucher_added', data: { title: 'Massagem', emoji: '💆' } }, 'Lucía', 'pt')).toEqual({
+  const ctx = { actorName: 'Lucía', tripName: 'Salamanca' };
+
+  it('vales: com a mesma frase do sininho', () => {
+    expect(messageFor({ kind: 'voucher_added', data: { title: 'Massagem', emoji: '💆' } }, ctx, 'pt')).toEqual({
       topic: 'vouchers',
       title: 'Vales',
-      body: 'Lucía deu-te um vale: 💆 Massagem',
+      body: 'Lucía deu-te um vale: 💆 «Massagem»',
       url: 'us/vouchers',
     });
+    expect(messageFor({ kind: 'voucher_used', data: { title: 'X', emoji: '🎁', uses: 3, used: 1 } }, ctx, 'pt')?.body).toBe('Lucía usou uma vez o vale 🎁 «X» (faltam 2)');
   });
-  it('um vale pedido, na língua de quem recebe', () => {
-    expect(messageFor({ kind: 'voucher_requested', data: { title: 'Jantar', emoji: '🍝' } }, 'Diogo', 'es')?.body).toBe('Diogo quiere usar el vale: 🍝 Jantar');
+  it('na língua de quem recebe', () => {
+    expect(messageFor({ kind: 'voucher_requested', data: { title: 'Jantar', emoji: '🍝' } }, { actorName: 'Diogo' }, 'es')?.body).toBe('Diogo quiere usar el vale 🍝 «Jantar»');
   });
-  it('um encontro marcado e cancelado', () => {
-    expect(messageFor({ kind: 'meeting_added', data: { start: '2026-12-14', end: '2026-12-16' } }, 'Lucía', 'pt')?.body).toBe('Lucía marcou um encontro: 14–16 dez');
-    expect(messageFor({ kind: 'meeting_cancelled', data: { start: '2026-12-14', end: null } }, 'Lucía', 'en')?.body).toBe('Lucía cancelled the meet-up on 14 Dec');
+  it('encontros', () => {
+    expect(messageFor({ kind: 'meeting_added', data: { start: '2026-12-14', end: '2026-12-16', place: 'madrid' } }, ctx, 'pt')?.body).toBe('Lucía marcou um encontro: Em Madrid, 14–16 dez');
+    expect(messageFor({ kind: 'meeting_cancelled', data: { start: '2026-12-14' } }, ctx, 'pt')?.body).toBe('Lucía cancelou o encontro de 14 dez');
   });
-  it('uma despesa, com o valor à portuguesa', () => {
-    expect(messageFor({ kind: 'expense', data: { amount: 12.5 } }, 'Lucía', 'pt')?.body).toBe('Lucía registou uma despesa de 12,50 €');
-    expect(messageFor({ kind: 'expense', data: { amount: 30 } }, 'Lucía', 'en')?.body).toBe('Lucía logged an expense of €30');
+  it('despesas e cebola, com o valor e a categoria', () => {
+    expect(messageFor({ kind: 'expense', data: { amount: 12.5, category: 'food' } }, ctx, 'pt')?.body).toBe('Lucía registou 12,50 € em comida (Salamanca)');
+    expect(messageFor({ kind: 'deposit', data: { amount: 30 } }, ctx, 'pt')).toMatchObject({ topic: 'expenses', body: 'Lucía pôs 30,00 € na cebola', url: 'us/expenses' });
   });
-  it('sem nome, usa "o teu amor"', () => {
-    expect(messageFor({ kind: 'voucher_done', data: { title: 'X', emoji: '🎁' } }, '', 'pt')?.body).toBe('O teu amor deu o vale como cumprido: 🎁 X');
+  it('viagens: o sítio, o estado, o transporte e a direção', () => {
+    expect(messageFor({ kind: 'trip_planned', data: {} }, ctx, 'pt')).toMatchObject({ topic: 'trips', title: 'Viagens', body: 'Lucía começou a planear Salamanca', url: 'us/trips' });
+    expect(messageFor({ kind: 'trip_status', data: { status: 'prepared' } }, ctx, 'pt')?.body).toBe('Lucía passou Salamanca a «preparada»');
+    expect(messageFor({ kind: 'leg_added', data: { mode: 'train', direction: 'back' } }, ctx, 'pt')?.body).toBe('Lucía juntou a volta de comboio a Salamanca');
+    expect(messageFor({ kind: 'stay_added', data: { name: 'Hotel Mercado' } }, ctx, 'pt')?.body).toBe('Lucía juntou um alojamento a Salamanca: Hotel Mercado');
   });
-  it('as novidades sem aviso (viagens, ideias…) dão null', () => {
-    expect(messageFor({ kind: 'trip_planned', data: {} }, 'Lucía', 'pt')).toBeNull();
-    expect(messageFor({ kind: 'idea_added', data: {} }, 'Lucía', 'pt')).toBeNull();
+  it('sem o sítio da viagem, diz "a viagem"', () => {
+    expect(messageFor({ kind: 'plan_approved', data: {} }, { actorName: 'Lucía' }, 'pt')?.body).toBe('Lucía aprovou o plano de a viagem');
+  });
+  it('ideias e sítios por ir', () => {
+    expect(messageFor({ kind: 'idea_added', data: { body: 'Ir de comboio' } }, ctx, 'pt')).toMatchObject({ topic: 'ideas', body: 'Lucía deixou uma ideia: «Ir de comboio»', url: 'us/ideas' });
+    expect(messageFor({ kind: 'wish_added', data: { name: 'Lisboa' } }, ctx, 'pt')).toMatchObject({ topic: 'ideas', url: 'us/wishlist' });
+  });
+  it('sem nome, usa "A outra pessoa"', () => {
+    expect(messageFor({ kind: 'voucher_done', data: { title: 'X', emoji: '🎁' } }, '', 'pt')?.body).toBe('A outra pessoa deu como cumprido o vale 🎁 «X»');
+  });
+  it('um tipo que não existe não dá aviso', () => {
+    expect(messageFor({ kind: 'qualquer_coisa', data: {} }, ctx, 'pt')).toBeNull();
+  });
+});
+
+describe('unreadFor', () => {
+  const items = [
+    { actor: 'ela', created_at: '2026-12-02T10:00:00Z' },
+    { actor: 'ela', created_at: '2026-12-02T09:00:00Z' },
+    { actor: 'eu', created_at: '2026-12-02T09:30:00Z' },
+    { actor: 'ela', created_at: '2026-12-01T09:00:00Z' },
+  ];
+  it('conta as dos outros desde a última vez que abriu as novidades', () => {
+    expect(unreadFor(items, 'eu', '2026-12-02T08:00:00Z')).toBe(2);
+    expect(unreadFor(items, 'eu', '2026-12-02T09:30:00Z')).toBe(1);
+  });
+  it('sem nunca ter aberto, conta todas as dos outros', () => {
+    expect(unreadFor(items, 'eu', null)).toBe(3);
   });
 });
