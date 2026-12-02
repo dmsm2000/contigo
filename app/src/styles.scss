@@ -137,30 +137,6 @@ html {
   padding: calc(12px + env(safe-area-inset-top)) 16px calc(32px + env(safe-area-inset-bottom));
 }
 
-// Na app instalada (iPhone) as horas e a bateria têm texto branco e o iPhone escurece o fundo atrás delas para se lerem; no
-// modo claro, sobre branco, isso via-se como um degradê cinzento estranho. Por isso, no modo claro a faixa de cima tem a cor
-// da marca (o texto branco lê-se sem escurecimento) e prolonga-se um pouco abaixo da barra de estado, com os cantos
-// arredondados, para o escurecimento do iPhone acabar dentro dela. No escuro a faixa continua da cor da página.
-@media (display-mode: standalone) {
-  :root {
-    --ct-top-extra: 28px;
-  }
-
-  .ct-status-band {
-    height: calc(env(safe-area-inset-top) + var(--ct-top-extra));
-    border-radius: 0 0 22px 22px;
-  }
-
-  html:not(.ion-palette-dark) .ct-status-band {
-    background: var(--ct-hero);
-  }
-
-  // O conteúdo começa depois da parte da faixa que passa da barra de estado.
-  .ct-page {
-    padding-top: calc(12px + var(--ct-top-extra) + env(safe-area-inset-top));
-  }
-}
-
 .ct-icon-btn {
   width: 44px;
   height: 44px;

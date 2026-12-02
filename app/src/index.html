@@ -10,10 +10,11 @@
     <meta name="theme-color" content="#FFFFFF" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-title" content="Conti·GO" />
-    <!-- Na app instalada no iPhone, "default" (e "black", que o iOS trata igual) dá uma barra de estado sempre branca,
-         mesmo no tema escuro. Com "black-translucent" a página desenha por baixo dela e pinta essa faixa com a cor
-         do tema (ver body::after em styles.scss). O iOS guarda isto quando se instala a app no ecrã principal. -->
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <!-- Barra de estado da app instalada no iPhone. "default" = texto escuro numa barra da cor da página (o iPhone escolhe claro
+         ou escuro conforme o modo do telemóvel, não o da app). Antes era "black-translucent" (a página desenhava por baixo, com
+         texto branco), mas no modo claro o iPhone punha um degradê cinzento atrás das horas para elas se lerem. Para voltar
+         atrás, trocar por "black-translucent". O iOS guarda isto quando se instala a app no ecrã principal. -->
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
     <link rel="icon" type="image/svg+xml" href="favicon.svg" />
     <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png" />
     <link rel="icon" type="image/png" sizes="16x16" href="icons/favicon-16.png" />

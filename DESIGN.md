@@ -365,7 +365,11 @@ vê nada. Lógica em `core/vouchers.logic.ts`; SQL para o remoto em `supabase/ma
 
 ## Faixa de cima na app instalada
 
-- Na app instalada (iPhone) as horas e a bateria têm texto branco, e o iPhone escurece o fundo atrás delas (um degradê de uns 90 pt) para o texto se ler. No modo claro, sobre branco, isso via-se como uma sombra cinzenta estranha.
-- Por isso, só na app instalada (`display-mode: standalone`), a faixa de cima (`.ct-status-band`) é maior do que a barra de estado (`--ct-top-extra`, 28 px a mais) e tem os cantos de baixo arredondados. No **modo claro** tem a cor da marca (`--ct-hero`): o texto branco lê-se e o escurecimento do iPhone acaba dentro dela. No **escuro** continua da cor da página.
-- O conteúdo (`.ct-page`) começa abaixo da faixa; o mapa também (`top` dos botões).
-- Alternativa que ficou de lado: mudar a barra de estado para texto escuro (`apple-mobile-web-app-status-bar-style: default`), que pode pôr uma faixa branca no modo escuro e obriga a reinstalar a app.
+- A faixa de cima (`.ct-status-band`) é da cor da página (branca no claro, escura no escuro), com a altura da barra de estado do iPhone.
+- Experimentou-se uma faixa da cor da marca no modo claro (para o texto branco da barra de estado se ler sem o escurecimento que o iPhone põe atrás dele), mas não agradou e voltou-se ao branco.
+- Consequência: no modo claro, na app instalada, o iPhone desenha um degradê cinzento atrás das horas e da bateria (o texto é branco, por causa de `apple-mobile-web-app-status-bar-style: black-translucent`). Para o tirar sem faixa colorida, a saída é `default` (texto escuro na barra de estado), que segue o modo do telemóvel e não o da app, e obriga a reinstalar a app.
+
+### Barra de estado com texto escuro (em experiência)
+
+- Agora `apple-mobile-web-app-status-bar-style` é `default` (em vez de `black-translucent`): a barra de estado do iPhone tem texto escuro numa barra da cor da página, e o iPhone deixa de pôr o degradê cinzento atrás das horas. Segue o modo do **telemóvel**, não o da app. Só vale depois de apagar e voltar a instalar a app.
+- Se correr mal (por exemplo, app escura com o telemóvel claro), voltar a `black-translucent` no `index.html`.
