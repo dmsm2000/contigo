@@ -128,6 +128,21 @@ export function togetherStats(
 
 const DAY_MS = 86_400_000;
 
+/** O início de um dia (meia-noite, hora local). Um encontro ou viagem sem hora conta a partir daqui. */
+export function dayStartMs(iso: string): number {
+  const [year, month, day] = iso.split('-').map(Number);
+  return new Date(year, month - 1, day).getTime();
+}
+
+/**
+ * A menos de 24 h do início (o início do dia, se não tem hora), as horas que faltam; senão, null. Serve os encontros
+ * sem hora e as viagens: no dia anterior passam de "amanhã" a um contador de horas e minutos.
+ */
+export function soonUntilDay(startDate: string, now: Date): { phase: 'soon'; ms: number } | null {
+  const diff = dayStartMs(startDate) - now.getTime();
+  return diff > 0 && diff < DAY_MS ? { phase: 'soon', ms: diff } : null;
+}
+
 /** O instante (hora local) em que o encontro começa; null se não tem hora. */
 export function meetingStartMs(meeting: Pick<Meeting, 'startDate' | 'startTime'>): number | null {
   if (!meeting.startTime) return null;
@@ -136,7 +151,7 @@ export function meetingStartMs(meeting: Pick<Meeting, 'startDate' | 'startTime'>
   return new Date(year, month - 1, day, hour, minute).getTime();
 }
 
-/** Como o contador de um encontro: dias, ou (com hora, a menos de 24 h) as horas, minutos e segundos que faltam. */
+/** Como o contador de um encontro: dias, ou (a menos de 24 h) as horas, minutos e segundos que faltam. */
 export type MeetingCountdown = TripCountdown | { phase: 'soon'; ms: number };
 
 export function meetingCountdown(meeting: Meeting, now: Date): MeetingCountdown {
@@ -147,6 +162,11 @@ export function meetingCountdown(meeting: Meeting, now: Date): MeetingCountdown 
     if (diff > 0 && diff < DAY_MS) return { phase: 'soon', ms: diff };
     // A 24 h ou mais: dias de calendário, como nos encontros sem hora.
     if (diff >= DAY_MS) return { phase: 'before', days: Math.max(1, daysUntil(meeting.startDate, today)) };
+  }
+  // Sem hora, o encontro começa à meia-noite do primeiro dia: no dia anterior já contam as horas.
+  if (start === null) {
+    const soon = soonUntilDay(meeting.startDate, now);
+    if (soon) return soon;
   }
   return tripCountdown(meetingSpan(meeting), today);
 }

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { clockParts, Meeting, meetingCountdown, nextEncounter, pastMeetings, togetherStats, upcomingMeetings } from './meetings.logic';
+import { clockParts, Meeting, meetingCountdown, nextEncounter, pastMeetings, soonUntilDay, togetherStats, upcomingMeetings } from './meetings.logic';
 import { Trip } from './trips.logic';
 
 const meeting = (id: string, startDate: string, endDate: string | null = null): Meeting => ({
@@ -113,8 +113,25 @@ describe('meetingCountdown', () => {
     expect(count).toEqual({ phase: 'during', day: 1, total: 2 });
   });
 
-  it('sem hora, conta como antes (por dias)', () => {
+  it('sem hora, conta por dias', () => {
     expect(meetingCountdown(timed('2026-11-20', null), at('2026-11-16T10:00:00'))).toEqual({ phase: 'before', days: 4 });
+  });
+
+  it('sem hora, no dia anterior passa a contar as horas até à meia-noite do dia do encontro', () => {
+    const count = meetingCountdown(timed('2026-11-17', null), at('2026-11-16T18:30:00'));
+    expect(count).toEqual({ phase: 'soon', ms: (5 * 3600 + 30 * 60) * 1000 });
+  });
+
+  it('sem hora, a dois dias ainda são dias', () => {
+    expect(meetingCountdown(timed('2026-11-18', null), at('2026-11-16T18:30:00'))).toEqual({ phase: 'before', days: 2 });
+  });
+});
+
+describe('soonUntilDay', () => {
+  it('a menos de 24 h do início do dia, devolve o que falta; fora disso, nada', () => {
+    expect(soonUntilDay('2026-11-17', new Date('2026-11-16T23:00:00'))).toEqual({ phase: 'soon', ms: 3600 * 1000 });
+    expect(soonUntilDay('2026-11-17', new Date('2026-11-15T23:00:00'))).toBeNull();
+    expect(soonUntilDay('2026-11-17', new Date('2026-11-17T00:00:00'))).toBeNull();
   });
 });
 

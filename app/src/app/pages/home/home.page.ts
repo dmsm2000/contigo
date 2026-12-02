@@ -10,7 +10,7 @@ import { AvailabilityService } from '../../core/availability.service';
 import { ClockService } from '../../core/clock.service';
 import { DrawService } from '../../core/draw.service';
 import { FirstScreenService } from '../../core/first-screen.service';
-import { clockParts, Meeting, meetingCountdown, meetingSpan, nextEncounter } from '../../core/meetings.logic';
+import { clockParts, Meeting, meetingCountdown, meetingSpan, nextEncounter, soonUntilDay } from '../../core/meetings.logic';
 import { MeetingsService } from '../../core/meetings.service';
 import { ExpensesService } from '../../core/expenses.service';
 import { LanguageService } from '../../core/language.service';
@@ -129,12 +129,15 @@ export class HomePage {
     // A folha é a contagem: os dias que faltam (ou, num encontro com hora a menos de 24 h, as horas), ou o dia do encontro/da viagem.
     if (encounter) {
       const now = new Date(this.now());
-      const count = encounter.kind === 'meeting' ? meetingCountdown(encounter.meeting, now) : tripCountdown(encounter.trip, todayIso(now));
+      // Uma viagem não tem hora: no dia anterior também passa a contar as horas, como um encontro sem hora.
+      const count =
+        encounter.kind === 'meeting'
+          ? meetingCountdown(encounter.meeting, now)
+          : (soonUntilDay(encounter.trip.startDate, now) ?? tripCountdown(encounter.trip, todayIso(now)));
       if (count.phase === 'soon') {
-        const { h, m, s } = clockParts(count.ms);
-        const two = (value: number) => String(value).padStart(2, '0');
+        const { h, m } = clockParts(count.ms);
         return {
-          leaf: { month: 'home.leafClock', day: h >= 1 ? `${h}:${two(m)}:${two(s)}` : `${two(m)}:${two(s)}`, translate: true, clock: true },
+          leaf: { month: 'home.leafClock', day: h, translate: true, clock: true, time: { h, m } },
           countdown: { key: h >= 1 ? 'home.inHours' : 'home.inMinutes', params: { h, m } },
           live: true,
         };
