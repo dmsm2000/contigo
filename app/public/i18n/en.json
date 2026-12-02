@@ -1370,7 +1370,11 @@
     "dev": "Development",
     "checking": "Checking…",
     "update": "Update now",
-    "checkAgain": "Check again"
+    "checkAgain": "Check again",
+    "updating": "Updating…",
+    "notReady": "Not ready on your phone yet. Try again in a moment.",
+    "bannerTitle": "A new version is out",
+    "bannerText": "{{version}} is available."
   },
   "push": {
     "title": "Notifications",

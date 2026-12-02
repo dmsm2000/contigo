@@ -26,8 +26,11 @@ import { VersionService } from '../../core/version.service';
         }
       </span>
     </div>
-    @if (detail() && v.status() === 'outdated') {
-      <button class="ct-btn update" type="button" [disabled]="v.updating()" (click)="v.updateNow()">{{ 'version.update' | transloco }}</button>
+    @if (v.status() === 'outdated') {
+      <button class="ct-btn update" type="button" [disabled]="v.updating()" (click)="v.updateNow()">
+        {{ (v.updating() ? 'version.updating' : 'version.update') | transloco }}
+      </button>
+      @if (v.notReady()) {<p class="note" role="status">{{ 'version.notReady' | transloco }}</p>}
     } @else if (detail() && (v.status() === 'unknown' || v.status() === 'latest')) {
       <button class="again" type="button" (click)="v.check()">{{ 'version.checkAgain' | transloco }}</button>
     }
@@ -99,6 +102,12 @@ import { VersionService } from '../../core/version.service';
     .update {
       width: 100%;
       margin-top: 10px;
+    }
+    .note {
+      margin: 8px 0 0;
+      font-size: 13px;
+      text-align: center;
+      color: var(--ct-mu);
     }
     .again {
       display: block;

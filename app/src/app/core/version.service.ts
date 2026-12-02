@@ -22,6 +22,8 @@ export class VersionService {
     return latest && latest !== 'offline' ? latest : null;
   });
   readonly updating = signal(false);
+  /** Carregou-se em atualizar mas a versão nova ainda não está pronta no telemóvel (acabou de sair): tenta-se daqui a pouco. */
+  readonly notReady = signal(false);
 
   constructor() {
     if (this.current.build === 0) return;
@@ -49,8 +51,12 @@ export class VersionService {
   /** "Atualizar agora": aplica a versão nova (a app recarrega); se não houver, só volta a perguntar. */
   async updateNow(): Promise<void> {
     this.updating.set(true);
+    this.notReady.set(false);
     try {
-      if (!(await this.update.updateNow())) await this.check();
+      if (!(await this.update.updateNow())) {
+        await this.check();
+        this.notReady.set(this.status() === 'outdated');
+      }
     } finally {
       this.updating.set(false);
     }

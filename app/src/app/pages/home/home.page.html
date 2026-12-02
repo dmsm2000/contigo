@@ -17,6 +17,9 @@
       </button>
     </header>
 
+    <!-- Há uma versão nova da app: o botão atualiza-a. -->
+    <app-update-banner />
+
     <!-- O que o outro fez desde a última vez que se leu. -->
     @if (activity.unread(); as unread) {
       <a class="news ct-rise" style="--i: 1" routerLink="/activity">
