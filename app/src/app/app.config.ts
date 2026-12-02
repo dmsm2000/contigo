@@ -32,7 +32,8 @@ export const appConfig: ApplicationConfig = {
       },
       loader: TranslocoHttpLoader,
     }),
-    provideServiceWorker('ngsw-worker.js', {
+    // sw.js = o ngsw-worker.js do Angular + o número no ícone (ver public/sw.js).
+    provideServiceWorker('sw.js', {
       enabled: !isDevMode(),
       registrationStrategy: 'registerImmediately',
     }),

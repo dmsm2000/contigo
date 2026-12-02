@@ -1,5 +1,8 @@
-// FICHEIRO GERADO a partir de functions/send-push/index.ts + functions/_shared/push-message.ts, para colar no editor do
-// painel do Supabase (que só aceita um ficheiro). Não editar aqui: muda-se nos originais e gera-se outra vez.
+// FICHEIRO GERADO por scripts/bundle-functions.mjs (a partir de functions/send-push/index.ts e functions/_shared). Para colar
+// no editor do painel do Supabase. Não editar aqui: muda-se nos originais e gera-se outra vez.
+// Envia o aviso de uma novidade ao telemóvel do outro. É chamada pela base de dados (gatilho activity_push) com o id da
+// novidade. Publica-se com --no-verify-jwt: quem a chama não tem sessão. Não há nada a abusar: a função só envia
+// novidades que existem, uma vez cada (marca push_sent_at antes de enviar), e só ao outro membro do casal.
 import { createClient } from 'npm:@supabase/supabase-js@2';
 import webpush from 'npm:web-push@3.6.7';
 
@@ -113,10 +116,6 @@ function messageFor(activity: PushActivity, actorName: string, lang: Lang): Push
   const body = BODY[lang][activity.kind].replace(/\{(\w+)\}/g, (_, key: string) => values[key] ?? '').replace(/\s+/g, ' ').trim();
   return { topic, title: TITLE[topic][lang], body, url: URL_OF[topic] };
 }
-
-// Envia o aviso de uma novidade ao telemóvel do outro. É chamada pela base de dados (gatilho activity_push) com o id da
-// novidade. Publica-se com --no-verify-jwt: quem a chama não tem sessão. Não há nada a abusar: a função só envia
-// novidades que existem, uma vez cada (marca push_sent_at antes de enviar), e só ao outro membro do casal.
 
 const admin = createClient(Deno.env.get('SUPABASE_URL')!, Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!);
 

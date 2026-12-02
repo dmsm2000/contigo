@@ -1378,7 +1378,7 @@
     "off": "Off",
     "enable": "Turn on notifications",
     "disable": "Turn off",
-    "hint": "Alerts on your phone when your partner gives you a voucher, plans a meet-up or logs an expense. Applies to this phone only.",
+    "hint": "Alerts on your phone when your partner gives you a voucher, plans a meet-up or logs an expense, and every morning, the days left until your next meet-up (with that number on the app icon). Applies to this phone only.",
     "blocked": "Notifications are blocked. Allow them in the iPhone Settings, under Notifications › Conti·GO.",
     "needsInstall": "On iPhone, notifications only work with the app installed: in Safari, tap Share › Add to Home Screen, and open the app from there.",
     "unsupported": "This browser doesn't support notifications.",
@@ -1388,6 +1388,7 @@
     "expenses": "Expenses",
     "promptTitle": "Don't miss a thing",
     "promptText": "Get a heads-up on your phone when your partner gives you a voucher, plans a meet-up or logs an expense.",
-    "later": "Not now"
+    "later": "Not now",
+    "countdown": "Countdown"
   }
 }

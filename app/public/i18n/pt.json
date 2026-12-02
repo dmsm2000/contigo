@@ -1378,7 +1378,7 @@
     "off": "Desligadas",
     "enable": "Ativar notificações",
     "disable": "Desligar",
-    "hint": "Avisos no telemóvel quando o teu amor te dá um vale, marca um encontro ou regista uma despesa. Vale só neste telemóvel.",
+    "hint": "Avisos no telemóvel quando o teu amor te dá um vale, marca um encontro ou regista uma despesa, e todas as manhãs, os dias que faltam para o próximo encontro (com esse número no ícone da app). Vale só neste telemóvel.",
     "blocked": "As notificações estão bloqueadas. Autoriza-as nos Ajustes do iPhone, em Notificações › Conti·GO.",
     "needsInstall": "No iPhone, as notificações só funcionam com a app instalada: no Safari, toca em Partilhar › Adicionar ao ecrã principal, e abre a app a partir daí.",
     "unsupported": "Este navegador não suporta notificações.",
@@ -1388,6 +1388,7 @@
     "expenses": "Despesas",
     "promptTitle": "Não percas nenhum aviso",
     "promptText": "Recebe no telemóvel quando o teu amor te der um vale, marcar um encontro ou registar uma despesa.",
-    "later": "Agora não"
+    "later": "Agora não",
+    "countdown": "Contagem"
   }
 }

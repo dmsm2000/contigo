@@ -395,6 +395,10 @@ deno_version = 2
 [functions.send-push]
 verify_jwt = false
 
+# Chamada de hora a hora pela base de dados (pg_cron); só envia uma vez por dia a cada pessoa.
+[functions.daily-countdown]
+verify_jwt = false
+
 # [edge_runtime.secrets]
 # secret_key = "env(SECRET_VALUE)"
 

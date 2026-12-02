@@ -178,17 +178,12 @@ export function clockParts(ms: number): { h: number; m: number; s: number } {
 }
 
 /**
- * O número para o ícone da app: os dias que faltam para o próximo encontro (ou viagem) e, nas últimas 24 h, as horas
- * (1 na última hora). Nada enquanto estão juntos ou se não há nada marcado.
+ * O número para o ícone da app: os dias de calendário que faltam para o próximo encontro (ou viagem), igual ao aviso da
+ * manhã que o servidor manda ("Faltam 3 dias"). Nada no próprio dia nem enquanto estão juntos, ou se não há nada marcado.
  */
 export function badgeNumber(encounter: NextEncounter | null, now: Date): number | null {
   if (!encounter) return null;
-  const count =
-    encounter.kind === 'meeting'
-      ? meetingCountdown(encounter.meeting, now)
-      : (soonUntilDay(encounter.trip.startDate, now) ?? tripCountdown(encounter.trip, todayIso(now)));
-  if (count.phase === 'soon') return Math.max(1, clockParts(count.ms).h);
-  if (count.phase === 'before') return count.days;
-  return null;
+  const start = encounter.kind === 'meeting' ? encounter.meeting.startDate : encounter.trip.startDate;
+  const days = daysUntil(start, todayIso(now));
+  return days > 0 ? days : null;
 }
-

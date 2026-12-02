@@ -323,10 +323,12 @@ vê nada. Lógica em `core/vouchers.logic.ts`; SQL para o remoto em `supabase/ma
 - As páginas carregam-se em segundo plano depois do arranque, para o primeiro toque não esperar pela rede.
 - O ecrã de abertura sai assim que a app está pronta (sem tempo mínimo; no Início espera pelos dados no máximo 1,2 s).
 
-## Dias no ícone da app (desligado)
+## Dias no ícone da app
 
-- Desligado até haver notificações push (core/badge.service.ts fica pronto, mas não é usado). Quando voltar: opcional, nas Definições. O número de dias para o próximo encontro ou viagem; nas últimas 24 h, as horas (1 na última hora). Sem número enquanto estão juntos.
-- No iPhone só funciona com a app no ecrã principal e as notificações autorizadas, e o número só muda quando a app corre: não há notificações push que o atualizem com a app fechada.
+- O ícone só pode mostrar um número (o iPhone não deixa pôr "3d" ou "5h"): são os **dias** que faltam para o próximo encontro ou viagem. A unidade vem no texto do aviso da manhã ("Faltam 3 dias") e, dentro da app, no Início (dias, horas e minutos).
+- Com a app fechada, quem o atualiza é o aviso da manhã: a função `daily-countdown` corre de hora a hora (pg_cron, aos 5 minutos) e, a cada pessoa com o assunto "Contagem" ligado, manda um aviso por dia, a partir das 9h da casa dela (Porto: Lisboa, Madrid: Madrid; não depois das 21h). O service worker (`public/sw.js`) põe no ícone o número que vem no aviso. O iPhone obriga a que todo o aviso seja visível, por isso não há atualizações em silêncio.
+- No próprio dia sai "Hoje é o dia! 🎉" e o número apaga-se; durante o encontro e sem nada marcado, não há aviso. Com a app aberta, `BadgeService` mantém o número certo (e apaga-o à meia-noite do dia do encontro).
+- Só com os avisos ligados neste telemóvel. Depois de mexer nas funções: `node scripts/bundle-functions.mjs` gera os ficheiros para colar no painel (`supabase/manual/*.painel.ts`).
 
 ## Versão da app
 
@@ -342,4 +344,4 @@ vê nada. Lógica em `core/vouchers.logic.ts`; SQL para o remoto em `supabase/ma
 - No iPhone só funciona com a app instalada no ecrã principal, e a autorização só se pede a partir de um toque (botão "Ativar notificações").
 - A chave pública (VAPID) está em `core/push-config.ts`; a privada e o contacto estão nos segredos do Supabase (`VAPID_PRIVATE_KEY`, `VAPID_SUBJECT`).
 - Ao abrir a app, se este telemóvel ainda pode ligar os avisos (estado "off"), aparece um cartão em baixo ("Não percas nenhum aviso") com "Ativar notificações" e "Agora não" (volta a aparecer ao fim de 7 dias). Só aparece na app instalada e com permissão por pedir; o toque é que pede a autorização.
-- Fase 2 (por fazer): contagem diária / marcos e número no ícone.
+- Quarto assunto: a contagem diária (ver "Dias no ícone da app").

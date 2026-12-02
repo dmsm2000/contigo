@@ -1378,7 +1378,7 @@
     "off": "Desactivadas",
     "enable": "Activar notificaciones",
     "disable": "Desactivar",
-    "hint": "Avisos en el móvil cuando tu amor te da un vale, marca un encuentro o registra un gasto. Vale solo en este móvil.",
+    "hint": "Avisos en el móvil cuando tu amor te da un vale, marca un encuentro o registra un gasto, y cada mañana, los días que faltan para el próximo encuentro (con ese número en el icono de la app). Vale solo en este móvil.",
     "blocked": "Las notificaciones están bloqueadas. Permítelas en Ajustes del iPhone, en Notificaciones › Conti·GO.",
     "needsInstall": "En el iPhone, las notificaciones solo funcionan con la app instalada: en Safari, toca Compartir › Añadir a pantalla de inicio, y abre la app desde ahí.",
     "unsupported": "Este navegador no admite notificaciones.",
@@ -1388,6 +1388,7 @@
     "expenses": "Gastos",
     "promptTitle": "No te pierdas ningún aviso",
     "promptText": "Recibe en el móvil cuando tu amor te dé un vale, marque un encuentro o registre un gasto.",
-    "later": "Ahora no"
+    "later": "Ahora no",
+    "countdown": "Cuenta atrás"
   }
 }

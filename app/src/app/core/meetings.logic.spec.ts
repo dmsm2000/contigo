@@ -150,16 +150,13 @@ describe('pastMeetings', () => {
 
 describe('badgeNumber', () => {
   const at = (iso: string) => new Date(iso);
-  it('os dias que faltam, e nas últimas 24 h as horas (1 na última hora)', () => {
+  it('os dias de calendário que faltam', () => {
     expect(badgeNumber({ kind: 'meeting', meeting: meeting('a', '2026-12-14') }, at('2026-12-02T10:00:00'))).toBe(12);
-    expect(badgeNumber({ kind: 'meeting', meeting: { ...meeting('a', '2026-12-03'), startTime: '09:00' } }, at('2026-12-02T20:30:00'))).toBe(12);
-    expect(badgeNumber({ kind: 'meeting', meeting: { ...meeting('a', '2026-12-02'), startTime: '21:00' } }, at('2026-12-02T20:30:00'))).toBe(1);
-  });
-  it('uma viagem sem hora conta até à meia-noite do primeiro dia', () => {
-    expect(badgeNumber({ kind: 'trip', trip: trip('2026-12-03', '2026-12-05') }, at('2026-12-02T18:00:00'))).toBe(6);
+    expect(badgeNumber({ kind: 'meeting', meeting: { ...meeting('a', '2026-12-03'), startTime: '09:00' } }, at('2026-12-02T20:30:00'))).toBe(1);
     expect(badgeNumber({ kind: 'trip', trip: trip('2026-12-10', '2026-12-12') }, at('2026-12-02T18:00:00'))).toBe(8);
   });
-  it('juntos, ou sem nada marcado, não há número', () => {
+  it('no próprio dia, juntos, ou sem nada marcado, não há número', () => {
+    expect(badgeNumber({ kind: 'meeting', meeting: meeting('a', '2026-12-02') }, at('2026-12-02T08:00:00'))).toBeNull();
     expect(badgeNumber({ kind: 'trip', trip: trip('2026-12-01', '2026-12-05') }, at('2026-12-02T18:00:00'))).toBeNull();
     expect(badgeNumber(null, at('2026-12-02T18:00:00'))).toBeNull();
   });
