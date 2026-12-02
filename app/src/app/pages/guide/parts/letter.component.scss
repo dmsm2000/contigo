@@ -57,13 +57,6 @@
   text-wrap: balance;
 }
 
-// Letra capitular: a primeira letra do primeiro parágrafo da página, grande e cor-de-rosa.
-.para.cap::first-letter {
-  font: 600 3.1em/0.9 var(--ct-font-display, ui-serif);
-  color: var(--g-ac);
-  padding-right: 0.04em;
-}
-
 .foot {
   display: flex;
   flex-direction: column;

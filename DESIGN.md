@@ -376,6 +376,6 @@ vê nada. Lógica em `core/vouchers.logic.ts`; SQL para o remoto em `supabase/ma
 
 ## A carta (leitura)
 
-- Cada página abre com um pequeno enfeite (um losango rosé entre dois pontos) e a **primeira frase tem letra capitular** (a primeira letra grande e cor-de-rosa). Os parágrafos têm mais espaço entre si e quebram de forma equilibrada (sem linhas órfãs, e uma palavra com hífen, como "escolhi-te", nunca se parte entre linhas).
+- Cada página abre com um pequeno enfeite (um losango rosé entre dois pontos). (Experimentou-se uma letra capitular no início de cada página, e não agradou: foi retirada.) Os parágrafos têm mais espaço entre si e quebram de forma equilibrada (sem linhas órfãs, e uma palavra com hífen, como "escolhi-te", nunca se parte entre linhas).
 - **Frases curtas** (até 32 letras: "Não é.", "Mas sei que sinto.", "Para sempre.") ficam maiores e cor-de-rosa, como um suspiro.
 - No conteúdo (`guide-content.local.sql`), cada frase é um parágrafo, e `---` marca onde acaba uma página. As palavras são do dono; só se arruma a estrutura.

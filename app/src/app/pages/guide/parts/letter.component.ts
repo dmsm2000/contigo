@@ -8,8 +8,7 @@ function paragraphGap(text: string): number {
   return Math.min(2600, Math.max(900, text.length * 9));
 }
 
-/** A primeira frase de cada página leva letra capitular se for comprida; as frases curtas ganham destaque. */
-const CAP_MIN = 34;
+/** As frases curtas ganham destaque. */
 const SHORT_MAX = 32;
 
 /**
@@ -23,7 +22,7 @@ const SHORT_MAX = 32;
     @for (p of [page()]; track p) {
       <article class="paper">
         @for (text of pages()[p]; track $index; let i = $index) {
-          <p class="para" [class.cap]="i === 0 && text.length >= CAP_MIN" [class.short]="text.length <= SHORT_MAX" [style.animation-delay.ms]="starts()[i]">{{ unbreak(text) }}</p>
+          <p class="para" [class.short]="text.length <= SHORT_MAX" [style.animation-delay.ms]="starts()[i]">{{ unbreak(text) }}</p>
         }
       </article>
       <div class="foot" [style.animation-delay.ms]="pageEnd()">
@@ -41,7 +40,6 @@ const SHORT_MAX = 32;
   styleUrl: './letter.component.scss',
 })
 export class GuideLetter {
-  protected readonly CAP_MIN = CAP_MIN;
   protected readonly SHORT_MAX = SHORT_MAX;
   readonly paragraphs = input.required<string[]>();
   readonly button = input<string | undefined>(undefined);
