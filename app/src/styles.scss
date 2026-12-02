@@ -350,6 +350,12 @@ html {
   animation-delay: calc(var(--i, 0) * 70ms);
 }
 
+/* Um ecrã a que se volta (ver app.ts) não repete as entradas: os cartões já estão no sítio. */
+.ct-seen .ct-rise,
+.ct-seen .ct-pop {
+  animation: none;
+}
+
 /* Feedback de toque nos botões */
 .ct-btn,
 .ct-icon-btn {

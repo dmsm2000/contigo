@@ -36,5 +36,8 @@ export class App {
     inject(OfflineSyncService);
     // Se abrir um documento fora da app reabriu a app de raiz, volta ao sítio onde se estava.
     inject(ReturnToViewService);
+    // As entradas em escada (.ct-rise) só se veem na primeira visita a cada ecrã: ao voltar a um separador ele já está
+    // lá, como numa app nativa, em vez de os cartões subirem outra vez. (Os eventos do Ionic não sobem: apanham-se na descida.)
+    document.addEventListener('ionViewWillLeave', (event) => (event.target as HTMLElement | null)?.classList.add('ct-seen'), true);
   }
 }

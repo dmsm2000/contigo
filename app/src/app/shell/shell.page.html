@@ -9,7 +9,7 @@
 
         <nav class="links" [attr.aria-label]="'nav.label' | transloco">
           @for (item of sideNav; track item.tab) {
-            <a class="link" [routerLink]="['/', item.tab]" routerLinkActive="active" ariaCurrentWhenActive="page">
+            <a class="link" [routerLink]="['/', item.tab]" [class.active]="activeNav() === item.tab" [attr.aria-current]="activeNav() === item.tab ? 'page' : null">
               <ion-icon [name]="item.icon" aria-hidden="true"></ion-icon>
               <span>{{ item.label | transloco }}</span>
             </a>

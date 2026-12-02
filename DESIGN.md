@@ -313,3 +313,17 @@ Regras na base de dados (`vouchers`, `vouchers_guard()`): os dois veem todos; o 
 validade e para quem é só os muda quem o deu; pedir (ou desistir de pedir) só o faz quem o tem; só quem deu apaga. As
 novidades `voucher_added`, `voucher_requested` e `voucher_done` vêm do gatilho `log_activity()`. A conta do guia não
 vê nada. Lógica em `core/vouchers.logic.ts`; SQL para o remoto em `supabase/manual/vales.sql`.
+
+## Navegação como numa app nativa
+
+- Os ecrãs de detalhe (Viagens, Despesas, Por ir, Vales, Ideias, Definições, Novidades) abrem dentro do separador de onde se veio: "/us/vouchers", "/home/trips". Entram a deslizar da direita por cima do separador, a barra de baixo continua com esse separador aceso, e voltar desliza para trás.
+- "/vouchers" sozinho (links antigos, menu lateral, novidades) vai para o separador em que se está; sem nenhum, para o "Nós".
+- Tocar no separador em que se está volta à raiz dele. Trocar de separador volta ao ecrã onde se tinha ficado nesse separador.
+- As entradas em escada (.ct-rise / .ct-pop) só se veem na primeira visita a cada ecrã; ao voltar, os cartões já lá estão.
+- As páginas carregam-se em segundo plano depois do arranque, para o primeiro toque não esperar pela rede.
+- O ecrã de abertura sai assim que a app está pronta (sem tempo mínimo; no Início espera pelos dados no máximo 1,2 s).
+
+## Dias no ícone da app (desligado)
+
+- Desligado até haver notificações push (core/badge.service.ts fica pronto, mas não é usado). Quando voltar: opcional, nas Definições. O número de dias para o próximo encontro ou viagem; nas últimas 24 h, as horas (1 na última hora). Sem número enquanto estão juntos.
+- No iPhone só funciona com a app no ecrã principal e as notificações autorizadas, e o número só muda quando a app corre: não há notificações push que o atualizem com a app fechada.

@@ -1,5 +1,7 @@
 import { Component, inject } from '@angular/core';
-import { RouterLink, RouterLinkActive } from '@angular/router';
+import { toSignal } from '@angular/core/rxjs-interop';
+import { NavigationEnd, Router, RouterLink } from '@angular/router';
+import { filter, map } from 'rxjs';
 import {
   ActionSheetController,
   IonContent,
@@ -54,7 +56,6 @@ interface NavItem {
     IonIcon,
     IonLabel,
     RouterLink,
-    RouterLinkActive,
     TranslocoPipe,
   ],
   templateUrl: './shell.page.html',
@@ -68,6 +69,20 @@ export class ShellPage {
   private readonly flow = inject(TripFlowService);
   private readonly trips = inject(TripsService);
   protected readonly theme = inject(ThemeService);
+  private readonly router = inject(Router);
+  /** O item do menu lateral aceso: o ecrã de detalhe se houver ("/home/trips" → "trips"), senão o separador. */
+  protected readonly activeNav = toSignal(
+    this.router.events.pipe(
+      filter((event) => event instanceof NavigationEnd),
+      map(() => this.navOf(this.router.url)),
+    ),
+    { initialValue: this.navOf(this.router.url) },
+  );
+
+  private navOf(url: string): string {
+    const segments = url.split(/[?#]/)[0].split('/').filter(Boolean);
+    return segments[1] ?? segments[0] ?? 'home';
+  }
 
   protected readonly sideNav: NavItem[] = [
     { tab: 'home', icon: 'home-outline', label: 'nav.home' },

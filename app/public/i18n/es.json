@@ -652,7 +652,7 @@
     "save": "Guardar",
     "money": "Dinero",
     "allowance": "Tu aportación mensual",
-    "allowanceHint": "La de la otra persona: {{partner}}. Las dos juntas suman {{total}} al mes. El cambio vale desde este mes; los meses pasados se quedan como estaban.",
+    "allowanceHint": "La de tu amor: {{partner}}. Las dos juntas suman {{total}} al mes. El cambio vale desde este mes; los meses pasados se quedan como estaban.",
     "allowanceSaved": "Aportación guardada.",
     "allowanceError": "Escribe un valor válido, en euros.",
     "stories": "Historias",
@@ -670,7 +670,12 @@
     "imagesRunning": "Buscando… {{done}} de {{total}} · {{found}} encontradas",
     "imagesDone": "Hecho: {{found}} imágenes encontradas en {{total}} lugares. Los que quedaron sin imagen no tienen una foto buena en Wikipedia.",
     "imagesRedo": "Rehacer las imágenes automáticas",
-    "imagesRedoHint": "Busca otra vez las imágenes que la app eligió sola. Las que elegisteis o subisteis vosotros se quedan como están."
+    "imagesRedoHint": "Busca otra vez las imágenes que la app eligió sola. Las que elegisteis o subisteis vosotros se quedan como están.",
+    "badge": "Días en el icono de la app",
+    "badgeOn": "Mostrar",
+    "badgeOff": "No mostrar",
+    "badgeHint": "El número de días hasta el próximo encuentro (en las últimas 24 h, las horas). En el iPhone solo funciona con la app en la pantalla de inicio, y el número solo se actualiza cuando abres la app.",
+    "badgeBlocked": "Las notificaciones están bloqueadas, y sin ellas el iPhone no muestra el número. Permítelas en Ajustes del iPhone, en Notificaciones."
   },
   "plan": {
     "form": {

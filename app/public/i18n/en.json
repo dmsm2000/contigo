@@ -652,7 +652,7 @@
     "save": "Save",
     "money": "Money",
     "allowance": "Your monthly contribution",
-    "allowanceHint": "The other person's: {{partner}}. Together the two add up to {{total}} a month. A change applies from this month; past months stay as they were.",
+    "allowanceHint": "Your partner's: {{partner}}. Together the two add up to {{total}} a month. A change applies from this month; past months stay as they were.",
     "allowanceSaved": "Contribution saved.",
     "allowanceError": "Enter a valid amount in euros.",
     "stories": "Stories",
@@ -670,7 +670,12 @@
     "imagesRunning": "Searching… {{done}} of {{total}} · {{found}} found",
     "imagesDone": "Done: {{found}} images found across {{total}} places. The rest have no good photo on Wikipedia.",
     "imagesRedo": "Redo the automatic images",
-    "imagesRedoHint": "Searches again for the images the app picked by itself. The ones you chose or uploaded stay as they are."
+    "imagesRedoHint": "Searches again for the images the app picked by itself. The ones you chose or uploaded stay as they are.",
+    "badge": "Days on the app icon",
+    "badgeOn": "Show",
+    "badgeOff": "Don't show",
+    "badgeHint": "The number of days until you next see each other (in the last 24 hours, the hours). On iPhone it only works with the app on the Home Screen, and the number only updates when you open the app.",
+    "badgeBlocked": "Notifications are blocked, and without them the iPhone won't show the number. Allow them in the iPhone Settings, under Notifications."
   },
   "plan": {
     "form": {

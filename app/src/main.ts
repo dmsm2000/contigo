@@ -6,11 +6,12 @@ import { App } from './app/app';
 import { AuthService } from './app/core/auth.service';
 import { FirstScreenService } from './app/core/first-screen.service';
 
-const SPLASH_MIN_MS = 900;
+/** Sem tempo mínimo: o ecrã de abertura sai assim que a app está pronta (antes ficava pelo menos 0,9 s). */
+const SPLASH_MIN_MS = 0;
 /** O máximo que se espera pela primeira página, para o ecrã de abertura nunca ficar preso. */
 const FIRST_PAGE_MAX_MS = 4000;
 /** E o máximo que se espera pelos dados do Início, para o ecrã de abertura não se prolongar se a rede for lenta. */
-const FIRST_DATA_MAX_MS = 2500;
+const FIRST_DATA_MAX_MS = 1200;
 const splashStart = performance.now();
 
 /** Tira o ecrã de abertura: um mínimo para se ver, e só depois de se saber se há sessão (para não mostrar o login por engano). */
@@ -37,7 +38,7 @@ bootstrapApplication(App, appConfig)
     const router = app.injector.get(Router);
     await firstPageDrawn(router);
     // Se a primeira página é o Início, o ecrã de abertura fica até ele ter dados (em vez de passar por um esqueleto).
-    if (router.url.startsWith('/home')) {
+    if (router.url.split('?')[0] === '/home') {
       await Promise.race([app.injector.get(FirstScreenService).whenReady, new Promise<void>((resolve) => setTimeout(resolve, FIRST_DATA_MAX_MS))]);
     }
   })

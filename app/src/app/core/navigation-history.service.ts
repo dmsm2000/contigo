@@ -2,6 +2,7 @@ import { inject, Injectable } from '@angular/core';
 import { Location } from '@angular/common';
 import { NavigationEnd, Router } from '@angular/router';
 import { filter } from 'rxjs';
+import { parentOf } from './tabs.logic';
 
 /**
  * Sabe se há para onde voltar dentro da app. A seta de voltar usa-a para ir ao sítio de onde se veio (o Início, Nós,
@@ -30,6 +31,7 @@ export class NavigationHistory {
       this.ownBack = true;
       this.location.back();
     }
-    else void this.router.navigateByUrl(fallback, { replaceUrl: true });
+    // Aberto diretamente dentro de um separador ("/us/vouchers"): volta à raiz desse separador.
+    else void this.router.navigateByUrl(parentOf(this.router.url) ?? fallback, { replaceUrl: true });
   }
 }
