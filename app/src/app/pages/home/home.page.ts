@@ -27,6 +27,7 @@ import { TripLiveComponent } from '../../features/trips/live/trip-live.component
 import { TripFlowService } from '../../features/trips/trip-flow.service';
 import { TripLabels } from '../../features/trips/trip-labels.service';
 import { AvatarComponent } from '../../features/profile/avatar.component';
+import { VouchersCardComponent } from '../../features/vouchers/vouchers-card.component';
 import { StarsComponent } from '../../features/wishlist/stars.component';
 
 /** Quantas histórias cabem no topo, e quantas memórias na lista, antes do "Ver todas". */
@@ -41,7 +42,7 @@ const DISCOVER_SHOWN = 8;
 
 @Component({
   selector: 'app-home',
-  imports: [LastUpdateComponent, IonContent, IonIcon, RouterLink, TranslocoPipe, StarsComponent, AvatarComponent, TripLiveComponent],
+  imports: [LastUpdateComponent, IonContent, IonIcon, RouterLink, TranslocoPipe, StarsComponent, AvatarComponent, TripLiveComponent, VouchersCardComponent],
   templateUrl: './home.page.html',
   styleUrl: './home.page.scss',
 })

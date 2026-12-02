@@ -8,19 +8,6 @@
     </header>
 
     <form id="voucher-form" (ngSubmit)="save()" novalidate>
-      @if (!voucher) {
-        <section class="block ct-rise" style="--i: 0">
-          <p class="label">{{ 'vouchers.form.ideas' | transloco }}</p>
-          <div class="templates">
-            @for (tpl of templates; track tpl.key) {
-              <button class="template" type="button" (click)="useTemplate(tpl.key, tpl.emoji)">
-                <span aria-hidden="true">{{ tpl.emoji }}</span> {{ 'vouchers.templates.' + tpl.key | transloco }}
-              </button>
-            }
-          </div>
-        </section>
-      }
-
       <section class="block ct-rise" style="--i: 1">
         <label class="label" for="voucher-title">{{ 'vouchers.form.titleLabel' | transloco }}</label>
         <div class="title-row">

@@ -356,7 +356,14 @@
     "inHours": "dentro de {{h}} h {{m}} min",
     "inMinutes": "dentro de {{m}} min",
     "onionSpent": "Este mes habéis gastado {{amount}}",
-    "onionNow": "Es todo lo que tenéis para gastar ahora."
+    "onionNow": "Es todo lo que tenéis para gastar ahora.",
+    "vouchersSee": "Ver",
+    "vouchersMine_one": "Tienes {{count}} vale",
+    "vouchersMine_other": "Tienes {{count}} vales",
+    "vouchersTheirs_one": "{{name}} tiene {{count}} vale",
+    "vouchersTheirs_other": "{{name}} tiene {{count}} vales",
+    "vouchersNoneMine": "Aún nadie te ha dado un vale",
+    "vouchersNoneTheirs": "¿Y si le das uno?"
   },
   "map": {
     "title": "Mapa",
@@ -1314,20 +1321,9 @@
       "save": "No se ha podido guardar. Inténtalo otra vez.",
       "remove": "No se ha podido borrar. Inténtalo otra vez."
     },
-    "templates": {
-      "massage": "Un masaje de 20 minutos",
-      "breakfast": "Desayuno en la cama",
-      "dinner": "Una cena hecha por mí",
-      "movie": "Eliges tú la peli",
-      "hug": "Un abrazo sin límite de tiempo",
-      "wish": "Un deseo a tu elección",
-      "noArgue": "Ganas la próxima discusión",
-      "dessert": "Un postre sorpresa"
-    },
     "form": {
       "title": "Dar un vale",
       "editTitle": "Cambiar el vale",
-      "ideas": "Ideas",
       "titleLabel": "Qué vale",
       "titlePlaceholder": "Vale por un masaje de 20 minutos",
       "emoji": "Emoji",

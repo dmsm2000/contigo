@@ -6,6 +6,7 @@ import {
   doneVouchers,
   expiresSoon,
   formatVoucherDate,
+  heldBy,
   isExpired,
   pendingForMe,
   toVoucher,
@@ -126,5 +127,20 @@ describe('formatVoucherDate', () => {
   });
   it('outro ano: junta o ano, sem trocar o mês por números', () => {
     expect(formatVoucherDate('2027-02-14', 'pt', now)).toBe('14 fev 2027');
+  });
+});
+
+describe('heldBy', () => {
+  it('os vales que a pessoa tem: sem os cumpridos nem os fora de prazo, os pedidos primeiro', () => {
+    const all = [
+      v({ id: 'a', forUser: ELA, createdAt: '2026-12-01T10:00:00Z' }),
+      v({ id: 'b', forUser: ELA, createdAt: '2026-12-03T10:00:00Z' }),
+      v({ id: 'c', forUser: ELA, status: 'requested', createdAt: '2026-11-01T10:00:00Z' }),
+      v({ id: 'd', forUser: ELA, status: 'done' }),
+      v({ id: 'e', forUser: ELA, validUntil: '2026-12-01' }),
+      v({ id: 'f', forUser: EU }),
+    ];
+    expect(heldBy(all, ELA, '2026-12-02').map((x) => x.id)).toEqual(['c', 'b', 'a']);
+    expect(heldBy(all, EU, '2026-12-02').map((x) => x.id)).toEqual(['f']);
   });
 });

@@ -1,28 +1,5 @@
 @use '../shared/form';
 
-.templates {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
-.template {
-  min-height: 40px;
-  padding: 0 14px;
-  border-radius: 20px;
-  border: 1.5px solid var(--ct-ln);
-  background: var(--ct-sf);
-  color: var(--ct-tx);
-  font: 600 14px var(--ion-font-family);
-  cursor: pointer;
-  -webkit-tap-highlight-color: transparent;
-  transition: transform var(--ct-dur-fast) var(--ct-ease);
-
-  &:active {
-    transform: scale(0.96);
-  }
-}
-
 .title-row {
   display: flex;
   align-items: center;

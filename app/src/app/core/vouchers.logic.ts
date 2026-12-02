@@ -53,18 +53,6 @@ export function toVoucher(row: VoucherRow): Voucher {
   };
 }
 
-/** Ideias prontas para dar um vale num toque (o título vem das traduções: `vouchers.templates.<key>`). */
-export const VOUCHER_TEMPLATES: readonly { key: string; emoji: string }[] = [
-  { key: 'massage', emoji: '💆' },
-  { key: 'breakfast', emoji: '🥐' },
-  { key: 'dinner', emoji: '🍝' },
-  { key: 'movie', emoji: '🎬' },
-  { key: 'hug', emoji: '🤗' },
-  { key: 'wish', emoji: '✨' },
-  { key: 'noArgue', emoji: '🕊️' },
-  { key: 'dessert', emoji: '🍰' },
-];
-
 /** Os emojis que se podem escolher para o cartão. */
 export const VOUCHER_EMOJIS: readonly string[] = ['🎟️', '💆', '🥐', '🍝', '🎬', '🤗', '✨', '🕊️', '🍰', '💋', '🌻', '🎁', '☕', '🛁', '💃', '🧺'];
 
@@ -138,4 +126,11 @@ export function formatVoucherDate(iso: string, lang: Lang, now: Date = new Date(
   const month = new Intl.DateTimeFormat(LOCALES[lang], { month: 'short' }).format(date).replace('.', '');
   const dayMonth = lang === 'en' ? `${date.getDate()} ${month}` : `${date.getDate()} ${month.toLowerCase()}`;
   return date.getFullYear() === now.getFullYear() ? dayMonth : `${dayMonth} ${date.getFullYear()}`;
+}
+
+/** Os vales que esta pessoa tem para usar (por cumprir e dentro do prazo), os pedidos primeiro e depois os mais recentes. */
+export function heldBy(vouchers: readonly Voucher[], userId: string, todayIso: string): Voucher[] {
+  return vouchers
+    .filter((v) => v.forUser === userId && v.status !== 'done' && !isExpired(v, todayIso))
+    .sort((a, b) => Number(b.status === 'requested') - Number(a.status === 'requested') || b.createdAt.localeCompare(a.createdAt));
 }

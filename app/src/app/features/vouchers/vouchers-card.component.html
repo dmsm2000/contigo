@@ -1,0 +1,36 @@
+<a class="vouchers ct-card" routerLink="/vouchers">
+  <div class="v-head">
+    <span class="v-label"><ion-icon name="ticket-outline" aria-hidden="true"></ion-icon>{{ 'vouchers.title' | transloco }}</span>
+    @if (vouchers.pending(); as n) {
+      <span class="v-pending">{{ (n === 1 ? 'vouchers.pending_one' : 'vouchers.pending_other') | transloco: { count: n } }}</span>
+    } @else {
+      <span class="v-more">{{ 'home.vouchersSee' | transloco }}<ion-icon name="chevron-forward-outline" aria-hidden="true"></ion-icon></span>
+    }
+  </div>
+  @for (row of voucherRows(); track row.person.id) {
+    <div class="v-row">
+      <app-avatar [userId]="row.person.id" [size]="34" />
+      <span class="v-who">
+        <strong>
+          @if (row.isMe) {
+            {{ (row.held.length === 1 ? 'home.vouchersMine_one' : 'home.vouchersMine_other') | transloco: { count: row.held.length } }}
+          } @else {
+            {{ (row.held.length === 1 ? 'home.vouchersTheirs_one' : 'home.vouchersTheirs_other') | transloco: { count: row.held.length, name: row.person.name } }}
+          }
+        </strong>
+        @if (row.held.length) {
+          <span class="v-emojis" aria-hidden="true">
+            @for (v of row.held.slice(0, 6); track v.id) {
+              <span class="v-chip" [class.asked]="v.status === 'requested'">{{ v.emoji }}</span>
+            }
+            @if (row.held.length > 6) {
+              <span class="v-chip more">+{{ row.held.length - 6 }}</span>
+            }
+          </span>
+        } @else {
+          <small>{{ (row.isMe ? 'home.vouchersNoneMine' : 'home.vouchersNoneTheirs') | transloco }}</small>
+        }
+      </span>
+    </div>
+  }
+</a>

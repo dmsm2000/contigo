@@ -295,8 +295,9 @@ mesma viagem juntam-se ("registou 3 despesas"). Lógica em `core/activity.logic.
 
 ## Vales
 
-Cartões que um dá ao outro ("Vale uma massagem de 20 minutos"), em `/vouchers` (entrada na página Nós, no menu
-lateral e no "+"). Cada vale tem emoji, título, detalhes opcionais, para quem é e uma validade opcional ("Vale até"; o
+Cartões que um dá ao outro ("Vale uma massagem de 20 minutos"), em `/vouchers`. No Início há um cartão com os
+vales que cada um tem para usar (os emojis, e um aviso quando pediram um a quem está a ver); também se chega pela
+página Nós, pelo menu lateral e pelo "+". Cada vale tem emoji, título, detalhes opcionais, para quem é e uma validade opcional ("Vale até"; o
 próprio dia ainda conta, e a partir de 7 dias antes fica a amarelo). Duas abas: **Para mim** (os que me deram) e **Que
 dei**. Quem tem o vale toca em "Quero usar" e o outro recebe a novidade; qualquer um dos dois o dá como **Cumprido**,
 e aí sai da lista com uma animação e passa para "Já cumpridos", em baixo. Também se pode dar um vale a si próprio (um

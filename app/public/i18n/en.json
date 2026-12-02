@@ -356,7 +356,14 @@
     "inHours": "in {{h}} h {{m}} min",
     "inMinutes": "in {{m}} min",
     "onionSpent": "You spent {{amount}} this month",
-    "onionNow": "It's everything you have to spend right now."
+    "onionNow": "It's everything you have to spend right now.",
+    "vouchersSee": "See",
+    "vouchersMine_one": "You have {{count}} voucher",
+    "vouchersMine_other": "You have {{count}} vouchers",
+    "vouchersTheirs_one": "{{name}} has {{count}} voucher",
+    "vouchersTheirs_other": "{{name}} has {{count}} vouchers",
+    "vouchersNoneMine": "No one has given you a voucher yet",
+    "vouchersNoneTheirs": "Why not give them one?"
   },
   "map": {
     "title": "Map",
@@ -1314,20 +1321,9 @@
       "save": "Couldn't save. Try again.",
       "remove": "Couldn't delete. Try again."
     },
-    "templates": {
-      "massage": "A 20-minute massage",
-      "breakfast": "Breakfast in bed",
-      "dinner": "A dinner cooked by me",
-      "movie": "You pick the movie",
-      "hug": "A hug with no time limit",
-      "wish": "One wish of your choice",
-      "noArgue": "You win the next argument",
-      "dessert": "A surprise dessert"
-    },
     "form": {
       "title": "Give a voucher",
       "editTitle": "Change the voucher",
-      "ideas": "Ideas",
       "titleLabel": "What it's for",
       "titlePlaceholder": "Good for a 20-minute massage",
       "emoji": "Emoji",

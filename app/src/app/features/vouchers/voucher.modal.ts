@@ -14,7 +14,6 @@ import {
   MAX_VOUCHER_TITLE,
   Voucher,
   VOUCHER_EMOJIS,
-  VOUCHER_TEMPLATES,
 } from '../../core/vouchers.logic';
 import { VouchersService } from '../../core/vouchers.service';
 
@@ -36,7 +35,6 @@ export class VoucherModal implements OnInit {
   /** O vale a mudar; sem ele, dá-se um novo. */
   @Input() voucher: Voucher | null = null;
 
-  protected readonly templates = VOUCHER_TEMPLATES;
   protected readonly emojis = VOUCHER_EMOJIS;
   protected readonly maxTitle = MAX_VOUCHER_TITLE;
   protected readonly maxDetails = MAX_VOUCHER_DETAILS;
@@ -69,13 +67,6 @@ export class VoucherModal implements OnInit {
     } else {
       this.forUser.set(this.partner()?.id ?? null);
     }
-  }
-
-  /** Escolher uma das ideias prontas preenche o título e o emoji (dá para mudar depois). */
-  protected useTemplate(key: string, emoji: string): void {
-    this.title = this.transloco.translate(`vouchers.templates.${key}`);
-    this.emoji.set(emoji);
-    this.error.set(null);
   }
 
   protected close(): void {

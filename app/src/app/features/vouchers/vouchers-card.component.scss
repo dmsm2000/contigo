@@ -1,0 +1,119 @@
+:host {
+  display: block;
+}
+
+// Uma linha por pessoa, com os emojis dos vales que tem para usar.
+.vouchers {
+  display: block;
+  margin-top: 14px;
+  padding: 16px 18px 14px;
+  border-radius: 28px;
+  color: var(--ct-tx);
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform var(--ct-dur-fast) var(--ct-ease);
+
+  &:active {
+    transform: scale(0.98);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--ct-ac);
+    outline-offset: 2px;
+  }
+}
+
+.v-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 6px;
+}
+
+.v-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 700;
+
+  ion-icon {
+    font-size: 19px;
+    color: var(--ct-ac);
+  }
+}
+
+.v-more {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ct-mu);
+}
+
+.v-pending {
+  padding: 3px 10px;
+  border-radius: 12px;
+  background: var(--ct-ac);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.v-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 0;
+
+  & + & {
+    border-top: 1px solid var(--ct-ln);
+  }
+}
+
+.v-who {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+
+  strong {
+    font-size: 15px;
+    font-weight: 600;
+  }
+
+  small {
+    font-size: 13px;
+    color: var(--ct-mu);
+  }
+}
+
+.v-emojis {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.v-chip {
+  width: 30px;
+  height: 30px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  background: var(--ct-acs);
+  font-size: 17px;
+
+  // O que já foi pedido tem um contorno: é o que está à espera de ser cumprido.
+  &.asked {
+    box-shadow: inset 0 0 0 1.5px var(--ct-ac);
+  }
+
+  &.more {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--ct-act);
+  }
+}
