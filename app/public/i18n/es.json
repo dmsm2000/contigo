@@ -403,7 +403,7 @@
     "windowLength_one": "un día libre",
     "windowLength_other": "{{count}} días seguidos",
     "windowsEmpty": "Todavía no hay días libres para los dos. Marcad los días en que podéis viajar.",
-    "windowsNoPartner": "Por ahora solo hay una cuenta. Cuando la otra persona marque sus días, las ventanas aparecerán aquí.",
+    "windowsNoPartner": "Por ahora solo hay una cuenta. Cuando tu amor marque sus días, las ventanas aparecerán aquí.",
     "typesTitle": "Mis tipos de día",
     "errors": {
       "save": "No se ha podido guardar. Inténtalo otra vez."
@@ -461,7 +461,7 @@
     "title": "Nosotros",
     "nameTitle": "Nombre",
     "nameLabel": "¿Cómo te llamas?",
-    "nameHint": "Es el nombre que ve la otra persona en las ideas, los vetos y las listas.",
+    "nameHint": "Es el nombre que ve tu amor en las ideas, los vetos y las listas.",
     "saveName": "Guardar nombre",
     "nameSaved": "Nombre guardado.",
     "nameErrors": {
@@ -524,7 +524,7 @@
     "showPassword": "Mostrar la contraseña",
     "hidePassword": "Ocultar la contraseña",
     "enter": "Entrar",
-    "forgot": "¿Has olvidado la contraseña? Pídele a la otra persona que la restablezca en el panel.",
+    "forgot": "¿Has olvidado la contraseña? Pídele a tu amor que la restablezca en el panel.",
     "errors": {
       "invalidEmail": "Escribe un email válido.",
       "passwordRequired": "Escribe tu contraseña.",
@@ -890,7 +890,7 @@
     "location": "¿Dónde está?",
     "search": "Buscar",
     "locationSet": "Ubicación: {{name}}",
-    "waiting": "{{name}} aún no ha dado estrellas a este sitio: solo esa persona puede darlas.",
+    "waiting": "{{name}} aún no ha dado estrellas a este sitio: solo {{name}} puede darlas.",
     "close": "Cerrar",
     "skip": "Saltar",
     "save": "Guardar y siguiente",
@@ -1181,8 +1181,8 @@
   },
   "activity": {
     "title": "Novedades",
-    "intro": "Lo que el otro fue haciendo en la app. Ves solo lo que cambió desde la última vez que miraste.",
-    "empty": "Aún no hay novedades. Cuando el otro haga algo en la app, aparece aquí.",
+    "intro": "Lo que tu amor fue haciendo en la app. Ves solo lo que cambió desde la última vez que miraste.",
+    "empty": "Aún no hay novedades. Cuando tu amor haga algo en la app, aparece aquí.",
     "loadFailed": "No se pudieron cargar las novedades.",
     "today": "Hoy",
     "yesterday": "Ayer",

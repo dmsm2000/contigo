@@ -183,7 +183,7 @@
     "whenTitle": "Para quando?",
     "anyDate": "Qualquer data",
     "anyDateHint": "Fica marcada para o mês que vem.",
-    "noWindows": "Ainda não há janelas em comum. Podem sortear na mesma, ou marcar dias na Disponibilidade.",
+    "noWindows": "Ainda não há dias livres em comum. Podem sortear na mesma, ou marcar dias na Disponibilidade.",
     "poolTitle": "Na rotação",
     "poolWishes_one": "{{count}} sítio da vossa lista",
     "poolWishes_other": "{{count}} sítios da vossa lista",
@@ -403,7 +403,7 @@
     "windowLength_one": "um dia livre",
     "windowLength_other": "{{count}} dias seguidos",
     "windowsEmpty": "Ainda não há dias livres para os dois. Marquem os dias em que podem viajar.",
-    "windowsNoPartner": "Só há uma conta por agora. Quando a outra pessoa marcar os dias, as janelas aparecem aqui.",
+    "windowsNoPartner": "Só há uma conta por agora. Quando o teu amor marcar os dias, as janelas aparecem aqui.",
     "typesTitle": "Os meus tipos de dia",
     "errors": {
       "save": "Não foi possível guardar. Tenta outra vez."
@@ -461,7 +461,7 @@
     "title": "Nós",
     "nameTitle": "Nome",
     "nameLabel": "Como te chamas?",
-    "nameHint": "É o nome que o outro vê nas ideias, nos vetos e nas listas.",
+    "nameHint": "É o nome que o teu amor vê nas ideias, nos vetos e nas listas.",
     "saveName": "Guardar nome",
     "nameSaved": "Nome guardado.",
     "nameErrors": {
@@ -524,7 +524,7 @@
     "showPassword": "Mostrar a palavra-passe",
     "hidePassword": "Esconder a palavra-passe",
     "enter": "Entrar",
-    "forgot": "Esqueceste-te da palavra-passe? Pede à outra pessoa para a repor no painel.",
+    "forgot": "Esqueceste-te da palavra-passe? Pede ao teu amor para a repor no painel.",
     "errors": {
       "invalidEmail": "Escreve um email válido.",
       "passwordRequired": "Escreve a tua palavra-passe.",
@@ -890,7 +890,7 @@
     "location": "Onde fica?",
     "search": "Procurar",
     "locationSet": "Localização: {{name}}",
-    "waiting": "{{name}} ainda não deu estrelas a este sítio: só essa pessoa as pode dar.",
+    "waiting": "{{name}} ainda não deu estrelas a este sítio: só {{name}} as pode dar.",
     "close": "Fechar",
     "skip": "Saltar",
     "save": "Guardar e seguinte",
@@ -1181,8 +1181,8 @@
   },
   "activity": {
     "title": "Novidades",
-    "intro": "O que o outro foi fazendo na app. Vês só o que mudou desde a última vez que olhaste.",
-    "empty": "Ainda não há novidades. Quando o outro fizer alguma coisa na app, aparece aqui.",
+    "intro": "O que o teu amor foi fazendo na app. Vês só o que mudou desde a última vez que olhaste.",
+    "empty": "Ainda não há novidades. Quando o teu amor fizer alguma coisa na app, aparece aqui.",
     "loadFailed": "Não foi possível carregar as novidades.",
     "today": "Hoje",
     "yesterday": "Ontem",

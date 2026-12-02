@@ -403,7 +403,7 @@
     "windowLength_one": "one free day",
     "windowLength_other": "{{count}} days in a row",
     "windowsEmpty": "No days free for both of you yet. Mark the days you can travel.",
-    "windowsNoPartner": "There's only one account for now. When the other person marks their days, the windows show up here.",
+    "windowsNoPartner": "There's only one account for now. When your partner marks their days, the windows show up here.",
     "typesTitle": "My day types",
     "errors": {
       "save": "Couldn't save. Try again."
@@ -461,7 +461,7 @@
     "title": "Us",
     "nameTitle": "Name",
     "nameLabel": "What's your name?",
-    "nameHint": "It's the name the other person sees on ideas, vetoes and lists.",
+    "nameHint": "It's the name your partner sees on ideas, vetoes and lists.",
     "saveName": "Save name",
     "nameSaved": "Name saved.",
     "nameErrors": {
@@ -524,7 +524,7 @@
     "showPassword": "Show password",
     "hidePassword": "Hide password",
     "enter": "Sign in",
-    "forgot": "Forgot your password? Ask the other person to reset it in the dashboard.",
+    "forgot": "Forgot your password? Ask your partner to reset it in the dashboard.",
     "errors": {
       "invalidEmail": "Enter a valid email.",
       "passwordRequired": "Enter your password.",
@@ -890,7 +890,7 @@
     "location": "Where is it?",
     "search": "Search",
     "locationSet": "Location: {{name}}",
-    "waiting": "{{name}} hasn't given this place stars yet: only they can.",
+    "waiting": "{{name}} hasn't given this place stars yet: only {{name}} can.",
     "close": "Close",
     "skip": "Skip",
     "save": "Save and next",
@@ -1181,8 +1181,8 @@
   },
   "activity": {
     "title": "Updates",
-    "intro": "What the other person has been doing in the app. You only see what changed since you last looked.",
-    "empty": "No updates yet. When the other person does something in the app, it shows up here.",
+    "intro": "What your partner has been doing in the app. You only see what changed since you last looked.",
+    "empty": "No updates yet. When your partner does something in the app, it shows up here.",
     "loadFailed": "Couldn't load the updates.",
     "today": "Today",
     "yesterday": "Yesterday",
