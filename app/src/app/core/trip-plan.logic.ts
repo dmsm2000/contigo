@@ -1,4 +1,5 @@
 // O plano de uma viagem: lógica pura, sem Angular nem rede, para se testar facilmente.
+import { isValidZone, wallParts, wallToInstant } from './timezone.logic';
 import { ExpenseCategory } from './expenses.logic';
 import { Lang, LOCALES, Trip, TripStatus } from './trips.logic';
 
@@ -400,4 +401,48 @@ export function planReadiness(input: {
 export function nextStage(stage: Stage): Stage | null {
   const index = STAGES.indexOf(stage);
   return index >= 0 && index < STAGES.length - 1 ? STAGES[index + 1] : null;
+}
+
+/** O instante (ms) em que um dia e hora de relógio acontecem no relógio do telemóvel (para quando não se sabe o fuso). */
+function localInstant(date: string, time: string): number {
+  const [year, month, day] = date.split('-').map(Number);
+  const [hour, minute] = time.split(':').map(Number);
+  return new Date(year, month - 1, day, hour, minute).getTime();
+}
+
+/** O instante em que uma deslocação chega, se se sabe: o dia de saída (ou o da viagem) e a hora de chegada, no fuso do destino. */
+export function legArrivalMs(leg: Leg, fallbackDate: string): number | null {
+  if (!leg.arrivesTime) return null;
+  const date = leg.departsOn ?? fallbackDate;
+  const toZone = isValidZone(leg.toZone) ? leg.toZone : null;
+  const fromZone = isValidZone(leg.fromZone) ? leg.fromZone : null;
+  if (toZone) {
+    // Se se sabe a hora de saída, a chegada é a primeira vez que o relógio do destino marca essa hora depois dela.
+    if (leg.departsTime && fromZone) {
+      const departure = wallToInstant(date, leg.departsTime, fromZone);
+      let arrival = wallToInstant(wallParts(departure, toZone).date, leg.arrivesTime, toZone);
+      while (arrival < departure) arrival += 86_400_000;
+      return arrival;
+    }
+    return wallToInstant(date, leg.arrivesTime, toZone);
+  }
+  // Sem fusos, as horas contam como do relógio do telemóvel; chegar "antes" de sair quer dizer que é no dia seguinte.
+  let arrival = localInstant(date, leg.arrivesTime);
+  if (leg.departsTime) {
+    const departure = localInstant(date, leg.departsTime);
+    while (arrival < departure) arrival += 86_400_000;
+  }
+  return arrival;
+}
+
+/**
+ * O momento da chegada de uma viagem: quando acaba de chegar quem vai de ida (a última das idas escolhidas, que é quando
+ * os dois estão juntos). Null se nenhuma ida escolhida tem hora de chegada.
+ */
+export function tripArrivalMs(legs: readonly Leg[], tripStartDate: string): number | null {
+  const arrivals = legs
+    .filter((leg) => leg.direction === 'out' && leg.chosen)
+    .map((leg) => legArrivalMs(leg, tripStartDate))
+    .filter((ms): ms is number => ms !== null);
+  return arrivals.length ? Math.max(...arrivals) : null;
 }

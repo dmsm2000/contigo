@@ -938,8 +938,8 @@
       "save": "Could not save right now. Try again."
     },
     "keep": "Keep it",
-    "time": "Time (optional)",
-    "timeHint": "With a time, Home counts the hours and minutes left.",
+    "time": "Arrival time (optional)",
+    "timeHint": "With an arrival time, Home counts the hours and minutes left until then.",
     "pastTitle": "Past"
   },
   "links": {

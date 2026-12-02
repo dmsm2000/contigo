@@ -938,8 +938,8 @@
       "save": "Não foi possível guardar agora. Tenta outra vez."
     },
     "keep": "Manter",
-    "time": "Hora (opcional)",
-    "timeHint": "Com hora, o Início conta as horas e os minutos que faltam.",
+    "time": "Hora da chegada (opcional)",
+    "timeHint": "Com a hora da chegada, o Início conta as horas e os minutos que faltam até lá.",
     "pastTitle": "Já passaram"
   },
   "links": {

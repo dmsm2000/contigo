@@ -10,9 +10,11 @@ import { daysUntil, formatWeekdays, formatWindow, leafParts, monthInitials, toda
 import { ActivityService } from '../../core/activity.service';
 import { AvailabilityService } from '../../core/availability.service';
 import { ClockService } from '../../core/clock.service';
+import { TripPlanService } from '../../core/trip-plan.service';
+import { tripArrivalMs } from '../../core/trip-plan.logic';
 import { DrawService } from '../../core/draw.service';
 import { FirstScreenService } from '../../core/first-screen.service';
-import { clockParts, Meeting, meetingCountdown, meetingSpan, nextEncounter, soonUntilDay } from '../../core/meetings.logic';
+import { clockParts, instantCountdown, Meeting, meetingCountdown, meetingSpan, nextEncounter } from '../../core/meetings.logic';
 import { MeetingsService } from '../../core/meetings.service';
 import { ExpensesService } from '../../core/expenses.service';
 import { LanguageService } from '../../core/language.service';
@@ -64,6 +66,7 @@ export class HomePage {
   private readonly availability = inject(AvailabilityService);
   protected readonly draws = inject(DrawService);
   private readonly meetings = inject(MeetingsService);
+  private readonly plan = inject(TripPlanService);
   private readonly language = inject(LanguageService).language;
   private readonly clock = inject(ClockService);
   private readonly firstScreen = inject(FirstScreenService);
@@ -131,11 +134,12 @@ export class HomePage {
     // A folha é a contagem: os dias que faltam (ou, num encontro com hora a menos de 24 h, as horas), ou o dia do encontro/da viagem.
     if (encounter) {
       const now = new Date(this.now());
-      // Uma viagem não tem hora: no dia anterior também passa a contar as horas, como um encontro sem hora.
+      // Uma viagem conta até ao momento em que chega quem vai de ida (a hora de chegada da ida escolhida); sem essa hora, só por dias.
+      const arrival = encounter.kind === 'trip' ? tripArrivalMs(this.plan.legsOf(encounter.trip.id), encounter.trip.startDate) : null;
       const count =
         encounter.kind === 'meeting'
           ? meetingCountdown(encounter.meeting, now)
-          : (soonUntilDay(encounter.trip.startDate, now) ?? tripCountdown(encounter.trip, todayIso(now)));
+          : ((arrival === null ? null : instantCountdown(arrival, encounter.trip.startDate, now)) ?? tripCountdown(encounter.trip, todayIso(now)));
       if (count.phase === 'soon') {
         const { h, m } = clockParts(count.ms);
         return {

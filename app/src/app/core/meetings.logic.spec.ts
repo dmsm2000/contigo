@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { clockParts, Meeting, meetingCountdown, nextEncounter, pastMeetings, soonUntilDay, togetherStats, upcomingMeetings } from './meetings.logic';
+import { clockParts, instantCountdown, Meeting, meetingCountdown, nextEncounter, pastMeetings, togetherStats, upcomingMeetings } from './meetings.logic';
 import { Trip } from './trips.logic';
 
 const meeting = (id: string, startDate: string, endDate: string | null = null): Meeting => ({
@@ -117,9 +117,8 @@ describe('meetingCountdown', () => {
     expect(meetingCountdown(timed('2026-11-20', null), at('2026-11-16T10:00:00'))).toEqual({ phase: 'before', days: 4 });
   });
 
-  it('sem hora, no dia anterior passa a contar as horas até à meia-noite do dia do encontro', () => {
-    const count = meetingCountdown(timed('2026-11-17', null), at('2026-11-16T18:30:00'));
-    expect(count).toEqual({ phase: 'soon', ms: (5 * 3600 + 30 * 60) * 1000 });
+  it('sem hora, nunca conta em horas: nem na véspera (não há momento de chegada)', () => {
+    expect(meetingCountdown(timed('2026-11-17', null), at('2026-11-16T18:30:00'))).toEqual({ phase: 'before', days: 1 });
   });
 
   it('sem hora, a dois dias ainda são dias', () => {
@@ -127,11 +126,21 @@ describe('meetingCountdown', () => {
   });
 });
 
-describe('soonUntilDay', () => {
-  it('a menos de 24 h do início do dia, devolve o que falta; fora disso, nada', () => {
-    expect(soonUntilDay('2026-11-17', new Date('2026-11-16T23:00:00'))).toEqual({ phase: 'soon', ms: 3600 * 1000 });
-    expect(soonUntilDay('2026-11-17', new Date('2026-11-15T23:00:00'))).toBeNull();
-    expect(soonUntilDay('2026-11-17', new Date('2026-11-17T00:00:00'))).toBeNull();
+describe('instantCountdown', () => {
+  const at = (iso: string) => new Date(iso);
+  const target = at('2026-12-14T18:30:00').getTime();
+
+  it('a menos de 24 h do instante, as horas que faltam', () => {
+    expect(instantCountdown(target, '2026-12-14', at('2026-12-14T15:30:00'))).toEqual({ phase: 'soon', ms: 3 * 3600 * 1000 });
+    expect(instantCountdown(target, '2026-12-14', at('2026-12-13T20:00:00'))).toEqual({ phase: 'soon', ms: (22 * 3600 + 30 * 60) * 1000 });
+  });
+  it('a 24 h ou mais, dias de calendário até ao dia do início (nunca menos de 1)', () => {
+    expect(instantCountdown(target, '2026-12-14', at('2026-12-12T10:00:00'))).toEqual({ phase: 'before', days: 2 });
+    expect(instantCountdown(target, '2026-12-14', at('2026-12-13T18:00:00'))).toEqual({ phase: 'before', days: 1 });
+  });
+  it('depois do instante já começou: null', () => {
+    expect(instantCountdown(target, '2026-12-14', at('2026-12-14T18:30:00'))).toBeNull();
+    expect(instantCountdown(target, '2026-12-14', at('2026-12-14T19:00:00'))).toBeNull();
   });
 });
 

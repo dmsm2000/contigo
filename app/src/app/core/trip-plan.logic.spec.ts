@@ -1,6 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import {
   addMinutes,
+  legArrivalMs,
+  Leg,
+  tripArrivalMs,
   minutesBetween,
   budgetTotals,
   formatDuration,
@@ -164,5 +167,58 @@ describe('horas da deslocação', () => {
   it('calcula a duração entre a saída e a chegada', () => {
     expect(minutesBetween('16:30', '19:45')).toBe(195);
     expect(minutesBetween('23:00', '01:30')).toBe(150);
+  });
+});
+
+describe('chegada da viagem', () => {
+  const leg = (over: Partial<Leg> = {}): Leg => ({
+    id: 'l',
+    tripId: 't',
+    origin: 'porto',
+    direction: 'out',
+    departsOn: '2026-12-14',
+    departsTime: null,
+    arrivesTime: '18:30',
+    fromZone: null,
+    toZone: null,
+    mode: 'car',
+    minutes: null,
+    priceEur: null,
+    note: null,
+    chosen: true,
+    ...over,
+  });
+  const local = (date: string, time: string) => new Date(`${date}T${time}:00`).getTime();
+
+  it('sem hora de chegada, não há momento', () => {
+    expect(legArrivalMs(leg({ arrivesTime: null }), '2026-12-14')).toBeNull();
+  });
+  it('sem fusos, a hora conta no relógio do telemóvel, no dia de saída (ou no da viagem)', () => {
+    expect(legArrivalMs(leg(), '2026-12-14')).toBe(local('2026-12-14', '18:30'));
+    expect(legArrivalMs(leg({ departsOn: null }), '2026-12-15')).toBe(local('2026-12-15', '18:30'));
+  });
+  it('chegar "antes" de sair é no dia seguinte', () => {
+    expect(legArrivalMs(leg({ departsTime: '22:00', arrivesTime: '06:30' }), '2026-12-14')).toBe(local('2026-12-15', '06:30'));
+  });
+  it('com fusos, a hora é a do relógio do destino (Madrid, no inverno, 1 h à frente de Lisboa)', () => {
+    const ms = legArrivalMs(leg({ departsTime: '14:00', fromZone: 'Europe/Lisbon', toZone: 'Europe/Madrid', arrivesTime: '18:30' }), '2026-12-14');
+    expect(new Date(ms as number).toISOString()).toBe('2026-12-14T17:30:00.000Z');
+  });
+  it('com fusos e a passar a meia-noite, a chegada é no dia seguinte', () => {
+    const ms = legArrivalMs(leg({ departsTime: '23:00', fromZone: 'Europe/Lisbon', toZone: 'Europe/Madrid', arrivesTime: '03:00' }), '2026-12-14');
+    expect(new Date(ms as number).toISOString()).toBe('2026-12-15T02:00:00.000Z');
+  });
+  it('a viagem chega quando chega a última das idas escolhidas (é quando os dois estão juntos)', () => {
+    const legs = [
+      leg({ id: 'a', arrivesTime: '16:00' }),
+      leg({ id: 'b', origin: 'madrid', arrivesTime: '19:15' }),
+      leg({ id: 'c', arrivesTime: '23:59', chosen: false }),
+      leg({ id: 'd', direction: 'back', arrivesTime: '23:00' }),
+    ];
+    expect(tripArrivalMs(legs, '2026-12-14')).toBe(local('2026-12-14', '19:15'));
+  });
+  it('sem nenhuma ida escolhida com hora, a viagem não tem momento de chegada', () => {
+    expect(tripArrivalMs([leg({ arrivesTime: null }), leg({ chosen: false })], '2026-12-14')).toBeNull();
+    expect(tripArrivalMs([], '2026-12-14')).toBeNull();
   });
 });

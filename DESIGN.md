@@ -354,3 +354,9 @@ vê nada. Lógica em `core/vouchers.logic.ts`; SQL para o remoto em `supabase/ma
 ## Barra de baixo
 
 - O botão "+" fica **fora** da barra (fixo, por cima dela, a meio): dentro dela, com o fundo meio transparente, no modo claro a coluna do botão ficava sem fundo e via-se um retângulo cinzento. A barra guarda o lugar dele (`.fab-gap`).
+
+## O contador até à chegada
+
+- O contador do Início (dias, e a menos de 24 h horas e minutos) conta **até ao momento da chegada**, nunca até à meia-noite do dia.
+- **Encontro:** a "Hora da chegada" que se põe ao marcar o encontro. **Viagem:** a hora de chegada da ida escolhida (no fuso do destino, se o houver); se há duas idas escolhidas (uma de cada casa), conta até chegar a última, que é quando os dois estão juntos.
+- **Sem hora de chegada não se conta em horas:** conta só por dias ("amanhã", "hoje"), porque não há momento até ao qual contar. O aviso da manhã do servidor também só diz dias.

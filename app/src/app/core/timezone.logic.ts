@@ -30,7 +30,7 @@ export function wallToInstant(date: string, time: string, zone: string): number 
   return asUtc - offsetMinutes(zone, first) * 60_000;
 }
 
-function wallParts(ms: number, zone: string): { date: string; time: string } {
+export function wallParts(ms: number, zone: string): { date: string; time: string } {
   const local = new Date(ms + offsetMinutes(zone, ms) * 60_000).toISOString();
   return { date: local.slice(0, 10), time: local.slice(11, 16) };
 }
