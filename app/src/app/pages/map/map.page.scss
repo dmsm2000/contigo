@@ -15,7 +15,7 @@ ion-content {
 
 .chips {
   position: absolute;
-  top: calc(12px + env(safe-area-inset-top));
+  top: calc(12px + var(--ct-top-extra, 0px) + env(safe-area-inset-top));
   left: 12px;
   right: 12px;
   display: flex;

@@ -354,6 +354,7 @@ vê nada. Lógica em `core/vouchers.logic.ts`; SQL para o remoto em `supabase/ma
 
 ## Barra de baixo
 
+- A barra tem fundo **opaco** (sem transparência nem desfoque) e continua a pintar para baixo, até ao fim do ecrã, e o espaço do "+" (`.fab-gap`) também tem fundo: no iPhone, onde a barra não pintava via-se o cinzento da janela (uma coluna atrás do "+" e uma faixa junto ao indicador de início). O `index.html` põe uma cor de fundo à pressa para não piscar; depois de arrancar, essa cor sai (`main.ts`) e manda o tema (`html { background: var(--ct-bg) }`).
 - O botão "+" fica **fora** da barra (fixo, por cima dela, a meio): dentro dela, com o fundo meio transparente, no modo claro a coluna do botão ficava sem fundo e via-se um retângulo cinzento. A barra guarda o lugar dele (`.fab-gap`).
 
 ## O contador até à chegada
@@ -361,3 +362,10 @@ vê nada. Lógica em `core/vouchers.logic.ts`; SQL para o remoto em `supabase/ma
 - O contador do Início (dias, e a menos de 24 h horas e minutos) conta **até ao momento da chegada**, nunca até à meia-noite do dia.
 - **Encontro:** a "Hora da chegada" que se põe ao marcar o encontro. **Viagem:** a hora de chegada da ida escolhida (no fuso do destino, se o houver); se há duas idas escolhidas (uma de cada casa), conta até chegar a última, que é quando os dois estão juntos.
 - **Sem hora de chegada não se conta em horas:** conta só por dias ("amanhã", "hoje"), porque não há momento até ao qual contar. O aviso da manhã do servidor também só diz dias.
+
+## Faixa de cima na app instalada
+
+- Na app instalada (iPhone) as horas e a bateria têm texto branco, e o iPhone escurece o fundo atrás delas (um degradê de uns 90 pt) para o texto se ler. No modo claro, sobre branco, isso via-se como uma sombra cinzenta estranha.
+- Por isso, só na app instalada (`display-mode: standalone`), a faixa de cima (`.ct-status-band`) é maior do que a barra de estado (`--ct-top-extra`, 28 px a mais) e tem os cantos de baixo arredondados. No **modo claro** tem a cor da marca (`--ct-hero`): o texto branco lê-se e o escurecimento do iPhone acaba dentro dela. No **escuro** continua da cor da página.
+- O conteúdo (`.ct-page`) começa abaixo da faixa; o mapa também (`top` dos botões).
+- Alternativa que ficou de lado: mudar a barra de estado para texto escuro (`apple-mobile-web-app-status-bar-style: default`), que pode pôr uma faixa branca no modo escuro e obriga a reinstalar a app.

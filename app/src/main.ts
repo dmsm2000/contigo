@@ -20,6 +20,9 @@ function hideSplash(): void {
   if (!splash) return;
   const wait = Math.max(0, SPLASH_MIN_MS - (performance.now() - splashStart));
   setTimeout(() => {
+    // O fundo que o index.html pôs à pressa (para não piscar) já não serve: daqui para a frente manda o tema.
+    document.documentElement.style.background = '';
+    document.body.style.background = '';
     splash.classList.add('out');
     setTimeout(() => splash.remove(), 500);
   }, wait);

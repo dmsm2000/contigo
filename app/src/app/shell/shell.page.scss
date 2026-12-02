@@ -144,17 +144,30 @@ ion-split-pane {
 }
 
 ion-tab-bar {
-  --background: var(--ct-nav);
+  // Fundo opaco (sem transparência nem desfoque): com transparência, onde a barra não pintava (o espaço do "+" e a faixa por
+  // baixo, junto ao indicador de início do iPhone) via-se o cinzento da janela.
+  --background: var(--ct-bg);
   --border: 1px solid var(--ct-ln);
   // O Ionic força box-sizing: content-box na barra: a altura é só a da zona dos botões e a margem de segurança
   // do iPhone soma-se por baixo. Com calc(64px + margem) a margem contava duas vezes e o + ficava dentro da barra.
   height: 64px;
   padding-bottom: env(safe-area-inset-bottom);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
+  background: var(--ct-bg);
   // O Ionic põe contain: strict na barra, o que corta o botão + elevado e a sua sombra.
   contain: none;
   overflow: visible;
+
+  // Continua a pintar para baixo da barra, para nunca aparecer nada atrás do indicador de início.
+  &::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 100%;
+    height: 120px;
+    background: var(--ct-bg);
+    pointer-events: none;
+  }
 }
 
 ion-tab-button {
@@ -174,7 +187,10 @@ ion-tab-button {
 // O lugar do "+" dentro da barra (o botão em si está fora dela).
 .fab-gap {
   flex: none;
+  align-self: stretch;
   width: 68px;
+  // Pinta o espaço do "+": sem fundo, via-se o cinzento da janela atrás dele.
+  background: var(--ct-bg);
 }
 
 // O "+" fica fora da barra, por cima dela, a meio. Dentro da barra, com o fundo meio transparente, no modo claro o fundo
