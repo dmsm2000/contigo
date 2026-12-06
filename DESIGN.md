@@ -354,7 +354,7 @@ vê nada. Lógica em `core/vouchers.logic.ts`; SQL para o remoto em `supabase/ma
 
 ## Barra de baixo
 
-- **Só ícones** (sem o texto por baixo): a barra é mais baixa (52 px + a margem do iPhone) e mais leve. O separador escolhido tem o ícone **cheio** e um **pontinho rosa** por baixo; os outros ficam com o ícone de contorno. Os nomes continuam lá para os leitores de ecrã (`aria-label`). O "+" sobe 12 px acima da barra, como antes.
+- **Só ícones** (sem o texto por baixo): a barra é mais baixa (49 px, como as barras do iOS, + a margem do iPhone) e mais leve. O separador escolhido tem o ícone **cheio**; os outros ficam com o ícone de contorno. Os nomes continuam lá para os leitores de ecrã (`aria-label`). O "+" sobe 12 px acima da barra, como antes.
 
 - A barra tem fundo **opaco** (sem transparência nem desfoque) e continua a pintar para baixo, até ao fim do ecrã, e o espaço do "+" (`.fab-gap`) também tem fundo: no iPhone, onde a barra não pintava via-se o cinzento da janela (uma coluna atrás do "+" e uma faixa junto ao indicador de início). O `index.html` põe uma cor de fundo à pressa para não piscar; depois de arrancar, essa cor sai (`main.ts`) e manda o tema (`html { background: var(--ct-bg) }`).
 - O botão "+" fica **fora** da barra (fixo, por cima dela, a meio): dentro dela, com o fundo meio transparente, no modo claro a coluna do botão ficava sem fundo e via-se um retângulo cinzento. A barra guarda o lugar dele (`.fab-gap`).
