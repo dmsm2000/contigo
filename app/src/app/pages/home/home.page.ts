@@ -1,3 +1,5 @@
+import { NgTemplateOutlet } from '@angular/common';
+import { PartnerWeatherComponent } from '../../features/profile/partner-weather.component';
 import { MomentsCardComponent } from '../../features/moments/moments-card.component';
 import { ThinkingHeartComponent } from '../../features/thoughts/thinking-heart.component';
 import { UpdateBannerComponent } from '../../features/version/update-banner.component';
@@ -48,13 +50,18 @@ const DISCOVER_SHOWN = 8;
 
 @Component({
   selector: 'app-home',
-  imports: [LastUpdateComponent, IonContent, IonIcon, RouterLink, TranslocoPipe, StarsComponent, AvatarComponent, CountLeafComponent, TripLiveComponent, VouchersCardComponent, UpdateBannerComponent, ThinkingHeartComponent, MomentsCardComponent],
+  imports: [LastUpdateComponent, IonContent, IonIcon, RouterLink, TranslocoPipe, StarsComponent, AvatarComponent, CountLeafComponent, TripLiveComponent, VouchersCardComponent, UpdateBannerComponent, ThinkingHeartComponent, MomentsCardComponent, PartnerWeatherComponent, NgTemplateOutlet],
   templateUrl: './home.page.html',
   styleUrl: './home.page.scss',
 })
 export class HomePage {
   private readonly profile = inject(ProfileService);
   protected readonly people = computed(() => this.profile.people());
+  /** A cidade do outro (para o cartão "Madrid agora"), se a escolheu. */
+  protected readonly partnerHome = computed(() => {
+    const partner = this.profile.partner();
+    return partner?.home ? { city: partner.home, userId: partner.id } : null;
+  });
   private readonly flow = inject(TripFlowService);
   protected readonly theme = inject(ThemeService);
   protected readonly activity = inject(ActivityService);

@@ -1460,5 +1460,18 @@
     "videoAlt": "A video",
     "mute": "Mute",
     "unmute": "Unmute"
+  },
+  "weather": {
+    "clear": "clear",
+    "mostlyClear": "mostly clear",
+    "partlyCloudy": "some clouds",
+    "cloudy": "cloudy",
+    "fog": "fog",
+    "drizzle": "drizzle",
+    "rain": "raining",
+    "showers": "showers",
+    "snow": "snowing",
+    "storm": "thunderstorm",
+    "now": "now"
   }
 }

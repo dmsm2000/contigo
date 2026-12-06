@@ -1460,5 +1460,18 @@
     "videoAlt": "Um vídeo",
     "mute": "Tirar o som",
     "unmute": "Pôr o som"
+  },
+  "weather": {
+    "clear": "céu limpo",
+    "mostlyClear": "quase limpo",
+    "partlyCloudy": "algumas nuvens",
+    "cloudy": "nublado",
+    "fog": "nevoeiro",
+    "drizzle": "chuvisco",
+    "rain": "a chover",
+    "showers": "aguaceiros",
+    "snow": "a nevar",
+    "storm": "trovoada",
+    "now": "agora"
   }
 }

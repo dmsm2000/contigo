@@ -399,3 +399,10 @@ vê nada. Lógica em `core/vouchers.logic.ts`; SQL para o remoto em `supabase/ma
 - No visualizador o vídeo toca **com som** (se o telemóvel não deixar sem um toque, começa sem som); a barra dura o tempo do vídeo, segurar pausa, passa ao seguinte quando acaba, e há um botão para tirar ou pôr o som. Marca-se como visto quando começa a tocar.
 - Base de dados (`manual/momentos-videos.sql`): `kind` (`photo`/`video`) e `duration_ms` (obrigatória num vídeo, até 31 000), e o bucket aceita `.mov`/`.mp4`/`.webm` até 50 MB. A limpeza das 24 h apaga o vídeo e a capa como as fotos.
 - Envio simples (não retoma se a rede cair a meio): com vídeos grandes em dados móveis pode falhar; volta-se a tentar.
+
+## O dia do outro
+
+- Na página Nós, no cartão do outro, por baixo da cidade: "18:35 · ☁️ 9° · nublado", a hora e o tempo agora na cidade dele (Porto ou Madrid, a "casa" do perfil).
+- **No Início, um cartão "Madrid agora"** (a cidade do outro) ao lado da Cebola, os dois a meia largura como widgets: a cidade e a fotografia do outro, a hora em grande, e o tempo (emoji, temperatura e "nublado"). As cores do cartão são as do céu de lá: azul de dia, azul-noite de noite, cinzento com chuva, etc. Toca para ir ao cartão do outro, em Nós. A Cebola, ao lado, fica compacta (sem as fotografias, número mais pequeno). Se o outro não tiver cidade escolhida, a Cebola volta à largura toda. (Antes experimentou-se uma linha fina por baixo da barra de cima, e não agradou.)
+- A hora é a do fuso da cidade (Madrid uma hora à frente de Lisboa no inverno) e muda ao minuto. O tempo vem do Open-Meteo (gratuito, sem conta, sem chave): só lhe vai o centro da cidade, nada sobre vocês. Pergunta-se de 15 em 15 minutos (é quando o serviço atualiza) e quando a app volta ao primeiro plano; o último fica guardado no telemóvel para aparecer logo, e deixa de se mostrar se tiver mais de 3 horas (sem rede).
+- De noite, céu limpo é 🌙. Os tipos de tempo vêm dos códigos meteorológicos (WMO), traduzidos em pt, es e en (`core/weather.logic.ts`).

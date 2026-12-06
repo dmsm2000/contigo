@@ -31,6 +31,7 @@
           <strong>{{ partner.name || ('wish.theOther' | transloco) }}</strong>
           @if (partner.home) {
             <small>{{ 'us.homes.' + partner.home | transloco }}</small>
+            <app-partner-day [city]="partner.home" />
           }
           @if (partnerSeen(); as seen) {
             <small class="seen" [class.online]="seen.online" [attr.title]="seen.exact">

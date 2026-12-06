@@ -731,3 +731,37 @@
   }
 }
 
+
+
+// A Cebola e o "Madrid agora" lado a lado, como dois widgets: a Cebola fica compacta.
+.pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 14px;
+
+  .onion {
+    margin-top: 0;
+    height: 100%;
+    box-sizing: border-box;
+    padding: 16px;
+  }
+
+  .onion-people {
+    display: none;
+  }
+
+  .onion-value {
+    font-size: 30px;
+  }
+
+  .onion-bar {
+    margin-top: 12px;
+  }
+
+  .onion-foot {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+  }
+}

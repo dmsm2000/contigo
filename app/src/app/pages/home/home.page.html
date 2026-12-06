@@ -172,38 +172,49 @@
     <!-- Momentos: fotos que desaparecem em 24 h. -->
     <app-moments-card class="ct-rise" style="--i: 4" />
 
-    <a class="onion ct-rise" style="--i: 4" routerLink="/expenses">
-      <div class="onion-head">
-        <span class="onion-label"><img src="icons/icon.svg" alt="" width="20" height="20" />{{ 'home.onion' | transloco }}</span>
-        <span class="onion-people" aria-hidden="true">
-          @for (person of people(); track person.id) {
-            <app-avatar [userId]="person.id" [size]="30" />
-          }
-        </span>
+    <!-- A Cebola; ao lado, se o outro tiver cidade, a hora e o tempo de lá ("Madrid agora"), os dois a meia largura. -->
+    @if (partnerHome(); as home) {
+      <div class="pair ct-rise" style="--i: 4">
+        <ng-container [ngTemplateOutlet]="onionCard" />
+        <app-partner-weather [city]="home.city" [userId]="home.userId" />
       </div>
-      @if (expenses.loaded()) {
-        <p class="ct-display onion-value" [class.low]="expenses.cebola().amount < 0">{{ cebolaText() }}</p>
-        @if (expenses.items().length) {
-          <div class="onion-bar" [class.over]="expenses.cebola().available < 0" role="img" [attr.aria-label]="'home.onionSpent' | transloco: { amount: spentText() }">
-            <span [style.width.%]="spentShare() * 100"></span>
-          </div>
-          <p class="onion-foot">
-            <span>{{ 'home.onionSpent' | transloco: { amount: spentText() } }}</span>
-            <span class="onion-link">{{ 'home.onionSeeExpenses' | transloco }}<ion-icon name="chevron-forward-outline" aria-hidden="true"></ion-icon></span>
-          </p>
-        } @else {
-          <p class="onion-foot">
-            <span>{{ 'home.onionNow' | transloco }}</span>
-            <span class="onion-link">{{ 'home.onionSeeExpenses' | transloco }}<ion-icon name="chevron-forward-outline" aria-hidden="true"></ion-icon></span>
-          </p>
-        }
-      } @else {
-        <div class="stat-skel" aria-hidden="true">
-          <span class="ct-skeleton a"></span>
-          <span class="ct-skeleton b"></span>
+    } @else {
+      <div class="ct-rise" style="--i: 4"><ng-container [ngTemplateOutlet]="onionCard" /></div>
+    }
+    <ng-template #onionCard>
+<a class="onion" routerLink="/expenses">
+        <div class="onion-head">
+          <span class="onion-label"><img src="icons/icon.svg" alt="" width="20" height="20" />{{ 'home.onion' | transloco }}</span>
+          <span class="onion-people" aria-hidden="true">
+            @for (person of people(); track person.id) {
+              <app-avatar [userId]="person.id" [size]="30" />
+            }
+          </span>
         </div>
-      }
-    </a>
+        @if (expenses.loaded()) {
+          <p class="ct-display onion-value" [class.low]="expenses.cebola().amount < 0">{{ cebolaText() }}</p>
+          @if (expenses.items().length) {
+            <div class="onion-bar" [class.over]="expenses.cebola().available < 0" role="img" [attr.aria-label]="'home.onionSpent' | transloco: { amount: spentText() }">
+              <span [style.width.%]="spentShare() * 100"></span>
+            </div>
+            <p class="onion-foot">
+              <span>{{ 'home.onionSpent' | transloco: { amount: spentText() } }}</span>
+              <span class="onion-link">{{ 'home.onionSeeExpenses' | transloco }}<ion-icon name="chevron-forward-outline" aria-hidden="true"></ion-icon></span>
+            </p>
+          } @else {
+            <p class="onion-foot">
+              <span>{{ 'home.onionNow' | transloco }}</span>
+              <span class="onion-link">{{ 'home.onionSeeExpenses' | transloco }}<ion-icon name="chevron-forward-outline" aria-hidden="true"></ion-icon></span>
+            </p>
+          }
+        } @else {
+          <div class="stat-skel" aria-hidden="true">
+            <span class="ct-skeleton a"></span>
+            <span class="ct-skeleton b"></span>
+          </div>
+        }
+      </a>
+    </ng-template>
 
     <!-- Os vales: o que cada um tem para usar, à vista. -->
     <app-vouchers-card class="ct-rise" style="--i: 5" />
