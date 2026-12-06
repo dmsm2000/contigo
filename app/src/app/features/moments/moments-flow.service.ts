@@ -13,13 +13,16 @@ export class MomentsFlowService {
   private opening = false;
 
   /**
-   * Partilhar um momento: abre logo a escolha da foto (câmara ou galeria, o telemóvel pergunta). Tem de ser chamado
-   * diretamente de um toque, senão o iPhone não abre a escolha.
+   * Partilhar um momento. Por defeito abre logo a câmara (a de trás; no iPhone dá para trocar para a da frente);
+   * com 'library', a galeria. Tem de ser chamado diretamente de um toque, senão o iPhone não abre nada.
    */
-  share(): void {
+  share(source: 'camera' | 'library' = 'camera'): void {
     const input = document.createElement('input');
     input.type = 'file';
-    input.accept = 'image/*';
+    // Foto ou vídeo: na câmara do iPhone dá para mudar para "Vídeo" (até 30 s).
+    input.accept = 'image/*,video/*';
+    // "capture" faz o telemóvel abrir a câmara diretamente, em vez de perguntar de onde vem a foto.
+    if (source === 'camera') input.setAttribute('capture', 'environment');
     input.addEventListener('change', () => {
       const file = input.files?.[0];
       if (file) void this.compose(file);

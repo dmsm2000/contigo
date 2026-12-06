@@ -387,8 +387,15 @@ vê nada. Lógica em `core/vouchers.logic.ts`; SQL para o remoto em `supabase/ma
   - **Já vi tudo:** uma linha com as miniaturas e "O último desaparece às 21:40".
   - **Não há nada:** o convite "Partilha um momento".
   - Sempre o "+" para partilhar; e, com momentos meus ativos, a linha "Os teus: 1 de 2 vistos por Lucía".
-- **Partilhar:** o "+" abre logo a escolha da foto (câmara ou galeria); depois a foto em grande, uma legenda opcional (até 80 letras) e "Partilhar". A foto é comprimida como as das viagens. Depois de partilhado, um momento **não se muda: só se apaga ou se junta outro**.
+- **Partilhar:** o botão da **câmara** (o principal, cor-de-rosa) abre logo a câmara do telemóvel (`capture`), sem perguntar de onde vem a foto; ao lado, um botão mais discreto abre a **galeria**. "Juntar outro" e o convite do cartão vazio também abrem a câmara; depois a foto em grande, uma legenda opcional (até 80 letras) e "Partilhar". A foto é comprimida como as das viagens. Depois de partilhado, um momento **não se muda: só se apaga ou se junta outro**.
 - **Ver:** ecrã inteiro como as histórias (barras, tocar para avançar ou voltar, segurar para pausar, deslizar para baixo para fechar), a foto inteira com o fundo desfocado, "há 3 horas · desaparece em 20 h". Começa no primeiro por ver e marca-o como visto. Nos do outro há um **coração** (um por momento); nos meus, "Vista por Lucía às 14:32 💗" (ou "Ainda não vista"), **apagar** e **juntar outro**.
 - **24 horas:** a base de dados só mostra os momentos que ainda não passaram das 24 h (`expires_at`); a função `daily-countdown`, que já corre de hora a hora, apaga os expirados e as fotos deles.
 - **Regras (manual/momentos.sql):** cada um partilha só na sua pasta do bucket privado `moments` e nunca com mais de 24 h; ninguém edita; só quem partilhou apaga; só se marca como visto (e dá coração) um momento do outro; quem partilhou vê quem viu; a conta do guia não vê nada.
 - **Novidades e avisos:** "Lucía partilhou um momento 📸" e "Lucía adorou o teu momento 💗" aparecem no sininho e chegam como aviso no telemóvel (assunto "Momentos" nas Definições).
+
+### Vídeos nos momentos (até 30 s)
+
+- A câmara e a galeria aceitam foto **ou vídeo** (na câmara do iPhone muda-se para "Vídeo"). Um vídeo sobe tal como foi gravado (não se comprime no telemóvel): **até 30 s** (com meio segundo de folga) e **até 50 MB**; acima disso, uma mensagem clara (gravar mais curto, ou em 1080p). A app lê a duração e tira a primeira imagem como capa (`core/video-poster.ts`), que é a pré-visualização desfocada do cartão, com "▶ 0:23".
+- No visualizador o vídeo toca **com som** (se o telemóvel não deixar sem um toque, começa sem som); a barra dura o tempo do vídeo, segurar pausa, passa ao seguinte quando acaba, e há um botão para tirar ou pôr o som. Marca-se como visto quando começa a tocar.
+- Base de dados (`manual/momentos-videos.sql`): `kind` (`photo`/`video`) e `duration_ms` (obrigatória num vídeo, até 31 000), e o bucket aceita `.mov`/`.mp4`/`.webm` até 50 MB. A limpeza das 24 h apaga o vídeo e a capa como as fotos.
+- Envio simples (não retoma se a rede cair a meio): com vídeos grandes em dados móveis pode falhar; volta-se a tentar.

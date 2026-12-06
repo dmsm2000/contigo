@@ -4,9 +4,9 @@ import { IonIcon, ModalController } from '@ionic/angular';
 import { TranslocoPipe } from '@jsverse/transloco';
 import { addIcons } from 'ionicons';
 import { closeOutline } from 'ionicons/icons';
-import { cleanCaption, MAX_MOMENT_CAPTION } from '../../core/moments.logic';
+import { cleanCaption, isVideoFile, MAX_MOMENT_CAPTION } from '../../core/moments.logic';
 import { MomentsService } from '../../core/moments.service';
-import { PhotoError } from '../../core/photos.service';
+import { MomentError } from '../../core/moments.service';
 
 /** Antes de partilhar: a foto em grande, uma legenda curta (opcional) e "Partilhar". Depois não se muda: só se apaga. */
 @Component({
@@ -15,8 +15,12 @@ import { PhotoError } from '../../core/photos.service';
   template: `
     <div class="compose">
       @if (preview(); as url) {
-        <img class="bg" [src]="url" alt="" aria-hidden="true" />
-        <img class="photo" [src]="url" [alt]="'moments.previewAlt' | transloco" />
+        @if (isVideo) {
+          <video class="photo" [src]="url" autoplay muted loop playsinline [attr.aria-label]="'moments.previewAlt' | transloco"></video>
+        } @else {
+          <img class="bg" [src]="url" alt="" aria-hidden="true" />
+          <img class="photo" [src]="url" [alt]="'moments.previewAlt' | transloco" />
+        }
       }
       <div class="shade" aria-hidden="true"></div>
 
@@ -151,12 +155,14 @@ export class MomentComposeModal implements OnInit, OnDestroy {
   protected readonly busy = signal(false);
   protected readonly error = signal<string | null>(null);
   protected caption = '';
+  protected isVideo = false;
 
   constructor() {
     addIcons({ closeOutline });
   }
 
   ngOnInit(): void {
+    this.isVideo = isVideoFile(this.file);
     this.preview.set(URL.createObjectURL(this.file));
   }
 
@@ -181,8 +187,15 @@ export class MomentComposeModal implements OnInit, OnDestroy {
       await this.moments.add(this.file, caption);
       await this.modalCtrl.dismiss(null, 'shared');
     } catch (error) {
-      const reason = error instanceof PhotoError ? error.reason : 'upload';
-      this.error.set(reason === 'notImage' || reason === 'unsupported' ? 'moments.errors.notImage' : reason === 'tooBig' ? 'moments.errors.tooBig' : 'moments.errors.upload');
+      const reason = error instanceof MomentError ? error.reason : 'upload';
+      const keys: Record<string, string> = {
+        notImage: 'moments.errors.notImage',
+        unsupported: this.isVideo ? 'moments.errors.videoUnsupported' : 'moments.errors.notImage',
+        tooBig: 'moments.errors.tooBig',
+        videoTooLong: 'moments.errors.videoTooLong',
+        videoTooBig: 'moments.errors.videoTooBig',
+      };
+      this.error.set(keys[reason] ?? 'moments.errors.upload');
     } finally {
       this.busy.set(false);
     }

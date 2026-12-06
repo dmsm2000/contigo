@@ -1,6 +1,10 @@
 import { describe, expect, it } from 'vitest';
 import {
   activeMoments,
+  checkVideo,
+  formatClip,
+  isVideoFile,
+  videoExtension,
   cleanCaption,
   firstUnseenIndex,
   lastExpiry,
@@ -18,7 +22,7 @@ const ELA = 'ela';
 const NOW = Date.parse('2026-12-06T12:00:00Z');
 
 function m(id: string, createdBy: string, createdAt: string, expiresAt = '2026-12-07T10:00:00Z'): Moment {
-  return { id, createdBy, path: `${createdBy}/${id}.jpg`, thumbPath: `${createdBy}/${id}_t.jpg`, width: 10, height: 10, caption: null, createdAt, expiresAt };
+  return { id, createdBy, path: `${createdBy}/${id}.jpg`, thumbPath: `${createdBy}/${id}_t.jpg`, width: 10, height: 10, caption: null, createdAt, expiresAt, kind: 'photo', durationMs: null };
 }
 const v = (momentId: string, viewer: string, lovedAt: string | null = null): MomentView => ({ momentId, viewer, viewedAt: '2026-12-06T11:00:00Z', lovedAt });
 
@@ -26,13 +30,38 @@ describe('toMoment', () => {
   it('passa os nomes da base de dados para os da app', () => {
     expect(
       toMoment({ id: '1', created_by: EU, path: 'p', thumb_path: 't', width: 4, height: 3, caption: 'olá', created_at: 'c', expires_at: 'e' }),
-    ).toEqual({ id: '1', createdBy: EU, path: 'p', thumbPath: 't', width: 4, height: 3, caption: 'olá', createdAt: 'c', expiresAt: 'e' });
+    ).toEqual({ id: '1', createdBy: EU, path: 'p', thumbPath: 't', width: 4, height: 3, caption: 'olá', createdAt: 'c', expiresAt: 'e', kind: 'photo', durationMs: null });
   });
 });
 
 describe('momentPaths', () => {
-  it('na pasta de quem partilha', () => {
+  it('na pasta de quem partilha; um vídeo guarda a extensão e a miniatura é sempre jpg', () => {
     expect(momentPaths('u1', 'm1')).toEqual({ path: 'u1/m1.jpg', thumbPath: 'u1/m1_t.jpg' });
+    expect(momentPaths('u1', 'm1', 'mov')).toEqual({ path: 'u1/m1.mov', thumbPath: 'u1/m1_t.jpg' });
+  });
+});
+
+describe('vídeos', () => {
+  it('reconhece vídeos pelo tipo ou pelo nome', () => {
+    expect(isVideoFile({ type: 'video/quicktime', name: 'IMG_1.MOV' })).toBe(true);
+    expect(isVideoFile({ type: '', name: 'clip.mp4' })).toBe(true);
+    expect(isVideoFile({ type: 'image/jpeg', name: 'IMG_1.JPG' })).toBe(false);
+  });
+  it('a extensão a guardar', () => {
+    expect(videoExtension('video/quicktime')).toBe('mov');
+    expect(videoExtension('', 'IMG_2.MOV')).toBe('mov');
+    expect(videoExtension('video/webm')).toBe('webm');
+    expect(videoExtension('video/mp4')).toBe('mp4');
+  });
+  it('até 30 s (com meio segundo de folga) e até 50 MB', () => {
+    expect(checkVideo(20 * 1024 * 1024, 30_200)).toBe('ok');
+    expect(checkVideo(20 * 1024 * 1024, 31_000)).toBe('videoTooLong');
+    expect(checkVideo(60 * 1024 * 1024, 10_000)).toBe('videoTooBig');
+  });
+  it('a duração como "0:23"', () => {
+    expect(formatClip(23_400)).toBe('0:23');
+    expect(formatClip(30_000)).toBe('0:30');
+    expect(formatClip(800)).toBe('0:01');
   });
 });
 

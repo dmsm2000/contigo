@@ -1444,13 +1444,21 @@
     "allSeen": "Já viste tudo",
     "lastGoes": "O último desaparece às {{time}}",
     "emptyTitle": "Partilha um momento",
-    "emptyText": "Uma foto para o teu amor, que desaparece em 24 h.",
+    "emptyText": "Uma foto ou um vídeo (até 30 s) para o teu amor, que desaparece em 24 h.",
     "yours": "Os teus: {{seen}} de {{count}} vistos por {{name}}",
     "errors": {
       "tooLong": "A legenda pode ter até {{max}} letras.",
       "notImage": "Esta imagem não se consegue abrir. Experimenta outra.",
       "tooBig": "A foto é demasiado grande.",
-      "upload": "Não deu para partilhar. Tenta outra vez."
-    }
+      "upload": "Não deu para partilhar. Tenta outra vez.",
+      "videoTooLong": "O vídeo tem mais de 30 segundos. Grava um mais curto.",
+      "videoTooBig": "O vídeo é grande demais (máximo 50 MB). Experimenta gravar em 1080p.",
+      "videoUnsupported": "Este vídeo não se consegue abrir. Experimenta outro."
+    },
+    "takePhoto": "Tirar foto",
+    "fromLibrary": "Escolher da galeria",
+    "videoAlt": "Um vídeo",
+    "mute": "Tirar o som",
+    "unmute": "Pôr o som"
   }
 }

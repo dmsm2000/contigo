@@ -1,8 +1,8 @@
-import { Component, HostListener, Input, OnInit, computed, effect, inject, signal, untracked } from '@angular/core';
+import { Component, ElementRef, HostListener, Input, OnInit, computed, effect, inject, signal, untracked, viewChild } from '@angular/core';
 import { AlertController, IonIcon, ModalController } from '@ionic/angular';
 import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 import { addIcons } from 'ionicons';
-import { addOutline, closeOutline, eyeOutline, heart, heartOutline, trashOutline } from 'ionicons/icons';
+import { addOutline, closeOutline, eyeOutline, heart, heartOutline, trashOutline, volumeHighOutline, volumeMuteOutline } from 'ionicons/icons';
 import { relativeTime } from '../../core/audit.logic';
 import { AuthService } from '../../core/auth.service';
 import { LanguageService } from '../../core/language.service';
@@ -41,7 +41,22 @@ const HOLD_MS = 220;
             }
             @if (moments.fullUrl(current); as full) {
               @for (key of [current.id]; track key) {
-                <img class="photo" [src]="full" [alt]="current.caption ?? ('moments.alt' | transloco)" (load)="loaded(current)" (error)="ready.set(true)" />
+                @if (current.kind === 'video') {
+                  <video
+                    #vid
+                    class="photo"
+                    [src]="full"
+                    playsinline
+                    preload="auto"
+                    [muted]="muted()"
+                    [attr.aria-label]="current.caption ?? ('moments.videoAlt' | transloco)"
+                    (playing)="loaded(current)"
+                    (ended)="next()"
+                    (error)="ready.set(true)"
+                  ></video>
+                } @else {
+                  <img class="photo" [src]="full" [alt]="current.caption ?? ('moments.alt' | transloco)" (load)="loaded(current)" (error)="ready.set(true)" />
+                }
               }
             }
             <div class="shade" aria-hidden="true"></div>
@@ -56,8 +71,8 @@ const HOLD_MS = 220;
                     [class.done]="i < index()"
                     [class.active]="i === index()"
                     [class.paused]="held() || !ready()"
-                    [style.animation-duration.ms]="slideMs()"
-                    (animationend)="next()"
+                    [style.animation-duration.ms]="item.kind === 'video' && item.durationMs ? item.durationMs : slideMs()"
+                    (animationend)="item.kind === 'video' ? null : next()"
                   ></span>
                 </li>
               }
@@ -68,6 +83,11 @@ const HOLD_MS = 220;
                 <strong>{{ authorName() }}</strong>
                 <small>{{ ago() }} · {{ left() }}</small>
               </span>
+              @if (current.kind === 'video') {
+                <button class="round" type="button" (pointerdown)="$event.stopPropagation()" (pointerup)="$event.stopPropagation()" (click)="muted.set(!muted())" [attr.aria-label]="(muted() ? 'moments.unmute' : 'moments.mute') | transloco">
+                  <ion-icon [name]="muted() ? 'volume-mute-outline' : 'volume-high-outline'" aria-hidden="true"></ion-icon>
+                </button>
+              }
               <button class="round" type="button" (pointerdown)="$event.stopPropagation()" (pointerup)="$event.stopPropagation()" (click)="close()" [attr.aria-label]="'common.close' | transloco">
                 <ion-icon name="close-outline" aria-hidden="true"></ion-icon>
               </button>
@@ -197,6 +217,9 @@ export class MomentViewerModal implements OnInit {
   protected readonly held = signal(false);
   /** A foto grande já chegou? Até lá o tempo não corre. */
   protected readonly ready = signal(false);
+  /** O som dos vídeos: ligado, a não ser que o telemóvel não deixe tocar com som sem um toque (aí começa sem som). */
+  protected readonly muted = signal(false);
+  private readonly video = viewChild<ElementRef<HTMLVideoElement>>('vid');
   private readonly now = signal(Date.now());
   private pressedAt = 0;
   private holdTimer: ReturnType<typeof setTimeout> | undefined;
@@ -231,11 +254,31 @@ export class MomentViewerModal implements OnInit {
   });
 
   constructor() {
-    addIcons({ addOutline, closeOutline, eyeOutline, heart, heartOutline, trashOutline });
+    addIcons({ addOutline, closeOutline, eyeOutline, heart, heartOutline, trashOutline, volumeHighOutline, volumeMuteOutline });
     // Cada momento novo espera pela sua foto.
     effect(() => {
       this.index();
       untracked(() => this.ready.set(false));
+    });
+    // Um vídeo começa a tocar quando aparece; se o telemóvel não o deixar tocar com som, começa sem som.
+    effect(() => {
+      const element = this.video()?.nativeElement;
+      if (!element) return;
+      untracked(() => {
+        element.play().catch(() => {
+          this.muted.set(true);
+          element.muted = true;
+          void element.play().catch(() => this.ready.set(true));
+        });
+      });
+    });
+    // Segurar pausa também o vídeo.
+    effect(() => {
+      const element = this.video()?.nativeElement;
+      const held = this.held();
+      if (!element) return;
+      if (held) element.pause();
+      else if (element.paused && !element.ended && this.ready()) void element.play().catch(() => undefined);
     });
     // Se o último momento desaparecer (apagado ou passaram as 24 h), fecha.
     effect(() => {
@@ -300,9 +343,9 @@ export class MomentViewerModal implements OnInit {
     this.held.set(false);
   }
 
-  /** Juntar outro: fecha e abre logo a escolha da foto (o toque ainda conta como gesto). */
+  /** Juntar outro: fecha e abre logo a câmara (o toque ainda conta como gesto). */
   protected addAnother(): void {
-    this.flow.share();
+    this.flow.share('camera');
     this.close();
   }
 

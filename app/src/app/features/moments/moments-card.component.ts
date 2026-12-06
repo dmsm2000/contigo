@@ -2,11 +2,11 @@ import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@a
 import { IonIcon } from '@ionic/angular';
 import { TranslocoPipe } from '@jsverse/transloco';
 import { addIcons } from 'ionicons';
-import { add, cameraOutline, chevronForwardOutline, eyeOutline } from 'ionicons/icons';
+import { camera, cameraOutline, chevronForwardOutline, eyeOutline, imagesOutline, play } from 'ionicons/icons';
 import { relativeTime } from '../../core/audit.logic';
 import { AuthService } from '../../core/auth.service';
 import { LanguageService } from '../../core/language.service';
-import { lastExpiry, viewOf } from '../../core/moments.logic';
+import { formatClip, lastExpiry, viewOf } from '../../core/moments.logic';
 import { MomentsService } from '../../core/moments.service';
 import { ProfileService } from '../../core/profile.service';
 import { AvatarComponent } from '../profile/avatar.component';
@@ -28,8 +28,11 @@ import { MomentsFlowService } from './moments-flow.service';
           @if (moments.unseen().length > 1) {
             <span class="m-count">{{ 'moments.newCount' | transloco: { count: moments.unseen().length } }}</span>
           }
-          <button class="plus" type="button" (click)="flow.share()" [attr.aria-label]="'moments.shareNew' | transloco">
-            <ion-icon name="add" aria-hidden="true"></ion-icon>
+          <button class="plus soft" type="button" (click)="flow.share('library')" [attr.aria-label]="'moments.fromLibrary' | transloco">
+            <ion-icon name="images-outline" aria-hidden="true"></ion-icon>
+          </button>
+          <button class="plus" type="button" (click)="flow.share('camera')" [attr.aria-label]="'moments.takePhoto' | transloco">
+            <ion-icon name="camera" aria-hidden="true"></ion-icon>
           </button>
         </header>
 
@@ -40,6 +43,9 @@ import { MomentsFlowService } from './moments-flow.service';
               <img class="blurred" [src]="thumb" alt="" aria-hidden="true" />
             }
             <span class="veil" aria-hidden="true"></span>
+            @if (latest.kind === 'video' && latest.durationMs) {
+              <span class="clip"><ion-icon name="play" aria-hidden="true"></ion-icon>{{ clip(latest.durationMs) }}</span>
+            }
             <span class="tap">
               <ion-icon name="eye-outline" aria-hidden="true"></ion-icon>
               {{ 'moments.tapToSee' | transloco }}
@@ -70,7 +76,7 @@ import { MomentsFlowService } from './moments-flow.service';
           </button>
         } @else {
           <!-- Ainda não há momentos de ninguém. -->
-          <button class="row" type="button" (click)="flow.share()">
+          <button class="row" type="button" (click)="flow.share('camera')">
             <span class="row-text">
               <strong>{{ 'moments.emptyTitle' | transloco }}</strong>
               <small>{{ 'moments.emptyText' | transloco }}</small>
@@ -138,17 +144,22 @@ import { MomentsFlowService } from './moments-flow.service';
       font-size: 12px;
       font-weight: 700;
     }
+    /* A câmara é o botão principal; a galeria fica ao lado, mais discreta. */
     .plus {
-      width: 32px;
-      height: 32px;
+      width: 36px;
+      height: 36px;
       border: none;
-      border-radius: 16px;
-      background: var(--ct-acs);
-      color: var(--ct-act);
-      font-size: 20px;
+      border-radius: 18px;
+      background: var(--ct-ac);
+      color: #fff;
+      font-size: 18px;
       display: grid;
       place-items: center;
       cursor: pointer;
+    }
+    .plus.soft {
+      background: var(--ct-acs);
+      color: var(--ct-act);
     }
     .preview {
       position: relative;
@@ -180,6 +191,19 @@ import { MomentsFlowService } from './moments-flow.service';
       position: absolute;
       inset: 0;
       background: linear-gradient(to top, rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.05) 50%, rgba(0, 0, 0, 0.15));
+    }
+    .clip {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 10px;
+      border-radius: 12px;
+      background: rgba(0, 0, 0, 0.45);
+      font-size: 12px;
+      font-weight: 700;
     }
     .tap {
       position: absolute;
@@ -300,7 +324,7 @@ export class MomentsCardComponent {
   private readonly now = signal(Date.now());
 
   constructor() {
-    addIcons({ add, cameraOutline, chevronForwardOutline, eyeOutline });
+    addIcons({ camera, cameraOutline, chevronForwardOutline, eyeOutline, imagesOutline, play });
     setInterval(() => this.now.set(Date.now()), 60_000);
   }
 
@@ -318,6 +342,10 @@ export class MomentsCardComponent {
     const partner = this.profile.partner()?.id ?? null;
     return this.moments.mine().filter((m) => viewOf(this.moments.views(), m.id, partner)).length;
   });
+
+  protected clip(ms: number): string {
+    return formatClip(ms);
+  }
 
   protected nameOf(userId: string): string {
     return this.profile.people().find((p) => p.id === userId)?.name ?? '';

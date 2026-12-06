@@ -3,6 +3,12 @@
 export const MAX_MOMENT_CAPTION = 80;
 /** Quanto vive um momento (o servidor também o garante). */
 export const MOMENT_LIFETIME_MS = 24 * 3600 * 1000;
+/** O vídeo mais comprido que se pode partilhar (com meio segundo de folga: o iPhone grava "30 s" com uns ms a mais). */
+export const MAX_VIDEO_MS = 30_500;
+/** O maior ficheiro de vídeo (o limite do armazenamento). */
+export const MAX_VIDEO_BYTES = 50 * 1024 * 1024;
+
+export type MomentKind = 'photo' | 'video';
 
 export interface MomentRow {
   id: string;
@@ -14,6 +20,8 @@ export interface MomentRow {
   caption: string | null;
   created_at: string;
   expires_at: string;
+  kind?: MomentKind;
+  duration_ms?: number | null;
 }
 
 export interface Moment {
@@ -26,6 +34,9 @@ export interface Moment {
   caption: string | null;
   createdAt: string;
   expiresAt: string;
+  kind: MomentKind;
+  /** Num vídeo, quanto dura. */
+  durationMs: number | null;
 }
 
 export interface MomentViewRow {
@@ -53,6 +64,8 @@ export function toMoment(row: MomentRow): Moment {
     caption: row.caption,
     createdAt: row.created_at,
     expiresAt: row.expires_at,
+    kind: row.kind ?? 'photo',
+    durationMs: row.duration_ms ?? null,
   };
 }
 
@@ -60,9 +73,38 @@ export function toMomentView(row: MomentViewRow): MomentView {
   return { momentId: row.moment_id, viewer: row.viewer, viewedAt: row.viewed_at, lovedAt: row.loved_at };
 }
 
-/** Onde ficam as fotos no bucket: na pasta de quem as partilha ("<pessoa>/<momento>.jpg" e a miniatura "_t"). */
-export function momentPaths(userId: string, momentId: string): { path: string; thumbPath: string } {
-  return { path: `${userId}/${momentId}.jpg`, thumbPath: `${userId}/${momentId}_t.jpg` };
+/**
+ * Onde ficam os ficheiros no bucket: na pasta de quem partilha. Uma foto é "<pessoa>/<momento>.jpg"; um vídeo guarda a
+ * extensão do original ("<momento>.mov"). A miniatura (de um vídeo, a primeira imagem) é sempre "<momento>_t.jpg".
+ */
+export function momentPaths(userId: string, momentId: string, extension = 'jpg'): { path: string; thumbPath: string } {
+  return { path: `${userId}/${momentId}.${extension}`, thumbPath: `${userId}/${momentId}_t.jpg` };
+}
+
+/** A extensão do vídeo a guardar, pelo tipo do ficheiro (o iPhone grava .mov). */
+export function videoExtension(type: string, name = ''): string {
+  if (/quicktime/i.test(type) || /\.mov$/i.test(name)) return 'mov';
+  if (/webm/i.test(type) || /\.webm$/i.test(name)) return 'webm';
+  return 'mp4';
+}
+
+export function isVideoFile(file: { type: string; name: string }): boolean {
+  return file.type.startsWith('video/') || /\.(mov|mp4|m4v|webm)$/i.test(file.name);
+}
+
+export type VideoCheck = 'ok' | 'videoTooLong' | 'videoTooBig';
+
+/** Um vídeo pode partilhar-se? Até 30 segundos e até 50 MB. */
+export function checkVideo(sizeBytes: number, durationMs: number): VideoCheck {
+  if (durationMs > MAX_VIDEO_MS) return 'videoTooLong';
+  if (sizeBytes > MAX_VIDEO_BYTES) return 'videoTooBig';
+  return 'ok';
+}
+
+/** "0:23" a partir de milissegundos. */
+export function formatClip(ms: number): string {
+  const total = Math.max(0, Math.round(ms / 1000));
+  return `${Math.floor(total / 60)}:${String(total % 60).padStart(2, '0')}`;
 }
 
 /** Os momentos ainda vivos de uma pessoa (ou de todos), do mais antigo para o mais recente (a ordem em que se veem). */

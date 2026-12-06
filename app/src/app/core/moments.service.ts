@@ -4,6 +4,8 @@ import { AuthService } from './auth.service';
 import { compressImage } from './image-compress';
 import {
   activeMoments,
+  checkVideo,
+  isVideoFile,
   Moment,
   momentPaths,
   MomentRow,
@@ -12,13 +14,22 @@ import {
   toMoment,
   toMomentView,
   unseenMoments,
+  videoExtension,
   viewOf,
 } from './moments.logic';
 import { checkFile } from './photos.logic';
-import { PhotoError } from './photos.service';
+import { readVideo } from './video-poster';
 import { SupabaseService } from './supabase.service';
 
 const BUCKET = 'moments';
+
+/** Porque não deu para partilhar: os motivos das fotos, e os dos vídeos (comprido ou grande demais). */
+export class MomentError extends Error {
+  constructor(readonly reason: 'notImage' | 'tooBig' | 'unsupported' | 'upload' | 'videoTooLong' | 'videoTooBig') {
+    super(reason);
+    this.name = 'MomentError';
+  }
+}
 /** Os links das fotos duram mais do que a vida de um momento não precisa: uma hora chega e renova-se ao recarregar. */
 const URL_TTL_SECONDS = 60 * 60;
 
@@ -86,39 +97,60 @@ export class MomentsService {
     return this.urls().get(moment.path) ?? null;
   }
 
-  /** Comprime a foto, envia-a (e a miniatura) e partilha-a. Se algo falhar a meio, não fica lixo no bucket. */
+  /**
+   * Partilha uma foto (comprimida, como as das viagens) ou um vídeo (tal como foi gravado, até 30 s e 50 MB, com a
+   * primeira imagem como capa). Se algo falhar a meio, não fica lixo no bucket.
+   */
   async add(file: File, caption: string | null): Promise<Moment> {
-    const check = checkFile(file);
-    if (check !== 'ok') throw new PhotoError(check);
     const me = this.auth.userId();
-    if (!me) throw new PhotoError('upload');
-
-    let compressed;
-    try {
-      compressed = await compressImage(file);
-    } catch {
-      throw new PhotoError('unsupported');
-    }
-
+    if (!me) throw new MomentError('upload');
     const id = crypto.randomUUID();
-    const { path, thumbPath } = momentPaths(me, id);
     const storage = this.supabase.storage.from(BUCKET);
-    const full = await storage.upload(path, compressed.full, { contentType: 'image/jpeg', upsert: false });
-    if (full.error) throw new PhotoError('upload');
-    const thumb = await storage.upload(thumbPath, compressed.thumb, { contentType: 'image/jpeg', upsert: false });
-    if (thumb.error) {
-      await storage.remove([path]);
-      throw new PhotoError('upload');
+
+    let row: Record<string, unknown>;
+    let main: { path: string; body: Blob; type: string };
+    let thumb: { path: string; body: Blob };
+
+    if (isVideoFile(file)) {
+      let info;
+      try {
+        info = await readVideo(file);
+      } catch {
+        throw new MomentError('unsupported');
+      }
+      const check = checkVideo(file.size, info.durationMs);
+      if (check !== 'ok') throw new MomentError(check);
+      const paths = momentPaths(me, id, videoExtension(file.type, file.name));
+      main = { path: paths.path, body: file, type: file.type || 'video/quicktime' };
+      thumb = { path: paths.thumbPath, body: info.poster };
+      row = { id, path: paths.path, thumb_path: paths.thumbPath, width: info.width, height: info.height, caption, kind: 'video', duration_ms: info.durationMs };
+    } else {
+      const check = checkFile(file);
+      if (check !== 'ok') throw new MomentError(check);
+      let compressed;
+      try {
+        compressed = await compressImage(file);
+      } catch {
+        throw new MomentError('unsupported');
+      }
+      const paths = momentPaths(me, id);
+      main = { path: paths.path, body: compressed.full, type: 'image/jpeg' };
+      thumb = { path: paths.thumbPath, body: compressed.thumb };
+      row = { id, path: paths.path, thumb_path: paths.thumbPath, width: compressed.width, height: compressed.height, caption };
     }
 
-    const { data, error } = await this.supabase
-      .from('moments')
-      .insert({ id, path, thumb_path: thumbPath, width: compressed.width, height: compressed.height, caption })
-      .select('*')
-      .single<MomentRow>();
+    const uploaded = await storage.upload(main.path, main.body, { contentType: main.type, upsert: false });
+    if (uploaded.error) throw new MomentError(/size|large|exceed/i.test(uploaded.error.message) ? 'videoTooBig' : 'upload');
+    const small = await storage.upload(thumb.path, thumb.body, { contentType: 'image/jpeg', upsert: false });
+    if (small.error) {
+      await storage.remove([main.path]);
+      throw new MomentError('upload');
+    }
+
+    const { data, error } = await this.supabase.from('moments').insert(row).select('*').single<MomentRow>();
     if (error || !data) {
-      await storage.remove([path, thumbPath]);
-      throw new PhotoError('upload');
+      await storage.remove([main.path, thumb.path]);
+      throw new MomentError('upload');
     }
     const moment = toMoment(data);
     this.all.update((list) => [...list.filter((m) => m.id !== moment.id), moment]);

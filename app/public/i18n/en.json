@@ -1444,13 +1444,21 @@
     "allSeen": "You've seen everything",
     "lastGoes": "The last one disappears at {{time}}",
     "emptyTitle": "Share a moment",
-    "emptyText": "A photo for your partner that disappears in 24 h.",
+    "emptyText": "A photo or a video (up to 30 s) for your partner that disappears in 24 h.",
     "yours": "Yours: {{seen}} of {{count}} seen by {{name}}",
     "errors": {
       "tooLong": "The caption can be up to {{max}} characters.",
       "notImage": "This image can't be opened. Try another one.",
       "tooBig": "The photo is too big.",
-      "upload": "Couldn't share it. Try again."
-    }
+      "upload": "Couldn't share it. Try again.",
+      "videoTooLong": "The video is longer than 30 seconds. Record a shorter one.",
+      "videoTooBig": "The video is too big (50 MB max). Try recording in 1080p.",
+      "videoUnsupported": "This video can't be opened. Try another one."
+    },
+    "takePhoto": "Take a photo",
+    "fromLibrary": "Choose from library",
+    "videoAlt": "A video",
+    "mute": "Mute",
+    "unmute": "Unmute"
   }
 }
