@@ -22,9 +22,12 @@ import { MomentsFlowService } from './moments-flow.service';
   imports: [IonIcon, TranslocoPipe, AvatarComponent],
   template: `
     @if (moments.loaded()) {
-      <section class="moments" [attr.aria-label]="'moments.title' | transloco">
-        <header class="head">
-          <h2>{{ 'moments.title' | transloco }}</h2>
+      <section class="moments ct-card" [attr.aria-label]="'moments.title' | transloco">
+        <header class="m-head">
+          <span class="m-label"><ion-icon name="camera-outline" aria-hidden="true"></ion-icon>{{ 'moments.title' | transloco }}</span>
+          @if (moments.unseen().length > 1) {
+            <span class="m-count">{{ 'moments.newCount' | transloco: { count: moments.unseen().length } }}</span>
+          }
           <button class="plus" type="button" (click)="flow.share()" [attr.aria-label]="'moments.shareNew' | transloco">
             <ion-icon name="add" aria-hidden="true"></ion-icon>
           </button>
@@ -32,20 +35,17 @@ import { MomentsFlowService } from './moments-flow.service';
 
         @if (moments.unseen().length && latestUnseen(); as latest) {
           <!-- Há momentos do outro por ver: a foto desfocada, para ser surpresa. -->
-          <button class="square" type="button" (click)="flow.view(latest.createdBy)">
+          <button class="preview" type="button" (click)="flow.view(latest.createdBy)">
             @if (moments.thumbUrl(latest); as thumb) {
               <img class="blurred" [src]="thumb" alt="" aria-hidden="true" />
             }
             <span class="veil" aria-hidden="true"></span>
-            @if (moments.unseen().length > 1) {
-              <span class="count">{{ 'moments.newCount' | transloco: { count: moments.unseen().length } }}</span>
-            }
             <span class="tap">
               <ion-icon name="eye-outline" aria-hidden="true"></ion-icon>
               {{ 'moments.tapToSee' | transloco }}
             </span>
             <span class="by">
-              <app-avatar [userId]="latest.createdBy" [size]="34" />
+              <app-avatar [userId]="latest.createdBy" [size]="30" />
               <span class="by-text">
                 <strong>{{ nameOf(latest.createdBy) }}</strong>
                 <small>{{ ago(latest.createdAt) }}</small>
@@ -53,7 +53,7 @@ import { MomentsFlowService } from './moments-flow.service';
             </span>
           </button>
         } @else if (moments.active().length) {
-          <!-- Já vi tudo: uma linha com as miniaturas e quando desaparecem. -->
+          <!-- Já vi tudo: as miniaturas e quando desaparecem. -->
           <button class="row" type="button" (click)="openAny()">
             <span class="thumbs" aria-hidden="true">
               @for (m of shownThumbs(); track m.id) {
@@ -70,8 +70,7 @@ import { MomentsFlowService } from './moments-flow.service';
           </button>
         } @else {
           <!-- Ainda não há momentos de ninguém. -->
-          <button class="row empty" type="button" (click)="flow.share()">
-            <span class="cam" aria-hidden="true"><ion-icon name="camera-outline"></ion-icon></span>
+          <button class="row" type="button" (click)="flow.share()">
             <span class="row-text">
               <strong>{{ 'moments.emptyTitle' | transloco }}</strong>
               <small>{{ 'moments.emptyText' | transloco }}</small>
@@ -89,7 +88,7 @@ import { MomentsFlowService } from './moments-flow.service';
                 }
               }
             </span>
-            <span>{{ 'moments.yours' | transloco: { count: moments.mine().length, seen: seenMine(), name: partnerName() } }}</span>
+            <span class="mine-text">{{ 'moments.yours' | transloco: { count: moments.mine().length, seen: seenMine(), name: partnerName() } }}</span>
             <ion-icon class="chev" name="chevron-forward-outline" aria-hidden="true"></ion-icon>
           </button>
         }
@@ -99,53 +98,73 @@ import { MomentsFlowService } from './moments-flow.service';
   styles: `
     :host {
       display: block;
-      margin: 0 0 14px;
     }
-    .head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin: 2px 2px 8px;
-    }
-    h2 {
-      margin: 0;
-      font: 700 18px var(--ct-font-display);
+    /* Um cartão como os outros do Início (Cebola, Vales): o título e o "+" lá dentro. */
+    .moments {
+      display: block;
+      margin-top: 14px;
+      padding: 14px 16px 14px;
+      border-radius: 28px;
       color: var(--ct-tx);
     }
+    button {
+      font: inherit;
+      color: inherit;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .m-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .m-label {
+      flex: 1;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 14px;
+      font-weight: 700;
+    }
+    .m-label ion-icon {
+      font-size: 19px;
+      color: var(--ct-ac);
+    }
+    .m-count {
+      padding: 3px 10px;
+      border-radius: 12px;
+      background: var(--ct-ac);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+    }
     .plus {
-      width: 38px;
-      height: 38px;
+      width: 32px;
+      height: 32px;
       border: none;
-      border-radius: 19px;
+      border-radius: 16px;
       background: var(--ct-acs);
       color: var(--ct-act);
-      font-size: 22px;
+      font-size: 20px;
       display: grid;
       place-items: center;
       cursor: pointer;
     }
-    button {
-      font: inherit;
-      -webkit-tap-highlight-color: transparent;
-    }
-    .square {
+    .preview {
       position: relative;
       display: block;
       width: 100%;
-      aspect-ratio: 1;
-      max-height: 380px;
+      aspect-ratio: 16 / 10;
       padding: 0;
       border: none;
-      border-radius: 26px;
+      border-radius: 20px;
       overflow: hidden;
       background: #2a1d26;
       color: #fff;
       cursor: pointer;
-      box-shadow: 0 0 0 2px var(--ct-ac), 0 10px 30px color-mix(in srgb, var(--ct-ac) 35%, transparent);
-      animation: glow 2.6s ease-in-out infinite;
       transition: transform var(--ct-dur-fast, 120ms) var(--ct-ease);
     }
-    .square:active {
+    .preview:active {
       transform: scale(0.98);
     }
     .blurred {
@@ -155,22 +174,12 @@ import { MomentsFlowService } from './moments-flow.service';
       height: calc(100% + 60px);
       object-fit: cover;
       /* Desfocada: só se vê a foto quando se abre. */
-      filter: blur(26px) saturate(1.2);
+      filter: blur(24px) saturate(1.2);
     }
     .veil {
       position: absolute;
       inset: 0;
-      background: linear-gradient(to top, rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.1) 45%, rgba(0, 0, 0, 0.25));
-    }
-    .count {
-      position: absolute;
-      top: 14px;
-      right: 14px;
-      padding: 5px 12px;
-      border-radius: 14px;
-      background: var(--ct-ac);
-      font-size: 13px;
-      font-weight: 700;
+      background: linear-gradient(to top, rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.05) 50%, rgba(0, 0, 0, 0.15));
     }
     .tap {
       position: absolute;
@@ -180,30 +189,34 @@ import { MomentsFlowService } from './moments-flow.service';
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      padding: 10px 18px;
-      border-radius: 22px;
+      padding: 9px 16px;
+      border-radius: 20px;
       background: rgba(0, 0, 0, 0.35);
       backdrop-filter: blur(6px);
       -webkit-backdrop-filter: blur(6px);
-      font-size: 15px;
+      font-size: 14px;
       font-weight: 600;
       white-space: nowrap;
     }
     .tap ion-icon {
-      font-size: 20px;
+      font-size: 18px;
     }
     .by {
       position: absolute;
-      left: 16px;
-      bottom: 14px;
+      left: 14px;
+      bottom: 12px;
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
       text-align: left;
     }
     .by-text {
       display: flex;
       flex-direction: column;
+      line-height: 1.2;
+    }
+    .by-text strong {
+      font-size: 14px;
     }
     .by-text small {
       font-size: 12px;
@@ -214,12 +227,9 @@ import { MomentsFlowService } from './moments-flow.service';
       align-items: center;
       gap: 12px;
       width: 100%;
-      min-height: 68px;
-      padding: 12px 14px;
+      padding: 2px 0;
       border: none;
-      border-radius: 22px;
-      background: var(--ct-sf);
-      color: var(--ct-tx);
+      background: none;
       text-align: left;
       cursor: pointer;
     }
@@ -241,32 +251,21 @@ import { MomentsFlowService } from './moments-flow.service';
       flex: none;
     }
     .thumbs img {
-      width: 42px;
-      height: 42px;
+      width: 40px;
+      height: 40px;
       border-radius: 12px;
       object-fit: cover;
-      border: 2px solid var(--ct-bg);
+      border: 2px solid var(--ct-sf);
       margin-left: -12px;
     }
     .thumbs img:first-child {
       margin-left: 0;
     }
     .thumbs.small img {
-      width: 28px;
-      height: 28px;
+      width: 26px;
+      height: 26px;
       border-radius: 8px;
       margin-left: -8px;
-    }
-    .cam {
-      flex: none;
-      width: 44px;
-      height: 44px;
-      border-radius: 14px;
-      display: grid;
-      place-items: center;
-      background: var(--ct-acs);
-      color: var(--ct-act);
-      font-size: 22px;
     }
     .chev {
       color: var(--ct-mu);
@@ -277,28 +276,18 @@ import { MomentsFlowService } from './moments-flow.service';
       align-items: center;
       gap: 10px;
       width: 100%;
-      margin-top: 8px;
-      padding: 6px 8px;
+      margin-top: 12px;
+      padding: 10px 0 0;
       border: none;
-      border-radius: 14px;
-      background: transparent;
+      border-top: 1px solid var(--ct-ln);
+      background: none;
       color: var(--ct-mu);
       font-size: 13px;
       text-align: left;
       cursor: pointer;
     }
-    .mine span:not(.thumbs) {
+    .mine-text {
       flex: 1;
-    }
-    @keyframes glow {
-      50% {
-        box-shadow: 0 0 0 2px var(--ct-ac), 0 10px 40px color-mix(in srgb, var(--ct-ac) 55%, transparent);
-      }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      .square {
-        animation: none;
-      }
     }
   `,
 })

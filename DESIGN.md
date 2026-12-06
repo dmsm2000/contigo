@@ -382,8 +382,8 @@ vê nada. Lógica em `core/vouchers.logic.ts`; SQL para o remoto em `supabase/ma
 
 ## Momentos (fotos que duram 24 horas)
 
-- **No Início**, um cartão próprio ("Momentos"), logo a seguir à barra de cima, com três estados:
-  - **Há momentos do outro por ver:** um quadrado com a foto mais recente **desfocada** (surpresa), "Toca para ver", quem e há quanto tempo, "3 novos" e um contorno rosa a brilhar.
+- **No Início**, um cartão próprio ("Momentos") ao estilo dos outros (título e "+" dentro do cartão), a seguir ao cartão do próximo encontro e antes da Cebola, com três estados:
+  - **Há momentos do outro por ver:** a foto mais recente **desfocada** (surpresa) num retângulo dentro do cartão, "Toca para ver", quem e há quanto tempo, e "3 novos" no título.
   - **Já vi tudo:** uma linha com as miniaturas e "O último desaparece às 21:40".
   - **Não há nada:** o convite "Partilha um momento".
   - Sempre o "+" para partilhar; e, com momentos meus ativos, a linha "Os teus: 1 de 2 vistos por Lucía".

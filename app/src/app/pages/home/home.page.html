@@ -32,9 +32,6 @@
       </a>
     }
 
-    <!-- Momentos: fotos que desaparecem em 24 h. -->
-    <app-moments-card class="ct-rise" style="--i: 1" />
-
     <!-- Com a viagem a decorrer, o guia do dia vem primeiro: é para isso que se abre a app. -->
     @if (live(); as trip) {
       <app-trip-live [trip]="trip" />
@@ -171,6 +168,9 @@
       }
     </section>
     }
+
+    <!-- Momentos: fotos que desaparecem em 24 h. -->
+    <app-moments-card class="ct-rise" style="--i: 4" />
 
     <a class="onion ct-rise" style="--i: 4" routerLink="/expenses">
       <div class="onion-head">
