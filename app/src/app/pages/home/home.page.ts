@@ -126,6 +126,9 @@ export class HomePage {
   /** O próximo momento em que estão juntos: um encontro ou a viagem sorteada (se já tem datas). */
   /** "Agora", para o contador: avança de segundo a segundo quando faltam horas para um encontro, e de minuto a minuto no resto. */
   private readonly now = signal(Date.now());
+  /** O tamanho do número grande do encontro acompanha a altura do ecrã (56–72 px), para caberem mais cartões. */
+  private readonly viewportHeight = signal(typeof window === 'undefined' ? 852 : window.innerHeight);
+  protected readonly leafSize = computed(() => Math.round(Math.min(72, Math.max(56, this.viewportHeight() * 0.076))));
   protected readonly encounter = computed(() => nextEncounter(this.meetings.items(), this.draws.active(), todayIso(new Date(this.now()))));
 
   /**
@@ -226,7 +229,12 @@ export class HomePage {
         this.now.set(t);
       }
     }, 1000);
-    inject(DestroyRef).onDestroy(() => clearInterval(timer));
+    const onResize = () => this.viewportHeight.set(window.innerHeight);
+    window.addEventListener('resize', onResize);
+    inject(DestroyRef).onDestroy(() => {
+      clearInterval(timer);
+      window.removeEventListener('resize', onResize);
+    });
   }
 
   protected toggleTheme(): void {

@@ -78,7 +78,6 @@ import { MomentsFlowService } from './moments-flow.service';
           <!-- Ainda não há momentos de ninguém. -->
           <button class="row" type="button" (click)="flow.share('camera')">
             <span class="row-text">
-              <strong>{{ 'moments.emptyTitle' | transloco }}</strong>
               <small>{{ 'moments.emptyText' | transloco }}</small>
             </span>
           </button>

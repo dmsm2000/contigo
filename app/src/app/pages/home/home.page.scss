@@ -31,7 +31,7 @@
   flex-direction: column;
   align-items: center;
   gap: 6px;
-  width: 76px;
+  width: calc(var(--ring) + 4px);
   border: none;
   background: transparent;
   padding: 0;
@@ -47,9 +47,14 @@
   }
 }
 
+// O tamanho dos círculos acompanha a altura do ecrã (mais pequenos num iPhone mais baixo), com limites.
+.stories {
+  --ring: clamp(58px, 8.2dvh, 74px);
+}
+
 .ring {
-  width: 72px;
-  height: 72px;
+  width: var(--ring);
+  height: var(--ring);
   border-radius: 50%;
   padding: 3px;
   box-sizing: border-box;
@@ -117,7 +122,8 @@
   position: relative;
   overflow: hidden;
   border-radius: 28px;
-  padding: 22px 20px 20px;
+  // As margens de cima e de baixo acompanham a altura do ecrã.
+  padding: clamp(12px, 1.9dvh, 20px) 18px;
   background: var(--ct-hero);
   color: #ffffff;
 }
@@ -172,7 +178,7 @@
 }
 
 .hero-title--window {
-  font-size: 26px;
+  font-size: 24px;
 }
 
 .hero-text {
@@ -428,8 +434,13 @@
   }
 
   .hero-text {
-    margin-bottom: 0;
+    margin: 4px 0 0;
     max-width: none;
+    font-size: 13px;
+    // Uma linha só: se for comprida, corta com "…" (o cartão não cresce).
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
 }
 
@@ -465,7 +476,13 @@
   display: flex;
   align-items: center;
   gap: 14px;
-  margin-top: 18px;
+  margin-top: clamp(10px, 1.6dvh, 16px);
+
+  // Um botão um pouco mais baixo: o cartão fica mais compacto e cabem mais coisas no ecrã.
+  .ct-btn {
+    min-height: 44px;
+    padding-block: 0;
+  }
 }
 
 // "Sortear" é uma opção, não o objetivo: um texto ao lado do botão principal, sem fundo.
@@ -705,8 +722,8 @@
   display: flex;
   align-items: center;
   gap: 12px;
-  margin: 6px 0 14px;
-  padding: 14px 16px;
+  margin: 6px 0 12px;
+  padding: 11px 16px;
   border-radius: 20px;
   background: var(--ct-acs);
   color: var(--ct-act);
@@ -718,6 +735,17 @@
     display: flex;
     flex-direction: column;
     gap: 2px;
+
+    // Numa linha só: a seta já diz "ver o que mudou".
+    strong {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    small {
+      display: none;
+    }
   }
 
   strong {

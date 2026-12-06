@@ -18,6 +18,7 @@ function inkOffset(text: string, font: string, letterSpacing: string): number {
 @Component({
   selector: 'app-count-leaf',
   changeDetection: ChangeDetectionStrategy.OnPush,
+  host: { '[style.--leaf-size.px]': 'size()' },
   template: `
     @if (time(); as t) {
       <span class="num time" [class.near]="near()" aria-hidden="true">
@@ -34,7 +35,7 @@ function inkOffset(text: string, font: string, letterSpacing: string): number {
   styles: `
     :host {
       flex: none;
-      min-width: 92px;
+      min-width: calc(var(--leaf-size, 88px) + 4px);
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -44,7 +45,7 @@ function inkOffset(text: string, font: string, letterSpacing: string): number {
       position: relative;
       display: block;
       text-align: center;
-      font: 700 88px/0.9 var(--ct-font-display);
+      font: 700 var(--leaf-size, 88px)/0.9 var(--ct-font-display);
       letter-spacing: -0.03em;
       text-shadow:
         0 0 28px rgba(255, 255, 255, 0.35),
@@ -57,7 +58,7 @@ function inkOffset(text: string, font: string, letterSpacing: string): number {
       align-items: baseline;
       justify-content: center;
       gap: 8px;
-      font-size: 46px;
+      font-size: calc(var(--leaf-size, 88px) * 0.52);
       line-height: 0.95;
       white-space: nowrap;
     }
@@ -121,12 +122,15 @@ export class CountLeafComponent {
   readonly unit = input.required<string>();
   /** Faltam poucos dias: o número bate. */
   readonly near = input(false);
+  /** O tamanho do número (px). No Início, mais pequeno para o cartão ficar mais baixo. */
+  readonly size = input(88);
 
   private readonly fontsReady = signal(false);
   /** Alguns algarismos (o "1") têm a tinta mais para um lado: desloca-se o número para o desenho ficar mesmo ao centro. */
   protected readonly optical = computed(() => {
     if (!this.fontsReady()) return 0;
-    return inkOffset(String(this.value()), '700 88px Fredoka', '-2.64px');
+    const size = this.size();
+    return inkOffset(String(this.value()), `700 ${size}px Fredoka`, `${(-0.03 * size).toFixed(2)}px`);
   });
 
   constructor() {

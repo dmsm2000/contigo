@@ -1444,7 +1444,7 @@
     "allSeen": "Já viste tudo",
     "lastGoes": "O último desaparece às {{time}}",
     "emptyTitle": "Partilha um momento",
-    "emptyText": "Uma foto ou um vídeo (até 30 s) para o teu amor, que desaparece em 24 h.",
+    "emptyText": "Uma foto ou vídeo para o teu amor, por 24 h.",
     "yours": "Os teus: {{seen}} de {{count}} vistos por {{name}}",
     "errors": {
       "tooLong": "A legenda pode ter até {{max}} letras.",

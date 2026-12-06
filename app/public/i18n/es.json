@@ -1444,7 +1444,7 @@
     "allSeen": "Ya lo has visto todo",
     "lastGoes": "El último desaparece a las {{time}}",
     "emptyTitle": "Comparte un momento",
-    "emptyText": "Una foto o un vídeo (hasta 30 s) para tu amor, que desaparece en 24 h.",
+    "emptyText": "Una foto o vídeo para tu amor, durante 24 h.",
     "yours": "Los tuyos: {{seen}} de {{count}} vistos por {{name}}",
     "errors": {
       "tooLong": "El pie puede tener hasta {{max}} letras.",

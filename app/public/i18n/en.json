@@ -1444,7 +1444,7 @@
     "allSeen": "You've seen everything",
     "lastGoes": "The last one disappears at {{time}}",
     "emptyTitle": "Share a moment",
-    "emptyText": "A photo or a video (up to 30 s) for your partner that disappears in 24 h.",
+    "emptyText": "A photo or video for your partner, for 24 h.",
     "yours": "Yours: {{seen}} of {{count}} seen by {{name}}",
     "errors": {
       "tooLong": "The caption can be up to {{max}} characters.",
