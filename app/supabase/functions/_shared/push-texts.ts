@@ -27,7 +27,9 @@ export const PUSH_TEXTS = {
       "voucher_requested": "{who} quer usar o vale {emoji} «{title}»",
       "voucher_done": "{who} deu como cumprido o vale {emoji} «{title}»",
       "voucher_used": "{who} usou uma vez o vale {emoji} «{title}» (faltam {left})",
-      "thought": "{who} está a pensar em ti 💗"
+      "thought": "{who} está a pensar em ti 💗",
+      "moment_added": "{who} partilhou um momento 📸",
+      "moment_loved": "{who} adorou o teu momento 💗"
     },
     "category": {
       "transport": "Transporte",
@@ -90,7 +92,9 @@ export const PUSH_TEXTS = {
       "voucher_requested": "{who} quiere usar el vale {emoji} «{title}»",
       "voucher_done": "{who} ha dado por cumplido el vale {emoji} «{title}»",
       "voucher_used": "{who} ha usado una vez el vale {emoji} «{title}» (quedan {left})",
-      "thought": "{who} está pensando en ti 💗"
+      "thought": "{who} está pensando en ti 💗",
+      "moment_added": "{who} ha compartido un momento 📸",
+      "moment_loved": "A {who} le encanta tu momento 💗"
     },
     "category": {
       "transport": "Transporte",
@@ -153,7 +157,9 @@ export const PUSH_TEXTS = {
       "voucher_requested": "{who} wants to use the voucher {emoji} “{title}”",
       "voucher_done": "{who} marked the voucher {emoji} “{title}” as done",
       "voucher_used": "{who} used the voucher {emoji} “{title}” once ({left} left)",
-      "thought": "{who} is thinking of you 💗"
+      "thought": "{who} is thinking of you 💗",
+      "moment_added": "{who} shared a moment 📸",
+      "moment_loved": "{who} loved your moment 💗"
     },
     "category": {
       "transport": "Transport",

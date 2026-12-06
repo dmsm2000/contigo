@@ -1241,7 +1241,10 @@
       "voucher_done": "{{who}} ha dado por cumplido el vale {{emoji}} «{{title}}»",
       "voucher_used": "{{who}} ha usado una vez el vale {{emoji}} «{{title}}» (quedan {{left}})",
       "thought_one": "{{who}} está pensando en ti 💗",
-      "thought_other": "{{who}} ha pensado en ti {{count}} veces 💗"
+      "thought_other": "{{who}} ha pensado en ti {{count}} veces 💗",
+      "moment_added_one": "{{who}} ha compartido un momento 📸",
+      "moment_added_other": "{{who}} ha compartido {{count}} momentos 📸",
+      "moment_loved": "A {{who}} le encanta tu momento 💗"
     }
   },
   "guide": {
@@ -1400,7 +1403,8 @@
     "ideas": "Ideas y sitios",
     "choose": "Elegir qué avisos",
     "countOf": "{{on}} de {{total}} activados",
-    "thoughts": "Toques"
+    "thoughts": "Toques",
+    "moments": "Momentos"
   },
   "thinking": {
     "button": "Estoy pensando en ti",
@@ -1414,5 +1418,39 @@
     "sentToast": "Enviado 💗 {{name}} ya lo sabe",
     "tooSoon": "Ya mandaste un toque hace un momento. Espera un minutito.",
     "failed": "No se pudo enviar. Inténtalo otra vez."
+  },
+  "moments": {
+    "title": "Momentos",
+    "share": "Compartir",
+    "shareNew": "Compartir un momento",
+    "sharing": "Compartiendo…",
+    "shared": "Compartido ✨ Desaparece en 24 h",
+    "lasts": "Desaparece en 24 h",
+    "captionPlaceholder": "Un pie de foto (opcional)",
+    "previewAlt": "La foto que vas a compartir",
+    "alt": "Un momento",
+    "seenBy": "Vista por {{name}} a las {{time}}",
+    "notSeen": "Aún no vista",
+    "delete": "Borrar",
+    "deleteTitle": "¿Borrar este momento?",
+    "deleteText": "Desaparece para los dos.",
+    "keep": "Mantener",
+    "addAnother": "Añadir otro",
+    "love": "Me encanta",
+    "leftHours": "desaparece en {{h}} h",
+    "leftMinutes": "desaparece en {{m}} min",
+    "tapToSee": "Toca para ver",
+    "newCount": "{{count}} nuevos",
+    "allSeen": "Ya lo has visto todo",
+    "lastGoes": "El último desaparece a las {{time}}",
+    "emptyTitle": "Comparte un momento",
+    "emptyText": "Una foto para tu amor, que desaparece en 24 h.",
+    "yours": "Los tuyos: {{seen}} de {{count}} vistos por {{name}}",
+    "errors": {
+      "tooLong": "El pie puede tener hasta {{max}} letras.",
+      "notImage": "Esta imagen no se puede abrir. Prueba con otra.",
+      "tooBig": "La foto es demasiado grande.",
+      "upload": "No se pudo compartir. Inténtalo otra vez."
+    }
   }
 }

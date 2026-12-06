@@ -1241,7 +1241,10 @@
       "voucher_done": "{{who}} marked the voucher {{emoji}} “{{title}}” as done",
       "voucher_used": "{{who}} used the voucher {{emoji}} “{{title}}” once ({{left}} left)",
       "thought_one": "{{who}} is thinking of you 💗",
-      "thought_other": "{{who}} thought of you {{count}} times 💗"
+      "thought_other": "{{who}} thought of you {{count}} times 💗",
+      "moment_added_one": "{{who}} shared a moment 📸",
+      "moment_added_other": "{{who}} shared {{count}} moments 📸",
+      "moment_loved": "{{who}} loved your moment 💗"
     }
   },
   "guide": {
@@ -1400,7 +1403,8 @@
     "ideas": "Ideas and places",
     "choose": "Choose which alerts",
     "countOf": "{{on}} of {{total}} on",
-    "thoughts": "Nudges"
+    "thoughts": "Nudges",
+    "moments": "Moments"
   },
   "thinking": {
     "button": "Thinking of you",
@@ -1414,5 +1418,39 @@
     "sentToast": "Sent 💗 {{name}} knows",
     "tooSoon": "You sent one a moment ago. Wait a minute.",
     "failed": "Couldn't send it. Try again."
+  },
+  "moments": {
+    "title": "Moments",
+    "share": "Share",
+    "shareNew": "Share a moment",
+    "sharing": "Sharing…",
+    "shared": "Shared ✨ Gone in 24 h",
+    "lasts": "Disappears in 24 h",
+    "captionPlaceholder": "A caption (optional)",
+    "previewAlt": "The photo you're sharing",
+    "alt": "A moment",
+    "seenBy": "Seen by {{name}} at {{time}}",
+    "notSeen": "Not seen yet",
+    "delete": "Delete",
+    "deleteTitle": "Delete this moment?",
+    "deleteText": "It disappears for both of you.",
+    "keep": "Keep",
+    "addAnother": "Add another",
+    "love": "Love it",
+    "leftHours": "gone in {{h}} h",
+    "leftMinutes": "gone in {{m}} min",
+    "tapToSee": "Tap to see",
+    "newCount": "{{count}} new",
+    "allSeen": "You've seen everything",
+    "lastGoes": "The last one disappears at {{time}}",
+    "emptyTitle": "Share a moment",
+    "emptyText": "A photo for your partner that disappears in 24 h.",
+    "yours": "Yours: {{seen}} of {{count}} seen by {{name}}",
+    "errors": {
+      "tooLong": "The caption can be up to {{max}} characters.",
+      "notImage": "This image can't be opened. Try another one.",
+      "tooBig": "The photo is too big.",
+      "upload": "Couldn't share it. Try again."
+    }
   }
 }

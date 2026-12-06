@@ -5,7 +5,7 @@ import { PUSH_TEXTS } from './push-texts.ts';
 
 export type Lang = 'pt' | 'es' | 'en';
 /** Os assuntos que se ligam e desligam nas Definições (a contagem diária é à parte). */
-export type Topic = 'vouchers' | 'meetings' | 'expenses' | 'trips' | 'ideas' | 'thoughts';
+export type Topic = 'vouchers' | 'meetings' | 'expenses' | 'trips' | 'ideas' | 'thoughts' | 'moments';
 
 export interface PushActivity {
   kind: string;
@@ -40,6 +40,8 @@ const TOPIC_OF: Record<string, Topic> = {
   wish_added: 'ideas',
   idea_added: 'ideas',
   thought: 'thoughts',
+  moment_added: 'moments',
+  moment_loved: 'moments',
 };
 // Tudo o que é de uma viagem.
 for (const kind of [
@@ -56,6 +58,7 @@ const URL_OF: Record<string, string> = {
   trips: 'us/trips',
   ideas: 'us/ideas',
   thoughts: 'home',
+  moments: 'home',
   wish_added: 'us/wishlist',
 };
 
@@ -66,6 +69,7 @@ const TITLE: Record<Topic, Record<Lang, string>> = {
   trips: { pt: 'Viagens', es: 'Viajes', en: 'Trips' },
   ideas: { pt: 'Ideias e sítios', es: 'Ideas y sitios', en: 'Ideas and places' },
   thoughts: { pt: 'Um toque 💗', es: 'Un toque 💗', en: 'A little nudge 💗' },
+  moments: { pt: 'Momentos 📸', es: 'Momentos 📸', en: 'Moments 📸' },
 };
 
 const MONTHS: Record<Lang, string[]> = {

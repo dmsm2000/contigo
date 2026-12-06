@@ -50,6 +50,11 @@ describe('messageFor', () => {
     expect(messageFor({ kind: 'thought', data: {} }, ctx, 'pt')).toEqual({ topic: 'thoughts', title: 'Um toque 💗', body: 'Lucía está a pensar em ti 💗', url: 'home' });
     expect(messageFor({ kind: 'thought', data: {} }, ctx, 'en')?.body).toBe('Lucía is thinking of you 💗');
   });
+  it('momentos: um novo e um coração', () => {
+    expect(messageFor({ kind: 'moment_added', data: {} }, ctx, 'pt')).toEqual({ topic: 'moments', title: 'Momentos 📸', body: 'Lucía partilhou um momento 📸', url: 'home' });
+    expect(messageFor({ kind: 'moment_loved', data: {} }, ctx, 'pt')?.body).toBe('Lucía adorou o teu momento 💗');
+    expect(messageFor({ kind: 'moment_loved', data: {} }, ctx, 'es')?.body).toBe('A Lucía le encanta tu momento 💗');
+  });
   it('sem nome, usa "A outra pessoa"', () => {
     expect(messageFor({ kind: 'voucher_done', data: { title: 'X', emoji: '🎁' } }, '', 'pt')?.body).toBe('A outra pessoa deu como cumprido o vale 🎁 «X»');
   });

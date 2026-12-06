@@ -1,6 +1,6 @@
 // FICHEIRO GERADO por scripts/bundle-functions.mjs (a partir de functions/daily-countdown/index.ts e functions/_shared). Para colar
 // no editor do painel do Supabase. Não editar aqui: muda-se nos originais e gera-se outra vez.
-// A contagem diária ("Faltam 3 dias"). Corre todas as horas (agendada na base de dados, ver
+// A contagem diária ("Faltam 3 dias") e a limpeza dos momentos que passaram das 24 horas. Corre todas as horas (agendada na base de dados, ver
 // notificacoes-contagem.sql) e a cada pessoa só manda uma vez por dia, a partir das 9h da casa dela. Publica-se com
 // --no-verify-jwt: quem a chama é a base de dados, sem sessão. Chamá-la a mais não faz mal: não repete o aviso do dia.
 import { createClient } from 'npm:@supabase/supabase-js@2';
@@ -133,8 +133,18 @@ webpush.setVapidDetails(Deno.env.get('VAPID_SUBJECT')!, Deno.env.get('VAPID_PUBL
 
 const json = (body: unknown, status = 200) => new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json' } });
 
+/** Apaga os momentos que passaram das 24 horas, e as fotos deles (a base de dados já não os mostra, mas as fotos ficavam). */
+async function cleanMoments(now: Date): Promise<number> {
+  const { data: expired } = await admin.from('moments').select('id, path, thumb_path').lt('expires_at', now.toISOString()).limit(500);
+  if (!expired?.length) return 0;
+  await admin.storage.from('moments').remove(expired.flatMap((m) => [m.path, m.thumb_path]));
+  await admin.from('moments').delete().in('id', expired.map((m) => m.id));
+  return expired.length;
+}
+
 Deno.serve(async () => {
   const now = new Date();
+  const cleaned = await cleanMoments(now).catch(() => 0);
   const { data: profiles } = await admin.from('profiles').select('id, language, home, countdown_pushed_on');
   const { data: meetings } = await admin.from('meetings').select('start_date, end_date');
   const { data: trips } = await admin
@@ -198,5 +208,5 @@ Deno.serve(async () => {
       }
     }
   }
-  return json({ sent });
+  return json({ sent, cleaned });
 });

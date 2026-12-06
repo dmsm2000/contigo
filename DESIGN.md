@@ -379,3 +379,16 @@ vê nada. Lógica em `core/vouchers.logic.ts`; SQL para o remoto em `supabase/ma
 - Cada página abre com um pequeno enfeite (um losango rosé entre dois pontos). (Experimentou-se uma letra capitular no início de cada página, e não agradou: foi retirada.) Os parágrafos têm mais espaço entre si e quebram de forma equilibrada (sem linhas órfãs, e uma palavra com hífen, como "escolhi-te", nunca se parte entre linhas).
 - **Frases curtas** (até 32 letras: "Não é.", "Mas sei que sinto.", "Para sempre.") ficam maiores e cor-de-rosa, como um suspiro.
 - No conteúdo (`guide-content.local.sql`), cada frase é um parágrafo, e `---` marca onde acaba uma página. As palavras são do dono; só se arruma a estrutura.
+
+## Momentos (fotos que duram 24 horas)
+
+- **No Início**, um cartão próprio ("Momentos"), logo a seguir à barra de cima, com três estados:
+  - **Há momentos do outro por ver:** um quadrado com a foto mais recente **desfocada** (surpresa), "Toca para ver", quem e há quanto tempo, "3 novos" e um contorno rosa a brilhar.
+  - **Já vi tudo:** uma linha com as miniaturas e "O último desaparece às 21:40".
+  - **Não há nada:** o convite "Partilha um momento".
+  - Sempre o "+" para partilhar; e, com momentos meus ativos, a linha "Os teus: 1 de 2 vistos por Lucía".
+- **Partilhar:** o "+" abre logo a escolha da foto (câmara ou galeria); depois a foto em grande, uma legenda opcional (até 80 letras) e "Partilhar". A foto é comprimida como as das viagens. Depois de partilhado, um momento **não se muda: só se apaga ou se junta outro**.
+- **Ver:** ecrã inteiro como as histórias (barras, tocar para avançar ou voltar, segurar para pausar, deslizar para baixo para fechar), a foto inteira com o fundo desfocado, "há 3 horas · desaparece em 20 h". Começa no primeiro por ver e marca-o como visto. Nos do outro há um **coração** (um por momento); nos meus, "Vista por Lucía às 14:32 💗" (ou "Ainda não vista"), **apagar** e **juntar outro**.
+- **24 horas:** a base de dados só mostra os momentos que ainda não passaram das 24 h (`expires_at`); a função `daily-countdown`, que já corre de hora a hora, apaga os expirados e as fotos deles.
+- **Regras (manual/momentos.sql):** cada um partilha só na sua pasta do bucket privado `moments` e nunca com mais de 24 h; ninguém edita; só quem partilhou apaga; só se marca como visto (e dá coração) um momento do outro; quem partilhou vê quem viu; a conta do guia não vê nada.
+- **Novidades e avisos:** "Lucía partilhou um momento 📸" e "Lucía adorou o teu momento 💗" aparecem no sininho e chegam como aviso no telemóvel (assunto "Momentos" nas Definições).

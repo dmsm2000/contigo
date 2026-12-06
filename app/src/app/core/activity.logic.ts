@@ -23,7 +23,7 @@ export function toActivity(row: ActivityRow): ActivityItem {
 }
 
 /** Os tipos de novidade que se juntam quando acontecem seguidos ("registou 3 despesas"). */
-const MERGEABLE = new Set(['expense', 'photo_added', 'doc_added', 'note_added', 'thought']);
+const MERGEABLE = new Set(['expense', 'photo_added', 'doc_added', 'note_added', 'thought', 'moment_added']);
 /** Quanto tempo no máximo entre duas novidades iguais para ficarem numa só. */
 const MERGE_WINDOW_MS = 30 * 60_000;
 
@@ -85,6 +85,8 @@ const PAGE_OF: Record<string, string> = {
   voucher_requested: '/vouchers',
   voucher_used: '/vouchers',
   voucher_done: '/vouchers',
+  moment_added: '/home',
+  moment_loved: '/home',
 };
 
 /** Para onde leva tocar na novidade: a viagem, ou a página onde a coisa vive. */
@@ -121,6 +123,8 @@ const ICONS: Record<string, string> = {
   voucher_used: 'checkmark-outline',
   voucher_done: 'checkmark-done-outline',
   thought: 'heart-outline',
+  moment_added: 'camera-outline',
+  moment_loved: 'heart-outline',
 };
 
 export function iconOf(kind: string): string {

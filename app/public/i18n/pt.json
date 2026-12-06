@@ -1241,7 +1241,10 @@
       "voucher_done": "{{who}} deu como cumprido o vale {{emoji}} «{{title}}»",
       "voucher_used": "{{who}} usou uma vez o vale {{emoji}} «{{title}}» (faltam {{left}})",
       "thought_one": "{{who}} está a pensar em ti 💗",
-      "thought_other": "{{who}} pensou em ti {{count}} vezes 💗"
+      "thought_other": "{{who}} pensou em ti {{count}} vezes 💗",
+      "moment_added_one": "{{who}} partilhou um momento 📸",
+      "moment_added_other": "{{who}} partilhou {{count}} momentos 📸",
+      "moment_loved": "{{who}} adorou o teu momento 💗"
     }
   },
   "guide": {
@@ -1400,7 +1403,8 @@
     "ideas": "Ideias e sítios",
     "choose": "Escolher que avisos",
     "countOf": "{{on}} de {{total}} ligados",
-    "thoughts": "Toques"
+    "thoughts": "Toques",
+    "moments": "Momentos"
   },
   "thinking": {
     "button": "Estou a pensar em ti",
@@ -1414,5 +1418,39 @@
     "sentToast": "Enviado 💗 {{name}} já sabe",
     "tooSoon": "Já mandaste um toque há pouco. Espera um minutinho.",
     "failed": "Não deu para enviar. Tenta outra vez."
+  },
+  "moments": {
+    "title": "Momentos",
+    "share": "Partilhar",
+    "shareNew": "Partilhar um momento",
+    "sharing": "A partilhar…",
+    "shared": "Partilhado ✨ Desaparece daqui a 24 h",
+    "lasts": "Desaparece em 24 h",
+    "captionPlaceholder": "Uma legenda (opcional)",
+    "previewAlt": "A foto que vais partilhar",
+    "alt": "Um momento",
+    "seenBy": "Vista por {{name}} às {{time}}",
+    "notSeen": "Ainda não vista",
+    "delete": "Apagar",
+    "deleteTitle": "Apagar este momento?",
+    "deleteText": "Desaparece para os dois.",
+    "keep": "Manter",
+    "addAnother": "Juntar outro",
+    "love": "Adorei",
+    "leftHours": "desaparece em {{h}} h",
+    "leftMinutes": "desaparece em {{m}} min",
+    "tapToSee": "Toca para ver",
+    "newCount": "{{count}} novos",
+    "allSeen": "Já viste tudo",
+    "lastGoes": "O último desaparece às {{time}}",
+    "emptyTitle": "Partilha um momento",
+    "emptyText": "Uma foto para o teu amor, que desaparece em 24 h.",
+    "yours": "Os teus: {{seen}} de {{count}} vistos por {{name}}",
+    "errors": {
+      "tooLong": "A legenda pode ter até {{max}} letras.",
+      "notImage": "Esta imagem não se consegue abrir. Experimenta outra.",
+      "tooBig": "A foto é demasiado grande.",
+      "upload": "Não deu para partilhar. Tenta outra vez."
+    }
   }
 }

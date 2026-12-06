@@ -35,7 +35,9 @@ const PUSH_TEXTS = {
       "voucher_requested": "{who} quer usar o vale {emoji} «{title}»",
       "voucher_done": "{who} deu como cumprido o vale {emoji} «{title}»",
       "voucher_used": "{who} usou uma vez o vale {emoji} «{title}» (faltam {left})",
-      "thought": "{who} está a pensar em ti 💗"
+      "thought": "{who} está a pensar em ti 💗",
+      "moment_added": "{who} partilhou um momento 📸",
+      "moment_loved": "{who} adorou o teu momento 💗"
     },
     "category": {
       "transport": "Transporte",
@@ -98,7 +100,9 @@ const PUSH_TEXTS = {
       "voucher_requested": "{who} quiere usar el vale {emoji} «{title}»",
       "voucher_done": "{who} ha dado por cumplido el vale {emoji} «{title}»",
       "voucher_used": "{who} ha usado una vez el vale {emoji} «{title}» (quedan {left})",
-      "thought": "{who} está pensando en ti 💗"
+      "thought": "{who} está pensando en ti 💗",
+      "moment_added": "{who} ha compartido un momento 📸",
+      "moment_loved": "A {who} le encanta tu momento 💗"
     },
     "category": {
       "transport": "Transporte",
@@ -161,7 +165,9 @@ const PUSH_TEXTS = {
       "voucher_requested": "{who} wants to use the voucher {emoji} “{title}”",
       "voucher_done": "{who} marked the voucher {emoji} “{title}” as done",
       "voucher_used": "{who} used the voucher {emoji} “{title}” once ({left} left)",
-      "thought": "{who} is thinking of you 💗"
+      "thought": "{who} is thinking of you 💗",
+      "moment_added": "{who} shared a moment 📸",
+      "moment_loved": "{who} loved your moment 💗"
     },
     "category": {
       "transport": "Transport",
@@ -205,7 +211,7 @@ const PUSH_TEXTS = {
 
 type Lang = 'pt' | 'es' | 'en';
 /** Os assuntos que se ligam e desligam nas Definições (a contagem diária é à parte). */
-type Topic = 'vouchers' | 'meetings' | 'expenses' | 'trips' | 'ideas' | 'thoughts';
+type Topic = 'vouchers' | 'meetings' | 'expenses' | 'trips' | 'ideas' | 'thoughts' | 'moments';
 
 interface PushActivity {
   kind: string;
@@ -240,6 +246,8 @@ const TOPIC_OF: Record<string, Topic> = {
   wish_added: 'ideas',
   idea_added: 'ideas',
   thought: 'thoughts',
+  moment_added: 'moments',
+  moment_loved: 'moments',
 };
 // Tudo o que é de uma viagem.
 for (const kind of [
@@ -256,6 +264,7 @@ const URL_OF: Record<string, string> = {
   trips: 'us/trips',
   ideas: 'us/ideas',
   thoughts: 'home',
+  moments: 'home',
   wish_added: 'us/wishlist',
 };
 
@@ -266,6 +275,7 @@ const TITLE: Record<Topic, Record<Lang, string>> = {
   trips: { pt: 'Viagens', es: 'Viajes', en: 'Trips' },
   ideas: { pt: 'Ideias e sítios', es: 'Ideas y sitios', en: 'Ideas and places' },
   thoughts: { pt: 'Um toque 💗', es: 'Un toque 💗', en: 'A little nudge 💗' },
+  moments: { pt: 'Momentos 📸', es: 'Momentos 📸', en: 'Moments 📸' },
 };
 
 const MONTHS: Record<Lang, string[]> = {
