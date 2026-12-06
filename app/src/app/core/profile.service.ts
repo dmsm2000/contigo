@@ -56,6 +56,16 @@ export class ProfileService {
   incomeFor = (month: string): number =>
     monthlyIncome(this.allowanceHistory(), this.people().map((person) => person.id), month, this.monthlyTotal());
   readonly partner = computed(() => this.people().find((person) => person.id !== this.auth.userId()) ?? null);
+  /**
+   * A cidade do outro: a que escolheu no perfil; se não escolheu nenhuma, a contrária à minha (um no Porto, o outro em
+   * Madrid). Sem nenhuma das duas, não se sabe.
+   */
+  readonly partnerHome = computed<HomeKey | null>(() => {
+    const chosen = this.partner()?.home ?? null;
+    if (chosen) return chosen;
+    const mine = this.profile()?.home ?? null;
+    return mine === 'porto' ? 'madrid' : mine === 'madrid' ? 'porto' : null;
+  });
 
   constructor() {
     effect(() => {

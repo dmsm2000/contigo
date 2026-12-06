@@ -60,7 +60,8 @@ export class HomePage {
   /** A cidade do outro (para o cartão "Madrid agora"), se a escolheu. */
   protected readonly partnerHome = computed(() => {
     const partner = this.profile.partner();
-    return partner?.home ? { city: partner.home, userId: partner.id } : null;
+    const city = this.profile.partnerHome();
+    return partner && city ? { city, userId: partner.id } : null;
   });
   private readonly flow = inject(TripFlowService);
   protected readonly theme = inject(ThemeService);

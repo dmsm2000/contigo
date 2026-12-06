@@ -29,9 +29,9 @@
         <app-avatar [userId]="partner.id" [size]="44" />
         <span class="partner-text">
           <strong>{{ partner.name || ('wish.theOther' | transloco) }}</strong>
-          @if (partner.home) {
-            <small>{{ 'us.homes.' + partner.home | transloco }}</small>
-            <app-partner-day [city]="partner.home" />
+          @if (profile.partnerHome(); as city) {
+            <small>{{ 'us.homes.' + city | transloco }}</small>
+            <app-partner-day [city]="city" />
           }
           @if (partnerSeen(); as seen) {
             <small class="seen" [class.online]="seen.online" [attr.title]="seen.exact">
