@@ -33,7 +33,7 @@ const SHOW_AFTER_MS = 2500;
       z-index: 50;
       left: 12px;
       right: 12px;
-      bottom: calc(var(--ct-tabbar, 84px) + env(safe-area-inset-bottom, 0px) + 12px);
+      bottom: calc(var(--ct-tabbar, 72px) + env(safe-area-inset-bottom, 0px) + 12px);
       max-width: 520px;
       margin: 0 auto;
       display: grid;

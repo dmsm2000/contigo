@@ -149,8 +149,9 @@ ion-tab-bar {
   --background: var(--ct-bg);
   --border: 1px solid var(--ct-ln);
   // O Ionic força box-sizing: content-box na barra: a altura é só a da zona dos botões e a margem de segurança
-  // do iPhone soma-se por baixo. Com calc(64px + margem) a margem contava duas vezes e o + ficava dentro da barra.
-  height: 64px;
+  // do iPhone soma-se por baixo. Com calc(52px + margem) a margem contava duas vezes e o + ficava dentro da barra.
+  // Só ícones (sem texto por baixo): a barra é mais baixa e mais leve.
+  height: 52px;
   padding-bottom: env(safe-area-inset-bottom);
   background: var(--ct-bg);
   // O Ionic põe contain: strict na barra, o que corta o botão + elevado e a sua sombra.
@@ -176,11 +177,21 @@ ion-tab-button {
   font-weight: 600;
 
   ion-icon {
-    font-size: 26px;
+    font-size: 27px;
   }
 
-  ion-label {
-    font-size: 11px;
+  // Sem texto, o separador escolhido tem o ícone cheio e um pontinho rosa por baixo.
+  &.tab-selected::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    bottom: 5px;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--ct-ac);
+    transform: translateX(-50%);
+    animation: ct-pop var(--ct-dur) var(--ct-ease-spring) both;
   }
 }
 
@@ -199,8 +210,8 @@ ion-tab-button {
   position: fixed;
   z-index: 20;
   left: 50%;
-  // Sobe 12px acima da barra (64px + a margem de segurança do iPhone).
-  bottom: calc(env(safe-area-inset-bottom, 0px) + 20px);
+  // Sobe 12px acima da barra (52px + a margem de segurança do iPhone).
+  bottom: calc(env(safe-area-inset-bottom, 0px) + 8px);
   width: 56px;
   height: 56px;
   transform: translateX(-50%);
@@ -257,7 +268,7 @@ ion-tab-button {
 
 .update-dot {
   position: absolute;
-  top: 6px;
+  top: 8px;
   left: calc(50% + 8px);
   width: 10px;
   height: 10px;

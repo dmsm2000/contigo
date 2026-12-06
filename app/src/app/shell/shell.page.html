@@ -34,24 +34,20 @@
   <div class="ion-page" id="main">
     <ion-tabs>
       <ion-tab-bar slot="bottom">
-        <ion-tab-button tab="home">
-          <ion-icon name="home-outline" aria-hidden="true"></ion-icon>
-          <ion-label>{{ 'nav.home' | transloco }}</ion-label>
+        <ion-tab-button tab="home" [attr.aria-label]="'nav.home' | transloco">
+          <ion-icon [name]="currentTab() === 'home' ? 'home' : 'home-outline'" aria-hidden="true"></ion-icon>
         </ion-tab-button>
-        <ion-tab-button tab="map">
-          <ion-icon name="map-outline" aria-hidden="true"></ion-icon>
-          <ion-label>{{ 'nav.map' | transloco }}</ion-label>
+        <ion-tab-button tab="map" [attr.aria-label]="'nav.map' | transloco">
+          <ion-icon [name]="currentTab() === 'map' ? 'map' : 'map-outline'" aria-hidden="true"></ion-icon>
         </ion-tab-button>
         <!-- O "+" fica fora da barra (ver .add-button): só se guarda o lugar dele. -->
         <span class="fab-gap" aria-hidden="true"></span>
-        <ion-tab-button tab="availability">
-          <ion-icon name="calendar-outline" aria-hidden="true"></ion-icon>
-          <ion-label>{{ 'nav.dates' | transloco }}</ion-label>
+        <ion-tab-button tab="availability" [attr.aria-label]="'nav.dates' | transloco">
+          <ion-icon [name]="currentTab() === 'availability' ? 'calendar' : 'calendar-outline'" aria-hidden="true"></ion-icon>
         </ion-tab-button>
-        <ion-tab-button tab="us">
-          <ion-icon name="people-outline" aria-hidden="true"></ion-icon>
+        <ion-tab-button tab="us" [attr.aria-label]="'nav.us' | transloco">
+          <ion-icon [name]="currentTab() === 'us' ? 'people' : 'people-outline'" aria-hidden="true"></ion-icon>
           @if (outdated()) {<span class="update-dot" role="img" [attr.aria-label]="'version.bannerTitle' | transloco"></span>}
-          <ion-label>{{ 'nav.us' | transloco }}</ion-label>
         </ion-tab-button>
       </ion-tab-bar>
     </ion-tabs>

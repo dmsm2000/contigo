@@ -6,7 +6,6 @@ import {
   ActionSheetController,
   IonContent,
   IonIcon,
-  IonLabel,
   IonMenu,
   IonSplitPane,
   IonTabBar,
@@ -18,6 +17,10 @@ import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 import { addIcons } from 'ionicons';
 import {
   add,
+  calendar,
+  home,
+  map as mapIcon,
+  people,
   airplaneOutline,
   bulbOutline,
   calendarOutline,
@@ -56,7 +59,6 @@ interface NavItem {
     IonTabBar,
     IonTabButton,
     IonIcon,
-    IonLabel,
     RouterLink,
     PushPromptComponent,
     TranslocoPipe,
@@ -85,6 +87,19 @@ export class ShellPage {
     { initialValue: this.navOf(this.router.url) },
   );
 
+  /** O separador em que se está ("/us/vouchers" → "us"): o ícone dele aparece cheio. */
+  protected readonly currentTab = toSignal(
+    this.router.events.pipe(
+      filter((event) => event instanceof NavigationEnd),
+      map(() => this.tabOf(this.router.url)),
+    ),
+    { initialValue: this.tabOf(this.router.url) },
+  );
+
+  private tabOf(url: string): string {
+    return url.split(/[?#]/)[0].split('/').filter(Boolean)[0] ?? 'home';
+  }
+
   private navOf(url: string): string {
     const segments = url.split(/[?#]/)[0].split('/').filter(Boolean);
     return segments[1] ?? segments[0] ?? 'home';
@@ -106,6 +121,10 @@ export class ShellPage {
   constructor() {
     addIcons({
       add,
+      calendar,
+      home,
+      map: mapIcon,
+      people,
       airplaneOutline,
       bulbOutline,
       ticketOutline,
