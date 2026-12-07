@@ -6,6 +6,7 @@ import { addIcons } from 'ionicons';
 import { closeOutline, trashOutline } from 'ionicons/icons';
 import { todayIso } from '../../core/availability.logic';
 import { MeetingPlace } from '../../core/meetings.logic';
+import { ExpensesService } from '../../core/expenses.service';
 import { MeetingsService } from '../../core/meetings.service';
 
 const PLACES: MeetingPlace[] = ['porto', 'madrid', 'other'];
@@ -22,6 +23,7 @@ export class MeetingModal implements OnInit {
   private readonly alerts = inject(AlertController);
   private readonly transloco = inject(TranslocoService);
   private readonly meetings = inject(MeetingsService);
+  private readonly expenses = inject(ExpensesService);
 
   /** O encontro a mudar; sem id, é um novo. */
   @Input() meetingId: string | null = null;
@@ -90,7 +92,8 @@ export class MeetingModal implements OnInit {
     const t = (key: string) => this.transloco.translate(key);
     const alert = await this.alerts.create({
       header: t('meeting.deleteTitle'),
-      message: t('meeting.deleteText'),
+      // Apagar o encontro apaga as despesas dele: diz-se, porque a cebola muda.
+      message: t(this.expenses.items().some((item) => item.meetingId === id) ? 'meeting.deleteWithExpenses' : 'meeting.deleteText'),
       buttons: [
         { text: t('meeting.keep'), role: 'cancel' },
         {

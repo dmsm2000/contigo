@@ -3,15 +3,17 @@ import { RouterLink } from '@angular/router';
 import { AlertController, IonContent, IonIcon, ToastController } from '@ionic/angular';
 import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 import { addIcons } from 'ionicons';
-import { add, chevronBackOutline, chevronForwardOutline, receiptOutline, trashOutline } from 'ionicons/icons';
+import { add, chevronBackOutline, heart, chevronForwardOutline, receiptOutline, trashOutline } from 'ionicons/icons';
 import { AuthService } from '../../core/auth.service';
 import { todayIso } from '../../core/availability.logic';
 import { Expense, monthlyLedger, spentByPerson, totalOf } from '../../core/expenses.logic';
 import { DepositsService } from '../../core/deposits.service';
 import { ExpensesService, OfflineError } from '../../core/expenses.service';
 import { LanguageService } from '../../core/language.service';
+import { MeetingsService } from '../../core/meetings.service';
+import { meetingSpan } from '../../core/meetings.logic';
 import { ProfileService } from '../../core/profile.service';
-import { formatCost } from '../../core/trips.logic';
+import { formatCost, formatTripDate } from '../../core/trips.logic';
 import { TripsService } from '../../core/trips.service';
 import { TripFlowService } from '../../features/trips/trip-flow.service';
 import { TripLabels } from '../../features/trips/trip-labels.service';
@@ -36,6 +38,7 @@ export class ExpensesPage {
   private readonly deposits = inject(DepositsService);
   protected readonly profile = inject(ProfileService);
   protected readonly trips = inject(TripsService);
+  private readonly meetings = inject(MeetingsService);
   protected readonly labels = inject(TripLabels);
 
   private readonly auth = inject(AuthService);
@@ -94,13 +97,28 @@ export class ExpensesPage {
     return `${amount < 0 ? '−' : '+'}${this.money(Math.abs(amount))}`;
   });
 
-  /** As viagens com gastos, as mais caras primeiro. */
-  protected readonly tripRows = computed(() =>
-    [...this.expenses.byTrip()]
-      .map(([tripId, amount]) => ({ trip: this.trips.trips().find((candidate) => candidate.id === tripId) ?? null, amount }))
-      .filter((row): row is { trip: NonNullable<typeof row.trip>; amount: number } => row.trip !== null)
-      .sort((a, b) => b.amount - a.amount),
-  );
+  /** As viagens e os encontros com gastos, os mais caros primeiro. */
+  protected readonly targetRows = computed(() => {
+    const lang = this.language();
+    const trips = [...this.expenses.byTrip()].flatMap(([tripId, amount]) => {
+      const trip = this.trips.trips().find((candidate) => candidate.id === tripId);
+      return trip ? [{ kind: 'trip' as const, id: tripId, trip, title: trip.place.name, date: this.labels.date(trip), amount }] : [];
+    });
+    const meetings = [...this.expenses.byMeeting()].flatMap(([meetingId, amount]) => {
+      const meeting = this.meetings.byId(meetingId);
+      return meeting
+        ? [{
+            kind: 'meeting' as const,
+            id: meetingId,
+            trip: null,
+            title: this.transloco.translate(`meeting.at.${meeting.place}`),
+            date: formatTripDate(meetingSpan(meeting), lang),
+            amount,
+          }]
+        : [];
+    });
+    return [...trips, ...meetings].sort((a, b) => b.amount - a.amount);
+  });
 
   /** As categorias com a parte de cada uma (0 a 1), para as barras. */
   protected readonly categoryRows = computed(() => {
@@ -109,7 +127,7 @@ export class ExpensesPage {
   });
 
   constructor() {
-    addIcons({ add, chevronBackOutline, chevronForwardOutline, receiptOutline, trashOutline });
+    addIcons({ add, chevronBackOutline, heart, chevronForwardOutline, receiptOutline, trashOutline });
   }
 
   protected money(amount: number): string {
@@ -123,9 +141,13 @@ export class ExpensesPage {
     return text.charAt(0).toUpperCase() + text.slice(1);
   }
 
+  /** Onde se gastou: o nome da viagem, ou "No Porto · 14 de novembro" no caso de um encontro. */
   protected tripName(expense: Expense): string {
-    const trip = this.trips.trips().find((candidate) => candidate.id === expense.tripId);
-    return trip?.place.name ?? '';
+    if (expense.meetingId) {
+      const meeting = this.meetings.byId(expense.meetingId);
+      return meeting ? this.transloco.translate(`meeting.at.${meeting.place}`) : '';
+    }
+    return this.trips.trips().find((candidate) => candidate.id === expense.tripId)?.place.name ?? '';
   }
 
   protected add(): void {
@@ -145,12 +167,12 @@ export class ExpensesPage {
     return `${amount < 0 ? '−' : '+'}${this.money(Math.abs(amount))}`;
   }
 
-  protected openTrip(tripId: string): void {
-    void this.flow.openDetail(tripId);
+  protected openTarget(row: { kind: 'trip' | 'meeting'; id: string }): void {
+    void (row.kind === 'trip' ? this.flow.openDetail(row.id) : this.flow.openMeeting(row.id));
   }
 
   protected edit(expense: Expense): void {
-    void this.flow.openExpense(expense.tripId, expense);
+    void this.flow.openExpense(expense.tripId, expense, expense.meetingId);
   }
 
   protected async confirmRemove(expense: Expense): Promise<void> {

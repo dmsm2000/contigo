@@ -86,9 +86,9 @@ export class TripFlowService {
     );
   }
 
-  /** Registar uma despesa; com `tripId`, a viagem já vem escolhida. */
-  async openExpense(tripId: string | null = null, expense: Expense | null = null): Promise<void> {
-    await this.present(() => this.modals.create({ component: ExpenseModal, componentProps: { tripId, expense }, cssClass: 'ct-modal' }));
+  /** Registar uma despesa; com `tripId` (ou `meetingId`), a viagem (ou o encontro) já vem escolhida. */
+  async openExpense(tripId: string | null = null, expense: Expense | null = null, meetingId: string | null = null): Promise<void> {
+    await this.present(() => this.modals.create({ component: ExpenseModal, componentProps: { tripId, meetingId, expense }, cssClass: 'ct-modal' }));
   }
 
   /** Escrever uma ideia nova, ou mudar uma que já escreveste. */

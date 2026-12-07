@@ -13,12 +13,15 @@ import {
   toExpense,
   totalOf,
   totalsByCategory,
+  totalsByMeeting,
   totalsByTrip,
+  withPending,
 } from './expenses.logic';
 
 const expense = (id: string, amount: number, extra: Partial<Expense> = {}): Expense => ({
   id,
   tripId: 't1',
+  meetingId: null,
   userId: 'u1',
   amount,
   category: 'food',
@@ -208,5 +211,27 @@ describe('monthlyIncome', () => {
     expect(c.carried).toBe(750);
     expect(c.monthly).toBe(450);
     expect(c.amount).toBe(rows[0].balance);
+  });
+});
+
+describe('despesas de encontros', () => {
+  const trip = expense('a', 10);
+  const meeting = expense('b', 25.5, { tripId: null, meetingId: 'm1' });
+  const meeting2 = expense('c', 4.5, { tripId: null, meetingId: 'm1' });
+
+  it('totalsByTrip ignora as de encontros, e totalsByMeeting as de viagens', () => {
+    expect([...totalsByTrip([trip, meeting, meeting2])]).toEqual([['t1', 10]]);
+    expect([...totalsByMeeting([trip, meeting, meeting2])]).toEqual([['m1', 30]]);
+  });
+
+  it('toExpense lê o encontro (e uma linha antiga, sem meeting_id, fica numa viagem)', () => {
+    const row = { id: 'x', trip_id: null, meeting_id: 'm9', user_id: 'u', amount_eur: '12.00', category: 'food' as const, note: null, spent_on: '2026-11-02', created_at: '', updated_at: '', updated_by: null };
+    expect(toExpense(row)).toMatchObject({ tripId: null, meetingId: 'm9', amount: 12 });
+    expect(toExpense({ ...row, trip_id: 't1', meeting_id: undefined })).toMatchObject({ tripId: 't1', meetingId: null });
+  });
+
+  it('uma despesa guardada no telemóvel antes de haver encontros continua a ser de viagem', () => {
+    const [item] = withPending([], [{ id: 'p', tripId: 't1', userId: 'u', amount: 5, category: 'food', note: null, spentOn: '2026-11-02', createdAt: '2026-11-02T10:00:00Z' }]);
+    expect(item).toMatchObject({ tripId: 't1', meetingId: null, sync: 'pending' });
   });
 });

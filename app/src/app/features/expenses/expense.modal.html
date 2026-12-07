@@ -47,12 +47,23 @@
 
       <section class="block ct-rise" style="--i: 2">
         <label class="label" for="expense-trip">{{ 'expenses.form.trip' | transloco }}</label>
-        <select id="expense-trip" [value]="chosenTrip()" [disabled]="!!tripId || !!expense" (change)="onTrip($event)">
-          @for (option of options(); track option.id) {
-            <option [value]="option.id" [selected]="option.id === chosenTrip()">{{ option.label }}</option>
+        <select id="expense-trip" [value]="chosenTarget()" [disabled]="!!tripId || !!meetingId || !!expense" (change)="onTarget($event)">
+          @if (tripOptions().length) {
+            <optgroup [label]="'expenses.form.trips' | transloco">
+              @for (option of tripOptions(); track option.value) {
+                <option [value]="option.value" [selected]="option.value === chosenTarget()">{{ option.label }}</option>
+              }
+            </optgroup>
+          }
+          @if (meetingOptions().length) {
+            <optgroup [label]="'expenses.form.meetings' | transloco">
+              @for (option of meetingOptions(); track option.value) {
+                <option [value]="option.value" [selected]="option.value === chosenTarget()">{{ option.label }}</option>
+              }
+            </optgroup>
           }
         </select>
-        @if (!options().length) {
+        @if (!hasTargets()) {
           <p class="hint">{{ 'expenses.form.errors.noTrip' | transloco }}</p>
         }
       </section>

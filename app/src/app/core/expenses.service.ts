@@ -13,6 +13,7 @@ import {
   PendingExpense,
   toExpense,
   totalsByCategory,
+  totalsByMeeting,
   totalsByTrip,
   withPending,
 } from './expenses.logic';
@@ -43,7 +44,7 @@ interface DraftExpense {
 }
 
 /**
- * As despesas das viagens e a cebola que delas sai. Atualiza-se sozinha quando o outro regista, corrige ou apaga uma.
+ * As despesas das viagens e dos encontros, e a cebola que delas sai. Atualiza-se sozinha quando o outro regista, corrige ou apaga uma.
  * Registar uma despesa nova funciona sem rede: fica guardada no telemóvel, conta logo nos totais e envia-se sozinha
  * quando a rede volta.
  */
@@ -70,6 +71,7 @@ export class ExpensesService {
 
   readonly newest = computed(() => newestFirst(this.items()));
   readonly byTrip = computed(() => totalsByTrip(this.items()));
+  readonly byMeeting = computed(() => totalsByMeeting(this.items()));
   readonly byCategory = computed(() => totalsByCategory(this.items()));
   readonly cebola = computed(() => cebola(this.items(), this.profile.incomeFor, todayIso(), this.deposits.items()));
   /** Quantas despesas ainda não chegaram ao servidor. */
@@ -140,7 +142,7 @@ export class ExpensesService {
    * Regista uma despesa. Sem rede (ou se a rede falha a meio), fica guardada no telemóvel e envia-se sozinha quando
    * houver ligação; o resultado diz qual dos casos foi. Lança se o servidor a recusar ou se não houver onde guardá-la.
    */
-  async add(input: DraftExpense & { tripId: string }): Promise<AddResult> {
+  async add(input: DraftExpense & { tripId: string | null; meetingId?: string | null }): Promise<AddResult> {
     const userId = this.auth.userId();
     if (!userId) throw new Error('sem sessão');
     // O id nasce aqui: se o envio se repetir, o servidor reconhece-o e não duplica.
@@ -193,7 +195,7 @@ export class ExpensesService {
     if (sent) await this.load();
   }
 
-  /** Corrige uma despesa: o valor, a categoria, a nota e o dia. A viagem e o autor não mudam. */
+  /** Corrige uma despesa: o valor, a categoria, a nota e o dia. A viagem (ou o encontro) e o autor não mudam. */
   async update(id: string, input: DraftExpense): Promise<void> {
     const userId = this.auth.userId();
     if (userId && this.pending().some((item) => item.id === id)) {
@@ -237,6 +239,7 @@ export class ExpensesService {
     return this.supabase.from('expenses').insert({
       id: item.id,
       trip_id: item.tripId,
+      meeting_id: item.meetingId ?? null,
       amount_eur: item.amount,
       category: item.category,
       note: item.note,

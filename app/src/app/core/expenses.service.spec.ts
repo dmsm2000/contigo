@@ -98,6 +98,19 @@ describe('despesas sem rede', () => {
     expect(service.pendingCount()).toBe(0);
   });
 
+  it('uma despesa de um encontro segue com meeting_id e sem trip_id', async () => {
+    const { service, inserts } = setup();
+    expect(await service.add({ ...DRAFT, tripId: null, meetingId: 'm1' })).toBe('sent');
+    expect(inserts[0]).toMatchObject({ trip_id: null, meeting_id: 'm1', amount_eur: 12.5 });
+  });
+
+  it('a de encontro registada sem rede guarda o encontro e conta na lista', async () => {
+    const { service, inserts } = setup({ online: false });
+    expect(await service.add({ ...DRAFT, tripId: null, meetingId: 'm1' })).toBe('queued');
+    expect(inserts).toHaveLength(0);
+    expect(service.items()[0]).toMatchObject({ tripId: null, meetingId: 'm1', sync: 'pending' });
+  });
+
   it('sem rede, fica guardada: aparece, conta nos totais e sobrevive a fechar a app', async () => {
     const { service, inserts } = setup({ online: false });
     expect(await service.add(DRAFT)).toBe('queued');

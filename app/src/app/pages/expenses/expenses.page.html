@@ -122,13 +122,17 @@
         <section class="block ct-rise" style="--i: 4">
           <h2 class="ct-display section-title">{{ 'expenses.byTrip' | transloco }}</h2>
           <ul class="rows">
-            @for (row of tripRows(); track row.trip.id) {
+            @for (row of targetRows(); track row.kind + row.id) {
               <li>
-                <button class="row" type="button" (click)="openTrip(row.trip.id)">
-                  <span class="tile" [style.background]="labels.cover(row.trip)" aria-hidden="true">{{ labels.hasCover(row.trip) ? '' : labels.initial(row.trip.place) }}</span>
+                <button class="row" type="button" (click)="openTarget(row)">
+                  @if (row.trip; as trip) {
+                    <span class="tile" [style.background]="labels.cover(trip)" aria-hidden="true">{{ labels.hasCover(trip) ? '' : labels.initial(trip.place) }}</span>
+                  } @else {
+                    <span class="tile tile--meeting" aria-hidden="true"><ion-icon name="heart"></ion-icon></span>
+                  }
                   <span class="row-body">
-                    <strong>{{ row.trip.place.name }}</strong>
-                    <small>{{ labels.date(row.trip) }}</small>
+                    <strong>{{ row.title }}</strong>
+                    <small>{{ row.date }}</small>
                   </span>
                   <span class="amount">{{ money(row.amount) }}</span>
                 </button>

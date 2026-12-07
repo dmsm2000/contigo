@@ -9,10 +9,12 @@ import { DrawService } from '../../core/draw.service';
 import { cleanExpenseNote, EXPENSE_CATEGORIES, Expense, ExpenseCategory, parseAmount } from '../../core/expenses.logic';
 import { ExpensesService, OfflineError } from '../../core/expenses.service';
 import { LanguageService } from '../../core/language.service';
+import { MeetingsService } from '../../core/meetings.service';
+import { meetingSpan } from '../../core/meetings.logic';
 import { formatTripDate } from '../../core/trips.logic';
 import { TripsService } from '../../core/trips.service';
 
-/** Registar uma despesa numa viagem. */
+/** Registar uma despesa numa viagem ou num encontro. */
 @Component({
   selector: 'app-expense-modal',
   imports: [IonContent, IonFooter, IonIcon, FormsModule, TranslocoPipe],
@@ -25,12 +27,15 @@ export class ExpenseModal implements OnInit, AfterViewInit {
   private readonly transloco = inject(TranslocoService);
   private readonly expenses = inject(ExpensesService);
   private readonly trips = inject(TripsService);
+  private readonly meetings = inject(MeetingsService);
   private readonly draws = inject(DrawService);
   private readonly language = inject(LanguageService).language;
 
   /** A viagem já escolhida (quando se abre a partir de uma viagem). */
   @Input() tripId: string | null = null;
-  /** Com uma despesa, o formulário abre preenchido para a corrigir (a viagem não muda). */
+  /** O encontro já escolhido (quando se abre a partir de um encontro). */
+  @Input() meetingId: string | null = null;
+  /** Com uma despesa, o formulário abre preenchido para a corrigir (a viagem ou o encontro não mudam). */
   @Input() expense: Expense | null = null;
 
   protected readonly categories = EXPENSE_CATEGORIES;
@@ -42,7 +47,8 @@ export class ExpenseModal implements OnInit, AfterViewInit {
     other: 'ellipsis-horizontal',
   };
   private readonly amountField = viewChild<ElementRef<HTMLInputElement>>('amountField');
-  protected readonly chosenTrip = signal('');
+  /** O destino escolhido: 'trip:<id>' ou 'meeting:<id>'. */
+  protected readonly chosenTarget = signal('');
   protected readonly category = signal<ExpenseCategory>('food');
   protected readonly saving = signal(false);
   protected readonly error = signal<string | null>(null);
@@ -51,26 +57,43 @@ export class ExpenseModal implements OnInit, AfterViewInit {
   protected spentOn = todayIso();
   protected readonly today = todayIso();
 
-  protected readonly options = computed(() =>
-    this.trips.trips().map((trip) => ({ id: trip.id, label: `${trip.place.name} · ${formatTripDate(trip, this.language())}` })),
+  protected readonly tripOptions = computed(() =>
+    this.trips.trips().map((trip) => ({ value: `trip:${trip.id}`, label: `${trip.place.name} · ${formatTripDate(trip, this.language())}` })),
   );
+  /** Os encontros, os mais recentes primeiro: "No Porto · 14 de novembro de 2026". */
+  protected readonly meetingOptions = computed(() =>
+    [...this.meetings.items()]
+      .sort((a, b) => b.startDate.localeCompare(a.startDate))
+      .map((meeting) => ({
+        value: `meeting:${meeting.id}`,
+        label: `${this.transloco.translate('meeting.at.' + meeting.place)} · ${formatTripDate(meetingSpan(meeting), this.language())}`,
+      })),
+  );
+  protected readonly hasTargets = computed(() => this.tripOptions().length + this.meetingOptions().length > 0);
 
   constructor() {
     addIcons({ bedOutline, closeOutline, ellipsisHorizontal, restaurantOutline, ticketOutline, trainOutline });
   }
 
   ngOnInit(): void {
-    // Por defeito, a viagem sorteada que vem aí (é onde se gasta) ou a mais recente.
     const expense = this.expense;
     if (expense) {
-      this.chosenTrip.set(expense.tripId);
+      this.chosenTarget.set(expense.meetingId ? `meeting:${expense.meetingId}` : `trip:${expense.tripId}`);
       this.category.set(expense.category);
       this.amount = String(expense.amount).replace('.', ',');
       this.note = expense.note ?? '';
       this.spentOn = expense.spentOn;
       return;
     }
-    this.chosenTrip.set(this.tripId ?? this.draws.active()?.id ?? this.trips.trips()[0]?.id ?? '');
+    if (this.tripId) return this.chosenTarget.set(`trip:${this.tripId}`);
+    if (this.meetingId) return this.chosenTarget.set(`meeting:${this.meetingId}`);
+    // Por defeito, o encontro que está a decorrer, ou a viagem sorteada que vem aí (é onde se gasta), ou a mais recente.
+    const today = todayIso();
+    const ongoing = this.meetings.items().find((meeting) => meeting.startDate <= today && today <= (meeting.endDate ?? meeting.startDate));
+    const fallback = this.draws.active()?.id ?? this.trips.trips()[0]?.id;
+    this.chosenTarget.set(
+      ongoing ? `meeting:${ongoing.id}` : fallback ? `trip:${fallback}` : (this.meetingOptions()[0]?.value ?? ''),
+    );
   }
 
   ngAfterViewInit(): void {
@@ -82,12 +105,18 @@ export class ExpenseModal implements OnInit, AfterViewInit {
     void this.modalCtrl.dismiss();
   }
 
-  protected onTrip(event: Event): void {
-    this.chosenTrip.set((event.target as HTMLSelectElement).value);
+  protected onTarget(event: Event): void {
+    this.chosenTarget.set((event.target as HTMLSelectElement).value);
+  }
+
+  /** O destino escolhido, já separado em viagem ou encontro (um dos dois fica nulo). */
+  private target(): { tripId: string | null; meetingId: string | null } {
+    const [kind, id] = this.chosenTarget().split(':');
+    return kind === 'meeting' ? { tripId: null, meetingId: id } : { tripId: id, meetingId: null };
   }
 
   protected async save(): Promise<void> {
-    if (!this.chosenTrip()) return this.error.set('expenses.form.errors.noTrip');
+    if (!this.chosenTarget()) return this.error.set('expenses.form.errors.noTrip');
     const amount = parseAmount(this.amount);
     if (amount === 'invalid') return this.error.set('expenses.form.errors.amount');
     const note = cleanExpenseNote(this.note);
@@ -100,7 +129,7 @@ export class ExpenseModal implements OnInit, AfterViewInit {
       const fields = { amount, category: this.category(), note, spentOn: this.spentOn || this.today };
       if (this.expense) await this.expenses.update(this.expense.id, fields);
       // Sem rede, a despesa nova fica guardada no telemóvel (e conta logo nos totais): diz-se, para não haver dúvida.
-      else if ((await this.expenses.add({ tripId: this.chosenTrip(), ...fields })) === 'queued') message = 'expenses.form.savedOffline';
+      else if ((await this.expenses.add({ ...this.target(), ...fields })) === 'queued') message = 'expenses.form.savedOffline';
     } catch (error) {
       this.saving.set(false);
       return this.error.set(error instanceof OfflineError ? 'expenses.form.errors.offline' : 'expenses.form.errors.save');

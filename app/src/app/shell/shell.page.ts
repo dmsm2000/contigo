@@ -36,6 +36,7 @@ import {
   peopleOutline,
   ticketOutline,
 } from 'ionicons/icons';
+import { MeetingsService } from '../core/meetings.service';
 import { ProfileService } from '../core/profile.service';
 import { TripsService } from '../core/trips.service';
 import { ThemeService } from '../core/theme.service';
@@ -73,6 +74,7 @@ export class ShellPage {
   private readonly profile = inject(ProfileService);
   private readonly flow = inject(TripFlowService);
   private readonly trips = inject(TripsService);
+  private readonly meetings = inject(MeetingsService);
   protected readonly theme = inject(ThemeService);
   private readonly router = inject(Router);
   private readonly version = inject(VersionService);
@@ -161,9 +163,9 @@ export class ShellPage {
     await sheet.present();
   }
 
-  /** Sem nenhuma viagem não há onde pôr a despesa: diz-se como começar. */
+  /** Sem nenhuma viagem nem encontro não há onde pôr a despesa: diz-se como começar. */
   private async addExpense(): Promise<void> {
-    if (this.trips.trips().length) return this.flow.openExpense();
+    if (this.trips.trips().length || this.meetings.items().length) return this.flow.openExpense();
     const toast = await this.toasts.create({
       message: this.transloco.translate('expenses.form.errors.noTrip'),
       duration: 2800,

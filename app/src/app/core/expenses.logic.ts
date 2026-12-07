@@ -13,7 +13,9 @@ export const DEFAULT_ALLOWANCE = 200;
 
 export interface ExpenseRow {
   id: string;
-  trip_id: string;
+  /** Uma despesa é de uma viagem ou de um encontro: um dos dois é nulo. */
+  trip_id: string | null;
+  meeting_id?: string | null;
   user_id: string | null;
   amount_eur: number | string;
   category: ExpenseCategory;
@@ -26,7 +28,10 @@ export interface ExpenseRow {
 
 export interface Expense {
   id: string;
-  tripId: string;
+  /** A viagem a que pertence (nula se for de um encontro). */
+  tripId: string | null;
+  /** O encontro a que pertence (nulo se for de uma viagem). */
+  meetingId: string | null;
   userId: string | null;
   amount: number;
   category: ExpenseCategory;
@@ -46,7 +51,9 @@ export interface Expense {
  */
 export interface PendingExpense {
   id: string;
-  tripId: string;
+  tripId: string | null;
+  /** Ausente nas despesas guardadas antes de haver despesas em encontros: eram todas de viagens. */
+  meetingId?: string | null;
   userId: string;
   amount: number;
   category: ExpenseCategory;
@@ -62,6 +69,7 @@ export function pendingToExpense(pending: PendingExpense): Expense {
   return {
     id: pending.id,
     tripId: pending.tripId,
+    meetingId: pending.meetingId ?? null,
     userId: pending.userId,
     amount: pending.amount,
     category: pending.category,
@@ -89,6 +97,7 @@ export function toExpense(row: ExpenseRow): Expense {
   return {
     id: row.id,
     tripId: row.trip_id,
+    meetingId: row.meeting_id ?? null,
     userId: row.user_id,
     // O Postgres devolve os numeric como texto.
     amount: Number(row.amount_eur),
@@ -125,7 +134,18 @@ export function totalOf(expenses: readonly Pick<Expense, 'amount'>[]): number {
 
 export function totalsByTrip(expenses: readonly Expense[]): Map<string, number> {
   const totals = new Map<string, number>();
-  for (const expense of expenses) totals.set(expense.tripId, roundCents((totals.get(expense.tripId) ?? 0) + expense.amount));
+  for (const expense of expenses) {
+    if (expense.tripId) totals.set(expense.tripId, roundCents((totals.get(expense.tripId) ?? 0) + expense.amount));
+  }
+  return totals;
+}
+
+/** O mesmo, por encontro (as despesas de viagens não entram). */
+export function totalsByMeeting(expenses: readonly Expense[]): Map<string, number> {
+  const totals = new Map<string, number>();
+  for (const expense of expenses) {
+    if (expense.meetingId) totals.set(expense.meetingId, roundCents((totals.get(expense.meetingId) ?? 0) + expense.amount));
+  }
   return totals;
 }
 

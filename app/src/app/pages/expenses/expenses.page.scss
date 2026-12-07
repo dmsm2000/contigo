@@ -228,6 +228,11 @@
   display: flex;
   align-items: center;
   justify-content: center;
+
+  &--meeting {
+    background: linear-gradient(135deg, #ff6fa5, #ff9a6f);
+    font-size: 22px;
+  }
 }
 
 .row-body,
