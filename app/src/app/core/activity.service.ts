@@ -2,6 +2,7 @@ import { computed, effect, inject, Injectable, signal, untracked } from '@angula
 import { RealtimeChannel } from '@supabase/supabase-js';
 import { ActivityItem, ActivityRow, collapse, toActivity, unreadCount } from './activity.logic';
 import { AuthService } from './auth.service';
+import { MomentsService } from './moments.service';
 import { SupabaseService } from './supabase.service';
 
 /** Quantas novidades se vão buscar de cada vez: chega para semanas de uso a dois. */
@@ -15,6 +16,7 @@ const LIMIT = 120;
 export class ActivityService {
   private readonly supabase = inject(SupabaseService).client;
   private readonly auth = inject(AuthService);
+  private readonly moments = inject(MomentsService);
   private channel: RealtimeChannel | null = null;
 
   private readonly all = signal<ActivityItem[]>([]);
@@ -26,7 +28,12 @@ export class ActivityService {
   /** Só o que o outro fez, a mais recente primeiro (o que fiz eu já eu sei). */
   readonly items = computed(() => this.all().filter((item) => item.actor !== this.auth.userId()));
   readonly entries = computed(() => collapse(this.items()));
-  readonly unread = computed(() => unreadCount(this.items(), this.auth.userId(), this.readAt()));
+  /** Os momentos do outro que ainda não vi (pelo instante em que nasceram); nulo até os momentos carregarem. */
+  private readonly pendingMoments = computed(() =>
+    this.moments.loaded() ? new Set(this.moments.unseen().map((moment) => Date.parse(moment.createdAt))) : null,
+  );
+  /** Ver um momento limpa o aviso dele: não é preciso abrir as novidades. */
+  readonly unread = computed(() => unreadCount(this.items(), this.auth.userId(), this.readAt(), this.pendingMoments()));
 
   constructor() {
     effect(() => {

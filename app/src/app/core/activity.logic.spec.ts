@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { ActivityItem, collapse, groupByDay, isUnread, iconOf, messageKey, targetOf, unreadCount } from './activity.logic';
+import { ActivityItem, collapse, groupByDay, isUnread, iconOf, messageKey, targetOf, unreadCount, momentHandled } from './activity.logic';
 
 const item = (id: string, kind: string, createdAt: string, extra: Partial<ActivityItem> = {}): ActivityItem => ({
   id,
@@ -65,5 +65,26 @@ describe('novidades', () => {
   it('tem um ícone para cada tipo e um por omissão', () => {
     expect(iconOf('expense')).toBe('receipt-outline');
     expect(iconOf('coisa-nova')).toBe('sparkles-outline');
+  });
+});
+
+describe('avisos de momentos', () => {
+  const moment = { actor: 'ela', kind: 'moment_added', createdAt: '2026-12-07T10:00:00.123456+00:00' };
+  const base = { id: 'a', tripId: null, data: {} };
+
+  it('um momento visto (ou que já desapareceu) deixa de contar como por ler', () => {
+    const items: ActivityItem[] = [{ ...base, ...moment }];
+    expect(unreadCount(items, 'eu', null, new Set())).toBe(0);
+    expect(unreadCount(items, 'eu', null, new Set([Date.parse(moment.createdAt)]))).toBe(1);
+  });
+
+  it('enquanto os momentos não carregam, conta como antes', () => {
+    expect(unreadCount([{ ...base, ...moment }], 'eu', null, null)).toBe(1);
+    expect(momentHandled(moment, null)).toBe(false);
+  });
+
+  it('só mexe nos avisos de momentos', () => {
+    const other: ActivityItem = { ...base, actor: 'ela', kind: 'moment_loved', createdAt: moment.createdAt };
+    expect(unreadCount([other], 'eu', null, new Set())).toBe(1);
   });
 });

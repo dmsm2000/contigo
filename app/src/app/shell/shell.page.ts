@@ -36,8 +36,11 @@ import {
   peopleOutline,
   ticketOutline,
 } from 'ionicons/icons';
+import { todayIso } from '../core/availability.logic';
+import { upcomingMeetings } from '../core/meetings.logic';
 import { MeetingsService } from '../core/meetings.service';
 import { ProfileService } from '../core/profile.service';
+import { isDone, isUpcoming } from '../core/trips.logic';
 import { TripsService } from '../core/trips.service';
 import { ThemeService } from '../core/theme.service';
 import { VersionService } from '../core/version.service';
@@ -163,9 +166,11 @@ export class ShellPage {
     await sheet.present();
   }
 
-  /** Sem nenhuma viagem nem encontro não há onde pôr a despesa: diz-se como começar. */
+  /** Só se gasta numa viagem ou num encontro que está a decorrer ou vem aí: sem nenhum, diz-se como começar. */
   private async addExpense(): Promise<void> {
-    if (this.trips.trips().length || this.meetings.items().length) return this.flow.openExpense();
+    const today = todayIso();
+    const open = this.trips.trips().some((trip) => !isDone(trip) && isUpcoming(trip, today)) || upcomingMeetings(this.meetings.items(), today).length > 0;
+    if (open) return this.flow.openExpense();
     const toast = await this.toasts.create({
       message: this.transloco.translate('expenses.form.errors.noTrip'),
       duration: 2800,

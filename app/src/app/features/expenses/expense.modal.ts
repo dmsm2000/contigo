@@ -10,8 +10,8 @@ import { cleanExpenseNote, EXPENSE_CATEGORIES, Expense, ExpenseCategory, parseAm
 import { ExpensesService, OfflineError } from '../../core/expenses.service';
 import { LanguageService } from '../../core/language.service';
 import { MeetingsService } from '../../core/meetings.service';
-import { meetingSpan } from '../../core/meetings.logic';
-import { formatTripDate } from '../../core/trips.logic';
+import { meetingSpan, upcomingMeetings } from '../../core/meetings.logic';
+import { formatTripDate, isDone, isUpcoming } from '../../core/trips.logic';
 import { TripsService } from '../../core/trips.service';
 
 /** Registar uma despesa numa viagem ou num encontro. */
@@ -49,6 +49,8 @@ export class ExpenseModal implements OnInit, AfterViewInit {
   private readonly amountField = viewChild<ElementRef<HTMLInputElement>>('amountField');
   /** O destino escolhido: 'trip:<id>' ou 'meeting:<id>'. */
   protected readonly chosenTarget = signal('');
+  /** O destino que vem de fora (a despesa que se corrige, ou a viagem/encontro de onde se abriu): fica na lista mesmo que já tenha passado. */
+  private readonly pinned = signal('');
   protected readonly category = signal<ExpenseCategory>('food');
   protected readonly saving = signal(false);
   protected readonly error = signal<string | null>(null);
@@ -57,18 +59,28 @@ export class ExpenseModal implements OnInit, AfterViewInit {
   protected spentOn = todayIso();
   protected readonly today = todayIso();
 
-  protected readonly tripOptions = computed(() =>
-    this.trips.trips().map((trip) => ({ value: `trip:${trip.id}`, label: `${trip.place.name} · ${formatTripDate(trip, this.language())}` })),
-  );
-  /** Os encontros, os mais recentes primeiro: "No Porto · 14 de novembro de 2026". */
-  protected readonly meetingOptions = computed(() =>
-    [...this.meetings.items()]
-      .sort((a, b) => b.startDate.localeCompare(a.startDate))
-      .map((meeting) => ({
-        value: `meeting:${meeting.id}`,
-        label: `${this.transloco.translate('meeting.at.' + meeting.place)} · ${formatTripDate(meetingSpan(meeting), this.language())}`,
-      })),
-  );
+  /**
+   * Só o que ainda vem aí ou está a decorrer: viagens e encontros que já passaram não aparecem. Exceção: aquele em que
+   * a despesa já está (ao corrigi-la, ou ao abrir a partir da viagem), para o seletor mostrar sempre onde ela fica.
+   */
+  protected readonly tripOptions = computed(() => {
+    const today = todayIso();
+    const keep = this.pinned();
+    return this.trips
+      .trips()
+      .filter((trip) => (!isDone(trip) && isUpcoming(trip, today)) || keep === `trip:${trip.id}`)
+      .map((trip) => ({ value: `trip:${trip.id}`, label: `${trip.place.name} · ${formatTripDate(trip, this.language())}` }));
+  });
+  /** Os encontros que estão a decorrer ou vêm aí, o mais próximo primeiro: "Em Madrid · 14 de novembro de 2026". */
+  protected readonly meetingOptions = computed(() => {
+    const keep = this.pinned();
+    const upcoming = upcomingMeetings(this.meetings.items(), todayIso());
+    const kept = this.meetings.items().filter((meeting) => keep === `meeting:${meeting.id}` && !upcoming.includes(meeting));
+    return [...kept, ...upcoming].map((meeting) => ({
+      value: `meeting:${meeting.id}`,
+      label: `${this.transloco.translate('meeting.at.' + meeting.place)} · ${formatTripDate(meetingSpan(meeting), this.language())}`,
+    }));
+  });
   protected readonly hasTargets = computed(() => this.tripOptions().length + this.meetingOptions().length > 0);
 
   constructor() {
@@ -78,21 +90,25 @@ export class ExpenseModal implements OnInit, AfterViewInit {
   ngOnInit(): void {
     const expense = this.expense;
     if (expense) {
-      this.chosenTarget.set(expense.meetingId ? `meeting:${expense.meetingId}` : `trip:${expense.tripId}`);
+      this.pinned.set(expense.meetingId ? `meeting:${expense.meetingId}` : `trip:${expense.tripId}`);
+      this.chosenTarget.set(this.pinned());
       this.category.set(expense.category);
       this.amount = String(expense.amount).replace('.', ',');
       this.note = expense.note ?? '';
       this.spentOn = expense.spentOn;
       return;
     }
-    if (this.tripId) return this.chosenTarget.set(`trip:${this.tripId}`);
-    if (this.meetingId) return this.chosenTarget.set(`meeting:${this.meetingId}`);
-    // Por defeito, o encontro que está a decorrer, ou a viagem sorteada que vem aí (é onde se gasta), ou a mais recente.
+    if (this.tripId || this.meetingId) {
+      this.pinned.set(this.tripId ? `trip:${this.tripId}` : `meeting:${this.meetingId}`);
+      return this.chosenTarget.set(this.pinned());
+    }
+    // Por defeito, o encontro que está a decorrer, ou a viagem sorteada (é onde se gasta), ou a primeira que vem aí.
     const today = todayIso();
     const ongoing = this.meetings.items().find((meeting) => meeting.startDate <= today && today <= (meeting.endDate ?? meeting.startDate));
-    const fallback = this.draws.active()?.id ?? this.trips.trips()[0]?.id;
+    const drawn = `trip:${this.draws.active()?.id}`;
+    const trips = this.tripOptions();
     this.chosenTarget.set(
-      ongoing ? `meeting:${ongoing.id}` : fallback ? `trip:${fallback}` : (this.meetingOptions()[0]?.value ?? ''),
+      ongoing ? `meeting:${ongoing.id}` : (trips.find((option) => option.value === drawn) ?? trips[0] ?? this.meetingOptions()[0])?.value ?? '',
     );
   }
 

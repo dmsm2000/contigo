@@ -69,8 +69,22 @@ export function isUnread(item: Pick<ActivityItem, 'actor' | 'createdAt'>, me: st
   return !readAt || item.createdAt > readAt;
 }
 
-export function unreadCount(items: readonly ActivityItem[], me: string | null, readAt: string | null): number {
-  return items.filter((item) => isUnread(item, me, readAt)).length;
+/**
+ * O aviso de um momento novo já está tratado: o momento foi visto (ou já desapareceu). `pending` são os instantes (ms) dos
+ * momentos do outro que ainda não vi; `null` enquanto os momentos não carregaram (então não se decide nada). O aviso e o
+ * momento nascem na mesma transação do servidor, por isso têm exatamente o mesmo instante.
+ */
+export function momentHandled(item: Pick<ActivityItem, 'kind' | 'createdAt'>, pending: ReadonlySet<number> | null): boolean {
+  return pending !== null && item.kind === 'moment_added' && !pending.has(Date.parse(item.createdAt));
+}
+
+export function unreadCount(
+  items: readonly ActivityItem[],
+  me: string | null,
+  readAt: string | null,
+  pendingMoments: ReadonlySet<number> | null = null,
+): number {
+  return items.filter((item) => isUnread(item, me, readAt) && !momentHandled(item, pendingMoments)).length;
 }
 
 export type ActivityTarget = { type: 'trip'; tripId: string } | { type: 'page'; path: string } | null;

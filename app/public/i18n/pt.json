@@ -604,7 +604,7 @@
       "errors": {
         "amount": "Escreve um valor maior que zero (por exemplo 12,50).",
         "note": "A nota é demasiado comprida.",
-        "noTrip": "Primeiro registem uma viagem ou um encontro para lhe juntar despesas.",
+        "noTrip": "Não há nenhuma viagem nem encontro a decorrer ou por vir. Marquem um para lhe juntar despesas.",
         "save": "Não consegui guardar. Tenta outra vez.",
         "offline": "Sem rede. Podes registar despesas novas, mas corrigir uma já enviada só com ligação."
       },

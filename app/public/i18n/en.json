@@ -604,7 +604,7 @@
       "errors": {
         "amount": "Enter an amount above zero (for example 12.50).",
         "note": "The note is too long.",
-        "noTrip": "Add a trip or a meet-up first so you can add expenses to it.",
+        "noTrip": "There is no trip or meet-up under way or coming up. Add one so you can add expenses to it.",
         "save": "Could not save. Try again.",
         "offline": "You're offline. You can log new expenses, but editing one that was already sent needs a connection."
       },

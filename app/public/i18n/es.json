@@ -604,7 +604,7 @@
       "errors": {
         "amount": "Escribe un importe mayor que cero (por ejemplo 12,50).",
         "note": "La nota es demasiado larga.",
-        "noTrip": "Primero registrad un viaje o un encuentro para añadirle gastos.",
+        "noTrip": "No hay ningún viaje ni encuentro en curso o próximo. Marcad uno para añadirle gastos.",
         "save": "No pude guardarlo. Inténtalo otra vez.",
         "offline": "Sin conexión. Puedes registrar gastos nuevos, pero corregir uno ya enviado solo con conexión."
       },
