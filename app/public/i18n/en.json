@@ -1247,7 +1247,14 @@
       "thought_other": "{{who}} thought of you {{count}} times 💗",
       "moment_added_one": "{{who}} shared a moment 📸",
       "moment_added_other": "{{who}} shared {{count}} moments 📸",
-      "moment_loved": "{{who}} loved your moment 💗"
+      "moment_loved": "{{who}} loved your moment 💗",
+      "journey_departed": "{{who}} is on the way 🧳💗",
+      "journey_landed": "{{who}} is in the city 📍",
+      "journey_arrived": "{{who}} has arrived! 💗",
+      "journey_departed_back": "{{who}} is on the way home 🧳",
+      "journey_landed_back": "{{who}} is in the city 📍",
+      "journey_arrived_back": "{{who}} is home 🏠",
+      "journey_delayed": "{{who}} is running {{delay}} late ⏱️"
     }
   },
   "guide": {
@@ -1407,7 +1414,8 @@
     "choose": "Choose which alerts",
     "countOf": "{{on}} of {{total}} on",
     "thoughts": "Nudges",
-    "moments": "Moments"
+    "moments": "Moments",
+    "journeys": "On the way"
   },
   "thinking": {
     "button": "Thinking of you",
@@ -1421,6 +1429,41 @@
     "sentToast": "Sent 💗 {{name}} knows",
     "tooSoon": "You sent one a moment ago. Wait a minute.",
     "failed": "Couldn't send it. Try again."
+  },
+  "journey": {
+    "title": "On the way",
+    "titleBack": "On the way home",
+    "out": "Outbound",
+    "back": "Return",
+    "departed": "I'm on my way",
+    "departedBack": "I'm on my way home",
+    "landed": "I've landed",
+    "landedStation": "I'm in the city",
+    "arrived": "I've arrived",
+    "arrivedBack": "I'm home",
+    "late": "I'm running late",
+    "lateTitle": "How late are you?",
+    "lateMore": "+{{min}} min",
+    "lateHour": "+{{h}} h",
+    "lateSet": "Delay: {{delay}}",
+    "lateTotal": "Total delay",
+    "notYet": "You haven't left yet.",
+    "done": "You've arrived. Enjoy 💗",
+    "together": "You're together 💗",
+    "etaLabel": "Expected arrival",
+    "sentAt": "at {{time}}",
+    "failed": "Couldn't send the update. Try again.",
+    "offline": "No connection: you need a connection to update.",
+    "cityHere": "In the city",
+    "partnerOut": "{{name}} is on the way",
+    "partnerBack": "{{name}} is on the way home",
+    "partnerLanded": "{{name}} is in the city",
+    "partnerArrived": "{{name}} has arrived 💗",
+    "partnerArrivedBack": "{{name}} is home",
+    "partnerWaiting": "{{name}} hasn't left yet",
+    "partnerLate": "{{delay}} late",
+    "partnerEta": "expected at {{time}}",
+    "dismiss": "Close"
   },
   "moments": {
     "title": "Moments",

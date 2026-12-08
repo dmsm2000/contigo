@@ -37,7 +37,14 @@ const PUSH_TEXTS = {
       "voucher_used": "{who} usou uma vez o vale {emoji} «{title}» (faltam {left})",
       "thought": "{who} está a pensar em ti 💗",
       "moment_added": "{who} partilhou um momento 📸",
-      "moment_loved": "{who} adorou o teu momento 💗"
+      "moment_loved": "{who} adorou o teu momento 💗",
+      "journey_departed": "{who} vai a caminho 🧳💗",
+      "journey_landed": "{who} já chegou à cidade 📍",
+      "journey_arrived": "{who} chegou! 💗",
+      "journey_departed_back": "{who} vai a caminho de casa 🧳",
+      "journey_landed_back": "{who} já chegou à cidade 📍",
+      "journey_arrived_back": "{who} já chegou a casa 🏠",
+      "journey_delayed": "{who} vai atrasado {delay} ⏱️"
     },
     "category": {
       "transport": "Transporte",
@@ -102,7 +109,14 @@ const PUSH_TEXTS = {
       "voucher_used": "{who} ha usado una vez el vale {emoji} «{title}» (quedan {left})",
       "thought": "{who} está pensando en ti 💗",
       "moment_added": "{who} ha compartido un momento 📸",
-      "moment_loved": "A {who} le encanta tu momento 💗"
+      "moment_loved": "A {who} le encanta tu momento 💗",
+      "journey_departed": "{who} va de camino 🧳💗",
+      "journey_landed": "{who} ya está en la ciudad 📍",
+      "journey_arrived": "¡{who} ha llegado! 💗",
+      "journey_departed_back": "{who} va de camino a casa 🧳",
+      "journey_landed_back": "{who} ya está en la ciudad 📍",
+      "journey_arrived_back": "{who} ya ha llegado a casa 🏠",
+      "journey_delayed": "{who} va con retraso de {delay} ⏱️"
     },
     "category": {
       "transport": "Transporte",
@@ -167,7 +181,14 @@ const PUSH_TEXTS = {
       "voucher_used": "{who} used the voucher {emoji} “{title}” once ({left} left)",
       "thought": "{who} is thinking of you 💗",
       "moment_added": "{who} shared a moment 📸",
-      "moment_loved": "{who} loved your moment 💗"
+      "moment_loved": "{who} loved your moment 💗",
+      "journey_departed": "{who} is on the way 🧳💗",
+      "journey_landed": "{who} is in the city 📍",
+      "journey_arrived": "{who} has arrived! 💗",
+      "journey_departed_back": "{who} is on the way home 🧳",
+      "journey_landed_back": "{who} is in the city 📍",
+      "journey_arrived_back": "{who} is home 🏠",
+      "journey_delayed": "{who} is running {delay} late ⏱️"
     },
     "category": {
       "transport": "Transport",
@@ -211,7 +232,7 @@ const PUSH_TEXTS = {
 
 type Lang = 'pt' | 'es' | 'en';
 /** Os assuntos que se ligam e desligam nas Definições (a contagem diária é à parte). */
-type Topic = 'vouchers' | 'meetings' | 'expenses' | 'trips' | 'ideas' | 'thoughts' | 'moments';
+type Topic = 'vouchers' | 'meetings' | 'expenses' | 'trips' | 'ideas' | 'thoughts' | 'moments' | 'journeys';
 
 interface PushActivity {
   kind: string;
@@ -248,6 +269,13 @@ const TOPIC_OF: Record<string, Topic> = {
   thought: 'thoughts',
   moment_added: 'moments',
   moment_loved: 'moments',
+  journey_departed: 'journeys',
+  journey_landed: 'journeys',
+  journey_arrived: 'journeys',
+  journey_departed_back: 'journeys',
+  journey_landed_back: 'journeys',
+  journey_arrived_back: 'journeys',
+  journey_delayed: 'journeys',
 };
 // Tudo o que é de uma viagem.
 for (const kind of [
@@ -265,6 +293,7 @@ const URL_OF: Record<string, string> = {
   ideas: 'us/ideas',
   thoughts: 'home',
   moments: 'home',
+  journeys: 'home',
   wish_added: 'us/wishlist',
 };
 
@@ -276,6 +305,7 @@ const TITLE: Record<Topic, Record<Lang, string>> = {
   ideas: { pt: 'Ideias e sítios', es: 'Ideas y sitios', en: 'Ideas and places' },
   thoughts: { pt: 'Um toque 💗', es: 'Un toque 💗', en: 'A little nudge 💗' },
   moments: { pt: 'Momentos 📸', es: 'Momentos 📸', en: 'Moments 📸' },
+  journeys: { pt: 'A caminho 🧳', es: 'De camino 🧳', en: 'On the way 🧳' },
 };
 
 const MONTHS: Record<Lang, string[]> = {
@@ -298,6 +328,14 @@ function shortDate(start: unknown, end: unknown, lang: Lang): string {
 function parse(value: unknown): { y: number; m: number; d: number } | null {
   const match = typeof value === 'string' ? /^(\d{4})-(\d{2})-(\d{2})/.exec(value) : null;
   return match ? { y: Number(match[1]), m: Number(match[2]), d: Number(match[3]) } : null;
+}
+
+/** Minutos em texto curto: 30 → "30 min", 60 → "1 h", 90 → "1 h 30 min". */
+function delayText(minutes: unknown): string {
+  const total = Math.max(0, Math.round(Number(minutes) || 0));
+  const h = Math.floor(total / 60);
+  const m = total % 60;
+  return h && m ? `${h} h ${m} min` : h ? `${h} h` : `${m} min`;
 }
 
 function money(amount: unknown, lang: Lang): string {
@@ -329,6 +367,7 @@ function messageFor(activity: PushActivity, context: PushContext | string, lang:
     body: String(d['body'] ?? ''),
     title: String(d['title'] ?? ''),
     emoji: String(d['emoji'] ?? ''),
+    delay: delayText(d['delay']),
     left: String(Math.max(0, Number(d['uses'] ?? 1) - Number(d['used'] ?? 0))),
     when: shortDate(d['start'], d['end'], lang),
     place: label(texts.at, d['place'], ''),

@@ -63,6 +63,26 @@ describe('messageFor', () => {
   });
 });
 
+describe('a caminho', () => {
+  const ctx = { actorName: 'Diogo' };
+
+  it('cada passo tem aviso, no assunto "journeys", e a volta diz "a casa"', () => {
+    const out = messageFor({ kind: 'journey_departed', data: { direction: 'out' } }, ctx, 'pt');
+    expect(out).toMatchObject({ topic: 'journeys', title: 'A caminho 🧳', url: 'home', body: 'Diogo vai a caminho 🧳💗' });
+    expect(messageFor({ kind: 'journey_landed', data: {} }, ctx, 'pt')?.body).toBe('Diogo já chegou à cidade 📍');
+    expect(messageFor({ kind: 'journey_arrived', data: {} }, ctx, 'en')?.body).toBe('Diogo has arrived! 💗');
+    expect(messageFor({ kind: 'journey_departed_back', data: {} }, ctx, 'pt')?.body).toBe('Diogo vai a caminho de casa 🧳');
+    expect(messageFor({ kind: 'journey_arrived_back', data: {} }, ctx, 'es')?.body).toBe('Diogo ya ha llegado a casa 🏠');
+  });
+
+  it('o atraso diz quanto: minutos, horas, horas e minutos', () => {
+    const late = (delay: number) => messageFor({ kind: 'journey_delayed', data: { delay } }, ctx, 'pt')?.body;
+    expect(late(30)).toBe('Diogo vai atrasado 30 min ⏱️');
+    expect(late(60)).toBe('Diogo vai atrasado 1 h ⏱️');
+    expect(late(105)).toBe('Diogo vai atrasado 1 h 45 min ⏱️');
+  });
+});
+
 describe('unreadFor', () => {
   const items = [
     { actor: 'ela', created_at: '2026-12-02T10:00:00Z' },

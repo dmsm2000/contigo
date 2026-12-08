@@ -5,7 +5,7 @@ import { PUSH_TEXTS } from './push-texts.ts';
 
 export type Lang = 'pt' | 'es' | 'en';
 /** Os assuntos que se ligam e desligam nas Definições (a contagem diária é à parte). */
-export type Topic = 'vouchers' | 'meetings' | 'expenses' | 'trips' | 'ideas' | 'thoughts' | 'moments';
+export type Topic = 'vouchers' | 'meetings' | 'expenses' | 'trips' | 'ideas' | 'thoughts' | 'moments' | 'journeys';
 
 export interface PushActivity {
   kind: string;
@@ -42,6 +42,13 @@ const TOPIC_OF: Record<string, Topic> = {
   thought: 'thoughts',
   moment_added: 'moments',
   moment_loved: 'moments',
+  journey_departed: 'journeys',
+  journey_landed: 'journeys',
+  journey_arrived: 'journeys',
+  journey_departed_back: 'journeys',
+  journey_landed_back: 'journeys',
+  journey_arrived_back: 'journeys',
+  journey_delayed: 'journeys',
 };
 // Tudo o que é de uma viagem.
 for (const kind of [
@@ -59,6 +66,7 @@ const URL_OF: Record<string, string> = {
   ideas: 'us/ideas',
   thoughts: 'home',
   moments: 'home',
+  journeys: 'home',
   wish_added: 'us/wishlist',
 };
 
@@ -70,6 +78,7 @@ const TITLE: Record<Topic, Record<Lang, string>> = {
   ideas: { pt: 'Ideias e sítios', es: 'Ideas y sitios', en: 'Ideas and places' },
   thoughts: { pt: 'Um toque 💗', es: 'Un toque 💗', en: 'A little nudge 💗' },
   moments: { pt: 'Momentos 📸', es: 'Momentos 📸', en: 'Moments 📸' },
+  journeys: { pt: 'A caminho 🧳', es: 'De camino 🧳', en: 'On the way 🧳' },
 };
 
 const MONTHS: Record<Lang, string[]> = {
@@ -92,6 +101,14 @@ export function shortDate(start: unknown, end: unknown, lang: Lang): string {
 function parse(value: unknown): { y: number; m: number; d: number } | null {
   const match = typeof value === 'string' ? /^(\d{4})-(\d{2})-(\d{2})/.exec(value) : null;
   return match ? { y: Number(match[1]), m: Number(match[2]), d: Number(match[3]) } : null;
+}
+
+/** Minutos em texto curto: 30 → "30 min", 60 → "1 h", 90 → "1 h 30 min". */
+export function delayText(minutes: unknown): string {
+  const total = Math.max(0, Math.round(Number(minutes) || 0));
+  const h = Math.floor(total / 60);
+  const m = total % 60;
+  return h && m ? `${h} h ${m} min` : h ? `${h} h` : `${m} min`;
 }
 
 function money(amount: unknown, lang: Lang): string {
@@ -123,6 +140,7 @@ export function messageFor(activity: PushActivity, context: PushContext | string
     body: String(d['body'] ?? ''),
     title: String(d['title'] ?? ''),
     emoji: String(d['emoji'] ?? ''),
+    delay: delayText(d['delay']),
     left: String(Math.max(0, Number(d['uses'] ?? 1) - Number(d['used'] ?? 0))),
     when: shortDate(d['start'], d['end'], lang),
     place: label(texts.at, d['place'], ''),

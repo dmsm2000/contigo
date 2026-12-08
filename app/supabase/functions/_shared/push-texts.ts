@@ -29,7 +29,14 @@ export const PUSH_TEXTS = {
       "voucher_used": "{who} usou uma vez o vale {emoji} «{title}» (faltam {left})",
       "thought": "{who} está a pensar em ti 💗",
       "moment_added": "{who} partilhou um momento 📸",
-      "moment_loved": "{who} adorou o teu momento 💗"
+      "moment_loved": "{who} adorou o teu momento 💗",
+      "journey_departed": "{who} vai a caminho 🧳💗",
+      "journey_landed": "{who} já chegou à cidade 📍",
+      "journey_arrived": "{who} chegou! 💗",
+      "journey_departed_back": "{who} vai a caminho de casa 🧳",
+      "journey_landed_back": "{who} já chegou à cidade 📍",
+      "journey_arrived_back": "{who} já chegou a casa 🏠",
+      "journey_delayed": "{who} vai atrasado {delay} ⏱️"
     },
     "category": {
       "transport": "Transporte",
@@ -94,7 +101,14 @@ export const PUSH_TEXTS = {
       "voucher_used": "{who} ha usado una vez el vale {emoji} «{title}» (quedan {left})",
       "thought": "{who} está pensando en ti 💗",
       "moment_added": "{who} ha compartido un momento 📸",
-      "moment_loved": "A {who} le encanta tu momento 💗"
+      "moment_loved": "A {who} le encanta tu momento 💗",
+      "journey_departed": "{who} va de camino 🧳💗",
+      "journey_landed": "{who} ya está en la ciudad 📍",
+      "journey_arrived": "¡{who} ha llegado! 💗",
+      "journey_departed_back": "{who} va de camino a casa 🧳",
+      "journey_landed_back": "{who} ya está en la ciudad 📍",
+      "journey_arrived_back": "{who} ya ha llegado a casa 🏠",
+      "journey_delayed": "{who} va con retraso de {delay} ⏱️"
     },
     "category": {
       "transport": "Transporte",
@@ -159,7 +173,14 @@ export const PUSH_TEXTS = {
       "voucher_used": "{who} used the voucher {emoji} “{title}” once ({left} left)",
       "thought": "{who} is thinking of you 💗",
       "moment_added": "{who} shared a moment 📸",
-      "moment_loved": "{who} loved your moment 💗"
+      "moment_loved": "{who} loved your moment 💗",
+      "journey_departed": "{who} is on the way 🧳💗",
+      "journey_landed": "{who} is in the city 📍",
+      "journey_arrived": "{who} has arrived! 💗",
+      "journey_departed_back": "{who} is on the way home 🧳",
+      "journey_landed_back": "{who} is in the city 📍",
+      "journey_arrived_back": "{who} is home 🏠",
+      "journey_delayed": "{who} is running {delay} late ⏱️"
     },
     "category": {
       "transport": "Transport",

@@ -1247,7 +1247,14 @@
       "thought_other": "{{who}} pensou em ti {{count}} vezes 💗",
       "moment_added_one": "{{who}} partilhou um momento 📸",
       "moment_added_other": "{{who}} partilhou {{count}} momentos 📸",
-      "moment_loved": "{{who}} adorou o teu momento 💗"
+      "moment_loved": "{{who}} adorou o teu momento 💗",
+      "journey_departed": "{{who}} vai a caminho 🧳💗",
+      "journey_landed": "{{who}} já chegou à cidade 📍",
+      "journey_arrived": "{{who}} chegou! 💗",
+      "journey_departed_back": "{{who}} vai a caminho de casa 🧳",
+      "journey_landed_back": "{{who}} já chegou à cidade 📍",
+      "journey_arrived_back": "{{who}} já chegou a casa 🏠",
+      "journey_delayed": "{{who}} vai atrasado {{delay}} ⏱️"
     }
   },
   "guide": {
@@ -1407,7 +1414,8 @@
     "choose": "Escolher que avisos",
     "countOf": "{{on}} de {{total}} ligados",
     "thoughts": "Toques",
-    "moments": "Momentos"
+    "moments": "Momentos",
+    "journeys": "A caminho"
   },
   "thinking": {
     "button": "Estou a pensar em ti",
@@ -1421,6 +1429,41 @@
     "sentToast": "Enviado 💗 {{name}} já sabe",
     "tooSoon": "Já mandaste um toque há pouco. Espera um minutinho.",
     "failed": "Não deu para enviar. Tenta outra vez."
+  },
+  "journey": {
+    "title": "A caminho",
+    "titleBack": "A caminho de casa",
+    "out": "Ida",
+    "back": "Volta",
+    "departed": "Vou a caminho",
+    "departedBack": "Vou a caminho de casa",
+    "landed": "Aterrei",
+    "landedStation": "Cheguei à cidade",
+    "arrived": "Cheguei",
+    "arrivedBack": "Cheguei a casa",
+    "late": "Vou atrasado",
+    "lateTitle": "Quanto atrasas?",
+    "lateMore": "+{{min}} min",
+    "lateHour": "+{{h}} h",
+    "lateSet": "Atraso: {{delay}}",
+    "lateTotal": "Atraso total",
+    "notYet": "Ainda não saíste.",
+    "done": "Já chegaste. Boa estadia 💗",
+    "together": "Já estão juntos 💗",
+    "etaLabel": "Chegada prevista",
+    "sentAt": "às {{time}}",
+    "failed": "Não deu para avisar. Tenta outra vez.",
+    "offline": "Sem rede: precisas de rede para avisar.",
+    "cityHere": "Na cidade",
+    "partnerOut": "{{name}} vai a caminho",
+    "partnerBack": "{{name}} vai a caminho de casa",
+    "partnerLanded": "{{name}} já está na cidade",
+    "partnerArrived": "{{name}} chegou 💗",
+    "partnerArrivedBack": "{{name}} já chegou a casa",
+    "partnerWaiting": "{{name}} ainda vai sair",
+    "partnerLate": "atrasado {{delay}}",
+    "partnerEta": "chega previsto às {{time}}",
+    "dismiss": "Fechar"
   },
   "moments": {
     "title": "Momentos",

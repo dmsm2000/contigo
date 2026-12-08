@@ -23,12 +23,16 @@ import {
   heartOutline,
   imagesOutline,
   airplaneOutline,
+  homeOutline,
+  locationOutline,
+  timeOutline,
   mapOutline,
   navigateOutline,
   receiptOutline,
   sparklesOutline,
   ticketOutline,
 } from 'ionicons/icons';
+import { delayText } from '../../core/journey.logic';
 import { ActivityDay, ActivityEntry, groupByDay, iconOf, isUnread, messageKey, targetOf } from '../../core/activity.logic';
 import { ActivityService } from '../../core/activity.service';
 import { AuthService } from '../../core/auth.service';
@@ -67,7 +71,7 @@ export class ActivityPage {
       airplaneOutline, bedOutline, bulbOutline, calendarOutline, cameraOutline, cashOutline, checkmarkCircleOutline,
       chevronBackOutline, chevronForwardOutline, createOutline, diceOutline, documentTextOutline, flagOutline,
       heartDislikeOutline, heartOutline, imagesOutline, mapOutline, navigateOutline, receiptOutline, sparklesOutline,
-      checkmarkDoneOutline, checkmarkOutline, handLeftOutline, ticketOutline,
+      checkmarkDoneOutline, checkmarkOutline, handLeftOutline, ticketOutline, homeOutline, locationOutline, timeOutline,
     });
     effect(() => {
       if (!this.activity.loaded() || this.openedAt() !== undefined) return;
@@ -127,6 +131,7 @@ export class ActivityPage {
       body: String(data['body'] ?? ''),
       title: String(data['title'] ?? ''),
       emoji: String(data['emoji'] ?? ''),
+      delay: delayText(data['delay']),
       left: Math.max(0, Number(data['uses'] ?? 1) - Number(data['used'] ?? 0)),
       when: start ? formatRange(start, end ?? start, lang) : '',
       place: data['place'] ? t(`meeting.at.${String(data['place'])}`) : '',

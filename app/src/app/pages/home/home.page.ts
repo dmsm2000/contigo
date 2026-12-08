@@ -1,5 +1,6 @@
 import { NgTemplateOutlet } from '@angular/common';
 import { PartnerWeatherComponent } from '../../features/profile/partner-weather.component';
+import { JourneyCardComponent } from '../../features/journey/journey-card.component';
 import { MomentsCardComponent } from '../../features/moments/moments-card.component';
 import { ThinkingHeartComponent } from '../../features/thoughts/thinking-heart.component';
 import { UpdateBannerComponent } from '../../features/version/update-banner.component';
@@ -50,7 +51,7 @@ const DISCOVER_SHOWN = 8;
 
 @Component({
   selector: 'app-home',
-  imports: [LastUpdateComponent, IonContent, IonIcon, RouterLink, TranslocoPipe, StarsComponent, AvatarComponent, CountLeafComponent, TripLiveComponent, VouchersCardComponent, UpdateBannerComponent, ThinkingHeartComponent, MomentsCardComponent, PartnerWeatherComponent, NgTemplateOutlet],
+  imports: [LastUpdateComponent, IonContent, IonIcon, RouterLink, TranslocoPipe, StarsComponent, AvatarComponent, CountLeafComponent, TripLiveComponent, VouchersCardComponent, UpdateBannerComponent, ThinkingHeartComponent, MomentsCardComponent, JourneyCardComponent, PartnerWeatherComponent, NgTemplateOutlet],
   templateUrl: './home.page.html',
   styleUrl: './home.page.scss',
 })

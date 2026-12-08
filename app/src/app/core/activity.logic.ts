@@ -101,6 +101,13 @@ const PAGE_OF: Record<string, string> = {
   voucher_done: '/vouchers',
   moment_added: '/home',
   moment_loved: '/home',
+  journey_departed: '/home',
+  journey_landed: '/home',
+  journey_arrived: '/home',
+  journey_departed_back: '/home',
+  journey_landed_back: '/home',
+  journey_arrived_back: '/home',
+  journey_delayed: '/home',
 };
 
 /** Para onde leva tocar na novidade: a viagem, ou a página onde a coisa vive. */
@@ -139,6 +146,13 @@ const ICONS: Record<string, string> = {
   thought: 'heart-outline',
   moment_added: 'camera-outline',
   moment_loved: 'heart-outline',
+  journey_departed: 'airplane-outline',
+  journey_landed: 'location-outline',
+  journey_arrived: 'heart-outline',
+  journey_departed_back: 'airplane-outline',
+  journey_landed_back: 'location-outline',
+  journey_arrived_back: 'home-outline',
+  journey_delayed: 'time-outline',
 };
 
 export function iconOf(kind: string): string {
