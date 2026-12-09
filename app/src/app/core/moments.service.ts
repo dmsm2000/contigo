@@ -17,7 +17,7 @@ import {
   videoExtension,
   viewOf,
 } from './moments.logic';
-import { checkFile } from './photos.logic';
+import { checkFile, MOMENT_PROFILE } from './photos.logic';
 import { readVideo } from './video-poster';
 import { SupabaseService } from './supabase.service';
 
@@ -98,7 +98,7 @@ export class MomentsService {
   }
 
   /**
-   * Partilha uma foto (comprimida, como as das viagens) ou um vídeo (tal como foi gravado, até 30 s e 50 MB, com a
+   * Partilha uma foto (comprimida, mas em muito melhor qualidade do que as das viagens) ou um vídeo (tal como foi gravado, até 30 s e 50 MB, com a
    * primeira imagem como capa). Se algo falhar a meio, não fica lixo no bucket.
    */
   async add(file: File, caption: string | null): Promise<Moment> {
@@ -129,7 +129,7 @@ export class MomentsService {
       if (check !== 'ok') throw new MomentError(check);
       let compressed;
       try {
-        compressed = await compressImage(file);
+        compressed = await compressImage(file, MOMENT_PROFILE);
       } catch {
         throw new MomentError('unsupported');
       }

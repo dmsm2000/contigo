@@ -8,10 +8,12 @@ import {
   groupByTrip,
   MAX_CAPTION_LENGTH,
   MAX_INPUT_BYTES,
+  MOMENT_PROFILE,
   Photo,
   photoPaths,
   sortPhotos,
   toPhoto,
+  TRIP_PROFILE,
 } from './photos.logic';
 
 const photo = (id: string, tripId: string, createdAt: string): Photo => ({
@@ -122,5 +124,20 @@ describe('chunk e toPhoto', () => {
     expect(
       toPhoto({ id: 'p', trip_id: 't', user_id: 'u', path: 't/p.jpg', thumb_path: 't/p_t.jpg', width: 1600, height: 900, caption: 'Olá', created_at: '2026-11-13T10:00:00Z' }),
     ).toEqual({ id: 'p', tripId: 't', userId: 'u', path: 't/p.jpg', thumbPath: 't/p_t.jpg', width: 1600, height: 900, caption: 'Olá', createdAt: '2026-11-13T10:00:00Z' });
+  });
+});
+
+describe('perfis de compressão', () => {
+  it('os momentos guardam-se em melhor qualidade do que as fotos das viagens', () => {
+    expect(MOMENT_PROFILE.side).toBeGreaterThan(TRIP_PROFILE.side);
+    expect(MOMENT_PROFILE.targetBytes).toBeGreaterThan(TRIP_PROFILE.targetBytes);
+    expect(MOMENT_PROFILE.qualities[0]).toBeGreaterThan(TRIP_PROFILE.qualities[0]);
+  });
+
+  it('as qualidades vão da melhor para a pior, para a compressão extra só piorar', () => {
+    for (const profile of [TRIP_PROFILE, MOMENT_PROFILE]) {
+      const sorted = [...profile.qualities].sort((a, b) => b - a);
+      expect([...profile.qualities]).toEqual(sorted);
+    }
   });
 });

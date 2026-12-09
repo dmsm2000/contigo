@@ -8,6 +8,26 @@ export const THUMB_SIDE = 400;
 export const TARGET_BYTES = 300 * 1024;
 /** A qualidade JPEG, da primeira tentativa à última. */
 export const QUALITY_STEPS: readonly number[] = [0.82, 0.72, 0.62, 0.5, 0.4];
+
+/** Como se comprime uma foto: o lado maior, o peso-alvo e as qualidades JPEG a tentar, da melhor para a pior. */
+export interface CompressProfile {
+  side: number;
+  targetBytes: number;
+  qualities: readonly number[];
+}
+
+/** As fotos das viagens: leves, porque são muitas e ficam guardadas para sempre. */
+export const TRIP_PROFILE: CompressProfile = { side: FULL_SIDE, targetBytes: TARGET_BYTES, qualities: QUALITY_STEPS };
+
+/**
+ * Os momentos: só duram 24 horas e veem-se em ecrã inteiro no telemóvel (cerca de 2500 px de altura), por isso
+ * guardam-se em muito melhor qualidade do que as das viagens.
+ */
+export const MOMENT_PROFILE: CompressProfile = {
+  side: 2560,
+  targetBytes: 2.5 * 1024 * 1024,
+  qualities: [0.92, 0.88, 0.82, 0.74, 0.66],
+};
 /** O maior ficheiro que se aceita escolher (uma foto de telemóvel tem 3 a 12 MB). */
 export const MAX_INPUT_BYTES = 40 * 1024 * 1024;
 export const MAX_CAPTION_LENGTH = 200;

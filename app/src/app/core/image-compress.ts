@@ -1,6 +1,6 @@
 // Prepara uma foto para guardar: roda-a como o telemóvel a tirou, reduz-a e comprime-a em JPEG.
 // Só corre no browser (usa canvas), por isso não tem testes de unidade; a lógica das medidas está em photos.logic.ts.
-import { fitWithin, FULL_SIDE, QUALITY_STEPS, TARGET_BYTES, THUMB_SIDE } from './photos.logic';
+import { CompressProfile, fitWithin, THUMB_SIDE, TRIP_PROFILE } from './photos.logic';
 
 export interface Compressed {
   full: Blob;
@@ -53,8 +53,29 @@ function toBlob(canvas: HTMLCanvasElement, quality: number): Promise<Blob> {
   });
 }
 
+/**
+ * Desenha a imagem com o lado maior em `side` pixels. Reduzir uma foto de 12 MP de uma só vez dá serrilhado
+ * (sobretudo no Safari): por isso reduz-se por metades, até ficar perto do tamanho final.
+ */
 function draw(decoded: Decoded, side: number): HTMLCanvasElement {
   const { width, height } = fitWithin(decoded.width, decoded.height, side);
+  let source: CanvasImageSource = decoded.source;
+  let sourceWidth = decoded.width;
+  let sourceHeight = decoded.height;
+  while (sourceWidth / 2 >= width && sourceHeight / 2 >= height) {
+    const halfWidth = Math.round(sourceWidth / 2);
+    const halfHeight = Math.round(sourceHeight / 2);
+    const step = document.createElement('canvas');
+    step.width = halfWidth;
+    step.height = halfHeight;
+    const stepContext = step.getContext('2d');
+    if (!stepContext) throw new UnsupportedImageError();
+    stepContext.imageSmoothingQuality = 'high';
+    stepContext.drawImage(source, 0, 0, halfWidth, halfHeight);
+    source = step;
+    sourceWidth = halfWidth;
+    sourceHeight = halfHeight;
+  }
   const canvas = document.createElement('canvas');
   canvas.width = width;
   canvas.height = height;
@@ -64,18 +85,18 @@ function draw(decoded: Decoded, side: number): HTMLCanvasElement {
   context.fillStyle = '#ffffff';
   context.fillRect(0, 0, width, height);
   context.imageSmoothingQuality = 'high';
-  context.drawImage(decoded.source, 0, 0, width, height);
+  context.drawImage(source, 0, 0, width, height);
   return canvas;
 }
 
-export async function compressImage(file: File): Promise<Compressed> {
+export async function compressImage(file: File, profile: CompressProfile = TRIP_PROFILE): Promise<Compressed> {
   const decoded = await decode(file);
   try {
-    const fullCanvas = draw(decoded, FULL_SIDE);
-    let full = await toBlob(fullCanvas, QUALITY_STEPS[0]);
+    const fullCanvas = draw(decoded, profile.side);
+    let full = await toBlob(fullCanvas, profile.qualities[0]);
     // Se pesar mais do que o alvo, comprime-se mais, até ao limite da última qualidade.
-    for (let step = 1; full.size > TARGET_BYTES && step < QUALITY_STEPS.length; step++) {
-      full = await toBlob(fullCanvas, QUALITY_STEPS[step]);
+    for (let step = 1; full.size > profile.targetBytes && step < profile.qualities.length; step++) {
+      full = await toBlob(fullCanvas, profile.qualities[step]);
     }
     const thumb = await toBlob(draw(decoded, THUMB_SIDE), 0.75);
     return { full, thumb, width: fullCanvas.width, height: fullCanvas.height };
