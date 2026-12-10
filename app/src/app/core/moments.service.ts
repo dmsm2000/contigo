@@ -18,6 +18,7 @@ import {
   viewOf,
 } from './moments.logic';
 import { checkFile, MOMENT_PROFILE } from './photos.logic';
+import { closeShownNotifications } from './shown-notifications';
 import { readVideo } from './video-poster';
 import { SupabaseService } from './supabase.service';
 
@@ -177,19 +178,8 @@ export class MomentsService {
     const view: MomentView = { momentId: moment.id, viewer: me, viewedAt: new Date().toISOString(), lovedAt: null };
     this.views.update((list) => [...list, view]);
     // Já não há nada por ver: o aviso que ficou no ecrã do telemóvel sai também.
-    if (!this.unseen().length) void this.dismissNotifications();
+    if (!this.unseen().length) void closeShownNotifications('moment_added');
     await this.supabase.from('moment_views').upsert({ moment_id: moment.id, viewer: me }, { onConflict: 'moment_id,viewer', ignoreDuplicates: true });
-  }
-
-  /** Fecha os avisos de "momento novo" que ficaram no ecrã de bloqueio / centro de notificações. */
-  private async dismissNotifications(): Promise<void> {
-    try {
-      const registration = await navigator.serviceWorker?.getRegistration();
-      const shown = (await registration?.getNotifications({ tag: 'moment_added' })) ?? [];
-      shown.forEach((notification) => notification.close());
-    } catch {
-      // Sem service worker (ou sem permissão): não há avisos para fechar.
-    }
   }
 
   /** Um coração num momento do outro (chega-lhe como aviso). Só um por momento. */

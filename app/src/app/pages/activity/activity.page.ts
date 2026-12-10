@@ -39,6 +39,7 @@ import { AuthService } from '../../core/auth.service';
 import { todayIso } from '../../core/availability.logic';
 import { LanguageService } from '../../core/language.service';
 import { ProfileService } from '../../core/profile.service';
+import { closeShownNotifications } from '../../core/shown-notifications';
 import { formatRange } from '../../core/trip-plan.logic';
 import { formatCost, LOCALES } from '../../core/trips.logic';
 import { TripsService } from '../../core/trips.service';
@@ -65,6 +66,8 @@ export class ActivityPage {
   /** O que já estava lido quando se abriu o ecrã: o que é mais novo fica destacado, mesmo depois de marcado como lido. */
   private readonly openedAt = signal<string | null | undefined>(undefined);
   protected readonly days = computed<ActivityDay[]>(() => groupByDay(this.activity.entries()));
+  /** Se este ecrã está à frente (o Ionic pode guardá-lo escondido quando se muda de separador). */
+  private readonly active = signal(true);
 
   constructor() {
     addIcons({
@@ -79,6 +82,21 @@ export class ActivityPage {
       // Dá-se um instante para se ver o que é novo antes de passar a lido.
       setTimeout(() => void this.activity.markRead(), 1500);
     });
+    // Quem está a ver as novidades já não precisa dos avisos no telemóvel: saem ao abrir, e também os que cheguem
+    // com o ecrã aberto ou ao voltar à app (as novidades recarregam).
+    effect(() => {
+      this.activity.items();
+      if (this.active() && document.visibilityState === 'visible') void closeShownNotifications();
+    });
+  }
+
+  ionViewWillEnter(): void {
+    this.active.set(true);
+    void closeShownNotifications();
+  }
+
+  ionViewDidLeave(): void {
+    this.active.set(false);
   }
 
   protected isNew(entry: ActivityEntry): boolean {
