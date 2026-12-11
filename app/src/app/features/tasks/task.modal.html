@@ -1,0 +1,129 @@
+<ion-content>
+  <div class="sheet">
+    <header class="head">
+      <h1 class="ct-display title">{{ (task ? 'tasks.form.editTitle' : 'tasks.form.title') | transloco }}</h1>
+      <button class="ct-icon-btn" type="button" (click)="close()" [attr.aria-label]="'common.close' | transloco">
+        <ion-icon name="close-outline" aria-hidden="true"></ion-icon>
+      </button>
+    </header>
+
+    <form id="task-form" (ngSubmit)="save()" novalidate>
+      <section class="block ct-rise" style="--i: 0">
+        <label class="label" for="task-title">{{ 'tasks.form.name' | transloco }}</label>
+        <input
+          #titleField
+          id="task-title"
+          name="title"
+          type="text"
+          autocomplete="off"
+          [attr.maxlength]="maxTitle + 20"
+          [placeholder]="'tasks.form.namePlaceholder' | transloco"
+          [(ngModel)]="title"
+          (ngModelChange)="error.set(null)"
+        />
+      </section>
+
+      <section class="block ct-rise" style="--i: 1">
+        <span class="label" id="task-status-label">{{ 'tasks.form.status' | transloco }}</span>
+        <div class="options statuses" role="radiogroup" aria-labelledby="task-status-label">
+          @for (option of statuses; track option) {
+            <button type="button" role="radio" class="option" [class.on]="status() === option" [attr.aria-checked]="status() === option" (click)="setStatus(option)">
+              {{ 'tasks.status.' + option | transloco }}
+            </button>
+          }
+        </div>
+      </section>
+
+      <section class="block ct-rise" style="--i: 2">
+        <span class="label" id="task-who-label">{{ 'tasks.form.who' | transloco }}</span>
+        <div class="options" role="radiogroup" aria-labelledby="task-who-label">
+          @for (option of whoOptions(); track option) {
+            <button type="button" role="radio" class="option" [class.on]="who() === option" [attr.aria-checked]="who() === option" (click)="who.set(option)">
+              {{ whoLabel(option) }}
+            </button>
+          }
+        </div>
+      </section>
+
+      <section class="block ct-rise" style="--i: 3">
+        <label class="label" for="task-due">{{ 'tasks.form.due' | transloco }} <em>({{ 'trip.form.optional' | transloco }})</em></label>
+        <div class="due">
+          <input id="task-due" name="dueDate" type="date" [(ngModel)]="dueDate" />
+          @if (dueDate) {
+            <button type="button" class="ct-icon-btn" (click)="dueDate = ''" [attr.aria-label]="'tasks.form.noDue' | transloco">
+              <ion-icon name="close-outline" aria-hidden="true"></ion-icon>
+            </button>
+          }
+        </div>
+      </section>
+
+      <section class="block ct-rise" style="--i: 4">
+        <span class="label">{{ 'tasks.form.steps' | transloco }} <em>({{ 'trip.form.optional' | transloco }})</em></span>
+        @if (steps().length) {
+          <ul class="steps">
+            @for (step of steps(); track $index) {
+              <li [class.done]="step.done">
+                <button type="button" class="check" role="checkbox" [attr.aria-checked]="step.done" [attr.aria-label]="step.text" (click)="toggleStep($index)">
+                  @if (step.done) {<ion-icon name="checkmark" aria-hidden="true"></ion-icon>}
+                </button>
+                <span class="step-text">{{ step.text }}</span>
+                <button type="button" class="drop" (click)="removeStep($index)" [attr.aria-label]="'tasks.form.removeStep' | transloco">
+                  <ion-icon name="close-outline" aria-hidden="true"></ion-icon>
+                </button>
+              </li>
+            }
+          </ul>
+        }
+        <div class="due">
+          <input name="newStep" type="text" autocomplete="off" enterkeyhint="done" [attr.maxlength]="maxStep" [placeholder]="'tasks.form.stepPlaceholder' | transloco" [(ngModel)]="newStep" (keydown.enter)="appendStep($event)" />
+          <button type="button" class="ct-icon-btn add-step" (click)="appendStep()" [attr.aria-label]="'tasks.form.addStep' | transloco">
+            <ion-icon name="add" aria-hidden="true"></ion-icon>
+          </button>
+        </div>
+      </section>
+
+      <section class="block ct-rise" style="--i: 5">
+        <label class="label" for="task-link">{{ 'tasks.form.link' | transloco }} <em>({{ 'trip.form.optional' | transloco }})</em></label>
+        <select id="task-link" [value]="link()" (change)="onLink($event)">
+          <option value="" [selected]="!link()">{{ 'tasks.form.noLink' | transloco }}</option>
+          @if (tripOptions().length) {
+            <optgroup [label]="'expenses.form.trips' | transloco">
+              @for (option of tripOptions(); track option.value) {
+                <option [value]="option.value" [selected]="option.value === link()">{{ option.label }}</option>
+              }
+            </optgroup>
+          }
+          @if (meetingOptions().length) {
+            <optgroup [label]="'expenses.form.meetings' | transloco">
+              @for (option of meetingOptions(); track option.value) {
+                <option [value]="option.value" [selected]="option.value === link()">{{ option.label }}</option>
+              }
+            </optgroup>
+          }
+        </select>
+      </section>
+
+      <section class="block ct-rise" style="--i: 6">
+        <label class="label" for="task-details">{{ 'tasks.form.details' | transloco }} <em>({{ 'trip.form.optional' | transloco }})</em></label>
+        <textarea id="task-details" name="details" rows="3" [attr.maxlength]="maxDetails + 50" [(ngModel)]="details" (ngModelChange)="error.set(null)"></textarea>
+      </section>
+
+      @if (error(); as key) {
+        <p class="error" role="alert">{{ key | transloco }}</p>
+      }
+    </form>
+
+    @if (task) {
+      <button type="button" class="delete" (click)="confirmRemove()">
+        <ion-icon name="trash-outline" aria-hidden="true"></ion-icon>
+        {{ 'tasks.remove' | transloco }}
+      </button>
+    }
+  </div>
+</ion-content>
+
+<ion-footer class="form-footer">
+  <button class="ct-btn save" type="submit" form="task-form" [disabled]="saving()">
+    {{ (saving() ? 'trip.form.saving' : 'tasks.form.save') | transloco }}
+  </button>
+</ion-footer>

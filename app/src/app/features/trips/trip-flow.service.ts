@@ -1,14 +1,14 @@
 import { inject, Injectable } from '@angular/core';
 import { ModalController } from '@ionic/angular';
 import { Expense } from '../../core/expenses.logic';
-import { Idea } from '../../core/ideas.logic';
+import { Task, TaskStatus } from '../../core/tasks.logic';
 import { Voucher } from '../../core/vouchers.logic';
 import { Suggestion } from '../../core/suggestions';
 import { DepositModal } from '../deposits/deposit.modal';
 import { MeetingModal } from '../meetings/meeting.modal';
 import { DrawModal } from '../draw/draw.modal';
 import { ExpenseModal } from '../expenses/expense.modal';
-import { IdeaModal } from '../ideas/idea.modal';
+import { TaskModal } from '../tasks/task.modal';
 import { VoucherModal } from '../vouchers/voucher.modal';
 import { AddPhotosModal } from '../photos/add-photos.modal';
 import { PhotoViewerModal } from '../photos/photo-viewer.modal';
@@ -91,9 +91,9 @@ export class TripFlowService {
     await this.present(() => this.modals.create({ component: ExpenseModal, componentProps: { tripId, meetingId, expense }, cssClass: 'ct-modal' }));
   }
 
-  /** Escrever uma ideia nova, ou mudar uma que já escreveste. */
-  async openIdea(idea: Idea | null = null): Promise<void> {
-    await this.present(() => this.modals.create({ component: IdeaModal, componentProps: { idea }, cssClass: 'ct-modal' }));
+  /** Criar uma tarefa (na coluna `initialStatus`) ou abrir uma que já existe. */
+  async openTask(task: Task | null = null, initialStatus: TaskStatus = 'todo'): Promise<void> {
+    await this.present(() => this.modals.create({ component: TaskModal, componentProps: { task, initialStatus }, cssClass: 'ct-modal' }));
   }
 
   /** Dar um vale (ou, com ele, mudar um que deste). */

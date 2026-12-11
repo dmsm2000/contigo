@@ -17,7 +17,7 @@ const DETAIL_ROUTES: Routes = [
   { path: 'expenses', loadComponent: () => import('./pages/expenses/expenses.page').then((m) => m.ExpensesPage) },
   { path: 'wishlist', loadComponent: () => import('./pages/wishlist/wishlist.page').then((m) => m.WishlistPage) },
   { path: 'vouchers', loadComponent: () => import('./pages/vouchers/vouchers.page').then((m) => m.VouchersPage) },
-  { path: 'ideas', loadComponent: () => import('./pages/ideas/ideas.page').then((m) => m.IdeasPage) },
+  { path: 'tasks', loadComponent: () => import('./pages/tasks/tasks.page').then((m) => m.TasksPage) },
   { path: 'settings', loadComponent: () => import('./pages/settings/settings.page').then((m) => m.SettingsPage) },
   { path: 'activity', loadComponent: () => import('./pages/activity/activity.page').then((m) => m.ActivityPage) },
 ];
@@ -44,6 +44,9 @@ export const routes: Routes = [
       // dele e o separador continua aceso, como numa app nativa. "/vouchers" sozinho vai para o separador em que se está.
       ...TABS.flatMap((tab) => DETAIL_ROUTES.map((detail) => ({ ...detail, path: `${tab}/${detail.path}` }))),
       ...DETAIL_ROUTES.map((detail) => ({ path: detail.path, redirectTo: () => inTab(inject(Router).url, detail.path!) })),
+      // As Ideias passaram a Tarefas: as ligações antigas (avisos já enviados) vão para o quadro.
+      ...TABS.map((tab) => ({ path: `${tab}/ideas`, redirectTo: `/${tab}/tasks` })),
+      { path: 'ideas', redirectTo: () => inTab(inject(Router).url, 'tasks') },
       { path: '', pathMatch: 'full', redirectTo: 'home' },
     ],
   },

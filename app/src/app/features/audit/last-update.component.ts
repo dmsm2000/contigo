@@ -3,10 +3,10 @@ import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 import { AuthService } from '../../core/auth.service';
 import { latestChange, relativeTime } from '../../core/audit.logic';
 import { ExpensesService } from '../../core/expenses.service';
-import { IdeasService } from '../../core/ideas.service';
 import { LanguageService } from '../../core/language.service';
 import { PhotosService } from '../../core/photos.service';
 import { ProfileService } from '../../core/profile.service';
+import { TasksService } from '../../core/tasks.service';
 import { TripsService } from '../../core/trips.service';
 
 /** "Informação atualizada pela última vez em 14 de novembro, 19:03, por Lucía": a alteração mais recente de tudo o que a app guarda. */
@@ -39,14 +39,14 @@ export class LastUpdateComponent {
   private readonly language = inject(LanguageService).language;
   private readonly trips = inject(TripsService);
   private readonly expenses = inject(ExpensesService);
-  private readonly ideas = inject(IdeasService);
+  private readonly tasks = inject(TasksService);
   private readonly photos = inject(PhotosService);
 
   protected readonly change = computed(() =>
     latestChange([
       ...this.trips.trips().map((trip) => ({ by: trip.updatedBy ?? trip.createdBy, at: trip.updatedAt ?? trip.createdAt })),
       ...this.expenses.items().map((item) => ({ by: item.updatedBy ?? item.userId, at: item.updatedAt })),
-      ...this.ideas.items().map((idea) => ({ by: idea.updatedBy ?? idea.userId, at: idea.updatedAt })),
+      ...this.tasks.items().map((task) => ({ by: task.updatedBy ?? task.createdBy, at: task.updatedAt })),
       ...this.photos.photos().map((photo) => ({ by: photo.userId, at: photo.createdAt })),
     ]),
   );

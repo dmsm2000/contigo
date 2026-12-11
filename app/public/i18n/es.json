@@ -10,7 +10,7 @@
     "availability": "Disponibilidad",
     "wishlist": "Por ir",
     "us": "Nosotros",
-    "ideas": "Ideas",
+    "tasks": "Tareas",
     "add": "Añadir",
     "trips": "Viajes",
     "expenses": "Gastos",
@@ -23,7 +23,7 @@
     "expense": "Gasto",
     "pastTrip": "Viaje ya hecho",
     "place": "Sitio al que ir",
-    "idea": "Idea",
+    "task": "Tarea",
     "planTrip": "Planear un viaje",
     "meeting": "Marcar un encuentro",
     "voucher": "Vale"
@@ -221,51 +221,68 @@
     "rerollError": "No se pudo sortear otro. Inténtalo otra vez.",
     "rerollNone": "Ya no quedan más opciones para sortear."
   },
-  "ideas": {
-    "title": "Ideas",
-    "add": "Escribir una idea",
-    "edit": "Cambiar la idea",
-    "remove": "Borrar",
-    "removeTitle": "¿Borrar esta idea?",
-    "removeText": "Esto no se puede deshacer.",
-    "removed": "Idea borrada.",
-    "linkText": "Para la app o para los viajes",
-    "toSee_one": "{{count}} por ver",
-    "toSee_other": "{{count}} por ver",
-    "emptyTitle": "Todavía sin ideas",
-    "emptyText": "Algo que la app debería hacer, un sitio, una regla para los viajes. Lo que se os pase por la cabeza queda aquí.",
-    "emptyCta": "Escribir la primera",
-    "noneInFilter": "No hay ideas en este estado.",
-    "filterLabel": "Filtrar por estado",
+  "tasks": {
+    "title": "Tareas",
+    "add": "Nueva tarea",
+    "remove": "Borrar tarea",
+    "removeTitle": "¿Borrar esta tarea?",
+    "removeText": "Desaparece para los dos. No se puede deshacer.",
+    "removed": "Tarea borrada.",
+    "linkText": "Lo que hay que hacer, y quién se encarga",
+    "forYou_one": "{{count}} para ti",
+    "forYou_other": "{{count}} para ti",
+    "emptyTitle": "Aún sin tareas",
+    "emptyText": "Escribid lo que hay que hacer, decid quién se encarga e id pasando de columna. Las ideas también caben aquí.",
+    "emptyCta": "Crear la primera",
+    "emptyColumn": "Nada aquí.",
+    "whoLabel": "Filtrar por persona",
     "filter": {
       "all": "Todas",
-      "open": "Por ver",
-      "planned": "Por hacer",
-      "done": "Hechas"
+      "mine": "Mías",
+      "partner": "De {{name}}"
     },
-    "statusLabel": "Estado de la idea",
     "status": {
-      "open": "Por ver",
-      "planned": "Por hacer",
-      "done": "Hecha"
+      "idea": "Ideas",
+      "todo": "Por hacer",
+      "doing": "En curso",
+      "done": "Hecho"
+    },
+    "who": {
+      "me": "Yo",
+      "both": "Los dos",
+      "none": "Por decidir"
+    },
+    "due": {
+      "today": "Para hoy",
+      "tomorrow": "Para mañana",
+      "late_one": "Atrasada 1 día",
+      "late_other": "Atrasada {{days}} días"
     },
     "form": {
-      "title": "Nueva idea",
-      "editTitle": "Cambiar la idea",
-      "label": "¿Qué se te ha ocurrido?",
-      "placeholder": "Algo que la app debería hacer, una regla para los viajes…",
-      "save": "Guardar idea",
-      "saved": "Idea guardada.",
-      "updated": "Idea actualizada.",
-      "errors": {
-        "empty": "Escribe la idea.",
-        "tooLong": "La idea es demasiado larga.",
-        "save": "No se ha podido guardar. Inténtalo otra vez."
-      }
+      "title": "Nueva tarea",
+      "editTitle": "Tarea",
+      "name": "¿Qué hay que hacer?",
+      "namePlaceholder": "Comprar los vuelos a Madrid",
+      "status": "Estado",
+      "who": "Quién se encarga",
+      "due": "Fecha límite",
+      "noDue": "Sin fecha",
+      "steps": "Pasos",
+      "stepPlaceholder": "Añadir un paso",
+      "addStep": "Añadir paso",
+      "removeStep": "Quitar paso",
+      "link": "Vinculada a",
+      "noLink": "Nada",
+      "details": "Notas",
+      "save": "Guardar"
     },
     "errors": {
-      "save": "No se ha podido guardar. Inténtalo otra vez.",
-      "remove": "No se ha podido borrar. Inténtalo otra vez."
+      "empty": "Escribe lo que hay que hacer.",
+      "tooLong": "El título es demasiado largo.",
+      "details": "Las notas son demasiado largas.",
+      "save": "No se pudo guardar. Inténtalo otra vez.",
+      "remove": "No se pudo borrar. Inténtalo otra vez.",
+      "load": "No se pudieron cargar las tareas."
     }
   },
   "photos": {
@@ -1410,7 +1427,7 @@
     "later": "Ahora no",
     "countdown": "Cuenta atrás",
     "trips": "Viajes",
-    "ideas": "Ideas y sitios",
+    "ideas": "Sitios por ir",
     "choose": "Elegir qué avisos",
     "countOf": "{{on}} de {{total}} activados",
     "thoughts": "Toques",

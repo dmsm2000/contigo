@@ -1,0 +1,133 @@
+@use '../shared/form';
+
+.options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.option {
+  flex: 1 1 auto;
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 22px;
+  border: 1.5px solid var(--ct-ln);
+  background: var(--ct-sf);
+  color: var(--ct-tx);
+  font: 600 14px var(--ion-font-family);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background-color var(--ct-dur-fast),
+    border-color var(--ct-dur-fast);
+
+  &.on {
+    background: var(--ct-acs);
+    border-color: var(--ct-ac);
+    color: var(--ct-act);
+  }
+}
+
+.statuses {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+
+  .option {
+    padding: 0 2px;
+    font-size: 13px;
+    white-space: nowrap;
+  }
+}
+
+.due {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+
+  input {
+    flex: 1;
+    min-width: 0;
+  }
+}
+
+.add-step {
+  background: var(--ct-acs);
+  color: var(--ct-act);
+  flex: none;
+}
+
+.steps {
+  list-style: none;
+  margin: 0 0 10px;
+  padding: 0;
+
+  li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 44px;
+  }
+
+  li.done .step-text {
+    color: var(--ct-mu);
+    text-decoration: line-through;
+  }
+}
+
+.step-text {
+  flex: 1;
+  min-width: 0;
+  font-size: 15px;
+  overflow-wrap: anywhere;
+}
+
+.check {
+  flex: none;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border-radius: 9px;
+  border: 2px solid var(--ct-ring);
+  background: transparent;
+  color: #ffffff;
+  font-size: 17px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+
+  &[aria-checked='true'] {
+    background: var(--ct-btn);
+    border-color: var(--ct-btn);
+  }
+}
+
+.drop {
+  flex: none;
+  width: 36px;
+  height: 36px;
+  border: none;
+  background: none;
+  color: var(--ct-mu);
+  font-size: 18px;
+  cursor: pointer;
+}
+
+.delete {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 26px;
+  min-height: 44px;
+  padding: 0 4px;
+  border: none;
+  background: none;
+  color: #d64545;
+  font: 600 14px var(--ion-font-family);
+  cursor: pointer;
+}
+
+:host-context(.ion-palette-dark) .delete {
+  color: #ff8a8a;
+}

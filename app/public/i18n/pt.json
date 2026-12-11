@@ -10,7 +10,7 @@
     "availability": "Disponibilidade",
     "wishlist": "Por ir",
     "us": "Nós",
-    "ideas": "Ideias",
+    "tasks": "Tarefas",
     "add": "Adicionar",
     "trips": "Viagens",
     "expenses": "Despesas",
@@ -23,7 +23,7 @@
     "expense": "Despesa",
     "pastTrip": "Viagem já feita",
     "place": "Sítio para ir",
-    "idea": "Ideia",
+    "task": "Tarefa",
     "planTrip": "Planear uma viagem",
     "meeting": "Marcar um encontro",
     "voucher": "Vale"
@@ -221,51 +221,68 @@
     "rerollError": "Não foi possível sortear outro. Tenta outra vez.",
     "rerollNone": "Já não há mais opções para sortear."
   },
-  "ideas": {
-    "title": "Ideias",
-    "add": "Escrever uma ideia",
-    "edit": "Mudar a ideia",
-    "remove": "Apagar",
-    "removeTitle": "Apagar esta ideia?",
-    "removeText": "Isto não se pode desfazer.",
-    "removed": "Ideia apagada.",
-    "linkText": "Para a app ou para as viagens",
-    "toSee_one": "{{count}} por ver",
-    "toSee_other": "{{count}} por ver",
-    "emptyTitle": "Ainda sem ideias",
-    "emptyText": "Uma coisa que a app devia fazer, um sítio, uma regra para as viagens. O que vos passar pela cabeça fica aqui.",
-    "emptyCta": "Escrever a primeira",
-    "noneInFilter": "Não há ideias neste estado.",
-    "filterLabel": "Filtrar por estado",
+  "tasks": {
+    "title": "Tarefas",
+    "add": "Nova tarefa",
+    "remove": "Apagar tarefa",
+    "removeTitle": "Apagar esta tarefa?",
+    "removeText": "Desaparece para os dois. Não se pode desfazer.",
+    "removed": "Tarefa apagada.",
+    "linkText": "O que há para fazer, e quem trata",
+    "forYou_one": "{{count}} para ti",
+    "forYou_other": "{{count}} para ti",
+    "emptyTitle": "Ainda sem tarefas",
+    "emptyText": "Escrevam o que há para fazer, digam quem trata e vão passando de coluna. As ideias também cabem aqui.",
+    "emptyCta": "Criar a primeira",
+    "emptyColumn": "Nada aqui.",
+    "whoLabel": "Filtrar por pessoa",
     "filter": {
       "all": "Todas",
-      "open": "Por ver",
-      "planned": "A fazer",
-      "done": "Feitas"
+      "mine": "Minhas",
+      "partner": "De {{name}}"
     },
-    "statusLabel": "Estado da ideia",
     "status": {
-      "open": "Por ver",
-      "planned": "A fazer",
-      "done": "Feita"
+      "idea": "Ideias",
+      "todo": "Por fazer",
+      "doing": "Em curso",
+      "done": "Feito"
+    },
+    "who": {
+      "me": "Eu",
+      "both": "Os dois",
+      "none": "Por decidir"
+    },
+    "due": {
+      "today": "Para hoje",
+      "tomorrow": "Para amanhã",
+      "late_one": "Atrasada 1 dia",
+      "late_other": "Atrasada {{days}} dias"
     },
     "form": {
-      "title": "Nova ideia",
-      "editTitle": "Mudar a ideia",
-      "label": "O que te ocorreu?",
-      "placeholder": "Uma coisa que a app devia fazer, uma regra para as viagens…",
-      "save": "Guardar ideia",
-      "saved": "Ideia guardada.",
-      "updated": "Ideia atualizada.",
-      "errors": {
-        "empty": "Escreve a ideia.",
-        "tooLong": "A ideia é demasiado longa.",
-        "save": "Não foi possível guardar. Tenta outra vez."
-      }
+      "title": "Nova tarefa",
+      "editTitle": "Tarefa",
+      "name": "O que há para fazer?",
+      "namePlaceholder": "Comprar os voos para Madrid",
+      "status": "Estado",
+      "who": "Quem trata",
+      "due": "Prazo",
+      "noDue": "Sem prazo",
+      "steps": "Passos",
+      "stepPlaceholder": "Juntar um passo",
+      "addStep": "Juntar passo",
+      "removeStep": "Tirar passo",
+      "link": "Ligada a",
+      "noLink": "Nada",
+      "details": "Notas",
+      "save": "Guardar"
     },
     "errors": {
+      "empty": "Escreve o que há para fazer.",
+      "tooLong": "O título é demasiado longo.",
+      "details": "As notas são demasiado longas.",
       "save": "Não foi possível guardar. Tenta outra vez.",
-      "remove": "Não foi possível apagar. Tenta outra vez."
+      "remove": "Não foi possível apagar. Tenta outra vez.",
+      "load": "Não deu para carregar as tarefas."
     }
   },
   "photos": {
@@ -1410,7 +1427,7 @@
     "later": "Agora não",
     "countdown": "Contagem",
     "trips": "Viagens",
-    "ideas": "Ideias e sítios",
+    "ideas": "Sítios por ir",
     "choose": "Escolher que avisos",
     "countOf": "{{on}} de {{total}} ligados",
     "thoughts": "Toques",

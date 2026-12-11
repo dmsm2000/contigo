@@ -10,7 +10,7 @@
     "availability": "Availability",
     "wishlist": "Wishlist",
     "us": "Us",
-    "ideas": "Ideas",
+    "tasks": "Tasks",
     "add": "Add",
     "trips": "Trips",
     "expenses": "Expenses",
@@ -23,7 +23,7 @@
     "expense": "Expense",
     "pastTrip": "Past trip",
     "place": "Place to go",
-    "idea": "Idea",
+    "task": "Task",
     "planTrip": "Plan a trip",
     "meeting": "Mark a meet-up",
     "voucher": "Voucher"
@@ -221,51 +221,68 @@
     "rerollError": "Couldn't draw another. Try again.",
     "rerollNone": "There are no more options to draw."
   },
-  "ideas": {
-    "title": "Ideas",
-    "add": "Write an idea",
-    "edit": "Edit the idea",
-    "remove": "Delete",
-    "removeTitle": "Delete this idea?",
-    "removeText": "This can't be undone.",
-    "removed": "Idea deleted.",
-    "linkText": "For the app or for the trips",
-    "toSee_one": "{{count}} to look at",
-    "toSee_other": "{{count}} to look at",
-    "emptyTitle": "No ideas yet",
-    "emptyText": "Something the app should do, a place, a rule for the trips. Whatever crosses your mind lives here.",
-    "emptyCta": "Write the first one",
-    "noneInFilter": "No ideas in this state.",
-    "filterLabel": "Filter by state",
+  "tasks": {
+    "title": "Tasks",
+    "add": "New task",
+    "remove": "Delete task",
+    "removeTitle": "Delete this task?",
+    "removeText": "It disappears for both of you. This cannot be undone.",
+    "removed": "Task deleted.",
+    "linkText": "What needs doing, and who takes it",
+    "forYou_one": "{{count}} for you",
+    "forYou_other": "{{count}} for you",
+    "emptyTitle": "No tasks yet",
+    "emptyText": "Write down what needs doing, say who takes it and move it along. Ideas fit here too.",
+    "emptyCta": "Create the first one",
+    "emptyColumn": "Nothing here.",
+    "whoLabel": "Filter by person",
     "filter": {
       "all": "All",
-      "open": "To look at",
-      "planned": "Planned",
+      "mine": "Mine",
+      "partner": "{{name}}’s"
+    },
+    "status": {
+      "idea": "Ideas",
+      "todo": "To do",
+      "doing": "Doing",
       "done": "Done"
     },
-    "statusLabel": "State of the idea",
-    "status": {
-      "open": "To look at",
-      "planned": "Planned",
-      "done": "Done"
+    "who": {
+      "me": "Me",
+      "both": "Both",
+      "none": "Unassigned"
+    },
+    "due": {
+      "today": "Due today",
+      "tomorrow": "Due tomorrow",
+      "late_one": "1 day late",
+      "late_other": "{{days}} days late"
     },
     "form": {
-      "title": "New idea",
-      "editTitle": "Edit the idea",
-      "label": "What crossed your mind?",
-      "placeholder": "Something the app should do, a rule for the trips…",
-      "save": "Save idea",
-      "saved": "Idea saved.",
-      "updated": "Idea updated.",
-      "errors": {
-        "empty": "Write the idea.",
-        "tooLong": "The idea is too long.",
-        "save": "Couldn't save. Try again."
-      }
+      "title": "New task",
+      "editTitle": "Task",
+      "name": "What needs doing?",
+      "namePlaceholder": "Book the flights to Madrid",
+      "status": "Status",
+      "who": "Who takes it",
+      "due": "Due date",
+      "noDue": "No due date",
+      "steps": "Steps",
+      "stepPlaceholder": "Add a step",
+      "addStep": "Add step",
+      "removeStep": "Remove step",
+      "link": "Linked to",
+      "noLink": "Nothing",
+      "details": "Notes",
+      "save": "Save"
     },
     "errors": {
-      "save": "Couldn't save. Try again.",
-      "remove": "Couldn't delete. Try again."
+      "empty": "Write what needs doing.",
+      "tooLong": "The title is too long.",
+      "details": "The notes are too long.",
+      "save": "Could not save. Try again.",
+      "remove": "Could not delete. Try again.",
+      "load": "Could not load the tasks."
     }
   },
   "photos": {
@@ -1410,7 +1427,7 @@
     "later": "Not now",
     "countdown": "Countdown",
     "trips": "Trips",
-    "ideas": "Ideas and places",
+    "ideas": "Places to go",
     "choose": "Choose which alerts",
     "countOf": "{{on}} of {{total}} on",
     "thoughts": "Nudges",

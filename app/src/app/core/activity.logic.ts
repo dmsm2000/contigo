@@ -94,7 +94,7 @@ const PAGE_OF: Record<string, string> = {
   meeting_added: '/availability',
   meeting_cancelled: '/availability',
   wish_added: '/wishlist',
-  idea_added: '/ideas',
+  idea_added: '/tasks',
   voucher_added: '/vouchers',
   voucher_requested: '/vouchers',
   voucher_used: '/vouchers',

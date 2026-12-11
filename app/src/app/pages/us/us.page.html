@@ -108,15 +108,15 @@
       <ion-icon class="link-chevron" name="chevron-forward-outline" aria-hidden="true"></ion-icon>
     </a>
 
-    <a class="ct-card link-row ct-rise" style="--i: 4" routerLink="/ideas">
-      <span class="link-icon" aria-hidden="true"><ion-icon name="bulb-outline"></ion-icon></span>
+    <a class="ct-card link-row ct-rise" style="--i: 4" routerLink="/tasks">
+      <span class="link-icon" aria-hidden="true"><ion-icon name="checkbox-outline"></ion-icon></span>
       <span class="link-text">
-        <strong>{{ 'ideas.title' | transloco }}</strong>
+        <strong>{{ 'tasks.title' | transloco }}</strong>
         <small>
-          @if (ideas.counts().open) {
-            {{ (ideas.counts().open === 1 ? 'ideas.toSee_one' : 'ideas.toSee_other') | transloco: { count: ideas.counts().open } }}
+          @if (tasks.mineOpen(); as open) {
+            {{ (open === 1 ? 'tasks.forYou_one' : 'tasks.forYou_other') | transloco: { count: open } }}
           } @else {
-            {{ 'ideas.linkText' | transloco }}
+            {{ 'tasks.linkText' | transloco }}
           }
         </small>
       </span>

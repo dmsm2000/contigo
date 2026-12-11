@@ -1,0 +1,82 @@
+<ion-content>
+  <div class="ct-page board-page">
+    <header class="top ct-rise" style="--i: 0">
+      <button class="ct-icon-btn back" type="button" appBack="/us" [attr.aria-label]="'nav.us' | transloco">
+        <ion-icon name="chevron-back-outline" aria-hidden="true"></ion-icon>
+      </button>
+      <h1 class="ct-page-title">{{ 'tasks.title' | transloco }}</h1>
+      <button class="ct-icon-btn add" type="button" (click)="add()" [attr.aria-label]="'tasks.add' | transloco">
+        <ion-icon name="add" aria-hidden="true"></ion-icon>
+      </button>
+    </header>
+
+    @if (tasks.loaded() && !tasks.items().length) {
+      <div class="ct-card ct-empty ct-rise" style="--i: 1">
+        <ion-icon name="checkbox-outline" aria-hidden="true"></ion-icon>
+        <h2>{{ 'tasks.emptyTitle' | transloco }}</h2>
+        <p>{{ 'tasks.emptyText' | transloco }}</p>
+        <button class="ct-btn" type="button" (click)="add()">{{ 'tasks.emptyCta' | transloco }}</button>
+      </div>
+    } @else if (tasks.loaded()) {
+      <div class="filters ct-rise" style="--i: 1" role="group" [attr.aria-label]="'tasks.whoLabel' | transloco">
+        @for (option of filters(); track option) {
+          <button class="filter" type="button" [class.on]="who() === option" [attr.aria-pressed]="who() === option" (click)="who.set(option)">
+            {{ 'tasks.filter.' + option | transloco: { name: partnerName() } }}
+          </button>
+        }
+      </div>
+
+      <div class="tabs ct-rise" style="--i: 2" role="tablist">
+        @for (column of columns(); track column.status) {
+          <button class="tab" type="button" role="tab" [class.on]="tab() === column.status" [attr.aria-selected]="tab() === column.status" (click)="tab.set(column.status)">
+            <span>{{ 'tasks.status.' + column.status | transloco }}</span>
+            <small>{{ column.cards.length }}</small>
+          </button>
+        }
+      </div>
+
+      <div class="board">
+        @for (column of columns(); track column.status) {
+          <section
+            class="column"
+            [class.current]="tab() === column.status"
+            [class.over]="over() === column.status"
+            [attr.aria-label]="'tasks.status.' + column.status | transloco"
+            (dragover)="dragOver($event, column.status)"
+            (drop)="drop($event, column.status)"
+          >
+            <h2 class="column-title">{{ 'tasks.status.' + column.status | transloco }} <small>{{ column.cards.length }}</small></h2>
+            @for (card of column.cards; track card.task.id) {
+              <button class="task ct-card" type="button" draggable="true" [class.done]="column.status === 'done'" (click)="open(card.task)" (dragstart)="dragStart($event, card.task)" (dragend)="dragEnd()">
+                <span class="task-title">{{ card.task.title }}</span>
+                <span class="meta">
+                  @for (person of card.task.assignees; track person) {
+                    <app-avatar [userId]="person" [size]="24" />
+                  } @empty {
+                    <span class="chip">{{ 'tasks.who.none' | transloco }}</span>
+                  }
+                  @if (card.due; as due) {
+                    <span class="chip" [class.late]="due.tone === 'late'" [class.soon]="due.tone === 'soon'">{{ due.text }}</span>
+                  }
+                  @if (card.link; as link) {
+                    <span class="chip"><ion-icon [name]="link.icon" aria-hidden="true"></ion-icon>{{ link.text }}</span>
+                  }
+                  @if (card.steps; as steps) {
+                    <span class="chip"><ion-icon name="list-outline" aria-hidden="true"></ion-icon>{{ steps.done }}/{{ steps.total }}</span>
+                  }
+                </span>
+              </button>
+            } @empty {
+              <p class="none">{{ 'tasks.emptyColumn' | transloco }}</p>
+            }
+          </section>
+        }
+      </div>
+    } @else if (tasks.loadFailed()) {
+      <p class="none" role="status">{{ 'tasks.errors.load' | transloco }}</p>
+    } @else {
+      <div class="task skeleton ct-skeleton" aria-hidden="true"></div>
+      <div class="task skeleton ct-skeleton" aria-hidden="true"></div>
+    }
+  </div>
+</ion-content>

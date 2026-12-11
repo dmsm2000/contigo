@@ -4,7 +4,7 @@ import { RouterLink } from '@angular/router';
 import { IonContent, IonIcon } from '@ionic/angular';
 import { TranslocoPipe } from '@jsverse/transloco';
 import { addIcons } from 'ionicons';
-import { bulbOutline, cameraOutline, chevronForwardOutline, heartOutline, settingsOutline, ticketOutline, walletOutline } from 'ionicons/icons';
+import { checkboxOutline, cameraOutline, chevronForwardOutline, heartOutline, settingsOutline, ticketOutline, walletOutline } from 'ionicons/icons';
 import { AuthService } from '../../core/auth.service';
 import { relativeTime } from '../../core/audit.logic';
 import { todayIso } from '../../core/availability.logic';
@@ -14,7 +14,7 @@ import { togetherStats } from '../../core/meetings.logic';
 import { MeetingsService } from '../../core/meetings.service';
 import { TripsService } from '../../core/trips.service';
 import { LanguageService } from '../../core/language.service';
-import { IdeasService } from '../../core/ideas.service';
+import { TasksService } from '../../core/tasks.service';
 import { VouchersService } from '../../core/vouchers.service';
 import { ProfileService } from '../../core/profile.service';
 import { LastUpdateComponent } from '../../features/audit/last-update.component';
@@ -31,7 +31,7 @@ import { PartnerDayComponent } from '../../features/profile/partner-day.componen
 export class UsPage {
   protected readonly auth = inject(AuthService);
   protected readonly profile = inject(ProfileService);
-  protected readonly ideas = inject(IdeasService);
+  protected readonly tasks = inject(TasksService);
   protected readonly vouchers = inject(VouchersService);
   private readonly language = inject(LanguageService).language;
   private readonly meetings = inject(MeetingsService);
@@ -57,7 +57,7 @@ export class UsPage {
   protected readonly avatarFailed = signal(false);
 
   constructor() {
-    addIcons({ bulbOutline, cameraOutline, chevronForwardOutline, heartOutline, settingsOutline, ticketOutline, walletOutline });
+    addIcons({ checkboxOutline, cameraOutline, chevronForwardOutline, heartOutline, settingsOutline, ticketOutline, walletOutline });
     // A hora a que o outro entrou muda enquanto estás aqui: lê-se ao abrir Nós, e volta a ler-se de minuto a minuto.
     void this.profile.refreshPeople();
     const timer = setInterval(() => void this.profile.refreshPeople(), 60_000);

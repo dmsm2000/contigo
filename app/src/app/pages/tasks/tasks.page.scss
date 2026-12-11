@@ -1,0 +1,232 @@
+.top {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+
+  .ct-page-title {
+    flex: 1;
+    margin: 8px 0 16px;
+  }
+
+  .add {
+    margin-bottom: 8px;
+    background: var(--ct-acs);
+    color: var(--ct-act);
+  }
+
+  .back {
+    margin-bottom: 8px;
+    margin-left: -8px;
+  }
+}
+
+// Com o menu lateral (768 px ou mais) já não é preciso a seta de voltar.
+@media (min-width: 768px) {
+  .back {
+    display: none;
+  }
+}
+
+.filters {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 12px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.filter {
+  flex: none;
+  min-height: 40px;
+  padding: 0 16px;
+  border: 1.5px solid var(--ct-ln);
+  border-radius: 20px;
+  background: transparent;
+  color: var(--ct-tx);
+  font: 600 14px var(--ion-font-family);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+
+  &.on {
+    background: var(--ct-acs);
+    border-color: var(--ct-ac);
+    color: var(--ct-act);
+  }
+}
+
+.tabs {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-bottom: 1px solid var(--ct-ln);
+  margin-bottom: 12px;
+}
+
+.tab {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 8px 2px 10px;
+  border: none;
+  border-bottom: 3px solid transparent;
+  background: none;
+  color: var(--ct-mu);
+  font: 600 13px var(--ion-font-family);
+  white-space: nowrap;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+
+  small {
+    font-size: 12px;
+    font-weight: 500;
+  }
+
+  &.on {
+    color: var(--ct-tx);
+    border-bottom-color: var(--ct-ac);
+  }
+}
+
+.column {
+  display: none;
+
+  &.current {
+    display: block;
+    animation: ct-rise var(--ct-dur) var(--ct-ease) both;
+  }
+}
+
+.column-title {
+  display: none;
+}
+
+.task {
+  display: block;
+  width: 100%;
+  margin: 0 0 10px;
+  border: none;
+  text-align: left;
+  color: var(--ct-tx);
+  font: inherit;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform var(--ct-dur-fast) var(--ct-ease);
+
+  &:active {
+    transform: scale(0.98);
+  }
+
+  &.done .task-title {
+    color: var(--ct-mu);
+    text-decoration: line-through;
+  }
+}
+
+.task-title {
+  display: block;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 24px;
+  padding: 0 9px;
+  border-radius: 12px;
+  border: 1px solid var(--ct-ln);
+  font-size: 12px;
+  color: var(--ct-mu);
+  box-sizing: border-box;
+
+  &.soon {
+    border-color: var(--ct-ac);
+    color: var(--ct-act);
+  }
+
+  &.late {
+    border-color: transparent;
+    background: rgba(214, 69, 69, 0.14);
+    color: #d64545;
+    font-weight: 700;
+  }
+}
+
+:host-context(.ion-palette-dark) .chip.late {
+  color: #ff8a8a;
+}
+
+.none {
+  margin: 28px 0;
+  text-align: center;
+  font-size: 14px;
+  color: var(--ct-mu);
+}
+
+.skeleton {
+  height: 84px;
+}
+
+// Com espaço (computador), as quatro colunas lado a lado.
+@media (min-width: 1040px) {
+  .board-page {
+    max-width: 1200px;
+  }
+
+  .tabs {
+    display: none;
+  }
+
+  .board {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+    align-items: start;
+  }
+
+  .column,
+  .column.current {
+    display: block;
+    min-height: 240px;
+    padding: 6px;
+    border-radius: 24px;
+    border: 1.5px dashed transparent;
+
+    &.over {
+      border-color: var(--ct-ac);
+    }
+  }
+
+  .column-title {
+    display: flex;
+    gap: 8px;
+    margin: 4px 6px 10px;
+    font-size: 14px;
+    font-weight: 700;
+
+    small {
+      color: var(--ct-mu);
+      font-weight: 500;
+    }
+  }
+
+  .task {
+    border-radius: 18px;
+    padding: 12px;
+  }
+
+  .task-title {
+    font-size: 14px;
+  }
+}
