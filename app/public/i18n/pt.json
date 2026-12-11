@@ -380,7 +380,10 @@
     "vouchersTheirs_one": "{{name}} tem {{count}} vale",
     "vouchersTheirs_other": "{{name}} tem {{count}} vales",
     "vouchersNoneMine": "Ainda não tens nenhum vale",
-    "vouchersNoneTheirs": "Que tal dares-lhe um?"
+    "vouchersNoneTheirs": "Que tal dares-lhe um?",
+    "tasksTitle": "As tuas tarefas",
+    "tasksAll": "Ver todas",
+    "tasksMore": "+ {{count}} no quadro"
   },
   "map": {
     "title": "Mapa",
@@ -662,7 +665,6 @@
     "written": "Escrita por {{name}} · {{when}}",
     "updated": "Atualizado por {{name}} · {{when}}",
     "someone": "alguém",
-    "last": "Informação atualizada pela última vez em {{when}} ({{ago}}) por {{name}}.",
     "edited": "editada",
     "you": "ti"
   },
@@ -1215,9 +1217,6 @@
     "theOther": "A outra pessoa",
     "aTrip": "a viagem",
     "bellUnread": "Novidades: {{count}} por ver",
-    "bannerOne": "{{who}} fez uma coisa desde a última vez",
-    "bannerMany": "{{who}} fez {{count}} coisas desde a última vez",
-    "bannerSee": "Ver o que mudou",
     "status": {
       "planned": "a planear",
       "drawn": "sorteada",
@@ -1271,7 +1270,10 @@
       "journey_departed_back": "{{who}} vai a caminho de casa 🧳",
       "journey_landed_back": "{{who}} já chegou à cidade 📍",
       "journey_arrived_back": "{{who}} já chegou a casa 🏠",
-      "journey_delayed": "{{who}} vai atrasado {{delay}} ⏱️"
+      "journey_delayed": "{{who}} vai atrasado {{delay}} ⏱️",
+      "task_assigned": "{{who}} deu-te uma tarefa: «{{title}}»",
+      "task_shared": "{{who}} pôs uma tarefa para os dois: «{{title}}»",
+      "task_done": "{{who}} concluiu a tarefa «{{title}}»"
     }
   },
   "guide": {
@@ -1423,7 +1425,7 @@
     "meetings": "Encontros",
     "expenses": "Despesas",
     "promptTitle": "Não percas nenhum aviso",
-    "promptText": "Recebe no telemóvel tudo o que o teu amor fizer na app: vales, encontros, despesas, viagens e ideias.",
+    "promptText": "Recebe no telemóvel tudo o que o teu amor fizer na app: vales, encontros, despesas, viagens e tarefas.",
     "later": "Agora não",
     "countdown": "Contagem",
     "trips": "Viagens",
@@ -1432,7 +1434,8 @@
     "countOf": "{{on}} de {{total}} ligados",
     "thoughts": "Toques",
     "moments": "Momentos",
-    "journeys": "A caminho"
+    "journeys": "A caminho",
+    "tasks": "Tarefas"
   },
   "thinking": {
     "button": "Estou a pensar em ti",

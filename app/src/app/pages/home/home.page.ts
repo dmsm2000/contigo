@@ -7,7 +7,7 @@ import { UpdateBannerComponent } from '../../features/version/update-banner.comp
 import { Component, computed, DestroyRef, effect, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { IonContent, IonIcon } from '@ionic/angular';
-import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
+import { TranslocoPipe } from '@jsverse/transloco';
 import { addIcons } from 'ionicons';
 import { add, chevronForwardOutline, heartOutline, imagesOutline, moonOutline, notificationsOutline, sunnyOutline } from 'ionicons/icons';
 import { daysUntil, formatWeekdays, formatWindow, leafParts, monthInitials, todayIso } from '../../core/availability.logic';
@@ -36,6 +36,7 @@ import { TripFlowService } from '../../features/trips/trip-flow.service';
 import { TripLabels } from '../../features/trips/trip-labels.service';
 import { AvatarComponent } from '../../features/profile/avatar.component';
 import { CountLeafComponent } from '../../features/home/count-leaf.component';
+import { TasksCardComponent } from '../../features/tasks/tasks-card.component';
 import { VouchersCardComponent } from '../../features/vouchers/vouchers-card.component';
 import { StarsComponent } from '../../features/wishlist/stars.component';
 
@@ -43,7 +44,6 @@ import { StarsComponent } from '../../features/wishlist/stars.component';
 const STORIES_SHOWN = 8;
 const MEMORIES_SHOWN = 8;
 
-import { LastUpdateComponent } from '../../features/audit/last-update.component';
 /** Quantos sítios por ir se mostram no carrossel do Início. */
 const WISHES_SHOWN = 5;
 /** Quantas ideias para descobrir se mostram quando a lista é curta. */
@@ -51,7 +51,7 @@ const DISCOVER_SHOWN = 8;
 
 @Component({
   selector: 'app-home',
-  imports: [LastUpdateComponent, IonContent, IonIcon, RouterLink, TranslocoPipe, StarsComponent, AvatarComponent, CountLeafComponent, TripLiveComponent, VouchersCardComponent, UpdateBannerComponent, ThinkingHeartComponent, MomentsCardComponent, JourneyCardComponent, PartnerWeatherComponent, NgTemplateOutlet],
+  imports: [IonContent, IonIcon, RouterLink, TranslocoPipe, StarsComponent, AvatarComponent, CountLeafComponent, TripLiveComponent, TasksCardComponent, VouchersCardComponent, UpdateBannerComponent, ThinkingHeartComponent, MomentsCardComponent, JourneyCardComponent, PartnerWeatherComponent, NgTemplateOutlet],
   templateUrl: './home.page.html',
   styleUrl: './home.page.scss',
 })
@@ -67,7 +67,6 @@ export class HomePage {
   private readonly flow = inject(TripFlowService);
   protected readonly theme = inject(ThemeService);
   protected readonly activity = inject(ActivityService);
-  private readonly transloco = inject(TranslocoService);
   protected readonly trips = inject(TripsService);
   protected readonly labels = inject(TripLabels);
   protected readonly wishlist = inject(WishlistService);
@@ -103,10 +102,6 @@ export class HomePage {
     const total = spentThisMonth + Math.max(0, available);
     return total > 0 ? Math.min(1, spentThisMonth / total) : 0;
   });
-  /** O nome do outro, para a frase das novidades. */
-  protected otherName(): string {
-    return this.profile.partner()?.name || this.transloco.translate('activity.theOther');
-  }
 
   protected readonly hasMore = computed(() => this.trips.done().length > STORIES_SHOWN);
   /** As memórias que se veem no Início; as outras abrem-se em "Ver tudo". */

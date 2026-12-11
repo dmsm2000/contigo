@@ -36,7 +36,10 @@ export const PUSH_TEXTS = {
       "journey_departed_back": "{who} vai a caminho de casa 🧳",
       "journey_landed_back": "{who} já chegou à cidade 📍",
       "journey_arrived_back": "{who} já chegou a casa 🏠",
-      "journey_delayed": "{who} vai atrasado {delay} ⏱️"
+      "journey_delayed": "{who} vai atrasado {delay} ⏱️",
+      "task_assigned": "{who} deu-te uma tarefa: «{title}»",
+      "task_shared": "{who} pôs uma tarefa para os dois: «{title}»",
+      "task_done": "{who} concluiu a tarefa «{title}»"
     },
     "category": {
       "transport": "Transporte",
@@ -108,7 +111,10 @@ export const PUSH_TEXTS = {
       "journey_departed_back": "{who} va de camino a casa 🧳",
       "journey_landed_back": "{who} ya está en la ciudad 📍",
       "journey_arrived_back": "{who} ya ha llegado a casa 🏠",
-      "journey_delayed": "{who} va con retraso de {delay} ⏱️"
+      "journey_delayed": "{who} va con retraso de {delay} ⏱️",
+      "task_assigned": "{who} te ha dado una tarea: «{title}»",
+      "task_shared": "{who} ha puesto una tarea para los dos: «{title}»",
+      "task_done": "{who} ha terminado la tarea «{title}»"
     },
     "category": {
       "transport": "Transporte",
@@ -180,7 +186,10 @@ export const PUSH_TEXTS = {
       "journey_departed_back": "{who} is on the way home 🧳",
       "journey_landed_back": "{who} is in the city 📍",
       "journey_arrived_back": "{who} is home 🏠",
-      "journey_delayed": "{who} is running {delay} late ⏱️"
+      "journey_delayed": "{who} is running {delay} late ⏱️",
+      "task_assigned": "{who} gave you a task: «{title}»",
+      "task_shared": "{who} added a task for you both: «{title}»",
+      "task_done": "{who} finished the task «{title}»"
     },
     "category": {
       "transport": "Transport",

@@ -8,7 +8,7 @@ import { todayIso } from '../../core/availability.logic';
 import { LanguageService } from '../../core/language.service';
 import { MeetingsService } from '../../core/meetings.service';
 import { ProfileService } from '../../core/profile.service';
-import { columnTasks, dueState, matchesWho, stepsProgress, Task, TaskStatus, TASK_STATUSES, WhoFilter } from '../../core/tasks.logic';
+import { columnTasks, dueChip, matchesWho, shortDay, stepsProgress, Task, TaskStatus, TASK_STATUSES, WhoFilter } from '../../core/tasks.logic';
 import { TasksService } from '../../core/tasks.service';
 import { LOCALES } from '../../core/trips.logic';
 import { TripsService } from '../../core/trips.service';
@@ -104,13 +104,9 @@ export class TasksPage {
   }
 
   private due(task: Task): CardView['due'] {
-    const state = dueState(task, todayIso());
-    if (!state || !task.dueDate) return null;
-    if (state.kind === 'overdue') {
-      return { tone: 'late', text: this.transloco.translate(state.days === 1 ? 'tasks.due.late_one' : 'tasks.due.late_other', { days: state.days }) };
-    }
-    if (state.kind === 'today' || state.kind === 'tomorrow') return { tone: 'soon', text: this.transloco.translate(`tasks.due.${state.kind}`) };
-    return { tone: 'plain', text: this.shortDate(task.dueDate) };
+    const chip = dueChip(task, todayIso(), LOCALES[this.language()]);
+    if (!chip) return null;
+    return { tone: chip.tone, text: chip.tone === 'plain' ? chip.text : this.transloco.translate(chip.key, { days: chip.days }) };
   }
 
   private linkOf(task: Task): CardView['link'] {
@@ -119,12 +115,6 @@ export class TasksPage {
       return trip ? { icon: 'airplane-outline', text: trip.place.name } : null;
     }
     const meeting = task.meetingId ? this.meetings.byId(task.meetingId) : null;
-    return meeting ? { icon: 'heart-outline', text: `${this.transloco.translate('meeting.at.' + meeting.place)} · ${this.shortDate(meeting.startDate)}` } : null;
-  }
-
-  /** "18 dez": o dia e o mês abreviado (o formato curto do pt-PT daria "18/12"). */
-  private shortDate(iso: string): string {
-    const month = new Intl.DateTimeFormat(LOCALES[this.language()], { month: 'short' }).format(new Date(`${iso}T12:00:00`));
-    return `${Number(iso.slice(8, 10))} ${month.replace('.', '')}`;
+    return meeting ? { icon: 'heart-outline', text: `${this.transloco.translate('meeting.at.' + meeting.place)} · ${shortDay(meeting.startDate, LOCALES[this.language()])}` } : null;
   }
 }

@@ -161,7 +161,31 @@ export function dueState(task: Pick<Task, 'dueDate' | 'status'>, today: string):
   return { kind: days === 0 ? 'today' : days === 1 ? 'tomorrow' : 'later' };
 }
 
-/** As minhas que pedem ação: por fazer ou em curso. */
+/** As minhas que pedem ação (por fazer ou em curso), a de prazo mais próximo primeiro. */
+export function myOpenTasks(tasks: readonly Task[], me: string | null): Task[] {
+  const mine = tasks.filter((task) => matchesWho(task, 'mine', me));
+  return [...columnTasks(mine, 'doing'), ...columnTasks(mine, 'todo')].sort((a, b) => (a.dueDate ?? '9999').localeCompare(b.dueDate ?? '9999'));
+}
+
 export function openForMe(tasks: readonly Task[], me: string | null): number {
-  return tasks.filter((task) => (task.status === 'todo' || task.status === 'doing') && matchesWho(task, 'mine', me)).length;
+  return myOpenTasks(tasks, me).length;
+}
+
+/** "18 dez": o dia e o mês abreviado (o formato curto do pt-PT daria "18/12"). */
+export function shortDay(iso: string, locale: string): string {
+  const month = new Intl.DateTimeFormat(locale, { month: 'short' }).format(new Date(`${iso}T12:00:00`));
+  return `${Number(iso.slice(8, 10))} ${month.replace('.', '')}`;
+}
+
+/** A etiqueta do prazo: uma frase traduzida ("Hoje", "Atrasada 2 dias") ou, mais à frente, o próprio dia. */
+export type DueChip =
+  | { tone: 'late' | 'soon'; key: string; days: number }
+  | { tone: 'plain'; text: string };
+
+export function dueChip(task: Pick<Task, 'dueDate' | 'status'>, today: string, locale: string): DueChip | null {
+  const state = dueState(task, today);
+  if (!state || !task.dueDate) return null;
+  if (state.kind === 'overdue') return { tone: 'late', key: state.days === 1 ? 'tasks.due.late_one' : 'tasks.due.late_other', days: state.days };
+  if (state.kind === 'today' || state.kind === 'tomorrow') return { tone: 'soon', key: `tasks.due.${state.kind}`, days: 0 };
+  return { tone: 'plain', text: shortDay(task.dueDate, locale) };
 }

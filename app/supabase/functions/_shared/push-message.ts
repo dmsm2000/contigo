@@ -5,7 +5,7 @@ import { PUSH_TEXTS } from './push-texts.ts';
 
 export type Lang = 'pt' | 'es' | 'en';
 /** Os assuntos que se ligam e desligam nas Definições (a contagem diária é à parte). */
-export type Topic = 'vouchers' | 'meetings' | 'expenses' | 'trips' | 'ideas' | 'thoughts' | 'moments' | 'journeys';
+export type Topic = 'vouchers' | 'meetings' | 'expenses' | 'trips' | 'ideas' | 'thoughts' | 'moments' | 'journeys' | 'tasks';
 
 export interface PushActivity {
   kind: string;
@@ -39,6 +39,9 @@ const TOPIC_OF: Record<string, Topic> = {
   deposit: 'expenses',
   wish_added: 'ideas',
   idea_added: 'ideas',
+  task_assigned: 'tasks',
+  task_shared: 'tasks',
+  task_done: 'tasks',
   thought: 'thoughts',
   moment_added: 'moments',
   moment_loved: 'moments',
@@ -63,7 +66,8 @@ const URL_OF: Record<string, string> = {
   meetings: 'availability',
   expenses: 'us/expenses',
   trips: 'us/trips',
-  ideas: 'us/ideas',
+  tasks: 'us/tasks',
+  ideas: 'us/tasks',
   thoughts: 'home',
   moments: 'home',
   journeys: 'home',
@@ -79,6 +83,7 @@ const TITLE: Record<Topic, Record<Lang, string>> = {
   thoughts: { pt: 'Um toque 💗', es: 'Un toque 💗', en: 'A little nudge 💗' },
   moments: { pt: 'Momentos 📸', es: 'Momentos 📸', en: 'Moments 📸' },
   journeys: { pt: 'A caminho 🧳', es: 'De camino 🧳', en: 'On the way 🧳' },
+  tasks: { pt: 'Tarefas ✅', es: 'Tareas ✅', en: 'Tasks ✅' },
 };
 
 const MONTHS: Record<Lang, string[]> = {

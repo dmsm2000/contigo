@@ -118,3 +118,33 @@ export function dueNow(now: Date, home: string | null, lastSentOn: string | null
   const { date, hour } = localTime(now, TIME_ZONE_OF[home ?? ''] ?? 'Europe/Lisbon');
   return { due: hour >= SEND_FROM_HOUR && hour < SEND_UNTIL_HOUR && lastSentOn !== date, today: date };
 }
+
+export interface DueTask {
+  title: string;
+  /** Vazio = por decidir. */
+  assignees: readonly string[] | null;
+  /** "2026-12-14" */
+  due_date: string | null;
+}
+
+const TASKS_TEXT = {
+  pt: { title: 'Prazo hoje ✅', many: '{n} tarefas para hoje: {list}' },
+  es: { title: 'Plazo hoy ✅', many: '{n} tareas para hoy: {list}' },
+  en: { title: 'Due today ✅', many: '{n} tasks due today: {list}' },
+} as const;
+
+/** As tarefas por fazer com prazo hoje de uma pessoa: as dela, as dos dois e as que ainda ninguém agarrou. */
+export function tasksDueFor(tasks: readonly DueTask[], userId: string, today: string): DueTask[] {
+  return tasks.filter((t) => t.due_date === today && (!t.assignees?.length || t.assignees.includes(userId)));
+}
+
+/** O aviso da manhã das tarefas, ou null se não há nenhuma para hoje. */
+export function tasksMessage(due: readonly DueTask[], lang: CountdownLang): CountdownMessage | null {
+  if (!due.length) return null;
+  const t = TASKS_TEXT[lang];
+  const names = due.map((task) => `«${task.title}»`);
+  return {
+    title: t.title,
+    body: due.length === 1 ? names[0] : t.many.replace('{n}', String(due.length)).replace('{list}', () => names.join(', ')),
+  };
+}

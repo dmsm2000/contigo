@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { Candidate, countdownMessage, daysUntil, dueNow, localTime, nextCandidate } from '../../../supabase/functions/_shared/countdown';
+import { Candidate, countdownMessage, daysUntil, dueNow, localTime, nextCandidate, tasksDueFor, tasksMessage } from '../../../supabase/functions/_shared/countdown';
 
 const meeting = (start: string, end: string | null = null): Candidate => ({ kind: 'meeting', start, end });
 const trip = (start: string, end: string | null, place = 'Salamanca'): Candidate => ({ kind: 'trip', start, end, place });
@@ -59,5 +59,27 @@ describe('localTime e dueNow', () => {
   });
   it('sem casa definida, usa a hora de Lisboa', () => {
     expect(dueNow(new Date('2026-12-02T09:00:00Z'), null, null)).toEqual({ due: true, today: '2026-12-02' });
+  });
+});
+
+describe('tarefas com prazo hoje', () => {
+  const task = (title: string, assignees: string[], due_date: string | null = '2026-12-11') => ({ title, assignees, due_date });
+  const tasks = [
+    task('minha', ['eu']),
+    task('dos dois', ['eu', 'ela']),
+    task('sem ninguém', []),
+    task('dela', ['ela']),
+    task('amanhã', ['eu'], '2026-12-12'),
+    task('sem prazo', ['eu'], null),
+  ];
+
+  it('as minhas, as dos dois e as que ninguém agarrou', () => {
+    expect(tasksDueFor(tasks, 'eu', '2026-12-11').map((t) => t.title)).toEqual(['minha', 'dos dois', 'sem ninguém']);
+  });
+
+  it('o aviso, com uma ou várias', () => {
+    expect(tasksMessage([], 'pt')).toBeNull();
+    expect(tasksMessage([task('Reservar', [])], 'pt')).toEqual({ title: 'Prazo hoje ✅', body: '«Reservar»' });
+    expect(tasksMessage([task('A', []), task('B', [])], 'es')?.body).toBe('2 tareas para hoy: «A», «B»');
   });
 });

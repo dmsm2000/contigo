@@ -43,7 +43,7 @@ describe('messageFor', () => {
     expect(messageFor({ kind: 'plan_approved', data: {} }, { actorName: 'Lucía' }, 'pt')?.body).toBe('Lucía aprovou o plano de a viagem');
   });
   it('ideias e sítios por ir', () => {
-    expect(messageFor({ kind: 'idea_added', data: { body: 'Ir de comboio' } }, ctx, 'pt')).toMatchObject({ topic: 'ideas', body: 'Lucía deixou uma ideia: «Ir de comboio»', url: 'us/ideas' });
+    expect(messageFor({ kind: 'idea_added', data: { body: 'Ir de comboio' } }, ctx, 'pt')).toMatchObject({ topic: 'ideas', body: 'Lucía deixou uma ideia: «Ir de comboio»', url: 'us/tasks' });
     expect(messageFor({ kind: 'wish_added', data: { name: 'Lisboa' } }, ctx, 'pt')).toMatchObject({ topic: 'ideas', url: 'us/wishlist' });
   });
   it('um toque "estou a pensar em ti"', () => {
@@ -98,3 +98,20 @@ describe('unreadFor', () => {
     expect(unreadFor(items, 'eu', null)).toBe(3);
   });
 });
+
+describe('messageFor: tarefas', () => {
+  it('dada, para os dois e concluída, a abrir o quadro', () => {
+    const data = { title: 'Reservar o jantar', task: 'x' };
+    expect(messageFor({ kind: 'task_assigned', data }, 'Diogo', 'pt')).toEqual({
+      topic: 'tasks',
+      title: 'Tarefas ✅',
+      body: 'Diogo deu-te uma tarefa: «Reservar o jantar»',
+      url: 'us/tasks',
+    });
+    expect(messageFor({ kind: 'task_shared', data }, 'Diogo', 'es')?.body).toBe('Diogo ha puesto una tarea para los dos: «Reservar o jantar»');
+    expect(messageFor({ kind: 'task_done', data }, 'Lucía', 'en')?.body).toBe('Lucía finished the task «Reservar o jantar»');
+    expect(messageFor({ kind: 'idea_added', data: { body: 'x' } }, 'Lucía', 'pt')?.url).toBe('us/tasks');
+    expect(messageFor({ kind: 'wish_added', data: { name: 'Sintra' } }, 'Lucía', 'pt')?.url).toBe('us/wishlist');
+  });
+});
+

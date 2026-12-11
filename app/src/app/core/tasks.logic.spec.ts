@@ -16,6 +16,8 @@ import {
   toColumns,
   toTask,
   whoOf,
+  dueChip,
+  myOpenTasks,
 } from './tasks.logic';
 
 const task = (id: string, extra: Partial<Task> = {}): Task => ({
@@ -119,3 +121,28 @@ describe('guardar', () => {
     expect(toTask({ id: '1', created_by: null, title: 't', details: null, status: 'idea', assignees: [], due_date: null, trip_id: null, meeting_id: null, steps: null as never, done_at: null, created_at: '', updated_at: '', updated_by: null }).steps).toEqual([]);
   });
 });
+
+describe('o cartão do Início', () => {
+  const task = (id: string, status: 'idea' | 'todo' | 'doing' | 'done', assignees: string[], dueDate: string | null) =>
+    ({ id, status, assignees, dueDate, createdAt: '2026-12-01', updatedAt: '2026-12-01', doneAt: null }) as Parameters<typeof myOpenTasks>[0][number];
+
+  it('as minhas e as dos dois, por fazer ou em curso, o prazo mais próximo primeiro', () => {
+    const tasks = [
+      task('sem-prazo', 'todo', ['eu'], null),
+      task('depois', 'todo', ['eu', 'ela'], '2026-12-20'),
+      task('antes', 'doing', ['eu'], '2026-12-12'),
+      task('dela', 'todo', ['ela'], '2026-12-11'),
+      task('ideia', 'idea', ['eu'], null),
+      task('feita', 'done', ['eu'], null),
+    ];
+    expect(myOpenTasks(tasks, 'eu').map((t) => t.id)).toEqual(['antes', 'depois', 'sem-prazo']);
+  });
+
+  it('o prazo: atrasada, hoje, ou o dia', () => {
+    const chip = (dueDate: string) => dueChip({ dueDate, status: 'todo' }, '2026-12-11', 'pt-PT');
+    expect(chip('2026-12-09')).toEqual({ tone: 'late', key: 'tasks.due.late_other', days: 2 });
+    expect(chip('2026-12-11')).toEqual({ tone: 'soon', key: 'tasks.due.today', days: 0 });
+    expect(chip('2026-12-18')).toEqual({ tone: 'plain', text: '18 dez' });
+  });
+});
+

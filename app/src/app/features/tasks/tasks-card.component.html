@@ -1,0 +1,25 @@
+@if (rows().length) {
+  <section class="tasks ct-card" aria-labelledby="home-tasks">
+    <a class="t-head" routerLink="/tasks">
+      <span class="t-label" id="home-tasks"><ion-icon name="checkbox-outline" aria-hidden="true"></ion-icon>{{ 'home.tasksTitle' | transloco }}</span>
+      <span class="t-more">{{ 'home.tasksAll' | transloco }}<ion-icon name="chevron-forward-outline" aria-hidden="true"></ion-icon></span>
+    </a>
+    <ul>
+      @for (row of rows(); track row.task.id) {
+        <li>
+          <button class="t-row" type="button" (click)="open(row.task)">
+            <span class="t-title">{{ row.task.title }}</span>
+            @if (row.due; as due) {
+              <span class="t-due" [class.late]="due.tone === 'late'" [class.soon]="due.tone === 'soon'">
+                {{ due.tone === 'plain' ? due.text : (due.key | transloco: { days: due.days }) }}
+              </span>
+            }
+          </button>
+        </li>
+      }
+    </ul>
+    @if (more(); as count) {
+      <a class="t-rest" routerLink="/tasks">{{ 'home.tasksMore' | transloco: { count } }}</a>
+    }
+  </section>
+}

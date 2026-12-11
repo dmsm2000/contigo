@@ -44,7 +44,10 @@ const PUSH_TEXTS = {
       "journey_departed_back": "{who} vai a caminho de casa 🧳",
       "journey_landed_back": "{who} já chegou à cidade 📍",
       "journey_arrived_back": "{who} já chegou a casa 🏠",
-      "journey_delayed": "{who} vai atrasado {delay} ⏱️"
+      "journey_delayed": "{who} vai atrasado {delay} ⏱️",
+      "task_assigned": "{who} deu-te uma tarefa: «{title}»",
+      "task_shared": "{who} pôs uma tarefa para os dois: «{title}»",
+      "task_done": "{who} concluiu a tarefa «{title}»"
     },
     "category": {
       "transport": "Transporte",
@@ -116,7 +119,10 @@ const PUSH_TEXTS = {
       "journey_departed_back": "{who} va de camino a casa 🧳",
       "journey_landed_back": "{who} ya está en la ciudad 📍",
       "journey_arrived_back": "{who} ya ha llegado a casa 🏠",
-      "journey_delayed": "{who} va con retraso de {delay} ⏱️"
+      "journey_delayed": "{who} va con retraso de {delay} ⏱️",
+      "task_assigned": "{who} te ha dado una tarea: «{title}»",
+      "task_shared": "{who} ha puesto una tarea para los dos: «{title}»",
+      "task_done": "{who} ha terminado la tarea «{title}»"
     },
     "category": {
       "transport": "Transporte",
@@ -188,7 +194,10 @@ const PUSH_TEXTS = {
       "journey_departed_back": "{who} is on the way home 🧳",
       "journey_landed_back": "{who} is in the city 📍",
       "journey_arrived_back": "{who} is home 🏠",
-      "journey_delayed": "{who} is running {delay} late ⏱️"
+      "journey_delayed": "{who} is running {delay} late ⏱️",
+      "task_assigned": "{who} gave you a task: «{title}»",
+      "task_shared": "{who} added a task for you both: «{title}»",
+      "task_done": "{who} finished the task «{title}»"
     },
     "category": {
       "transport": "Transport",
@@ -232,7 +241,7 @@ const PUSH_TEXTS = {
 
 type Lang = 'pt' | 'es' | 'en';
 /** Os assuntos que se ligam e desligam nas Definições (a contagem diária é à parte). */
-type Topic = 'vouchers' | 'meetings' | 'expenses' | 'trips' | 'ideas' | 'thoughts' | 'moments' | 'journeys';
+type Topic = 'vouchers' | 'meetings' | 'expenses' | 'trips' | 'ideas' | 'thoughts' | 'moments' | 'journeys' | 'tasks';
 
 interface PushActivity {
   kind: string;
@@ -266,6 +275,9 @@ const TOPIC_OF: Record<string, Topic> = {
   deposit: 'expenses',
   wish_added: 'ideas',
   idea_added: 'ideas',
+  task_assigned: 'tasks',
+  task_shared: 'tasks',
+  task_done: 'tasks',
   thought: 'thoughts',
   moment_added: 'moments',
   moment_loved: 'moments',
@@ -290,7 +302,8 @@ const URL_OF: Record<string, string> = {
   meetings: 'availability',
   expenses: 'us/expenses',
   trips: 'us/trips',
-  ideas: 'us/ideas',
+  tasks: 'us/tasks',
+  ideas: 'us/tasks',
   thoughts: 'home',
   moments: 'home',
   journeys: 'home',
@@ -306,6 +319,7 @@ const TITLE: Record<Topic, Record<Lang, string>> = {
   thoughts: { pt: 'Um toque 💗', es: 'Un toque 💗', en: 'A little nudge 💗' },
   moments: { pt: 'Momentos 📸', es: 'Momentos 📸', en: 'Moments 📸' },
   journeys: { pt: 'A caminho 🧳', es: 'De camino 🧳', en: 'On the way 🧳' },
+  tasks: { pt: 'Tarefas ✅', es: 'Tareas ✅', en: 'Tasks ✅' },
 };
 
 const MONTHS: Record<Lang, string[]> = {

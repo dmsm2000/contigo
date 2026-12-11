@@ -12,6 +12,8 @@ import {
   checkmarkCircleOutline,
   checkmarkDoneOutline,
   checkmarkOutline,
+  checkboxOutline,
+  peopleOutline,
   chevronBackOutline,
   chevronForwardOutline,
   createOutline,
@@ -74,7 +76,7 @@ export class ActivityPage {
       airplaneOutline, bedOutline, bulbOutline, calendarOutline, cameraOutline, cashOutline, checkmarkCircleOutline,
       chevronBackOutline, chevronForwardOutline, createOutline, diceOutline, documentTextOutline, flagOutline,
       heartDislikeOutline, heartOutline, imagesOutline, mapOutline, navigateOutline, receiptOutline, sparklesOutline,
-      checkmarkDoneOutline, checkmarkOutline, handLeftOutline, ticketOutline, homeOutline, locationOutline, timeOutline,
+      checkboxOutline, peopleOutline, checkmarkDoneOutline, checkmarkOutline, handLeftOutline, ticketOutline, homeOutline, locationOutline, timeOutline,
     });
     effect(() => {
       if (!this.activity.loaded() || this.openedAt() !== undefined) return;

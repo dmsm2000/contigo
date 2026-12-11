@@ -17,7 +17,6 @@ import { HomeKey, ProfileService } from '../../core/profile.service';
 import { PlaceImageBackfillService } from '../../core/place-image-backfill.service';
 import { SettingsService, STORY_SECONDS, StorySeconds } from '../../core/settings.service';
 import { ThemePreference, ThemeService } from '../../core/theme.service';
-import { LastUpdateComponent } from '../../features/audit/last-update.component';
 
 export const MIN_PASSWORD_LENGTH = 8;
 
@@ -27,7 +26,7 @@ type Status = { kind: 'idle' } | { kind: 'saved' } | { kind: 'error'; message: s
 import { BackDirective } from '../../shared/back.directive';
 @Component({
   selector: 'app-settings',
-  imports: [VersionLineComponent, BackDirective, LastUpdateComponent, IonContent, IonIcon, FormsModule, TranslocoPipe],
+  imports: [VersionLineComponent, BackDirective, IonContent, IonIcon, FormsModule, TranslocoPipe],
   templateUrl: './settings.page.html',
   styleUrl: './settings.page.scss',
 })

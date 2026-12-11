@@ -437,5 +437,12 @@ O quadro dos dois, que substitui as Ideias. **Estados:** Ideias → Por fazer �
 - Os dois criam, mudam e apagam. Filtros: Todas, Minhas, Do outro (as "dos dois" aparecem nos dois).
 - As ideias antigas passaram para o quadro (`tarefas.sql`): por ver → Ideias, a fazer → Por fazer, feita → Feito. A tabela `ideas` fica na base de dados até se confirmar que correu bem. Os endereços `/ideas` vão para `/tasks`.
 
-**Fase 2 (por fazer):** avisos (dão-te uma tarefa, o outro conclui uma em que entras, prazo hoje), Novidades e um cartão "As tuas tarefas" no Início. Até lá, criar uma tarefa não avisa o outro.
+**Fase 2 (11 dez):** três avisos e um cartão.
+
+- **Dão-te uma tarefa** (sozinho ou aos dois) e **concluem uma em que entras:** aparece nas Novidades e chega ao telemóvel, no assunto "Tarefas". Se a tarefa voltar atrás, for tirada à pessoa ou for apagada, a novidade desaparece.
+- **Prazo hoje:** de manhã, à mesma hora da contagem, um aviso com as tuas, as dos dois e as que ainda ninguém agarrou.
+- **"As tuas tarefas" no Início:** até três por fazer ou em curso, **no fim da página** (não é para ter destaque); sem nenhuma, não aparece.
+- Para publicar: `tarefas-avisos.sql`, depois as funções `send-push` e `daily-countdown` (ficheiros `.painel.ts`), depois o push.
+
+**Início mais limpo (11 dez):** saiu o rodapé "Informação atualizada pela última vez…" (Início, Nós e Definições) e a faixa "Lucía fez N coisas desde a última vez" por baixo do cabeçalho. As novidades ficam só no sininho (com o número) e na página Novidades.
 

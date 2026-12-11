@@ -17,14 +17,13 @@ import { LanguageService } from '../../core/language.service';
 import { TasksService } from '../../core/tasks.service';
 import { VouchersService } from '../../core/vouchers.service';
 import { ProfileService } from '../../core/profile.service';
-import { LastUpdateComponent } from '../../features/audit/last-update.component';
 import { AvatarComponent } from '../../features/profile/avatar.component';
 import { PartnerDayComponent } from '../../features/profile/partner-day.component';
 
 /** Nós: os dois, e a porta para o que é dos dois. O que se configura está em /settings. */
 @Component({
   selector: 'app-us',
-  imports: [PartnerDayComponent, VersionLineComponent, LastUpdateComponent, IonContent, IonIcon, RouterLink, TranslocoPipe, AvatarComponent],
+  imports: [PartnerDayComponent, VersionLineComponent, IonContent, IonIcon, RouterLink, TranslocoPipe, AvatarComponent],
   templateUrl: './us.page.html',
   styleUrl: './us.page.scss',
 })
