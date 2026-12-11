@@ -1441,6 +1441,8 @@
     "landedStation": "I'm in the city",
     "arrived": "I've arrived",
     "arrivedBack": "I'm home",
+    "undo": "Undo “{{step}}”",
+    "noDelay": "No delay",
     "late": "I'm running late",
     "lateTitle": "How late are you?",
     "lateMore": "+{{min}} min",

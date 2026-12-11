@@ -69,5 +69,3 @@ create trigger activity_push after insert on public.activity for each row execut
 
 insert into public.push_config (key, value) values ('functions_url', 'http://host.docker.internal:55321/functions/v1')
 on conflict (key) do update set value = excluded.value;
-
-insert into supabase_migrations.schema_migrations (version, name) values ('20261209100000', 'push') on conflict (version) do nothing;

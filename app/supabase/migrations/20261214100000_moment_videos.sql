@@ -19,5 +19,3 @@ alter table public.moments drop constraint if exists moments_duration_check;
 alter table public.moments add constraint moments_duration_check check (
   (kind = 'photo' and duration_ms is null) or (kind = 'video' and duration_ms is not null and duration_ms between 1 and 31000)
 );
-
-insert into supabase_migrations.schema_migrations (version, name) values ('20261214100000', 'moment_videos') on conflict (version) do nothing;

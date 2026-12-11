@@ -133,5 +133,3 @@ alter table public.push_subscriptions alter column topics
   set default array['vouchers', 'meetings', 'expenses', 'trips', 'ideas', 'thoughts', 'moments', 'countdown'];
 update public.push_subscriptions
   set topics = (select array_agg(distinct t) from unnest(topics || array['moments']) as t);
-
-insert into supabase_migrations.schema_migrations (version, name) values ('20261213100000', 'moments') on conflict (version) do nothing;

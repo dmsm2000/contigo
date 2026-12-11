@@ -2,7 +2,7 @@ import { computed, effect, inject, Injectable, signal, untracked } from '@angula
 import { RealtimeChannel } from '@supabase/supabase-js';
 import { AuthService } from './auth.service';
 import { ConnectivityService } from './connectivity.service';
-import { addDelay, activeOf, etaWith, Journey, JourneyRow, journeyOf, JourneyTarget, toJourney } from './journey.logic';
+import { addDelay, activeOf, etaWith, Journey, JourneyRow, journeyOf, JourneyTarget, stageOf, toJourney } from './journey.logic';
 import { SupabaseService } from './supabase.service';
 
 /** O código do Postgres para "já existe": a linha já tinha sido criada (por exemplo, noutro toque quase ao mesmo tempo). */
@@ -16,6 +16,9 @@ export class JourneyError extends Error {
 }
 
 export type JourneyStep = 'departed' | 'landed' | 'arrived';
+
+const COLUMN = { departed: 'departed_at', landed: 'landed_at', arrived: 'arrived_at' } as const;
+const FIELD = { departed: 'departedAt', landed: 'landedAt', arrived: 'arrivedAt' } as const;
 
 /**
  * "A caminho": quem viaja vai avisando onde está. Cada passo é uma escrita; os avisos ao outro nascem de gatilhos na
@@ -78,9 +81,23 @@ export class JourneyService {
   async step(target: JourneyTarget, step: JourneyStep): Promise<void> {
     const at = new Date().toISOString();
     const existing = this.mine(target);
-    const column = { departed: 'departed_at', landed: 'landed_at', arrived: 'arrived_at' }[step] as 'departed_at' | 'landed_at' | 'arrived_at';
-    if (existing && existing[{ departed: 'departedAt', landed: 'landedAt', arrived: 'arrivedAt' }[step] as 'departedAt']) return;
-    await this.write(target, existing, { [column]: at }, existing?.delayMin ?? 0);
+    if (existing?.[FIELD[step]]) return;
+    await this.write(target, existing, { [COLUMN[step]]: at }, existing?.delayMin ?? 0);
+  }
+
+  /** Carreguei sem querer: volta um passo atrás (apaga o mais avançado que dei). Não avisa o outro. */
+  async undo(target: JourneyTarget): Promise<void> {
+    const existing = this.mine(target);
+    const stage = stageOf(existing);
+    if (!existing || stage === 'idle') return;
+    await this.write(target, existing, { [COLUMN[stage]]: null }, existing.delayMin);
+  }
+
+  /** Afinal não vou atrasado: o atraso volta a zero (e a chegada prevista à do roteiro). */
+  async clearDelay(target: JourneyTarget): Promise<void> {
+    const existing = this.mine(target);
+    if (!existing?.delayMin) return;
+    await this.write(target, existing, {}, 0);
   }
 
   /** "Vou atrasado": soma minutos ao atraso e atualiza a chegada prevista. */
@@ -91,7 +108,7 @@ export class JourneyService {
     await this.write(target, existing, {}, total);
   }
 
-  private async write(target: JourneyTarget, existing: Journey | null, changes: Record<string, string>, delayMin: number): Promise<void> {
+  private async write(target: JourneyTarget, existing: Journey | null, changes: Record<string, string | null>, delayMin: number): Promise<void> {
     if (!this.connectivity.online() || this.auth.stale()) throw new JourneyError('offline');
     const eta = etaWith(target.plannedMs, delayMin);
     const values = { ...changes, delay_min: delayMin, eta_at: eta === null ? null : new Date(eta).toISOString() };

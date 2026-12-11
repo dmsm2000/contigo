@@ -1441,6 +1441,8 @@
     "landedStation": "Cheguei à cidade",
     "arrived": "Cheguei",
     "arrivedBack": "Cheguei a casa",
+    "undo": "Anular «{{step}}»",
+    "noDelay": "Sem atraso",
     "late": "Vou atrasado",
     "lateTitle": "Quanto atrasas?",
     "lateMore": "+{{min}} min",

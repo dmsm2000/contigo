@@ -2,7 +2,7 @@ import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@a
 import { IonIcon, ToastController } from '@ionic/angular';
 import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 import { addIcons } from 'ionicons';
-import { airplane, checkmark, home, location, navigate, timeOutline } from 'ionicons/icons';
+import { airplane, arrowUndoOutline, checkmark, home, location, navigate, timeOutline } from 'ionicons/icons';
 import { AuthService } from '../../core/auth.service';
 import { todayIso } from '../../core/availability.logic';
 import {
@@ -84,21 +84,31 @@ interface TheirView {
 
         @if (view.stage === 'arrived') {
           <p class="j-done">{{ 'journey.done' | transloco }}</p>
-        } @else {
-          <div class="late">
-            <button type="button" class="late-btn" [class.open]="lateFor() === view.key" [attr.aria-expanded]="lateFor() === view.key" (click)="toggleLate(view.key)">
+        }
+        <div class="actions">
+          @if (view.stage !== 'arrived') {
+            <button type="button" class="link-btn" [class.open]="lateFor() === view.key" [attr.aria-expanded]="lateFor() === view.key" (click)="toggleLate(view.key)">
               <ion-icon name="time-outline" aria-hidden="true"></ion-icon>
               {{ 'journey.late' | transloco }}
               @if (view.delay > 0) {
                 <em>{{ delayText(view.delay) }}</em>
               }
             </button>
-            @if (lateFor() === view.key) {
-              <div class="chips" role="group" [attr.aria-label]="'journey.lateTitle' | transloco">
-                @for (minutes of delaySteps; track minutes) {
-                  <button type="button" class="chip" [disabled]="busy()" (click)="late(view.target, minutes)">+{{ delayText(minutes) }}</button>
-                }
-              </div>
+          }
+          @if (view.stage !== 'idle') {
+            <button type="button" class="link-btn undo" [disabled]="busy()" (click)="undo(view.target)">
+              <ion-icon name="arrow-undo-outline" aria-hidden="true"></ion-icon>
+              {{ 'journey.undo' | transloco: { step: (stepLabel(view.target, view.stage) | transloco) } }}
+            </button>
+          }
+        </div>
+        @if (view.stage !== 'arrived' && lateFor() === view.key) {
+          <div class="chips" role="group" [attr.aria-label]="'journey.lateTitle' | transloco">
+            @for (minutes of delaySteps; track minutes) {
+              <button type="button" class="chip" [disabled]="busy()" (click)="late(view.target, minutes)">+{{ delayText(minutes) }}</button>
+            }
+            @if (view.delay > 0) {
+              <button type="button" class="chip" [disabled]="busy()" (click)="onTime(view.target)">{{ 'journey.noDelay' | transloco }}</button>
             }
           </div>
         }
@@ -228,13 +238,18 @@ interface TheirView {
       text-align: center;
       color: var(--ct-act);
     }
-    .late {
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      column-gap: 12px;
       margin-top: 10px;
     }
-    .late-btn {
+    .link-btn {
       display: inline-flex;
       align-items: center;
       gap: 6px;
+      min-height: 32px;
       padding: 6px 4px;
       border: none;
       background: none;
@@ -243,7 +258,7 @@ interface TheirView {
       color: var(--ct-mu);
       cursor: pointer;
     }
-    .late-btn em {
+    .link-btn em {
       font-style: normal;
       padding: 2px 8px;
       border-radius: 10px;
@@ -251,8 +266,11 @@ interface TheirView {
       color: var(--ct-act);
       font-size: 12px;
     }
-    .late-btn.open {
+    .link-btn.open {
       color: var(--ct-tx);
+    }
+    .undo {
+      margin-left: auto;
     }
     .chips {
       display: flex;
@@ -332,7 +350,7 @@ export class JourneyCardComponent {
   private readonly now = signal(Date.now());
 
   constructor() {
-    addIcons({ airplane, checkmark, home, location, navigate, timeOutline });
+    addIcons({ airplane, arrowUndoOutline, checkmark, home, location, navigate, timeOutline });
     if (typeof window !== 'undefined') setInterval(() => this.now.set(Date.now()), 30_000);
   }
 
@@ -366,7 +384,7 @@ export class JourneyCardComponent {
       };
     });
     return views.filter((view) => {
-      if (view.target.direction !== 'back') return true;
+      if (view.target.direction !== 'back' || view.stage !== 'idle') return true;
       const out = views.find((other) => other.target.kind === view.target.kind && other.target.id === view.target.id && other.target.direction === 'out');
       return !out || out.stage === 'arrived';
     });
@@ -388,7 +406,7 @@ export class JourneyCardComponent {
     return order.indexOf(stage) >= order.indexOf(step);
   }
 
-  protected stepLabel(target: JourneyTarget, step: JourneyStep): string {
+  protected stepLabel(target: JourneyTarget, step: JourneyStep | JourneyStage): string {
     const back = target.direction === 'back';
     if (step === 'departed') return back ? 'journey.departedBack' : 'journey.departed';
     if (step === 'landed') return landsByPlane(target.mode) ? 'journey.landed' : 'journey.landedStation';
@@ -412,6 +430,17 @@ export class JourneyCardComponent {
 
   protected async give(target: JourneyTarget, step: JourneyStep): Promise<void> {
     await this.run(() => this.journeys.step(target, step));
+  }
+
+  protected async undo(target: JourneyTarget): Promise<void> {
+    await this.run(() => this.journeys.undo(target));
+  }
+
+  protected async onTime(target: JourneyTarget): Promise<void> {
+    await this.run(async () => {
+      await this.journeys.clearDelay(target);
+      this.lateFor.set(null);
+    });
   }
 
   protected async late(target: JourneyTarget, minutes: number): Promise<void> {

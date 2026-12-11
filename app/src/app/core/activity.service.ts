@@ -84,7 +84,7 @@ export class ActivityService {
     if (this.channel) return;
     this.channel = this.supabase
       .channel('contigo-activity')
-      .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'activity' }, () => void this.load())
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'activity' }, () => void this.load())
       .subscribe();
   }
 

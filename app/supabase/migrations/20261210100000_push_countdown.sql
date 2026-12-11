@@ -32,5 +32,3 @@ select cron.schedule(
     );
   $job$
 );
-
-insert into supabase_migrations.schema_migrations (version, name) values ('20261210100000', 'push_countdown') on conflict (version) do nothing;
