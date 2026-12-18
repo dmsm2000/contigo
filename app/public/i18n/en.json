@@ -1633,6 +1633,24 @@
       "partnerHere": "{{name}} is in the room",
       "partnerAway": "Waiting for {{name}}…",
       "ended": "This game has ended."
+    },
+    "counter": {
+      "title": "Our counter",
+      "month": "Month",
+      "today": "Today",
+      "backToday": "back to today",
+      "minus": "One less",
+      "plus": "One more",
+      "time_one": "time",
+      "time_other": "times",
+      "thisMonth": "This month",
+      "always": "All time",
+      "record": "Record: {{count}} times · {{date}}",
+      "newRecord": "New record! 🏆",
+      "empty": "Nothing yet. Tap the + 😏",
+      "prevMonth": "Previous month",
+      "nextMonth": "Next month",
+      "pickHint": "Tap a day to change it."
     }
   }
 }

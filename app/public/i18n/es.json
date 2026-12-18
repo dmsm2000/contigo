@@ -1633,6 +1633,24 @@
       "partnerHere": "{{name}} está en la sala",
       "partnerAway": "Esperando a {{name}}…",
       "ended": "Este juego ha terminado."
+    },
+    "counter": {
+      "title": "Nuestro contador",
+      "month": "Mes",
+      "today": "Hoy",
+      "backToday": "volver a hoy",
+      "minus": "Quitar una",
+      "plus": "Una más",
+      "time_one": "vez",
+      "time_other": "veces",
+      "thisMonth": "Este mes",
+      "always": "Siempre",
+      "record": "Récord: {{count}} veces · {{date}}",
+      "newRecord": "¡Nuevo récord! 🏆",
+      "empty": "Todavía nada. Pulsad el + 😏",
+      "prevMonth": "Mes anterior",
+      "nextMonth": "Mes siguiente",
+      "pickHint": "Toca un día para cambiarlo."
     }
   }
 }

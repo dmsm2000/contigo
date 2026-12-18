@@ -1,0 +1,346 @@
+:host {
+  display: block;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+
+  &:focus-visible {
+    outline: 2px solid var(--q-ac);
+    outline-offset: 3px;
+  }
+
+  &:disabled {
+    opacity: 0.35;
+    cursor: default;
+  }
+}
+
+.counter {
+  position: relative;
+  overflow: hidden;
+  padding: 18px 20px 16px;
+  border-radius: 26px;
+  border: 1px solid var(--q-line);
+  background: linear-gradient(160deg, rgba(255, 179, 107, 0.14), rgba(255, 79, 123, 0.1) 45%, rgba(255, 255, 255, 0.03));
+  text-align: center;
+  transition: box-shadow 0.4s ease;
+
+  &.party {
+    box-shadow: 0 0 0 2px var(--q-ac2), 0 20px 60px -20px rgba(255, 179, 107, 0.8);
+  }
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  h2 {
+    margin: 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--ct-font-display, inherit);
+    font-size: 19px;
+    font-weight: 800;
+
+    ion-icon {
+      color: var(--q-ac2);
+    }
+  }
+}
+
+.month-btn {
+  min-height: 32px;
+  padding: 0 12px;
+  border: 1px solid var(--q-line);
+  border-radius: 12px;
+  background: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--q-mu);
+
+  &.on {
+    border-color: var(--q-ac2);
+    color: var(--q-ac2);
+  }
+}
+
+.day {
+  margin: 14px 0 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--q-mu);
+}
+
+.link {
+  margin-left: 6px;
+  border: 0;
+  background: none;
+  color: var(--q-ac2);
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+.dial {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 26px;
+  margin-top: 6px;
+}
+
+.step {
+  width: 52px;
+  height: 52px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--q-card);
+  display: grid;
+  place-items: center;
+  font-size: 24px;
+  transition: transform 0.12s ease;
+
+  &:active:not(:disabled) {
+    transform: scale(0.9);
+  }
+
+  &.plus {
+    width: 64px;
+    height: 64px;
+    background: linear-gradient(135deg, var(--q-ac), #c2185b);
+    color: #fff;
+    font-size: 30px;
+    box-shadow: 0 10px 26px -10px rgba(255, 79, 123, 0.8);
+  }
+}
+
+.value {
+  min-width: 90px;
+  font-family: var(--ct-font-display, inherit);
+  font-size: 76px;
+  font-weight: 800;
+  line-height: 1;
+  animation: pop 0.35s cubic-bezier(0.2, 0.9, 0.3, 1.5) both;
+}
+
+@keyframes pop {
+  from {
+    transform: scale(0.7);
+    opacity: 0.4;
+  }
+}
+
+.unit {
+  margin: 2px 0 0;
+  font-size: 14px;
+  color: var(--q-mu);
+}
+
+.error {
+  margin: 6px 0 0;
+  color: var(--q-ac2);
+  font-size: 13px;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin: 16px 0 0;
+
+  div {
+    padding: 10px 4px;
+    border-radius: 16px;
+    background: rgba(0, 0, 0, 0.22);
+  }
+
+  dt {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+    text-transform: uppercase;
+    color: var(--q-mu);
+  }
+
+  dd {
+    margin: 2px 0 0;
+    font-family: var(--ct-font-display, inherit);
+    font-size: 24px;
+    font-weight: 800;
+  }
+}
+
+.record {
+  width: 100%;
+  margin-top: 10px;
+  padding: 11px 14px;
+  border: 1px solid rgba(255, 179, 107, 0.35);
+  border-radius: 16px;
+  background: rgba(255, 179, 107, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--q-ac2);
+
+  ion-icon {
+    font-size: 18px;
+  }
+}
+
+.hint {
+  margin: 10px 0 0;
+  font-size: 13px;
+  color: var(--q-mu);
+}
+
+// O recorde batido: emojis a saltar do número.
+.burst {
+  position: absolute;
+  top: 120px;
+  left: 50%;
+  pointer-events: none;
+
+  span {
+    position: absolute;
+    font-size: 22px;
+    animation: fly 1.8s cubic-bezier(0.1, 0.8, 0.3, 1) both;
+  }
+}
+
+@keyframes fly {
+  from {
+    transform: rotate(var(--a)) translateY(0) rotate(calc(-1 * var(--a))) scale(0.4);
+    opacity: 1;
+  }
+  to {
+    transform: rotate(var(--a)) translateY(-130px) rotate(calc(-1 * var(--a))) scale(1.1);
+    opacity: 0;
+  }
+}
+
+.new-record {
+  margin: 6px 0 0;
+  font-family: var(--ct-font-display, inherit);
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--q-ac2);
+  animation: pop 0.5s cubic-bezier(0.2, 0.9, 0.3, 1.5) both;
+}
+
+// ---- O mês ----
+
+.month {
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--q-line);
+}
+
+.fade {
+  animation: fade 0.3s ease both;
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+.month-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+
+  button {
+    width: 36px;
+    height: 36px;
+    border: 0;
+    border-radius: 50%;
+    background: var(--q-card);
+    display: grid;
+    place-items: center;
+  }
+
+  strong {
+    font-size: 15px;
+  }
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 5px;
+}
+
+.wd {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--q-mu);
+}
+
+.cell {
+  position: relative;
+  aspect-ratio: 1;
+  border: 0;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.04);
+  display: grid;
+  place-items: center;
+  font-size: 13px;
+  font-weight: 600;
+
+  small {
+    position: absolute;
+    right: 3px;
+    bottom: 1px;
+    font-size: 10px;
+    font-weight: 800;
+  }
+
+  &[data-heat='1'] {
+    background: rgba(255, 79, 123, 0.25);
+  }
+
+  &[data-heat='2'] {
+    background: rgba(255, 79, 123, 0.45);
+  }
+
+  &[data-heat='3'] {
+    background: rgba(255, 79, 123, 0.65);
+  }
+
+  &[data-heat='4'] {
+    background: linear-gradient(135deg, var(--q-ac), var(--q-ac2));
+    color: #fff;
+  }
+
+  &.today {
+    box-shadow: inset 0 0 0 1.5px var(--q-mu);
+  }
+
+  &.sel {
+    box-shadow: inset 0 0 0 2px #fff;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .value,
+  .burst span,
+  .new-record,
+  .fade {
+    animation: none !important;
+  }
+}

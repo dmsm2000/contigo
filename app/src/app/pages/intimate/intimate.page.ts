@@ -17,6 +17,7 @@ import {
 } from '../../core/intimate.logic';
 import { IntimateService } from '../../core/intimate.service';
 import { drawCard, inRoom, newGame, next, pause, PLAY_GAMES, PlayGame, PlayState, resume, rollDice, spin, startTimer } from '../../core/intimate-play.logic';
+import { RoomCounterComponent } from './counter.component';
 import { PlayAction, RoomPlayComponent } from './play.component';
 import { LanguageService } from '../../core/language.service';
 import { ProfileService } from '../../core/profile.service';
@@ -46,7 +47,7 @@ const KEYS = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '', '0', 'del'];
  */
 @Component({
   selector: 'app-intimate',
-  imports: [IonContent, IonIcon, TranslocoPipe, RoomPlayComponent],
+  imports: [IonContent, IonIcon, TranslocoPipe, RoomCounterComponent, RoomPlayComponent],
   templateUrl: './intimate.page.html',
   styleUrl: './intimate.page.scss',
 })

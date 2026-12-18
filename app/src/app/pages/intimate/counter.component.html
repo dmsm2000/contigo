@@ -1,0 +1,92 @@
+<article class="counter" [class.party]="celebrate()">
+  <header class="head">
+    <h2><ion-icon name="flame" aria-hidden="true"></ion-icon>{{ 'intimate.counter.title' | transloco }}</h2>
+    <button type="button" class="month-btn" [class.on]="showMonth()" [attr.aria-expanded]="showMonth()" (click)="showMonth.set(!showMonth())">
+      <ion-icon name="calendar-outline" aria-hidden="true"></ion-icon>{{ 'intimate.counter.month' | transloco }}
+    </button>
+  </header>
+
+  <p class="day">
+    {{ dayLabel() }}
+    @if (!isToday()) {
+      <button type="button" class="link" (click)="backToToday()">{{ 'intimate.counter.backToday' | transloco }}</button>
+    }
+  </p>
+
+  <div class="dial">
+    <button type="button" class="step" (click)="change(-1)" [disabled]="!stats().day" [attr.aria-label]="'intimate.counter.minus' | transloco">
+      <ion-icon name="remove" aria-hidden="true"></ion-icon>
+    </button>
+    @for (n of [bump()]; track n) {
+      <span class="value" aria-live="polite">{{ stats().day }}</span>
+    }
+    <button type="button" class="step plus" (click)="change(1)" [attr.aria-label]="'intimate.counter.plus' | transloco">
+      <ion-icon name="add" aria-hidden="true"></ion-icon>
+    </button>
+  </div>
+  <p class="unit">{{ (stats().day === 1 ? 'intimate.counter.time_one' : 'intimate.counter.time_other') | transloco }}</p>
+  @if (failed()) {
+    <p class="error" role="alert">{{ 'intimate.pin.failed' | transloco }}</p>
+  }
+
+  @if (celebrate()) {
+    <div class="burst" aria-hidden="true">
+      @for (i of [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]; track i) {
+        <span [style.--a]="i * 30 + 'deg'">{{ i % 3 === 0 ? '🏆' : i % 3 === 1 ? '💗' : '🔥' }}</span>
+      }
+    </div>
+    <p class="new-record" role="status">{{ 'intimate.counter.newRecord' | transloco }}</p>
+  }
+
+  <dl class="stats">
+    <div><dt>{{ 'intimate.counter.thisMonth' | transloco }}</dt><dd>{{ stats().month }}</dd></div>
+    <div><dt>{{ year() }}</dt><dd>{{ stats().year }}</dd></div>
+    <div><dt>{{ 'intimate.counter.always' | transloco }}</dt><dd>{{ stats().total }}</dd></div>
+  </dl>
+
+  @if (stats().record; as record) {
+    <button type="button" class="record" (click)="pick(record.day, false); monthOf.set(record.day); showMonth.set(true)">
+      <ion-icon name="trophy" aria-hidden="true"></ion-icon>
+      <span>{{ 'intimate.counter.record' | transloco: { count: record.times, date: recordDate() } }}</span>
+    </button>
+  } @else {
+    <p class="hint">{{ 'intimate.counter.empty' | transloco }}</p>
+  }
+
+  @if (showMonth()) {
+    <section class="month fade">
+      <div class="month-head">
+        <button type="button" (click)="moveMonth(-1)" [attr.aria-label]="'intimate.counter.prevMonth' | transloco"><ion-icon name="chevron-back-outline" aria-hidden="true"></ion-icon></button>
+        <strong>{{ monthLabel() }}</strong>
+        <button type="button" (click)="moveMonth(1)" [disabled]="!canNextMonth()" [attr.aria-label]="'intimate.counter.nextMonth' | transloco"><ion-icon name="chevron-forward-outline" aria-hidden="true"></ion-icon></button>
+      </div>
+      <div class="grid">
+        @for (w of weekdays(); track $index) {
+          <span class="wd" aria-hidden="true">{{ w }}</span>
+        }
+        @for (cell of grid(); track $index) {
+          @if (cell.date) {
+            <button
+              type="button"
+              class="cell"
+              [attr.data-heat]="heat(cell.times)"
+              [class.sel]="cell.day === day()"
+              [class.today]="cell.day === today()"
+              [disabled]="cell.future"
+              (click)="pick(cell.day, cell.future)"
+              [attr.aria-label]="cell.date + ': ' + cell.times"
+            >
+              <span>{{ cell.date }}</span>
+              @if (cell.times) {
+                <small>{{ cell.times }}</small>
+              }
+            </button>
+          } @else {
+            <span></span>
+          }
+        }
+      </div>
+      <p class="hint">{{ 'intimate.counter.pickHint' | transloco }}</p>
+    </section>
+  }
+</article>

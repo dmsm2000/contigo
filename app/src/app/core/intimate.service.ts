@@ -11,6 +11,7 @@ import {
   toPrompt,
   YnmAnswer,
 } from './intimate.logic';
+import { applyDelta, LogEntry } from './intimate-log.logic';
 import { parsePlay, PlayState } from './intimate-play.logic';
 import { SupabaseService } from './supabase.service';
 
@@ -34,6 +35,8 @@ export class IntimateService {
   readonly room = signal<PlayState | null>(null);
   readonly present = signal<Record<string, string>>({});
   readonly inRoom = signal(false);
+  /** O contador: as vezes de cada dia. */
+  readonly log = signal<LogEntry[]>([]);
   private channel: RealtimeChannel | null = null;
   readonly progress = signal<Progress>(new Map());
   private readonly matchRows = signal<{ prompt_id: string; together: string }[]>([]);
@@ -53,6 +56,7 @@ export class IntimateService {
     this.unlocked.set(false);
     this.prompts.set([]);
     this.playables.set([]);
+    this.log.set([]);
     this.progress.set(new Map());
     this.matchRows.set([]);
   }
@@ -93,7 +97,7 @@ export class IntimateService {
     const all = (prompts.data ?? []).map(toPrompt);
     this.prompts.set(all.filter((p) => p.game === 'ynm'));
     this.playables.set(all.filter((p) => p.game !== 'ynm'));
-    await this.loadRoom().catch(() => undefined);
+    await Promise.all([this.loadRoom().catch(() => undefined), this.loadLog().catch(() => undefined)]);
     this.listen();
     this.progress.set(toProgress((progress.data ?? []) as { prompt_id: string; person: string }[]));
     this.matchRows.set((matches.data ?? []) as { prompt_id: string; together: string }[]);
@@ -144,6 +148,7 @@ export class IntimateService {
           if (!next || !current || next.seq >= current.seq || next.game !== current.game || next.players.join() !== current.players.join()) this.room.set(next);
           this.present.set(row.present ?? {});
         })
+        .on('postgres_changes', { event: '*', schema: 'public', table: 'intimate_log' }, () => void this.loadLog().catch(() => undefined))
         .subscribe();
     }
   }
@@ -174,5 +179,24 @@ export class IntimateService {
     this.room.set(state);
     const { error } = await this.supabase.from('intimate_room').update({ state: state ?? {}, updated_by: this.auth.userId(), updated_at: new Date().toISOString() }).eq('id', 1);
     if (error) throw error;
+  }
+
+  // ---- O contador ----
+
+  private async loadLog(): Promise<void> {
+    if (!this.unlocked()) return;
+    const { data, error } = await this.supabase.from('intimate_log').select('day, times').order('day').returns<LogEntry[]>();
+    if (error) throw error;
+    this.log.set(data ?? []);
+  }
+
+  /** Soma ou tira uma vez num dia: já no ecrã, e na base de dados (que é quem conta, se os dois carregarem ao mesmo tempo). */
+  async addTimes(day: string, delta: 1 | -1): Promise<void> {
+    this.log.update((entries) => applyDelta(entries, day, delta));
+    const { error } = await this.supabase.rpc('intimate_log_add', { p_day: day, p_delta: delta });
+    if (error) {
+      await this.loadLog().catch(() => undefined);
+      throw error;
+    }
   }
 }

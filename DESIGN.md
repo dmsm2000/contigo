@@ -460,5 +460,6 @@ Um canto só dos dois, com outra cara (sempre escura, tons de vinho) e fora das 
   - **Aqui:** num telemóvel, à vez; o jogo vive só nesse telemóvel.
   - **À distância:** uma sala partilhada (`intimate_room`, uma linha, em tempo real). Guarda só o estado do jogo (ids, vez, temporizador), nunca textos; os dois veem a mesma carta, os mesmos dados e a roleta a girar ao mesmo tempo. Mostra se o outro está na sala, e no início do modo aparece "Lucía está na sala a jogar Cartas · Entrar". Ao sair do modo (ou com a app em segundo plano) sai-se da sala.
   - As cartas e as faces dos dados vêm do mesmo `quarto-conteudo.local.sql` (fora do GitHub).
+- **O nosso contador (18 dez):** o primeiro cartão do Quarto. Quantas vezes hoje (ou noutro dia, escolhido no calendário do mês), com − e +; o mês, o ano e o total; e o **recorde** (o dia com mais vezes; no empate, o primeiro). Passar o recorde dá festa (emojis e vibração). Uma linha por dia em `intimate_log`, que só muda pela função `intimate_log_add` (soma ou tira uma de cada vez, para os dois poderem carregar ao mesmo tempo); um dia a zero desaparece. Os dois veem as mudanças do outro na hora.
 - **Por fazer (fase 3):** desafios para o próximo encontro, vales +18 e, se quiserem, um aviso discreto sem conteúdo.
 
