@@ -1,4 +1,4 @@
-import { Component, computed, inject, OnDestroy, signal } from '@angular/core';
+import { Component, computed, effect, inject, OnDestroy, signal } from '@angular/core';
 import { IonContent, IonIcon, NavController, ViewWillEnter, ViewDidLeave } from '@ionic/angular';
 import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 import { addIcons } from 'ionicons';
@@ -101,6 +101,24 @@ export class IntimatePage implements ViewWillEnter, ViewDidLeave, OnDestroy {
 
   constructor() {
     addIcons({ backspaceOutline, closeOutline, flame, heart, lockClosedOutline, refreshOutline, swapHorizontalOutline });
+    // Fechou por fora (a app foi para segundo plano): tapa logo tudo e volta a pedir o PIN.
+    let wasUnlocked = false;
+    effect(() => {
+      const unlocked = this.intimate.unlocked();
+      if (wasUnlocked && !unlocked) this.relock();
+      wasUnlocked = unlocked;
+    });
+  }
+
+  private relock(): void {
+    this.round.set([]);
+    this.queue.set([]);
+    this.index.set(0);
+    this.player.set(null);
+    this.firstPin = '';
+    this.currentPin = '';
+    this.reset();
+    this.view.set('pinEnter');
   }
 
   async ionViewWillEnter(): Promise<void> {
