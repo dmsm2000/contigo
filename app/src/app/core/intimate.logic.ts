@@ -6,8 +6,12 @@ export const INTIMATE_LEVELS: readonly IntimateLevel[] = [1, 2, 3];
 
 export const PIN_LENGTH = 4;
 
+/** ynm: Sim, Não, Talvez · truth/dare: cartas · dice_action/dice_place: as faces dos dados. */
+export type IntimateGame = 'ynm' | 'truth' | 'dare' | 'dice_action' | 'dice_place';
+
 export interface IntimatePromptRow {
   id: string;
+  game?: string;
   level: number;
   position: number;
   text_pt: string;
@@ -17,6 +21,7 @@ export interface IntimatePromptRow {
 
 export interface IntimatePrompt {
   id: string;
+  game: IntimateGame;
   level: IntimateLevel;
   position: number;
   text: Record<'pt' | 'es' | 'en', string>;
@@ -24,7 +29,8 @@ export interface IntimatePrompt {
 
 export function toPrompt(row: IntimatePromptRow): IntimatePrompt {
   const level = Math.min(3, Math.max(1, Math.round(row.level))) as IntimateLevel;
-  return { id: row.id, level, position: row.position, text: { pt: row.text_pt, es: row.text_es || row.text_pt, en: row.text_en || row.text_pt } };
+  const game = (['truth', 'dare', 'dice_action', 'dice_place'].includes(row.game ?? '') ? row.game : 'ynm') as IntimateGame;
+  return { id: row.id, game, level, position: row.position, text: { pt: row.text_pt, es: row.text_es || row.text_pt, en: row.text_en || row.text_pt } };
 }
 
 /** O que cada pessoa já respondeu (sem se saber o quê): pessoa → perguntas. */

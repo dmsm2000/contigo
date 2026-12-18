@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { answeredCount, IntimatePrompt, nextRound, pushDigit, secondTurn, toMatches, toProgress, toPrompt, upToLevel } from './intimate.logic';
 
 const p = (id: string, level: 1 | 2 | 3, position: number): IntimatePrompt =>
-  toPrompt({ id, level, position, text_pt: `pt ${id}`, text_es: id === 'a' ? null : `es ${id}`, text_en: null });
+  toPrompt({ id, game: 'ynm', level, position, text_pt: `pt ${id}`, text_es: id === 'a' ? null : `es ${id}`, text_en: null });
 
 const prompts = [p('c', 2, 3), p('a', 1, 1), p('b', 1, 2), p('d', 3, 4)];
 

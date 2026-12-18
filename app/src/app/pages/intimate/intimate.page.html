@@ -73,6 +73,39 @@
             }
           </article>
 
+          <article class="game games">
+            <div class="games-head">
+              <h1>{{ 'intimate.play.title' | transloco }}</h1>
+              <div class="where" role="radiogroup" [attr.aria-label]="'intimate.play.whereLabel' | transloco">
+                <button type="button" role="radio" [class.on]="where() === 'here'" [attr.aria-checked]="where() === 'here'" (click)="where.set('here')">{{ 'intimate.play.here' | transloco }}</button>
+                <button type="button" role="radio" [class.on]="where() === 'room'" [attr.aria-checked]="where() === 'room'" (click)="where.set('room')">{{ 'intimate.play.room' | transloco }}</button>
+              </div>
+            </div>
+            <p class="hint">{{ (where() === 'here' ? 'intimate.play.hereHint' : 'intimate.play.roomHint') | transloco: { name: partnerName() } }}</p>
+
+            @if (roomInvite(); as game) {
+              <button class="invite" type="button" (click)="joinRoomGame()">
+                <span class="dot" aria-hidden="true"></span>
+                <span>{{ 'intimate.play.invite' | transloco: { name: partnerName(), game: ('intimate.play.games.' + game | transloco) } }}</span>
+                <strong>{{ 'intimate.play.join' | transloco }}</strong>
+              </button>
+            }
+
+            @if (intimate.playables().length) {
+              <div class="tiles">
+                @for (g of playGames; track g) {
+                  <button type="button" class="tile" (click)="startGame(g)">
+                    <ion-icon [name]="gameIcons[g]" aria-hidden="true"></ion-icon>
+                    <strong>{{ 'intimate.play.games.' + g | transloco }}</strong>
+                    <small>{{ 'intimate.play.about.' + g | transloco }}</small>
+                  </button>
+                }
+              </div>
+            } @else {
+              <p class="muted">{{ 'intimate.empty' | transloco }}</p>
+            }
+          </article>
+
           <footer class="foot">
             <button type="button" (click)="changePin()"><ion-icon name="lock-closed-outline" aria-hidden="true"></ion-icon>{{ 'intimate.pin.change' | transloco }}</button>
             @if (intimate.prompts().length) {
@@ -161,6 +194,26 @@
           }
           <button class="cta ghost" type="button" (click)="home()">{{ 'intimate.ynm.back' | transloco }}</button>
         </section>
+      }
+
+      @case ('game') {
+        @if (playing(); as state) {
+          <app-room-play
+            [state]="state"
+            [prompts]="intimate.playables()"
+            [names]="names()"
+            [language]="language()"
+            [remote]="where() === 'room'"
+            [partnerHere]="partnerHere()"
+            [partnerName]="partnerName()"
+            (act)="play($event)"
+          />
+        } @else {
+          <section class="center fade">
+            <p class="muted">{{ 'intimate.play.ended' | transloco }}</p>
+            <button class="cta ghost small" type="button" (click)="leaveGame()">{{ 'intimate.ynm.back' | transloco }}</button>
+          </section>
+        }
       }
 
       @default {

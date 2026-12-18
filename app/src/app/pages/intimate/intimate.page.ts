@@ -1,8 +1,8 @@
-import { Component, computed, effect, inject, OnDestroy, signal } from '@angular/core';
+import { Component, computed, DestroyRef, effect, inject, OnDestroy, signal } from '@angular/core';
 import { IonContent, IonIcon, NavController, ViewWillEnter, ViewDidLeave } from '@ionic/angular';
 import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 import { addIcons } from 'ionicons';
-import { backspaceOutline, closeOutline, flame, heart, lockClosedOutline, refreshOutline, swapHorizontalOutline } from 'ionicons/icons';
+import { backspaceOutline, closeOutline, diceOutline, flame, heart, layersOutline, lockClosedOutline, refreshOutline, swapHorizontalOutline, syncOutline } from 'ionicons/icons';
 import { AuthService } from '../../core/auth.service';
 import {
   answeredCount,
@@ -16,6 +16,8 @@ import {
   YnmAnswer,
 } from '../../core/intimate.logic';
 import { IntimateService } from '../../core/intimate.service';
+import { drawCard, inRoom, newGame, next, pause, PLAY_GAMES, PlayGame, PlayState, resume, rollDice, spin, startTimer } from '../../core/intimate-play.logic';
+import { PlayAction, RoomPlayComponent } from './play.component';
 import { LanguageService } from '../../core/language.service';
 import { ProfileService } from '../../core/profile.service';
 
@@ -31,7 +33,8 @@ type View =
   | 'handoff'
   | 'reveal'
   | 'soloDone'
-  | 'matches';
+  | 'matches'
+  | 'game';
 
 const ROUND_TOGETHER = 8;
 const ROUND_SOLO = 10;
@@ -43,7 +46,7 @@ const KEYS = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '', '0', 'del'];
  */
 @Component({
   selector: 'app-intimate',
-  imports: [IonContent, IonIcon, TranslocoPipe],
+  imports: [IonContent, IonIcon, TranslocoPipe, RoomPlayComponent],
   templateUrl: './intimate.page.html',
   styleUrl: './intimate.page.scss',
 })
@@ -92,6 +95,23 @@ export class IntimatePage implements ViewWillEnter, ViewDidLeave, OnDestroy {
     return rows.map((person) => ({ ...person, count: answeredCount(this.intimate.prompts(), this.intimate.progress(), person.id, this.level()) }));
   });
 
+  // ---- Cartas, dados e roleta ----
+
+  protected readonly playGames = PLAY_GAMES;
+  protected readonly gameIcons: Record<PlayGame, string> = { cards: 'layers-outline', dice: 'dice-outline', roulette: 'sync-outline' };
+  /** Onde se joga: aqui (um telemóvel) ou na sala (cada um no seu). */
+  protected readonly where = signal<'here' | 'room'>('here');
+  private readonly local = signal<PlayState | null>(null);
+  protected readonly playing = computed(() => (this.where() === 'room' ? this.intimate.room() : this.local()));
+  protected readonly names = computed<Record<string, string>>(() => Object.fromEntries(this.people().map((p) => [p.id, p.name])));
+  protected readonly clock = signal(Date.now());
+  protected readonly partnerHere = computed(() => inRoom(this.intimate.present(), this.partner()?.id ?? null, this.clock()));
+  /** O outro está na sala com um jogo a decorrer: dá para entrar. */
+  protected readonly roomInvite = computed(() => {
+    const room = this.intimate.room();
+    return room && this.partnerHere() && !this.intimate.inRoom() ? room.game : null;
+  });
+
   protected readonly current = computed(() => this.queue()[this.index()] ?? null);
   protected readonly matchesShown = computed(() => this.intimate.matches().filter((m) => m.prompt.level <= this.level()));
   protected readonly roundMatches = computed(() => {
@@ -100,8 +120,11 @@ export class IntimatePage implements ViewWillEnter, ViewDidLeave, OnDestroy {
   });
 
   constructor() {
-    addIcons({ backspaceOutline, closeOutline, flame, heart, lockClosedOutline, refreshOutline, swapHorizontalOutline });
+    addIcons({ backspaceOutline, closeOutline, diceOutline, flame, heart, layersOutline, lockClosedOutline, refreshOutline, swapHorizontalOutline, syncOutline });
     // Fechou por fora (a app foi para segundo plano): tapa logo tudo e volta a pedir o PIN.
+    // O relógio da presença na sala.
+    const clock = setInterval(() => this.clock.set(Date.now()), 30_000);
+    inject(DestroyRef).onDestroy(() => clearInterval(clock));
     let wasUnlocked = false;
     effect(() => {
       const unlocked = this.intimate.unlocked();
@@ -111,6 +134,7 @@ export class IntimatePage implements ViewWillEnter, ViewDidLeave, OnDestroy {
   }
 
   private relock(): void {
+    this.local.set(null);
     this.round.set([]);
     this.queue.set([]);
     this.index.set(0);
@@ -324,6 +348,64 @@ export class IntimatePage implements ViewWillEnter, ViewDidLeave, OnDestroy {
     } catch {
       this.notice.set(this.transloco.translate('intimate.pin.failed'));
     }
+  }
+
+  protected async startGame(game: PlayGame): Promise<void> {
+    const me = this.me();
+    if (!me) return;
+    const players = [me, ...(this.partner() ? [this.partner()!.id] : [])];
+    const state = newGame(game, this.level(), players);
+    this.notice.set(null);
+    if (this.where() === 'room') {
+      try {
+        await this.intimate.joinRoom();
+        await this.intimate.setRoom(state);
+      } catch {
+        this.notice.set(this.transloco.translate('intimate.pin.failed'));
+        return;
+      }
+    } else {
+      this.local.set(state);
+    }
+    this.view.set('game');
+  }
+
+  /** Entrar no jogo que o outro já começou na sala. */
+  protected async joinRoomGame(): Promise<void> {
+    this.where.set('room');
+    await this.intimate.joinRoom();
+    if (this.intimate.room()) this.view.set('game');
+  }
+
+  protected async play(action: PlayAction): Promise<void> {
+    const state = this.playing();
+    if (!state) return;
+    if (action.type === 'leave') {
+      await this.leaveGame();
+      return;
+    }
+    const now = Date.now();
+    const pool = this.intimate.playables();
+    const nextState =
+      action.type === 'card' ? drawCard(state, action.kind, pool)
+      : action.type === 'roll' ? rollDice(state, pool)
+      : action.type === 'spin' ? spin(state, pool)
+      : action.type === 'next' ? next(state)
+      : action.type === 'timer' ? startTimer(state, action.seconds, now)
+      : action.type === 'pause' ? pause(state, now)
+      : resume(state, now);
+    if (nextState === state) return;
+    if (this.where() === 'room') {
+      await this.intimate.setRoom(nextState).catch(() => this.notice.set(this.transloco.translate('intimate.pin.failed')));
+    } else {
+      this.local.set(nextState);
+    }
+  }
+
+  protected async leaveGame(): Promise<void> {
+    this.local.set(null);
+    if (this.intimate.inRoom()) await this.intimate.leaveRoom();
+    await this.home();
   }
 
   protected flames(level: number): unknown[] {

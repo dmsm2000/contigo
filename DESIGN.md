@@ -456,5 +456,9 @@ Um canto só dos dois, com outra cara (sempre escura, tons de vinho) e fora das 
   - **À distância:** cada um no seu telemóvel; as coincidências aparecem quando o outro também responder.
   - Níveis (suave, picante, ousado) escolhidos antes de jogar. "Recomeçar as minhas respostas" apaga só as de quem tem a sessão.
 - **O conteúdo não está no GitHub:** as perguntas vivem na base de dados e carregam-se com `manual/quarto-conteudo.local.sql` (ignorado pelo git; há um `quarto-conteudo.example.sql`). O código do modo é público, o conteúdo e as respostas não.
-- **Por fazer:** cartas com níveis, dados e roleta (no mesmo telemóvel e à distância, numa sala partilhada em tempo real), desafios para o próximo encontro e vales +18.
+- **Jogos (fase 2, 18 dez):** cartas (verdade ou desafio), dados (ação, sítio do corpo e tempo, com temporizador) e roleta (calha a um dos dois, que tira uma verdade ou um desafio), até ao nível escolhido. Em todos: "Passo" (sem explicações), **Pausa** (para tudo, também o temporizador) e "Sair do jogo".
+  - **Aqui:** num telemóvel, à vez; o jogo vive só nesse telemóvel.
+  - **À distância:** uma sala partilhada (`intimate_room`, uma linha, em tempo real). Guarda só o estado do jogo (ids, vez, temporizador), nunca textos; os dois veem a mesma carta, os mesmos dados e a roleta a girar ao mesmo tempo. Mostra se o outro está na sala, e no início do modo aparece "Lucía está na sala a jogar Cartas · Entrar". Ao sair do modo (ou com a app em segundo plano) sai-se da sala.
+  - As cartas e as faces dos dados vêm do mesmo `quarto-conteudo.local.sql` (fora do GitHub).
+- **Por fazer (fase 3):** desafios para o próximo encontro, vales +18 e, se quiserem, um aviso discreto sem conteúdo.
 

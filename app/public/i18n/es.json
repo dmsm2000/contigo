@@ -1595,6 +1595,44 @@
       "reset": "Empezar de nuevo mis respuestas",
       "resetConfirm": "¿Borrar tus respuestas y empezar de nuevo?",
       "allDoneMine": "Ya has respondido a todo hasta este nivel. Sube un nivel 🔥"
+    },
+    "play": {
+      "title": "Juegos",
+      "whereLabel": "Dónde jugáis",
+      "here": "Aquí",
+      "room": "A distancia",
+      "hereHint": "En un móvil, por turnos.",
+      "roomHint": "Cada uno en su móvil, viendo lo mismo a la vez. Dile a {{name}} que entre también al Dormitorio.",
+      "invite": "{{name}} está en la sala jugando a {{game}}",
+      "join": "Entrar",
+      "games": {
+        "cards": "Cartas",
+        "dice": "Dados",
+        "roulette": "Ruleta"
+      },
+      "about": {
+        "cards": "Verdad o reto",
+        "dice": "Acción, sitio y tiempo",
+        "roulette": "Le toca a quien le toque"
+      },
+      "truth": "Verdad",
+      "dare": "Reto",
+      "done": "Hecho",
+      "pass": "Paso",
+      "roll": "Tirar los dados",
+      "rollAgain": "Otra vez",
+      "start": "Empezar",
+      "timeUp": "¡Tiempo! 💗",
+      "spin": "Girar la ruleta",
+      "pause": "Pausa",
+      "leave": "Salir del juego",
+      "pausedTitle": "Pausa",
+      "pausedText": "Respirad, bebed agua, hablad. Se sigue cuando los dos queráis.",
+      "resume": "Seguir",
+      "stop": "Terminar el juego",
+      "partnerHere": "{{name}} está en la sala",
+      "partnerAway": "Esperando a {{name}}…",
+      "ended": "Este juego ha terminado."
     }
   }
 }

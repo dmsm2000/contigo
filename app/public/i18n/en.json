@@ -1595,6 +1595,44 @@
       "reset": "Start my answers over",
       "resetConfirm": "Delete your answers and start over?",
       "allDoneMine": "You've answered everything up to this level. Go one level up 🔥"
+    },
+    "play": {
+      "title": "Games",
+      "whereLabel": "Where you play",
+      "here": "Here",
+      "room": "Apart",
+      "hereHint": "On one phone, taking turns.",
+      "roomHint": "Each on your own phone, seeing the same thing at once. Tell {{name}} to open the Bedroom too.",
+      "invite": "{{name}} is in the room playing {{game}}",
+      "join": "Join",
+      "games": {
+        "cards": "Cards",
+        "dice": "Dice",
+        "roulette": "Wheel"
+      },
+      "about": {
+        "cards": "Truth or dare",
+        "dice": "Action, spot and time",
+        "roulette": "Whoever it lands on"
+      },
+      "truth": "Truth",
+      "dare": "Dare",
+      "done": "Done",
+      "pass": "Pass",
+      "roll": "Roll the dice",
+      "rollAgain": "Again",
+      "start": "Start",
+      "timeUp": "Time! 💗",
+      "spin": "Spin the wheel",
+      "pause": "Pause",
+      "leave": "Leave game",
+      "pausedTitle": "Pause",
+      "pausedText": "Breathe, drink some water, talk. Carry on when you both want to.",
+      "resume": "Carry on",
+      "stop": "End the game",
+      "partnerHere": "{{name}} is in the room",
+      "partnerAway": "Waiting for {{name}}…",
+      "ended": "This game has ended."
     }
   }
 }

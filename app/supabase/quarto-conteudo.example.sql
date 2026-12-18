@@ -8,3 +8,12 @@ insert into public.intimate_prompts (level, position, text_pt, text_es, text_en)
 (2, 2, 'Pergunta de exemplo', 'Pregunta de ejemplo', 'Example question')
 on conflict (game, text_pt) do update
   set level = excluded.level, position = excluded.position, text_es = excluded.text_es, text_en = excluded.text_en, active = true;
+
+-- Fase 2 (game: truth, dare, dice_action, dice_place):
+insert into public.intimate_prompts (game, level, position, text_pt, text_es, text_en) values
+('truth', 1, 1, 'Uma verdade de exemplo?', '¿Una verdad de ejemplo?', 'An example truth?'),
+('dare', 1, 1, 'Um desafio de exemplo.', 'Un reto de ejemplo.', 'An example dare.'),
+('dice_action', 1, 1, 'Beijar', 'Besar', 'Kiss'),
+('dice_place', 1, 1, 'as mãos', 'las manos', 'the hands')
+on conflict (game, text_pt) do update
+  set level = excluded.level, position = excluded.position, text_es = excluded.text_es, text_en = excluded.text_en, active = true;
