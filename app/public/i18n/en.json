@@ -1541,5 +1541,60 @@
     "snow": "snowing",
     "storm": "thunderstorm",
     "now": "now"
+  },
+  "intimate": {
+    "title": "Bedroom",
+    "tagline": "Just for the two of you. Locks itself when you leave.",
+    "exit": "Leave",
+    "levelLabel": "How far tonight",
+    "levels": {
+      "1": "Gentle",
+      "2": "Spicy",
+      "3": "Daring"
+    },
+    "loadFailed": "Couldn't open. Try again.",
+    "empty": "No questions yet. Run quarto-conteudo.local.sql in Supabase.",
+    "pin": {
+      "pinEnter": "Enter the PIN",
+      "pinCreate": "Choose a 4-digit PIN",
+      "pinConfirm": "Enter it again",
+      "pinCurrent": "Current PIN",
+      "pinNew": "New PIN",
+      "mismatch": "They don't match. Start again.",
+      "wrong": "Wrong PIN",
+      "locked": "Too many tries. Wait 5 minutes.",
+      "failed": "That didn't work. Try again.",
+      "changed": "PIN changed.",
+      "change": "Change PIN",
+      "delete": "Delete"
+    },
+    "ynm": {
+      "title": "Yes, No, Maybe",
+      "intro": "Each of you answers in secret. Only what you both want shows up; a «no» is never seen.",
+      "together": "Play here, together",
+      "solo": "Answer from afar",
+      "soloHint": "Each on your own phone: matches show up once {{name}} answers too.",
+      "progress": "{{done}} of {{total}}",
+      "matches": "Matches",
+      "yes": "Yes",
+      "maybe": "Maybe",
+      "no": "No",
+      "turnOf": "{{name}}'s turn",
+      "handoffTitle": "Pass the phone to {{name}}",
+      "handoffText": "No peeking 😉",
+      "handoffGo": "Start",
+      "revealTitle": "What you both want",
+      "revealNone": "Nothing in common this time. There are more rounds!",
+      "allDone": "You've answered everything up to this level. Try going one level up 🔥",
+      "soloDone": "Done! Matches show up once {{name}} answers.",
+      "again": "Another round",
+      "back": "Back",
+      "bothYes": "You both want it",
+      "bothMaybe": "Maybe…",
+      "noneYet": "No matches yet.",
+      "reset": "Start my answers over",
+      "resetConfirm": "Delete your answers and start over?",
+      "allDoneMine": "You've answered everything up to this level. Go one level up 🔥"
+    }
   }
 }

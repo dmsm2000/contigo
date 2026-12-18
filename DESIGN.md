@@ -446,3 +446,15 @@ O quadro dos dois, que substitui as Ideias. **Estados:** Ideias → Por fazer �
 
 **Início mais limpo (11 dez):** saiu o rodapé "Informação atualizada pela última vez…" (Início, Nós e Definições) e a faixa "Lucía fez N coisas desde a última vez" por baixo do cabeçalho. As novidades ficam só no sininho (com o número) e na página Novidades.
 
+## Modo Quarto (fase 1, 18 dez)
+
+Um canto só dos dois, com outra cara (sempre escura, tons de vinho) e fora das barras da app. **Entrada escondida:** carregar sem largar no logótipo "Conti·GO" (no Início, ou no menu lateral no computador). Nada mais na app o mostra: nem separador, nem cartão, nem novidades, nem avisos.
+
+- **PIN obrigatório** de 4 algarismos. Cria-o quem entrar primeiro; muda-se lá dentro com o atual. Guarda-se cifrado na base de dados (`intimate_settings`, só pelas funções), e ao fim de 5 erros fica fechado 5 minutos. O modo fecha ao sair e quando a app vai para segundo plano.
+- **Sim, Não, Talvez:** cada um responde em segredo; só aparecem as coincidências (os dois "sim", ou "talvez"). As respostas nunca se leem diretamente: as funções só dizem o que cada um já respondeu e as coincidências, por isso um "não" nunca chega ao outro.
+  - **Aqui, os dois:** num telemóvel, à vez. Responde quem tem a sessão, o ecrã pede para passar o telemóvel, o outro responde às mesmas, e no fim aparecem as coincidências da ronda.
+  - **À distância:** cada um no seu telemóvel; as coincidências aparecem quando o outro também responder.
+  - Níveis (suave, picante, ousado) escolhidos antes de jogar. "Recomeçar as minhas respostas" apaga só as de quem tem a sessão.
+- **O conteúdo não está no GitHub:** as perguntas vivem na base de dados e carregam-se com `manual/quarto-conteudo.local.sql` (ignorado pelo git; há um `quarto-conteudo.example.sql`). O código do modo é público, o conteúdo e as respostas não.
+- **Por fazer:** cartas com níveis, dados e roleta (no mesmo telemóvel e à distância, numa sala partilhada em tempo real), desafios para o próximo encontro e vales +18.
+

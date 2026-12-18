@@ -1,3 +1,4 @@
+import { LongPressDirective } from '../shared/long-press.directive';
 import { Component, computed, inject } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { NavigationEnd, Router, RouterLink } from '@angular/router';
@@ -56,6 +57,7 @@ interface NavItem {
 @Component({
   selector: 'app-shell',
   imports: [
+    LongPressDirective,
     IonSplitPane,
     IonMenu,
     IonContent,
@@ -192,5 +194,10 @@ export class ShellPage {
 
   protected toggleTheme(): void {
     void this.profile.setTheme(this.theme.isDark() ? 'light' : 'dark');
+  }
+
+  /** A entrada escondida do modo Quarto: carregar sem largar no logótipo. */
+  protected openRoom(): void {
+    void this.router.navigateByUrl('/quarto');
   }
 }

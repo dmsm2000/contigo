@@ -1,3 +1,4 @@
+import { LongPressDirective } from '../../shared/long-press.directive';
 import { NgTemplateOutlet } from '@angular/common';
 import { PartnerWeatherComponent } from '../../features/profile/partner-weather.component';
 import { JourneyCardComponent } from '../../features/journey/journey-card.component';
@@ -5,7 +6,7 @@ import { MomentsCardComponent } from '../../features/moments/moments-card.compon
 import { ThinkingHeartComponent } from '../../features/thoughts/thinking-heart.component';
 import { UpdateBannerComponent } from '../../features/version/update-banner.component';
 import { Component, computed, DestroyRef, effect, inject, signal } from '@angular/core';
-import { RouterLink } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { IonContent, IonIcon } from '@ionic/angular';
 import { TranslocoPipe } from '@jsverse/transloco';
 import { addIcons } from 'ionicons';
@@ -51,11 +52,12 @@ const DISCOVER_SHOWN = 8;
 
 @Component({
   selector: 'app-home',
-  imports: [IonContent, IonIcon, RouterLink, TranslocoPipe, StarsComponent, AvatarComponent, CountLeafComponent, TripLiveComponent, TasksCardComponent, VouchersCardComponent, UpdateBannerComponent, ThinkingHeartComponent, MomentsCardComponent, JourneyCardComponent, PartnerWeatherComponent, NgTemplateOutlet],
+  imports: [LongPressDirective, IonContent, IonIcon, RouterLink, TranslocoPipe, StarsComponent, AvatarComponent, CountLeafComponent, TripLiveComponent, TasksCardComponent, VouchersCardComponent, UpdateBannerComponent, ThinkingHeartComponent, MomentsCardComponent, JourneyCardComponent, PartnerWeatherComponent, NgTemplateOutlet],
   templateUrl: './home.page.html',
   styleUrl: './home.page.scss',
 })
 export class HomePage {
+  private readonly roomRouter = inject(Router);
   private readonly profile = inject(ProfileService);
   protected readonly people = computed(() => this.profile.people());
   /** A cidade do outro (para o cartão "Madrid agora"), se a escolheu. */
@@ -286,5 +288,10 @@ export class HomePage {
 
   protected open(trip: Trip): void {
     void this.flow.openDetail(trip.id);
+  }
+
+  /** A entrada escondida do modo Quarto: carregar sem largar no logótipo. */
+  protected openRoom(): void {
+    void this.roomRouter.navigateByUrl('/quarto');
   }
 }

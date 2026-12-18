@@ -1541,5 +1541,60 @@
     "snow": "nevando",
     "storm": "tormenta",
     "now": "ahora"
+  },
+  "intimate": {
+    "title": "Dormitorio",
+    "tagline": "Solo para los dos. Se cierra solo al salir.",
+    "exit": "Salir",
+    "levelLabel": "Hasta dónde llegamos hoy",
+    "levels": {
+      "1": "Suave",
+      "2": "Picante",
+      "3": "Atrevido"
+    },
+    "loadFailed": "No se pudo abrir. Inténtalo otra vez.",
+    "empty": "Aún no hay preguntas. Ejecuta quarto-conteudo.local.sql en Supabase.",
+    "pin": {
+      "pinEnter": "Escribe el PIN",
+      "pinCreate": "Elige un PIN de 4 cifras",
+      "pinConfirm": "Escríbelo otra vez",
+      "pinCurrent": "El PIN actual",
+      "pinNew": "El PIN nuevo",
+      "mismatch": "No coinciden. Empieza otra vez.",
+      "wrong": "PIN incorrecto",
+      "locked": "Demasiados intentos. Espera 5 minutos.",
+      "failed": "No se pudo. Inténtalo otra vez.",
+      "changed": "PIN cambiado.",
+      "change": "Cambiar el PIN",
+      "delete": "Borrar"
+    },
+    "ynm": {
+      "title": "Sí, No, Quizás",
+      "intro": "Cada uno responde en secreto. Solo aparece lo que queréis los dos; un «no» nunca se ve.",
+      "together": "Jugar aquí, los dos",
+      "solo": "Responder a distancia",
+      "soloHint": "Cada uno en su móvil: las coincidencias aparecen cuando {{name}} también responda.",
+      "progress": "{{done}} de {{total}}",
+      "matches": "Coincidencias",
+      "yes": "Sí",
+      "maybe": "Quizás",
+      "no": "No",
+      "turnOf": "Turno de {{name}}",
+      "handoffTitle": "Pásale el móvil a {{name}}",
+      "handoffText": "Sin mirar 😉",
+      "handoffGo": "Empezar",
+      "revealTitle": "Lo que queréis los dos",
+      "revealNone": "Esta vez nada en común. ¡Hay más rondas!",
+      "allDone": "Ya habéis respondido a todo hasta este nivel. Probad a subir un nivel 🔥",
+      "soloDone": "¡Hecho! Las coincidencias aparecen cuando {{name}} responda.",
+      "again": "Otra ronda",
+      "back": "Volver",
+      "bothYes": "Los dos queréis",
+      "bothMaybe": "Quizás…",
+      "noneYet": "Aún no hay coincidencias.",
+      "reset": "Empezar de nuevo mis respuestas",
+      "resetConfirm": "¿Borrar tus respuestas y empezar de nuevo?",
+      "allDoneMine": "Ya has respondido a todo hasta este nivel. Sube un nivel 🔥"
+    }
   }
 }

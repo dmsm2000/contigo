@@ -1541,5 +1541,60 @@
     "snow": "a nevar",
     "storm": "trovoada",
     "now": "agora"
+  },
+  "intimate": {
+    "title": "Quarto",
+    "tagline": "Só para os dois. Fecha sozinho quando sais.",
+    "exit": "Sair",
+    "levelLabel": "Até onde vamos hoje",
+    "levels": {
+      "1": "Suave",
+      "2": "Picante",
+      "3": "Ousado"
+    },
+    "loadFailed": "Não deu para abrir. Tenta outra vez.",
+    "empty": "Ainda não há perguntas. Corre o quarto-conteudo.local.sql no Supabase.",
+    "pin": {
+      "pinEnter": "Escreve o PIN",
+      "pinCreate": "Escolhe um PIN de 4 algarismos",
+      "pinConfirm": "Escreve-o outra vez",
+      "pinCurrent": "O PIN atual",
+      "pinNew": "O PIN novo",
+      "mismatch": "Não coincidem. Começa outra vez.",
+      "wrong": "PIN errado",
+      "locked": "Demasiadas tentativas. Espera 5 minutos.",
+      "failed": "Não deu. Tenta outra vez.",
+      "changed": "PIN mudado.",
+      "change": "Mudar o PIN",
+      "delete": "Apagar"
+    },
+    "ynm": {
+      "title": "Sim, Não, Talvez",
+      "intro": "Cada um responde em segredo. Só aparece o que os dois querem; um «não» nunca se vê.",
+      "together": "Jogar aqui, os dois",
+      "solo": "Responder à distância",
+      "soloHint": "Cada um no seu telemóvel: as coincidências aparecem quando {{name}} também responder.",
+      "progress": "{{done}} de {{total}}",
+      "matches": "Coincidências",
+      "yes": "Sim",
+      "maybe": "Talvez",
+      "no": "Não",
+      "turnOf": "Vez de {{name}}",
+      "handoffTitle": "Passa o telemóvel a {{name}}",
+      "handoffText": "Sem espreitar 😉",
+      "handoffGo": "Começar",
+      "revealTitle": "O que os dois querem",
+      "revealNone": "Desta vez nada em comum. Há mais rondas!",
+      "allDone": "Já responderam a tudo até este nível. Experimentem subir um nível 🔥",
+      "soloDone": "Feito! As coincidências aparecem quando {{name}} responder.",
+      "again": "Outra ronda",
+      "back": "Voltar",
+      "bothYes": "Os dois querem",
+      "bothMaybe": "Talvez…",
+      "noneYet": "Ainda não há coincidências.",
+      "reset": "Recomeçar as minhas respostas",
+      "resetConfirm": "Apagar as tuas respostas e começar de novo?",
+      "allDoneMine": "Já respondeste a tudo até este nível. Sobe um nível 🔥"
+    }
   }
 }

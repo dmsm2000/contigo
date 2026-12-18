@@ -1,7 +1,7 @@
 <ion-content>
   <div class="ct-page">
     <header class="top ct-rise" style="--i: 0">
-      <div class="ct-wordmark">Conti<span>·GO</span></div>
+      <div class="ct-wordmark" (appLongPress)="openRoom()">Conti<span>·GO</span></div>
       <a class="ct-icon-btn bell" routerLink="/activity" [attr.aria-label]="(activity.unread() ? 'activity.bellUnread' : 'activity.title') | transloco: { count: activity.unread() }">
         <ion-icon name="notifications-outline" aria-hidden="true"></ion-icon>
         @if (activity.unread()) {

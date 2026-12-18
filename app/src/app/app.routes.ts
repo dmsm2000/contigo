@@ -35,6 +35,12 @@ export const routes: Routes = [
     loadComponent: () => import('./pages/guide/guide.page').then((m) => m.GuidePage),
   },
   {
+    // O modo Quarto: fora das barras da app, com outra cara, atrás de um PIN. Entra-se carregando sem largar no logótipo.
+    path: 'quarto',
+    canActivate: [authGuard],
+    loadComponent: () => import('./pages/intimate/intimate.page').then((m) => m.IntimatePage),
+  },
+  {
     path: '',
     canActivate: [authGuard],
     loadComponent: () => import('./shell/shell.page').then((m) => m.ShellPage),
