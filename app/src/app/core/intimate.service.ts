@@ -1,25 +1,16 @@
 import { computed, inject, Injectable, signal } from '@angular/core';
 import { RealtimeChannel } from '@supabase/supabase-js';
 import { AuthService } from './auth.service';
-import {
-  IntimatePrompt,
-  IntimatePromptRow,
-  Match,
-  Progress,
-  toMatches,
-  toProgress,
-  toPrompt,
-  YnmAnswer,
-} from './intimate.logic';
+import { IntimatePrompt, IntimatePromptRow, LOCK_GRACE_MS, shouldLock, toPrompts } from './intimate.logic';
 import { applyDelta, LogEntry } from './intimate-log.logic';
-import { parsePlay, PlayState } from './intimate-play.logic';
+import { CardKind, parsePlay, PlayState } from './intimate-play.logic';
 import { SupabaseService } from './supabase.service';
 
 export type PinResult = 'ok' | 'wrong' | 'locked';
 
 /**
- * O modo Quarto. Fica aberto só enquanto se está lá: ao sair, ou quando a app vai para segundo plano, fecha e volta a pedir
- * o PIN. As respostas não se leem: só o que cada um já respondeu e as coincidências.
+ * O modo Quarto. Fica aberto só enquanto se está lá. Quando a app vai para segundo plano, tapa-se logo; se voltar em
+ * pouco tempo (o ecrã apagou a meio de um jogo), continua; se não, fecha e volta a pedir o PIN.
  */
 @Injectable({ providedIn: 'root' })
 export class IntimateService {
@@ -27,10 +18,15 @@ export class IntimateService {
   private readonly auth = inject(AuthService);
 
   readonly unlocked = signal(false);
-  /** As perguntas do "Sim, Não, Talvez". */
-  readonly prompts = signal<IntimatePrompt[]>([]);
-  /** As cartas e as faces dos dados. */
+  /** Tapado (a app está em segundo plano). */
+  readonly covered = signal(false);
+  private hiddenAt: number | null = null;
+  /** As cartas, as faces dos dados e os castigos. */
   readonly playables = signal<IntimatePrompt[]>([]);
+  /** As cartas que eu escrevi. */
+  readonly myCards = computed(() => this.playables().filter((p) => p.author && p.author === this.auth.userId()));
+  /** Quantas o outro escreveu (não se mostram: são surpresa). */
+  readonly theirCards = computed(() => this.playables().filter((p) => p.author && p.author !== this.auth.userId()).length);
   /** A sala à distância: o jogo que os dois veem, e quem lá está. */
   readonly room = signal<PlayState | null>(null);
   readonly present = signal<Record<string, string>>({});
@@ -38,27 +34,40 @@ export class IntimateService {
   /** O contador: as vezes de cada dia. */
   readonly log = signal<LogEntry[]>([]);
   private channel: RealtimeChannel | null = null;
-  readonly progress = signal<Progress>(new Map());
-  private readonly matchRows = signal<{ prompt_id: string; together: string }[]>([]);
-  readonly matches = computed<Match[]>(() => toMatches(this.prompts(), this.matchRows()));
 
   constructor() {
     document.addEventListener('visibilitychange', () => {
-      if (document.visibilityState === 'hidden') this.lock();
+      if (document.visibilityState === 'hidden') {
+        if (!this.unlocked()) return;
+        this.hiddenAt = Date.now();
+        this.covered.set(true);
+        // Sem tempo de graça em segundo plano a sério: se o telemóvel não voltar, fecha-se ao fim do tempo.
+        setTimeout(() => {
+          if (this.hiddenAt !== null && document.visibilityState === 'hidden') this.lock();
+        }, LOCK_GRACE_MS + 1000);
+        return;
+      }
+      if (this.unlocked() && shouldLock(this.hiddenAt, Date.now())) this.lock();
+      else if (this.unlocked() && this.hiddenAt !== null) {
+        // Voltou a tempo: o que o outro fez entretanto (a ligação pode ter caído).
+        void this.loadRoom().catch(() => undefined);
+        void this.loadLog().catch(() => undefined);
+      }
+      this.hiddenAt = null;
+      this.covered.set(false);
     });
   }
 
   lock(): void {
     void this.leaveRoom();
     this.stopListening();
+    this.hiddenAt = null;
+    this.covered.set(false);
     this.room.set(null);
     this.present.set({});
     this.unlocked.set(false);
-    this.prompts.set([]);
     this.playables.set([]);
     this.log.set([]);
-    this.progress.set(new Map());
-    this.matchRows.set([]);
   }
 
   async hasPin(): Promise<boolean> {
@@ -88,43 +97,37 @@ export class IntimateService {
 
   async load(): Promise<void> {
     if (!this.unlocked()) return;
-    const [prompts, progress, matches] = await Promise.all([
-      this.supabase.from('intimate_prompts').select('id, game, level, position, text_pt, text_es, text_en').eq('active', true).returns<IntimatePromptRow[]>(),
-      this.supabase.rpc('intimate_progress'),
-      this.supabase.rpc('intimate_matches'),
-    ]);
-    if (prompts.error || progress.error || matches.error) throw prompts.error ?? progress.error ?? matches.error;
-    const all = (prompts.data ?? []).map(toPrompt);
-    this.prompts.set(all.filter((p) => p.game === 'ynm'));
-    this.playables.set(all.filter((p) => p.game !== 'ynm'));
-    await Promise.all([this.loadRoom().catch(() => undefined), this.loadLog().catch(() => undefined)]);
+    await Promise.all([this.loadPrompts(), this.loadRoom().catch(() => undefined), this.loadLog().catch(() => undefined)]);
     this.listen();
-    this.progress.set(toProgress((progress.data ?? []) as { prompt_id: string; person: string }[]));
-    this.matchRows.set((matches.data ?? []) as { prompt_id: string; together: string }[]);
   }
 
-  /** Responde já no ecrã; a base de dados guarda por trás. */
-  async answer(prompt: string, person: string, answer: YnmAnswer): Promise<void> {
-    this.progress.update((current) => {
-      const next = new Map(current);
-      next.set(person, new Set([...(current.get(person) ?? []), prompt]));
-      return next;
-    });
-    const { error } = await this.supabase.rpc('intimate_answer', { p_prompt: prompt, p_person: person, p_answer: answer });
+  private async loadPrompts(): Promise<void> {
+    const { data, error } = await this.supabase
+      .from('intimate_prompts')
+      .select('id, game, level, position, text_pt, text_es, text_en, note_pt, note_es, note_en, seconds, author, mode')
+      .eq('active', true)
+      .neq('game', 'ynm')
+      .returns<IntimatePromptRow[]>();
     if (error) throw error;
+    this.playables.set(toPrompts(data ?? []));
   }
 
-  async refreshMatches(): Promise<void> {
-    const { data, error } = await this.supabase.rpc('intimate_matches');
-    if (!error) this.matchRows.set((data ?? []) as { prompt_id: string; together: string }[]);
-  }
+  // ---- As cartas vossas ----
 
-  async reset(person: string = this.auth.userId() ?? ''): Promise<void> {
-    const { error } = await this.supabase.rpc('intimate_reset', { p_person: person });
+  async addCard(kind: CardKind, level: number, text: string, seconds: number | null): Promise<void> {
+    const { error } = await this.supabase.rpc('intimate_card_add', { p_game: kind, p_level: level, p_text: text, p_seconds: seconds });
     if (error) throw error;
-    await this.load();
+    await this.loadPrompts();
   }
 
+  async deleteCard(id: string): Promise<void> {
+    this.playables.update((all) => all.filter((p) => p.id !== id));
+    const { error } = await this.supabase.rpc('intimate_card_delete', { p_id: id });
+    if (error) {
+      await this.loadPrompts().catch(() => undefined);
+      throw error;
+    }
+  }
   // ---- A sala à distância ----
 
   private async loadRoom(): Promise<void> {

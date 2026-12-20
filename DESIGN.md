@@ -446,20 +446,23 @@ O quadro dos dois, que substitui as Ideias. **Estados:** Ideias → Por fazer �
 
 **Início mais limpo (11 dez):** saiu o rodapé "Informação atualizada pela última vez…" (Início, Nós e Definições) e a faixa "Lucía fez N coisas desde a última vez" por baixo do cabeçalho. As novidades ficam só no sininho (com o número) e na página Novidades.
 
-## Modo Quarto (fase 1, 18 dez)
+## Modo Quarto (refeito a 20 dez)
 
 Um canto só dos dois, com outra cara (sempre escura, tons de vinho) e fora das barras da app. **Entrada escondida:** carregar sem largar no logótipo "Conti·GO" (no Início, ou no menu lateral no computador). Nada mais na app o mostra: nem separador, nem cartão, nem novidades, nem avisos.
 
-- **PIN obrigatório** de 4 algarismos. Cria-o quem entrar primeiro; muda-se lá dentro com o atual. Guarda-se cifrado na base de dados (`intimate_settings`, só pelas funções), e ao fim de 5 erros fica fechado 5 minutos. O modo fecha ao sair e quando a app vai para segundo plano.
-- **Sim, Não, Talvez:** cada um responde em segredo; só aparecem as coincidências (os dois "sim", ou "talvez"). As respostas nunca se leem diretamente: as funções só dizem o que cada um já respondeu e as coincidências, por isso um "não" nunca chega ao outro.
-  - **Aqui, os dois:** num telemóvel, à vez. Responde quem tem a sessão, o ecrã pede para passar o telemóvel, o outro responde às mesmas, e no fim aparecem as coincidências da ronda.
-  - **À distância:** cada um no seu telemóvel; as coincidências aparecem quando o outro também responder.
-  - Níveis (suave, picante, ousado) escolhidos antes de jogar. "Recomeçar as minhas respostas" apaga só as de quem tem a sessão.
-- **O conteúdo não está no GitHub:** as perguntas vivem na base de dados e carregam-se com `manual/quarto-conteudo.local.sql` (ignorado pelo git; há um `quarto-conteudo.example.sql`). O código do modo é público, o conteúdo e as respostas não.
-- **Jogos (fase 2, 18 dez):** cartas (verdade ou desafio), dados (ação, sítio do corpo e tempo, com temporizador) e roleta (calha a um dos dois, que tira uma verdade ou um desafio), até ao nível escolhido. Em todos: "Passo" (sem explicações), **Pausa** (para tudo, também o temporizador) e "Sair do jogo".
-  - **Aqui:** num telemóvel, à vez; o jogo vive só nesse telemóvel.
-  - **À distância:** uma sala partilhada (`intimate_room`, uma linha, em tempo real). Guarda só o estado do jogo (ids, vez, temporizador), nunca textos; os dois veem a mesma carta, os mesmos dados e a roleta a girar ao mesmo tempo. Mostra se o outro está na sala, e no início do modo aparece "Lucía está na sala a jogar Cartas · Entrar". Ao sair do modo (ou com a app em segundo plano) sai-se da sala.
-  - As cartas e as faces dos dados vêm do mesmo `quarto-conteudo.local.sql` (fora do GitHub).
-- **O nosso contador (18 dez):** o primeiro cartão do Quarto. Quantas vezes hoje (ou noutro dia, escolhido no calendário do mês), com − e +; o mês, o ano e o total; e o **recorde** (o dia com mais vezes; no empate, o primeiro). Passar o recorde dá festa (emojis e vibração). Uma linha por dia em `intimate_log`, que só muda pela função `intimate_log_add` (soma ou tira uma de cada vez, para os dois poderem carregar ao mesmo tempo); um dia a zero desaparece. Os dois veem as mudanças do outro na hora.
-- **Por fazer (fase 3):** desafios para o próximo encontro, vales +18 e, se quiserem, um aviso discreto sem conteúdo.
+A primeira versão (Sim/Não/Talvez, cartas, roleta) parecia um questionário. Refez-se com menos coisas, mais animação e conteúdo melhor: **o contador, Verdade ou Consequência e Dados**. O que estava guardado do Sim/Não/Talvez fica na base de dados, sem uso.
+
+- **PIN obrigatório** de 4 algarismos. Cria-o quem entrar primeiro; muda-se lá dentro com o atual. Guarda-se cifrado (`intimate_settings`, só pelas funções); ao fim de 5 erros fica fechado 5 minutos. O modo fecha ao sair.
+- **Segundo plano:** quando a app sai do ecrã, tapa-se logo (também no seletor de apps). Se voltar em menos de 3 minutos (o ecrã apagou a meio de um jogo), continua; se não, pede o PIN e, depois dele, volta ao jogo onde estava. Durante um jogo, o ecrã não se apaga sozinho (Wake Lock, onde o telemóvel deixa).
+- **O nosso contador:** quantas vezes hoje (das 00:00 às 23:59), com + e −, e o **recorde** (o dia com mais vezes; no empate, o primeiro). Passar o recorde dá festa. Uma linha por dia em `intimate_log`, que só muda pela função `intimate_log_add`; os dois veem as mudanças na hora.
+- **Juntos ou à distância** (escolhe-se no início do Quarto):
+  - **Juntos:** um telemóvel, os dois; o jogo vive só nesse telemóvel.
+  - **À distância:** em videochamada, cada um no seu telemóvel, numa sala partilhada (`intimate_room`, em tempo real) que guarda só o estado (ids, vez, tempo), nunca textos. Aparece "Lucía está à tua espera em Dados · Entrar".
+  - Cada carta e face de dado diz onde faz sentido (`mode`: juntos, à distância ou nos dois), e só sai o que serve.
+- **Intensidade:** 🔥 Aquecer (por defeito: começa suave, passa a picante à 6.ª jogada e a ousado à 14.ª, com aviso) ou Suave, Picante, Ousado fixos. Muda-se a meio.
+- **Verdade ou Consequência:** quem começa é ao calhas. A carta sai do baralho e vira; as consequências podem ter tempo (anel a contar, vibra no fim). **Passar tem um preço:** sai um castigo (ou "tira uma peça de roupa"). Feito passa a vez.
+- **Dados (dados 3D que rolam a sério):** **Carícias** (ação, zona do corpo, tempo; juntos, também quem faz a quem; à distância, quem tem a vez faz em si) e **Posições** (posição com uma explicação curta, e tempo; só juntos). "Começar" põe o tempo a contar; "Lançar outra vez" passa a vez.
+- **As nossas cartas:** cada um escreve verdades e consequências (nível e, nas consequências, tempo) que **só saem ao outro**, a meio do jogo, com "✍️ Diogo escreveu esta para ti". Lá dentro vê-se só as próprias (e apagam-se); das do outro, só quantas são. Funções `intimate_card_add` e `intimate_card_delete` (cada um só apaga as suas).
+- **O conteúdo não está no GitHub:** vive na base de dados e carrega-se com `manual/quarto-conteudo.local.sql` (ignorado pelo git; há um `quarto-conteudo.example.sql`). Correr outra vez desliga o conteúdo antigo e não toca nas cartas escritas por vocês.
+- **Por fazer, se quiserem:** desafios para o próximo encontro, vales +18 e um aviso discreto sem conteúdo.
 

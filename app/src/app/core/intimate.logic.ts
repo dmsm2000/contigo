@@ -1,13 +1,13 @@
 // O modo Quarto: lógica pura (sem Angular nem rede), para se testar facilmente.
 
 export type IntimateLevel = 1 | 2 | 3;
-export type YnmAnswer = 'yes' | 'maybe' | 'no';
 export const INTIMATE_LEVELS: readonly IntimateLevel[] = [1, 2, 3];
 
 export const PIN_LENGTH = 4;
 
-/** ynm: Sim, Não, Talvez · truth/dare: cartas · dice_action/dice_place: as faces dos dados. */
-export type IntimateGame = 'ynm' | 'truth' | 'dare' | 'dice_action' | 'dice_place';
+/** truth/dare: as cartas · dice_*: as faces dos dados · penalty: o preço de passar uma carta. */
+export type IntimateGame = 'truth' | 'dare' | 'dice_action' | 'dice_place' | 'dice_position' | 'penalty';
+const GAMES: readonly IntimateGame[] = ['truth', 'dare', 'dice_action', 'dice_place', 'dice_position', 'penalty'];
 
 export interface IntimatePromptRow {
   id: string;
@@ -17,86 +17,68 @@ export interface IntimatePromptRow {
   text_pt: string;
   text_es: string | null;
   text_en: string | null;
+  note_pt?: string | null;
+  note_es?: string | null;
+  note_en?: string | null;
+  seconds?: number | null;
+  author?: string | null;
+  mode?: string | null;
 }
+
+type Texts = Record<'pt' | 'es' | 'en', string>;
+/** Onde uma carta faz sentido: os dois juntos, à distância (em videochamada), ou nos dois casos. */
+export type PromptMode = 'both' | 'together' | 'far';
 
 export interface IntimatePrompt {
   id: string;
   game: IntimateGame;
   level: IntimateLevel;
   position: number;
-  text: Record<'pt' | 'es' | 'en', string>;
+  text: Texts;
+  /** Uma explicação curta (nas posições). */
+  note: Texts | null;
+  /** Um desafio com tempo, em segundos. */
+  seconds: number | null;
+  /** Quem a escreveu (as cartas vossas); null nas que vêm do SQL. */
+  author: string | null;
+  mode: PromptMode;
 }
 
-export function toPrompt(row: IntimatePromptRow): IntimatePrompt {
+/** Uma linha da base de dados, ou null se for de um jogo que já não existe. */
+export function toPrompt(row: IntimatePromptRow): IntimatePrompt | null {
+  if (!GAMES.includes(row.game as IntimateGame)) return null;
   const level = Math.min(3, Math.max(1, Math.round(row.level))) as IntimateLevel;
-  const game = (['truth', 'dare', 'dice_action', 'dice_place'].includes(row.game ?? '') ? row.game : 'ynm') as IntimateGame;
-  return { id: row.id, game, level, position: row.position, text: { pt: row.text_pt, es: row.text_es || row.text_pt, en: row.text_en || row.text_pt } };
+  const note = row.note_pt ? { pt: row.note_pt, es: row.note_es || row.note_pt, en: row.note_en || row.note_pt } : null;
+  return {
+    id: row.id,
+    game: row.game as IntimateGame,
+    level,
+    position: row.position,
+    text: { pt: row.text_pt, es: row.text_es || row.text_pt, en: row.text_en || row.text_pt },
+    note,
+    seconds: row.seconds && row.seconds > 0 ? row.seconds : null,
+    author: row.author ?? null,
+    mode: row.mode === 'together' || row.mode === 'far' ? row.mode : 'both',
+  };
 }
 
-/** O que cada pessoa já respondeu (sem se saber o quê): pessoa → perguntas. */
-export type Progress = ReadonlyMap<string, ReadonlySet<string>>;
-
-export function toProgress(rows: readonly { prompt_id: string; person: string }[]): Progress {
-  const map = new Map<string, Set<string>>();
-  for (const row of rows) {
-    if (!map.has(row.person)) map.set(row.person, new Set());
-    map.get(row.person)!.add(row.prompt_id);
-  }
-  return map;
+export function toPrompts(rows: readonly IntimatePromptRow[]): IntimatePrompt[] {
+  return rows.map(toPrompt).filter((p): p is IntimatePrompt => !!p);
 }
 
-/** As perguntas até um nível, pela ordem: primeiro as suaves. */
-export function upToLevel(prompts: readonly IntimatePrompt[], max: IntimateLevel): IntimatePrompt[] {
-  return prompts.filter((p) => p.level <= max).sort((a, b) => a.level - b.level || a.position - b.position);
-}
-
-/** Quantas já respondeu, de quantas (até ao nível). */
-export function answeredCount(prompts: readonly IntimatePrompt[], progress: Progress, person: string, max: IntimateLevel): { done: number; total: number } {
-  const shown = upToLevel(prompts, max);
-  const mine = progress.get(person) ?? new Set();
-  return { done: shown.filter((p) => mine.has(p.id)).length, total: shown.length };
-}
-
-/**
- * A próxima ronda de uma pessoa: as perguntas a que ainda não respondeu. Primeiro as que o outro já respondeu (para dar
- * logo coincidências), depois as outras; dentro de cada grupo, pela ordem.
- */
-export function nextRound(
-  prompts: readonly IntimatePrompt[],
-  progress: Progress,
-  person: string,
-  other: string | null,
-  max: IntimateLevel,
-  size: number,
-): IntimatePrompt[] {
-  const mine = progress.get(person) ?? new Set();
-  const theirs = other ? (progress.get(other) ?? new Set()) : new Set<string>();
-  const open = upToLevel(prompts, max).filter((p) => !mine.has(p.id));
-  return [...open.filter((p) => theirs.has(p.id)), ...open.filter((p) => !theirs.has(p.id))].slice(0, size);
-}
-
-/** Na ronda a dois no mesmo telemóvel: as perguntas da ronda a que o segundo ainda não respondeu. */
-export function secondTurn(round: readonly IntimatePrompt[], progress: Progress, second: string): IntimatePrompt[] {
-  const done = progress.get(second) ?? new Set();
-  return round.filter((p) => !done.has(p.id));
-}
-
-export interface Match {
-  prompt: IntimatePrompt;
-  /** 'yes': os dois disseram que sim; 'maybe': pelo menos um disse talvez. */
-  together: 'yes' | 'maybe';
-}
-
-/** As coincidências com o texto, até ao nível: primeiro os "sim" dos dois, depois os talvez; dentro, pela ordem. */
-export function toMatches(prompts: readonly IntimatePrompt[], rows: readonly { prompt_id: string; together: string }[], max: IntimateLevel = 3): Match[] {
-  const byId = new Map(prompts.map((p) => [p.id, p]));
-  return rows
-    .map((row) => ({ prompt: byId.get(row.prompt_id), together: row.together === 'yes' ? ('yes' as const) : ('maybe' as const) }))
-    .filter((m): m is Match => !!m.prompt && m.prompt.level <= max)
-    .sort((a, b) => Number(a.together !== 'yes') - Number(b.together !== 'yes') || a.prompt.level - b.prompt.level || a.prompt.position - b.prompt.position);
+/** Serve para quem está junto (ou à distância)? */
+export function fits(prompt: Pick<IntimatePrompt, 'mode'>, together: boolean): boolean {
+  return prompt.mode === 'both' || prompt.mode === (together ? 'together' : 'far');
 }
 
 /** Junta um algarismo ao PIN a ser escrito (até ao tamanho). */
 export function pushDigit(pin: string, digit: string): string {
   return /^[0-9]$/.test(digit) && pin.length < PIN_LENGTH ? pin + digit : pin;
+}
+
+/** Quanto tempo a app pode ir para segundo plano sem voltar a pedir o PIN (o ecrã a apagar a meio de um jogo). */
+export const LOCK_GRACE_MS = 3 * 60_000;
+
+export function shouldLock(hiddenAt: number | null, now: number): boolean {
+  return hiddenAt !== null && now - hiddenAt > LOCK_GRACE_MS;
 }

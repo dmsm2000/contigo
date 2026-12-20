@@ -1,16 +1,6 @@
 :host {
-  display: flex;
+  display: block;
   flex: 1;
-  flex-direction: column;
-}
-
-.play-game {
-  position: relative;
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-  padding-top: 4px;
 }
 
 button {
@@ -23,23 +13,89 @@ button {
     outline: 2px solid var(--q-ac);
     outline-offset: 3px;
   }
+
+  &:disabled {
+    opacity: 0.45;
+    cursor: default;
+  }
 }
+
+.play-game {
+  position: relative;
+  min-height: calc(100dvh - 90px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding-bottom: 8px;
+}
+
+// ---- Topo: sair, intensidade, pausa ----
 
 .top {
-  text-align: center;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 8px;
 }
 
-.turn {
-  margin: 0;
-  font-size: 14px;
-  font-weight: 700;
-  letter-spacing: 0.5px;
-  text-transform: uppercase;
+.round {
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--q-card);
+  display: grid;
+  place-items: center;
+  font-size: 20px;
+}
+
+.heat {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.25);
+  border: 1px solid var(--q-line);
+
+  button {
+    flex: 1;
+    min-height: 32px;
+    padding: 0 4px;
+    border: 0;
+    border-radius: 999px;
+    background: none;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--q-mu);
+    transition: background 0.2s ease, color 0.2s ease;
+    white-space: nowrap;
+
+    &.on {
+      background: linear-gradient(135deg, var(--q-ac), #c2185b);
+      color: #fff;
+    }
+  }
+}
+
+.status {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 20px;
+}
+
+.flames {
+  display: inline-flex;
+  gap: 2px;
   color: var(--q-ac2);
+  font-size: 16px;
 }
 
 .presence {
-  margin: 6px 0 0;
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -50,133 +106,237 @@ button {
     width: 8px;
     height: 8px;
     border-radius: 50%;
-    background: var(--q-mu);
+    background: var(--q-no);
   }
 
   &.here .dot {
-    background: #5ee28a;
-    box-shadow: 0 0 0 4px rgba(94, 226, 138, 0.18);
+    background: #4ade80;
+    box-shadow: 0 0 0 4px rgba(74, 222, 128, 0.2);
   }
 }
 
-// ---- A carta ----
+.warm {
+  position: absolute;
+  bottom: 96px;
+  z-index: 5;
+  margin: 0;
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, var(--q-ac2), var(--q-ac));
+  color: #fff;
+  font-weight: 800;
+  box-shadow: 0 12px 30px -10px rgba(255, 79, 123, 0.8);
+  animation: pop-in 0.5s cubic-bezier(0.2, 0.9, 0.3, 1.4) both;
+}
+
+.turn {
+  margin: 4px 0 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--ct-font-display, inherit);
+  font-size: 22px;
+  font-weight: 800;
+  animation: pop-in 0.45s cubic-bezier(0.2, 0.9, 0.3, 1.2) both;
+}
+
+.avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg, var(--q-ac), var(--q-ac2));
+  color: #fff;
+  font-size: 16px;
+}
+
+.hint {
+  margin: 0;
+  max-width: 320px;
+  text-align: center;
+  font-size: 13px;
+  color: var(--q-mu);
+}
+
+// ---- A mesa: o baralho e a carta que vira ----
+
+.table {
+  width: 100%;
+  flex: 1;
+  min-height: 340px;
+  display: grid;
+  place-items: center;
+  perspective: 1400px;
+}
+
+.deck {
+  position: relative;
+  width: 220px;
+  height: 300px;
+  animation: float 4s ease-in-out infinite;
+
+  span {
+    position: absolute;
+    inset: 0;
+    border-radius: 24px;
+    box-shadow: 0 18px 40px -18px rgba(0, 0, 0, 0.8);
+  }
+
+  .d3 {
+    transform: rotate(-9deg) translate(-10px, 6px);
+    opacity: 0.6;
+  }
+
+  .d2 {
+    transform: rotate(6deg) translate(8px, 2px);
+    opacity: 0.8;
+  }
+
+  .d1 {
+    display: grid;
+    place-items: center;
+    font-size: 54px;
+    color: var(--q-ac2);
+  }
+}
+
+.flip {
+  width: min(290px, 80vw);
+  height: 360px;
+  perspective: 1400px;
+
+  &.leave {
+    animation: leave 0.38s cubic-bezier(0.5, 0, 0.9, 0.4) both;
+  }
+}
+
+.inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transform: rotateY(180deg);
+}
+
+.deal .inner {
+  animation: deal 0.75s cubic-bezier(0.2, 0.8, 0.25, 1.1) both;
+}
+
+.side {
+  position: absolute;
+  inset: 0;
+  border-radius: 26px;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.back {
+  display: grid;
+  place-items: center;
+  font-size: 54px;
+  color: var(--q-ac2);
+}
+
+// O verso das cartas (no baralho e antes de virar).
+.deck span,
+.back {
+  background: repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.05) 0 10px, transparent 10px 20px), linear-gradient(150deg, #5a1230, #2a0c1b);
+  border: 1px solid rgba(255, 179, 107, 0.3);
+}
 
 .face {
-  flex: 1;
-  min-height: 250px;
-  max-height: 420px;
-  padding: 26px 22px;
-  border-radius: 30px;
-  background: linear-gradient(160deg, rgba(201, 139, 255, 0.25), rgba(255, 255, 255, 0.04) 60%);
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  transform: rotateY(180deg);
+  padding: 22px 22px 20px;
+  box-sizing: border-box;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  animation: flip-in 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both;
-
-  &.dare {
-    background: linear-gradient(160deg, rgba(255, 79, 123, 0.3), rgba(255, 255, 255, 0.04) 60%);
-  }
-
-  &.small {
-    flex: none;
-    min-height: 0;
-    padding: 18px 20px;
-    gap: 8px;
-
-    .text {
-      font-size: 21px;
-    }
-  }
-}
-
-@keyframes flip-in {
-  from {
-    opacity: 0;
-    transform: perspective(800px) rotateY(-70deg) scale(0.94);
-  }
-}
-
-.kind {
-  font-size: 13px;
-  font-weight: 800;
-  letter-spacing: 1px;
-  text-transform: uppercase;
-  color: var(--q-ac2);
-}
-
-.text {
-  margin: 0;
-  font-family: var(--ct-font-display, inherit);
-  font-size: 25px;
-  line-height: 1.28;
-  font-weight: 700;
-}
-
-.flames {
-  display: inline-flex;
-  gap: 1px;
-  color: var(--q-ac2);
-  font-size: 15px;
-}
-
-.choose {
-  flex: 1;
-  display: grid;
-  grid-template-rows: 1fr 1fr;
+  align-items: center;
+  justify-content: center;
   gap: 14px;
-  min-height: 300px;
-}
-
-.big {
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  border-radius: 28px;
-  font-family: var(--ct-font-display, inherit);
-  font-size: 30px;
-  font-weight: 800;
-  transition: transform 0.15s ease;
-
-  &:active {
-    transform: scale(0.97);
-  }
-
-  &.truth {
-    background: linear-gradient(150deg, rgba(201, 139, 255, 0.35), rgba(201, 139, 255, 0.08));
-  }
+  text-align: center;
+  color: #fff;
+  background: radial-gradient(120% 90% at 20% 0%, rgba(255, 255, 255, 0.18), transparent 60%), linear-gradient(160deg, #8b4dff, #4b1d9e);
+  box-shadow: 0 26px 60px -22px rgba(139, 77, 255, 0.9);
 
   &.dare {
-    background: linear-gradient(150deg, rgba(255, 79, 123, 0.45), rgba(255, 79, 123, 0.1));
+    background: radial-gradient(120% 90% at 20% 0%, rgba(255, 255, 255, 0.2), transparent 60%), linear-gradient(160deg, #ff4f7b, #a3124a);
+    box-shadow: 0 26px 60px -22px rgba(255, 79, 123, 0.9);
+  }
+
+  &.penalty {
+    background: radial-gradient(120% 90% at 20% 0%, rgba(255, 255, 255, 0.22), transparent 60%), linear-gradient(160deg, #ffb36b, #e0482d);
+    box-shadow: 0 26px 60px -22px rgba(255, 140, 80, 0.9);
+  }
+
+  .kind {
+    position: absolute;
+    top: 18px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: rgba(0, 0, 0, 0.2);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  .text {
+    margin: 0;
+    font-family: var(--ct-font-display, inherit);
+    font-size: 23px;
+    font-weight: 700;
+    line-height: 1.3;
+  }
+
+  .author {
+    position: absolute;
+    bottom: 16px;
+    font-size: 12px;
+    font-weight: 700;
+    opacity: 0.85;
   }
 }
 
 // ---- Botões ----
 
+.actions {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
 .row {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
+  display: flex;
   gap: 10px;
 }
 
 .btn {
-  min-height: 56px;
+  flex: 1;
+  min-height: 54px;
   border: 0;
   border-radius: 18px;
   background: linear-gradient(135deg, var(--q-ac), #c2185b);
   color: #fff;
   font-size: 16px;
-  font-weight: 700;
+  font-weight: 800;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
   transition: transform 0.12s ease;
 
-  &:active {
+  &:active:not(:disabled) {
     transform: scale(0.97);
   }
 
   &.ghost {
     background: var(--q-card);
+    border: 1px solid var(--q-line);
     color: var(--q-tx);
   }
 
@@ -185,73 +345,51 @@ button {
   }
 }
 
-// ---- Os dados ----
-
-.dice {
-  display: grid;
-  grid-template-columns: 1fr;
+.pick {
   gap: 12px;
-  padding-top: 6px;
 }
 
-.die {
-  min-height: 78px;
-  padding: 0 16px;
+.big {
+  flex: 1;
+  min-height: 84px;
+  border: 0;
   border-radius: 22px;
-  background: var(--q-card);
-  border: 1px solid var(--q-line);
-  display: grid;
-  place-items: center;
-  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  color: #fff;
   font-family: var(--ct-font-display, inherit);
-  font-size: 24px;
+  font-size: 18px;
   font-weight: 800;
-  animation: die-in 0.45s cubic-bezier(0.2, 0.9, 0.3, 1.3) both;
+  transition: transform 0.12s ease;
 
-  &:nth-child(2) {
-    animation-delay: 0.08s;
+  ion-icon {
+    font-size: 24px;
   }
 
-  &:nth-child(3) {
-    animation-delay: 0.16s;
+  &:active {
+    transform: scale(0.96);
   }
 
-  &.time {
-    color: var(--q-ac2);
+  &.truth {
+    background: linear-gradient(160deg, #8b4dff, #4b1d9e);
+    box-shadow: 0 14px 30px -14px rgba(139, 77, 255, 0.9);
   }
 
-  &.empty {
-    color: var(--q-mu);
-    font-size: 30px;
-  }
-}
-
-.rolling .die {
-  animation: shake 0.18s linear infinite;
-  color: var(--q-mu);
-}
-
-@keyframes die-in {
-  from {
-    opacity: 0;
-    transform: scale(0.8) rotate(-6deg);
+  &.dare {
+    background: linear-gradient(160deg, #ff4f7b, #a3124a);
+    box-shadow: 0 14px 30px -14px rgba(255, 79, 123, 0.9);
   }
 }
 
-@keyframes shake {
-  25% {
-    transform: rotate(-3deg) translateY(-2px);
-  }
-  75% {
-    transform: rotate(3deg) translateY(2px);
-  }
-}
+// ---- O temporizador ----
 
-.timer {
+.ring {
   position: relative;
-  width: 150px;
-  height: 150px;
-  margin: 0 auto;
+  width: 132px;
+  height: 132px;
   display: grid;
   place-items: center;
 
@@ -263,15 +401,15 @@ button {
 
   circle {
     fill: none;
-    stroke-width: 8;
+    stroke-width: 9;
   }
 
   .track {
-    stroke: var(--q-line);
+    stroke: rgba(255, 255, 255, 0.12);
   }
 
   .fill {
-    stroke: var(--q-ac);
+    stroke: var(--q-ac2);
     stroke-linecap: round;
     stroke-dasharray: 326.7;
     transition: stroke-dashoffset 0.25s linear;
@@ -284,126 +422,285 @@ button {
   }
 
   &.up span {
-    font-size: 22px;
-    color: var(--q-ac2);
-    animation: beat 0.9s ease-in-out infinite;
+    font-size: 20px;
+    animation: pop-in 0.5s cubic-bezier(0.2, 0.9, 0.3, 1.4) both;
+  }
+
+  &.small {
+    width: 92px;
+    height: 92px;
+
+    .fill {
+      stroke: #fff;
+    }
+
+    span {
+      font-size: 28px;
+    }
+
+    &.up span {
+      font-size: 15px;
+    }
   }
 }
 
-@keyframes beat {
-  50% {
-    transform: scale(1.12);
-  }
-}
+// ---- Os dados ----
 
-// ---- A roleta ----
-
-.wheel-wrap {
-  position: relative;
-  width: min(72vw, 280px);
-  aspect-ratio: 1;
-  margin: 8px auto 4px;
-}
-
-.pointer {
-  position: absolute;
-  top: -6px;
-  left: 50%;
-  z-index: 1;
-  width: 0;
-  height: 0;
-  border-left: 13px solid transparent;
-  border-right: 13px solid transparent;
-  border-top: 22px solid #fff;
-  transform: translateX(-50%);
-  filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.5));
-}
-
-.wheel {
-  position: absolute;
-  inset: 0;
-  border-radius: 50%;
-  background: conic-gradient(var(--q-ac) 0 180deg, #7b2cbf 180deg 360deg);
-  border: 6px solid rgba(255, 255, 255, 0.14);
-  box-shadow: 0 20px 50px -20px rgba(255, 79, 123, 0.7);
-  transition: transform 3.2s cubic-bezier(0.12, 0.8, 0.15, 1);
-
-  .name {
-    position: absolute;
-    top: 50%;
-    width: 50%;
-    text-align: center;
-    font-family: var(--ct-font-display, inherit);
-    font-size: 22px;
-    font-weight: 800;
-    color: #fff;
-    transform: translateY(-50%);
-  }
-
-  .a {
-    right: 0;
-  }
-
-  .b {
-    left: 0;
-  }
-}
-
-// ---- Pausa e saída ----
-
-.controls {
-  margin-top: auto;
+.modes {
   display: flex;
-  justify-content: center;
-  gap: 22px;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 16px;
+  background: rgba(0, 0, 0, 0.25);
+  border: 1px solid var(--q-line);
 
   button {
+    min-width: 120px;
+    min-height: 38px;
     border: 0;
+    border-radius: 12px;
     background: none;
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
+    font-weight: 700;
     color: var(--q-mu);
-    font-size: 14px;
-    font-weight: 600;
+
+    &.on {
+      background: var(--q-card);
+      color: var(--q-tx);
+      box-shadow: inset 0 0 0 1px var(--q-ac);
+    }
   }
 }
+
+.who {
+  margin: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, rgba(255, 79, 123, 0.25), rgba(255, 179, 107, 0.2));
+  border: 1px solid rgba(255, 179, 107, 0.35);
+  font-family: var(--ct-font-display, inherit);
+  font-size: 20px;
+  font-weight: 800;
+  animation: pop-in 0.5s 1.7s cubic-bezier(0.2, 0.9, 0.3, 1.4) both;
+
+  ion-icon {
+    color: var(--q-ac2);
+  }
+}
+
+.hidden {
+  visibility: hidden;
+}
+
+.dice-row {
+  --s: 94px;
+  flex: 1;
+  min-height: 190px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+
+  &.two {
+    --s: 120px;
+    gap: 26px;
+  }
+}
+
+.die-slot {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+
+  figcaption {
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--q-mu);
+  }
+}
+
+.die-wrap {
+  width: var(--s);
+  height: var(--s);
+  perspective: 700px;
+}
+
+.rolling .die-wrap {
+  animation: hop 1.8s calc(var(--i) * 90ms) cubic-bezier(0.3, 0.6, 0.3, 1) both;
+}
+
+.cube {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 1.8s calc(var(--i) * 90ms) cubic-bezier(0.15, 0.75, 0.2, 1);
+}
+
+.f {
+  position: absolute;
+  inset: 0;
+  box-sizing: border-box;
+  padding: 8px;
+  border-radius: 18px;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 1.15;
+  color: #fff;
+  overflow-wrap: anywhere;
+  background: radial-gradient(90% 90% at 25% 15%, rgba(255, 255, 255, 0.28), transparent 60%), linear-gradient(150deg, #ff4f7b, #a3124a);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  box-shadow: inset 0 0 18px rgba(0, 0, 0, 0.25);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.time .f {
+  background: radial-gradient(90% 90% at 25% 15%, rgba(255, 255, 255, 0.3), transparent 60%), linear-gradient(150deg, #ffb36b, #e0482d);
+  font-size: 20px;
+}
+
+.two .f {
+  font-size: 17px;
+}
+
+.f1 {
+  transform: translateZ(calc(var(--s) / 2));
+}
+
+.f2 {
+  transform: rotateY(90deg) translateZ(calc(var(--s) / 2));
+}
+
+.f3 {
+  transform: rotateY(180deg) translateZ(calc(var(--s) / 2));
+}
+
+.f4 {
+  transform: rotateY(-90deg) translateZ(calc(var(--s) / 2));
+}
+
+.f5 {
+  transform: rotateX(90deg) translateZ(calc(var(--s) / 2));
+}
+
+.f6 {
+  transform: rotateX(-90deg) translateZ(calc(var(--s) / 2));
+}
+
+.note {
+  margin: 0;
+  max-width: 320px;
+  padding: 12px 16px;
+  border-radius: 16px;
+  background: var(--q-card);
+  border: 1px solid var(--q-line);
+  text-align: center;
+  font-size: 14px;
+  line-height: 1.45;
+  animation: pop-in 0.4s cubic-bezier(0.2, 0.9, 0.3, 1.2) both;
+}
+
+// ---- Pausa ----
 
 .paused {
   position: fixed;
   inset: 0;
-  z-index: 10;
-  padding: 40px 28px;
+  z-index: 20;
+  padding: 32px;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 10px;
+  gap: 12px;
   text-align: center;
-  background: rgba(20, 7, 13, 0.94);
-  backdrop-filter: blur(16px);
+  background: rgba(20, 7, 13, 0.92);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
   animation: fade 0.3s ease both;
 
   .heart {
-    font-size: 44px;
+    font-size: 54px;
     animation: beat 1.6s ease-in-out infinite;
   }
 
   h2 {
     margin: 0;
     font-family: var(--ct-font-display, inherit);
-    font-size: 26px;
+    font-size: 28px;
   }
 
   p {
-    margin: 0 0 14px;
+    margin: 0 0 12px;
     max-width: 300px;
     color: var(--q-mu);
-    line-height: 1.45;
   }
 
   .btn {
-    max-width: 340px;
+    max-width: 320px;
+  }
+}
+
+// ---- Animações ----
+
+// Sem opacidade: com ela, o 3D achata-se e via-se o verso da carta.
+@keyframes deal {
+  0% {
+    transform: translateY(60px) rotateZ(-6deg) rotateY(0) scale(0.6);
+  }
+  35% {
+    transform: translateY(-14px) rotateZ(2deg) rotateY(0) scale(1.02);
+  }
+  100% {
+    transform: translateY(0) rotateZ(0) rotateY(180deg) scale(1);
+  }
+}
+
+@keyframes leave {
+  to {
+    transform: translate(40px, -120%) rotate(14deg);
+    opacity: 0;
+  }
+}
+
+@keyframes float {
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes hop {
+  0% {
+    transform: translateY(0);
+  }
+  18% {
+    transform: translateY(-70px);
+  }
+  45% {
+    transform: translateY(0);
+  }
+  60% {
+    transform: translateY(-18px);
+  }
+  75%,
+  100% {
+    transform: translateY(0);
+  }
+}
+
+@keyframes pop-in {
+  from {
+    transform: scale(0.6);
+    opacity: 0;
   }
 }
 
@@ -413,17 +710,26 @@ button {
   }
 }
 
+@keyframes beat {
+  50% {
+    transform: scale(1.15);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .face,
-  .die,
-  .rolling .die,
-  .paused,
-  .heart,
-  .timer.up span {
+  .deck,
+  .deal .inner,
+  .flip.leave,
+  .rolling .die-wrap,
+  .turn,
+  .who,
+  .warm,
+  .note,
+  .paused .heart {
     animation: none !important;
   }
 
-  .wheel {
-    transition-duration: 0.01s;
+  .cube {
+    transition: none;
   }
 }

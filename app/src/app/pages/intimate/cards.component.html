@@ -1,0 +1,84 @@
+<section class="cards">
+  <header class="head">
+    <button type="button" class="round" (click)="back.emit()" [attr.aria-label]="'intimate.play.back' | transloco">
+      <ion-icon name="chevron-back" aria-hidden="true"></ion-icon>
+    </button>
+    <h1>{{ 'intimate.cards.title' | transloco }}</h1>
+  </header>
+
+  <p class="theirs">
+    @if (theirs()) {
+      {{ 'intimate.cards.theirs' | transloco: { name: partnerName(), count: theirs() } }}
+    } @else {
+      {{ 'intimate.cards.theirsNone' | transloco: { name: partnerName() } }}
+    }
+  </p>
+
+  <form class="write" (submit)="$event.preventDefault(); save()">
+    <div class="kinds" role="radiogroup" [attr.aria-label]="'intimate.cards.kind' | transloco">
+      <button type="button" role="radio" class="truth" [class.on]="kind() === 'truth'" [attr.aria-checked]="kind() === 'truth'" (click)="kind.set('truth')">
+        <ion-icon name="chatbubble-ellipses" aria-hidden="true"></ion-icon>{{ 'intimate.play.truth' | transloco }}
+      </button>
+      <button type="button" role="radio" class="dare" [class.on]="kind() === 'dare'" [attr.aria-checked]="kind() === 'dare'" (click)="kind.set('dare')">
+        <ion-icon name="flash" aria-hidden="true"></ion-icon>{{ 'intimate.play.dare' | transloco }}
+      </button>
+    </div>
+
+    <textarea
+      rows="3"
+      maxlength="200"
+      [value]="text()"
+      (input)="text.set($any($event.target).value)"
+      [placeholder]="'intimate.cards.placeholder' | transloco: { name: partnerName() }"
+      [attr.aria-label]="'intimate.cards.title' | transloco"
+    ></textarea>
+    <small class="count">{{ text().length }}/200</small>
+
+    <div class="chips" role="radiogroup" [attr.aria-label]="'intimate.heat.label' | transloco">
+      @for (lvl of levels; track lvl) {
+        <button type="button" role="radio" [class.on]="level() === lvl" [attr.aria-checked]="level() === lvl" (click)="level.set(lvl)">
+          <span class="flames" aria-hidden="true">@for (f of flames(lvl); track $index) {<ion-icon name="flame"></ion-icon>}</span>
+          {{ 'intimate.levels.' + lvl | transloco }}
+        </button>
+      }
+    </div>
+
+    @if (kind() === 'dare') {
+      <div class="chips" role="radiogroup" [attr.aria-label]="'intimate.cards.time' | transloco">
+        @for (t of times; track $index) {
+          <button type="button" role="radio" [class.on]="seconds() === t" [attr.aria-checked]="seconds() === t" (click)="seconds.set(t)">
+            @if (t) {<ion-icon name="timer-outline" aria-hidden="true"></ion-icon>}{{ time(t) }}
+          </button>
+        }
+      </div>
+    }
+
+    <button type="submit" class="save" [disabled]="!canSave()">{{ 'intimate.cards.save' | transloco }}</button>
+    @if (message(); as m) {
+      <p class="message" role="status">{{ m }}</p>
+    }
+  </form>
+
+  <h2>{{ 'intimate.cards.mine' | transloco }}</h2>
+  @if (mine().length) {
+    <ul class="list">
+      @for (c of mine(); track c.id) {
+        <li [class.dare]="c.game === 'dare'">
+          <div>
+            <span class="tag">
+              {{ 'intimate.play.' + c.game | transloco }} ·
+              <span class="flames" aria-hidden="true">@for (f of flames(c.level); track $index) {<ion-icon name="flame"></ion-icon>}</span>
+              @if (c.seconds) {· {{ time(c.seconds) }}}
+            </span>
+            <p>{{ c.text[language()] }}</p>
+          </div>
+          <button type="button" class="del" (click)="remove(c.id)" [attr.aria-label]="'intimate.cards.delete' | transloco">
+            <ion-icon name="trash-outline" aria-hidden="true"></ion-icon>
+          </button>
+        </li>
+      }
+    </ul>
+  } @else {
+    <p class="hint">{{ 'intimate.cards.none' | transloco }}</p>
+  }
+</section>

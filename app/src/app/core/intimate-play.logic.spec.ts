@@ -1,70 +1,126 @@
 import { describe, expect, it } from 'vitest';
-import { IntimatePrompt, toPrompt } from './intimate.logic';
-import { drawCard, inRoom, newGame, next, parsePlay, pause, resume, rollDice, secondsLeft, spin, startTimer } from './intimate-play.logic';
+import { IntimatePrompt } from './intimate.logic';
+import { drawCard, levelOf, newGame, next, parsePlay, passCard, pause, poolOf, resume, rollDice, secondsLeft, setDiceMode, setHeat, startTimer } from './intimate-play.logic';
 
-const p = (id: string, game: string, level: 1 | 2 | 3): IntimatePrompt => toPrompt({ id, game, level, position: 0, text_pt: id, text_es: null, text_en: null });
+const p = (id: string, game: IntimatePrompt['game'], level: 1 | 2 | 3, author: string | null = null): IntimatePrompt => ({
+  id,
+  game,
+  level,
+  position: 0,
+  text: { pt: id, es: id, en: id },
+  note: null,
+  seconds: null,
+  author,
+  mode: 'both',
+});
+
 const prompts = [
-  p('t1', 'truth', 1), p('t2', 'truth', 1), p('t3', 'truth', 3),
-  p('d1', 'dare', 1), p('d2', 'dare', 2),
-  p('a1', 'dice_action', 1), p('a2', 'dice_action', 3),
-  p('s1', 'dice_place', 1), p('s2', 'dice_place', 2),
-  p('y1', 'ynm', 1),
+  p('t1', 'truth', 1),
+  p('t2', 'truth', 2),
+  p('d1', 'dare', 1),
+  p('d2', 'dare', 1, 'eu'),
+  p('a1', 'dice_action', 1),
+  p('a3', 'dice_action', 3),
+  p('z1', 'dice_place', 1),
+  p('pos1', 'dice_position', 1),
+  p('pos2', 'dice_position', 2),
+  p('pen1', 'penalty', 1),
 ];
-const seq = (...values: number[]) => { let i = 0; return () => values[i++ % values.length]; };
+const first = () => 0;
 
-describe('jogos do Quarto', () => {
-  it('as cartas: só do tipo e até ao nível, sem repetir até acabarem', () => {
-    let s = newGame('cards', 1, ['eu', 'ela']);
-    s = drawCard(s, 'truth', prompts, seq(0));
-    expect(s.card).toEqual({ id: 't1', kind: 'truth' });
-    s = drawCard(s, 'truth', prompts, seq(0));
-    expect(s.card?.id).toBe('t2');
-    s = drawCard(s, 'truth', prompts, seq(0.99));
-    expect(['t1', 't2']).toContain(s.card?.id);
-    expect(s.seq).toBe(3);
-    expect(drawCard(newGame('cards', 1, ['eu']), 'dare', [], seq(0)).card).toBeNull();
+describe('Verdade ou Consequência', () => {
+  it('aquece sozinho com as jogadas, ou fica no nível escolhido', () => {
+    expect(levelOf({ heat: 'auto', played: 0 })).toBe(1);
+    expect(levelOf({ heat: 'auto', played: 6 })).toBe(2);
+    expect(levelOf({ heat: 'auto', played: 20 })).toBe(3);
+    expect(levelOf({ heat: 2, played: 0 })).toBe(2);
   });
 
-  it('feito passa a vez, e limpa a carta', () => {
-    let s = drawCard(newGame('cards', 1, ['eu', 'ela']), 'dare', prompts, seq(0));
+  it('tira do nível em que se está; se não houver, de baixo', () => {
+    expect(poolOf(prompts, 'truth', 2).map((x) => x.id)).toEqual(['t2']);
+    expect(poolOf(prompts, 'dare', 3).map((x) => x.id)).toEqual(['d1', 'd2']);
+  });
+
+  it('uma carta escrita por mim só sai ao outro', () => {
+    expect(poolOf(prompts, 'dare', 1, 'eu').map((x) => x.id)).toEqual(['d1']);
+    expect(poolOf(prompts, 'dare', 1, 'ela').map((x) => x.id)).toEqual(['d1', 'd2']);
+  });
+
+  it('não repete enquanto houver outras', () => {
+    let s = newGame('truthdare', ['eu', 'ela'], true, 1);
+    s = drawCard(s, 'truth', [...prompts, p('t1b', 'truth', 1)], first);
+    const a = s.card!.id;
+    s = drawCard(s, 'truth', [...prompts, p('t1b', 'truth', 1)], first);
+    expect(s.card!.id).not.toBe(a);
+  });
+
+  it('passar tem um preço; feito passa a vez e conta a jogada', () => {
+    let s = drawCard(newGame('truthdare', ['eu', 'ela'], true), 'dare', prompts, first);
+    s = passCard(s, prompts, first);
+    expect(s.card!.penalty).toBe('pen1');
+    expect(passCard(s, prompts, first)).toBe(s);
     s = next(s);
-    expect([s.turn, s.card]).toEqual([1, null]);
-    expect(next(s).turn).toBe(0);
+    expect([s.turn, s.played, s.card]).toEqual([1, 1, null]);
+    expect(passCard(drawCard(newGame('truthdare', ['eu'], true), 'truth', prompts, first), [], first).card!.penalty).toBe('');
   });
 
-  it('os dados: ação e sítio até ao nível, e um dos tempos', () => {
-    const s = rollDice(newGame('dice', 2, ['eu', 'ela']), prompts, seq(0.99, 0.99, 0));
-    expect(s.dice).toEqual({ action: 'a1', place: 's2', seconds: 30 });
+  it('mudar o nível', () => {
+    const s = newGame('truthdare', ['eu', 'ela'], true);
+    expect(setHeat(s, 3).heat).toBe(3);
+    expect(setHeat(s, 'auto')).toBe(s);
+  });
+});
+
+describe('juntos ou à distância', () => {
+  it('à distância só sai o que dá para fazer em videochamada', () => {
+    const mixed = [{ ...p('x1', 'dare', 1), mode: 'together' as const }, { ...p('x2', 'dare', 1), mode: 'far' as const }];
+    expect(poolOf(mixed, 'dare', 1, null, false).map((x) => x.id)).toEqual(['x2']);
+    expect(poolOf(mixed, 'dare', 1, null, true).map((x) => x.id)).toEqual(['x1']);
+  });
+});
+
+describe('Dados', () => {
+  it('carícias: ação, zona, tempo e, juntos, quem faz a quem', () => {
+    const s = rollDice(newGame('dice', ['eu', 'ela'], true, 1), prompts, first);
+    expect(s.dice).toEqual({ n: 1, who: 0, action: 'a1', place: 'z1', position: null, seconds: 30 });
+    const far = rollDice(newGame('dice', ['eu', 'ela'], false, 1), prompts, first);
+    expect(far.dice!.who).toBeNull();
+    expect(rollDice(far, prompts, first).dice!.n).toBe(2);
   });
 
-  it('a roleta calha a um dos dois e dá-lhe uma carta; cada giro tem número', () => {
-    let s = spin(newGame('roulette', 1, ['eu', 'ela']), prompts, seq(0.7, 0.2, 0));
-    expect([s.turn, s.spin, s.card?.kind]).toEqual([1, { n: 1, to: 1 }, 'truth']);
-    s = spin(next(s), prompts, seq(0.1, 0.9, 0));
-    expect([s.turn, s.spin?.n, s.card?.kind]).toEqual([0, 2, 'dare']);
+  it('num nível alto também sai o mais suave', () => {
+    const s = rollDice(newGame('dice', ['eu', 'ela'], true, 3), prompts, () => 0.99);
+    expect(s.dice!.action).toBe('a3');
+    expect(rollDice(newGame('dice', ['eu', 'ela'], true, 3), prompts, first).dice!.action).toBe('a1');
   });
 
-  it('o temporizador para na pausa e continua com o que faltava', () => {
-    let s = startTimer(newGame('dice', 1, ['eu']), 60, 1_000);
-    expect(secondsLeft(s, 31_000)).toBe(30);
-    s = pause(s, 31_000);
-    expect(secondsLeft(s, 99_000)).toBe(30);
+  it('posições: posição e tempo (mais longo); mudar de modo limpa os dados', () => {
+    let s = setDiceMode(newGame('dice', ['eu', 'ela'], true, 2), 'position');
+    s = rollDice(s, prompts, first);
+    expect(s.dice).toMatchObject({ position: 'pos1', action: null, seconds: 60 });
+    expect(setDiceMode(s, 'touch').dice).toBeNull();
+  });
+
+  it('sem faces, não lança', () => {
+    const s = newGame('dice', ['eu'], true);
+    expect(rollDice(s, [], first)).toBe(s);
+  });
+});
+
+describe('o tempo e a sala', () => {
+  it('temporizador com pausa', () => {
+    let s = startTimer(newGame('dice', ['eu'], true), 60, 0);
+    expect(secondsLeft(s, 10_000)).toBe(50);
+    s = pause(s, 10_000);
+    expect(secondsLeft(s, 99_000)).toBe(50);
     s = resume(s, 100_000);
-    expect(secondsLeft(s, 110_000)).toBe(20);
-    expect(secondsLeft(s, 500_000)).toBe(0);
+    expect(secondsLeft(s, 110_000)).toBe(40);
   });
 
-  it('o que vem da sala: só um jogo válido', () => {
-    const s = drawCard(newGame('cards', 2, ['eu', 'ela']), 'truth', prompts, seq(0));
+  it('lê o que vem da sala; um jogo antigo não conta', () => {
+    const s = rollDice(newGame('dice', ['eu', 'ela'], true), prompts, first);
     expect(parsePlay(JSON.parse(JSON.stringify(s)))).toEqual(s);
-    expect(parsePlay({})).toBeNull();
-    expect(parsePlay({ v: 1, game: 'xadrez', players: [], seq: 0 })).toBeNull();
-  });
-
-  it('quem está na sala (há menos de 3 horas)', () => {
-    const now = Date.parse('2026-12-18T22:00:00Z');
-    expect(inRoom({ ela: '2026-12-18T21:00:00Z' }, 'ela', now)).toBe(true);
-    expect(inRoom({ ela: '2026-12-18T10:00:00Z' }, 'ela', now)).toBe(false);
-    expect(inRoom({}, 'ela', now)).toBe(false);
+    expect(parsePlay({ v: 1, game: 'roulette', players: [], seq: 1 })).toBeNull();
+    expect(parsePlay(null)).toBeNull();
   });
 });

@@ -1,19 +1,19 @@
--- O conteúdo do modo Quarto: as perguntas do "Sim, Não, Talvez". EXEMPLO. Copia para supabase/manual/quarto-conteudo.local.sql (não vai para o GitHub) e escreve as tuas.
--- Corre no Supabase > SQL Editor > Run, depois do quarto.sql. Seguro de correr mais de uma vez: atualiza as que já
--- existem (pelo texto em português) e junta as novas, sem mexer nas respostas.
--- level: 1 suave · 2 picante · 3 ousado. Para tirar uma pergunta sem perder respostas: active = false.
+-- O conteúdo do modo Quarto (versão 2). EXEMPLO. O verdadeiro está em supabase/manual/quarto-conteudo.local.sql, que
+-- não vai para o GitHub. Corre no Supabase > SQL Editor > Run, depois do quarto-v2.sql. Seguro de correr mais de uma vez.
+-- game: truth (verdade) · dare (consequência) · dice_action · dice_place (zona) · dice_position · penalty (o preço de passar)
+-- level: 1 suave · 2 picante · 3 ousado · mode: both · together (só juntos) · far (só à distância)
+-- seconds: um tempo para cumprir (só nas consequências) · note: a explicação de uma posição
 
-insert into public.intimate_prompts (level, position, text_pt, text_es, text_en) values
-(1, 1, 'Uma massagem, sem pressa', 'Un masaje, sin prisa', 'A massage, no rush'),
-(2, 2, 'Pergunta de exemplo', 'Pregunta de ejemplo', 'Example question')
-on conflict (game, text_pt) do update
-  set level = excluded.level, position = excluded.position, text_es = excluded.text_es, text_en = excluded.text_en, active = true;
+update public.intimate_prompts set active = false where author is null and game <> 'ynm';
 
--- Fase 2 (game: truth, dare, dice_action, dice_place):
-insert into public.intimate_prompts (game, level, position, text_pt, text_es, text_en) values
-('truth', 1, 1, 'Uma verdade de exemplo?', '¿Una verdad de ejemplo?', 'An example truth?'),
-('dare', 1, 1, 'Um desafio de exemplo.', 'Un reto de ejemplo.', 'An example dare.'),
-('dice_action', 1, 1, 'Beijar', 'Besar', 'Kiss'),
-('dice_place', 1, 1, 'as mãos', 'las manos', 'the hands')
+insert into public.intimate_prompts (game, level, position, mode, seconds, text_pt, text_es, text_en, note_pt, note_es, note_en) values
+('truth', 1, 1, 'both', null, 'Uma verdade de exemplo?', '¿Una verdad de ejemplo?', 'An example truth?', null, null, null),
+('dare', 1, 1, 'both', 30, 'Uma consequência de exemplo.', 'Un reto de ejemplo.', 'An example dare.', null, null, null),
+('dice_action', 1, 1, 'both', null, 'Acariciar', 'Acariciar', 'Caress', null, null, null),
+('dice_place', 1, 1, 'both', null, 'as mãos', 'las manos', 'the hands', null, null, null),
+('dice_position', 1, 1, 'together', null, 'Posição', 'Postura', 'Position', 'Uma explicação curta.', 'Una explicación corta.', 'A short explanation.'),
+('penalty', 1, 1, 'both', null, 'Um castigo de exemplo.', 'Un castigo de ejemplo.', 'An example forfeit.', null, null, null)
 on conflict (game, text_pt) do update
-  set level = excluded.level, position = excluded.position, text_es = excluded.text_es, text_en = excluded.text_en, active = true;
+  set level = excluded.level, position = excluded.position, mode = excluded.mode, seconds = excluded.seconds,
+      text_es = excluded.text_es, text_en = excluded.text_en,
+      note_pt = excluded.note_pt, note_es = excluded.note_es, note_en = excluded.note_en, active = true;

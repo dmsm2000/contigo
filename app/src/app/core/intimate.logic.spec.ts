@@ -1,51 +1,45 @@
 import { describe, expect, it } from 'vitest';
-import { answeredCount, IntimatePrompt, nextRound, pushDigit, secondTurn, toMatches, toProgress, toPrompt, upToLevel } from './intimate.logic';
+import { fits, LOCK_GRACE_MS, pushDigit, shouldLock, toPrompt, toPrompts } from './intimate.logic';
 
-const p = (id: string, level: 1 | 2 | 3, position: number): IntimatePrompt =>
-  toPrompt({ id, game: 'ynm', level, position, text_pt: `pt ${id}`, text_es: id === 'a' ? null : `es ${id}`, text_en: null });
+const row = { id: 'a', game: 'dare', level: 2, position: 1, text_pt: 'Olá', text_es: null, text_en: 'Hi' };
 
-const prompts = [p('c', 2, 3), p('a', 1, 1), p('b', 1, 2), p('d', 3, 4)];
-
-describe('modo Quarto', () => {
-  it('o texto cai para o português quando falta a tradução', () => {
-    expect(prompts[1].text).toEqual({ pt: 'pt a', es: 'pt a', en: 'pt a' });
-    expect(prompts[0].text.es).toBe('es c');
+describe('Quarto', () => {
+  it('lê uma linha (o espanhol cai para o português)', () => {
+    expect(toPrompt({ ...row, seconds: 60, author: 'u1', note_pt: 'Nota' })).toEqual({
+      id: 'a',
+      game: 'dare',
+      level: 2,
+      position: 1,
+      text: { pt: 'Olá', es: 'Olá', en: 'Hi' },
+      note: { pt: 'Nota', es: 'Nota', en: 'Nota' },
+      seconds: 60,
+      author: 'u1',
+      mode: 'both',
+    });
+    expect(toPrompt({ ...row, mode: 'far' })!.mode).toBe('far');
   });
 
-  it('até ao nível, primeiro as suaves', () => {
-    expect(upToLevel(prompts, 2).map((x) => x.id)).toEqual(['a', 'b', 'c']);
+  it('ignora o que é de jogos que já não existem', () => {
+    expect(toPrompt({ ...row, game: 'ynm' })).toBeNull();
+    expect(toPrompts([row, { ...row, id: 'b', game: 'ynm' }]).map((p) => p.id)).toEqual(['a']);
   });
 
-  it('a próxima ronda: só as que ainda não respondi, primeiro as que o outro já respondeu', () => {
-    const progress = toProgress([
-      { prompt_id: 'a', person: 'eu' },
-      { prompt_id: 'c', person: 'ela' },
-    ]);
-    expect(nextRound(prompts, progress, 'eu', 'ela', 3, 10).map((x) => x.id)).toEqual(['c', 'b', 'd']);
-    expect(nextRound(prompts, progress, 'eu', 'ela', 1, 10).map((x) => x.id)).toEqual(['b']);
-    expect(nextRound(prompts, progress, 'eu', null, 3, 2).map((x) => x.id)).toEqual(['b', 'c']);
-    expect(answeredCount(prompts, progress, 'eu', 2)).toEqual({ done: 1, total: 3 });
+  it('juntos ou à distância', () => {
+    expect(fits({ mode: 'both' }, false)).toBe(true);
+    expect(fits({ mode: 'together' }, false)).toBe(false);
+    expect(fits({ mode: 'far' }, false)).toBe(true);
+    expect(fits({ mode: 'far' }, true)).toBe(false);
   });
 
-  it('na vez do segundo, só o que ele ainda não respondeu da ronda', () => {
-    const progress = toProgress([{ prompt_id: 'b', person: 'ela' }]);
-    expect(secondTurn(prompts.slice(1, 3), progress, 'ela').map((x) => x.id)).toEqual(['a']);
-  });
-
-  it('as coincidências: primeiro os sim dos dois, até ao nível', () => {
-    const rows = [
-      { prompt_id: 'c', together: 'maybe' },
-      { prompt_id: 'b', together: 'yes' },
-      { prompt_id: 'd', together: 'yes' },
-      { prompt_id: 'x', together: 'yes' },
-    ];
-    expect(toMatches(prompts, rows).map((m) => [m.prompt.id, m.together])).toEqual([['b', 'yes'], ['d', 'yes'], ['c', 'maybe']]);
-    expect(toMatches(prompts, rows, 2).map((m) => m.prompt.id)).toEqual(['b', 'c']);
-  });
-
-  it('o PIN: só algarismos, até quatro', () => {
+  it('o PIN só leva algarismos, até 4', () => {
     expect(pushDigit('12', '3')).toBe('123');
     expect(pushDigit('1234', '5')).toBe('1234');
     expect(pushDigit('1', 'x')).toBe('1');
+  });
+
+  it('fecha só se esteve fora mais do que um bocado', () => {
+    expect(shouldLock(null, 1000)).toBe(false);
+    expect(shouldLock(0, LOCK_GRACE_MS - 1)).toBe(false);
+    expect(shouldLock(0, LOCK_GRACE_MS + 1)).toBe(true);
   });
 });

@@ -1,112 +1,196 @@
 <section class="play-game">
-  <div class="top">
-    <p class="turn">{{ 'intimate.ynm.turnOf' | transloco: { name: playerName() } }}</p>
+  <header class="top">
+    <button type="button" class="round" (click)="act.emit({ type: 'leave' })" [attr.aria-label]="'intimate.play.leave' | transloco">
+      <ion-icon name="chevron-back" aria-hidden="true"></ion-icon>
+    </button>
+    <div class="heat" role="radiogroup" [attr.aria-label]="'intimate.heat.label' | transloco">
+      @for (h of heats; track h) {
+        <button type="button" role="radio" [class.on]="state().heat === h" [attr.aria-checked]="state().heat === h" (click)="send({ type: 'heat', heat: h })">
+          {{ h === 'auto' ? ('intimate.heat.auto' | transloco) : ('intimate.levels.' + h | transloco) }}
+        </button>
+      }
+    </div>
+    <button type="button" class="round" (click)="send({ type: 'pause' })" [attr.aria-label]="'intimate.play.pause' | transloco">
+      <ion-icon name="pause" aria-hidden="true"></ion-icon>
+    </button>
+  </header>
+
+  <div class="status">
+    <span class="flames" [attr.aria-label]="'intimate.levels.' + level() | transloco">
+      @for (f of flames(level()); track $index) {<ion-icon name="flame" aria-hidden="true"></ion-icon>}
+    </span>
     @if (remote()) {
-      <p class="presence" [class.here]="partnerHere()">
+      <span class="presence" [class.here]="partnerHere()">
         <span class="dot" aria-hidden="true"></span>
         {{ (partnerHere() ? 'intimate.play.partnerHere' : 'intimate.play.partnerAway') | transloco: { name: partnerName() } }}
-      </p>
+      </span>
     }
   </div>
 
-  @switch (state().game) {
-    @case ('cards') {
-      @if (card(); as c) {
-        @for (x of [c.prompt.id]; track x) {
-          <div class="face" [class.dare]="c.kind === 'dare'">
-            <span class="kind">{{ 'intimate.play.' + c.kind | transloco }}</span>
-            <p class="text">{{ c.prompt.text[language()] }}</p>
-            <span class="flames" aria-hidden="true">@for (f of flames(c.prompt.level); track $index) {<ion-icon name="flame"></ion-icon>}</span>
-          </div>
-        }
-        <div class="row">
-          <button type="button" class="btn ghost" (click)="send({ type: 'next' })">{{ 'intimate.play.pass' | transloco }}</button>
-          <button type="button" class="btn" (click)="send({ type: 'next' })">{{ 'intimate.play.done' | transloco }}</button>
-        </div>
-      } @else {
-        <div class="choose">
-          <button type="button" class="big truth" (click)="send({ type: 'card', kind: 'truth' })">{{ 'intimate.play.truth' | transloco }}</button>
-          <button type="button" class="big dare" (click)="send({ type: 'card', kind: 'dare' })">{{ 'intimate.play.dare' | transloco }}</button>
-        </div>
-      }
-    }
+  @if (warmed(); as lvl) {
+    <p class="warm" role="status">{{ 'intimate.heat.warming' | transloco: { level: ('intimate.levels.' + lvl | transloco) } }}</p>
+  }
 
-    @case ('dice') {
-      <div class="dice" [class.rolling]="rolling()">
-        @if (dice(); as d) {
-          <span class="die">{{ d.action }}</span>
-          <span class="die">{{ d.place }}</span>
-          <span class="die time">{{ d.seconds }} s</span>
-        } @else {
-          <span class="die empty"><ion-icon name="dice-outline" aria-hidden="true"></ion-icon></span>
-          <span class="die empty"><ion-icon name="dice-outline" aria-hidden="true"></ion-icon></span>
-          <span class="die empty"><ion-icon name="dice-outline" aria-hidden="true"></ion-icon></span>
-        }
-      </div>
-
-      @if (state().dice && !rolling()) {
-        @if (left() !== null) {
-          <div class="timer" [class.up]="timeUp()" role="timer" aria-live="polite">
-            <svg viewBox="0 0 120 120" aria-hidden="true">
-              <circle cx="60" cy="60" r="52" class="track" />
-              <circle cx="60" cy="60" r="52" class="fill" [style.stroke-dashoffset]="326.7 * timerProgress()" />
-            </svg>
-            <span>{{ timeUp() ? ('intimate.play.timeUp' | transloco) : left() }}</span>
-          </div>
-        }
-        <div class="row">
-          @if (left() === null) {
-            <button type="button" class="btn ghost" (click)="send({ type: 'roll' })">{{ 'intimate.play.rollAgain' | transloco }}</button>
-            <button type="button" class="btn" (click)="send({ type: 'timer', seconds: state().dice!.seconds })">
-              <ion-icon name="timer-outline" aria-hidden="true"></ion-icon>{{ 'intimate.play.start' | transloco }}
-            </button>
-          } @else {
-            <button type="button" class="btn" (click)="send({ type: 'next' })">{{ 'intimate.play.done' | transloco }}</button>
-          }
-        </div>
-      } @else if (!rolling()) {
-        <button type="button" class="btn wide" (click)="send({ type: 'roll' })"><ion-icon name="dice-outline" aria-hidden="true"></ion-icon>{{ 'intimate.play.roll' | transloco }}</button>
-      }
-    }
-
-    @case ('roulette') {
-      <div class="wheel-wrap">
-        <span class="pointer" aria-hidden="true"></span>
-        <div class="wheel" [style.transform]="'rotate(' + rotation() + 'deg)'">
-          <span class="name a">{{ wheel().a }}</span>
-          <span class="name b">{{ wheel().b }}</span>
-        </div>
-      </div>
-      @if (card(); as c) {
-        @if (!spinning()) {
-          @for (x of [c.prompt.id]; track x) {
-            <div class="face small" [class.dare]="c.kind === 'dare'">
-              <span class="kind">{{ 'intimate.play.' + c.kind | transloco }}</span>
-              <p class="text">{{ c.prompt.text[language()] }}</p>
-            </div>
-          }
-          <div class="row">
-            <button type="button" class="btn ghost" (click)="send({ type: 'next' })">{{ 'intimate.play.pass' | transloco }}</button>
-            <button type="button" class="btn" (click)="send({ type: 'next' })">{{ 'intimate.play.done' | transloco }}</button>
-          </div>
-        }
-      } @else {
-        <button type="button" class="btn wide" (click)="send({ type: 'spin' })">{{ 'intimate.play.spin' | transloco }}</button>
-      }
+  @if (state().game === 'truthdare' || !who()) {
+    @for (t of [state().turn]; track t) {
+      <p class="turn"><span class="avatar" aria-hidden="true">{{ initial() }}</span>{{ turnText() }}</p>
     }
   }
 
-  <footer class="controls">
-    <button type="button" (click)="send({ type: 'pause' })"><ion-icon name="pause-outline" aria-hidden="true"></ion-icon>{{ 'intimate.play.pause' | transloco }}</button>
-    <button type="button" (click)="act.emit({ type: 'leave' })"><ion-icon name="close-outline" aria-hidden="true"></ion-icon>{{ 'intimate.play.leave' | transloco }}</button>
-  </footer>
+  @switch (state().game) {
+    @case ('truthdare') {
+      <div class="table">
+        @if (card(); as c) {
+          @if (c.penalty !== null) {
+            @for (x of ['pen' + c.prompt.id]; track x) {
+              <div class="flip deal">
+                <div class="inner">
+                  <div class="side back" aria-hidden="true"><ion-icon name="flame"></ion-icon></div>
+                  <div class="side face penalty">
+                    <span class="kind">{{ 'intimate.play.penaltyTitle' | transloco }}</span>
+                    <p class="text">{{ c.penalty }}</p>
+                  </div>
+                </div>
+              </div>
+            }
+          } @else {
+            @for (x of [c.prompt.id]; track x) {
+              <div class="flip deal" [class.leave]="leaving()">
+                <div class="inner">
+                  <div class="side back" aria-hidden="true"><ion-icon name="flame"></ion-icon></div>
+                  <div class="side face" [class.dare]="c.kind === 'dare'">
+                    <span class="kind">
+                      <ion-icon [name]="c.kind === 'dare' ? 'flash' : 'chatbubble-ellipses'" aria-hidden="true"></ion-icon>
+                      {{ 'intimate.play.' + c.kind | transloco }}
+                    </span>
+                    <p class="text" aria-live="polite">{{ c.prompt.text[language()] }}</p>
+                    @if (c.author) {
+                      <span class="author">{{ 'intimate.play.wroteBy' | transloco: { name: c.author } }}</span>
+                    }
+                    @if (c.prompt.seconds && left() !== null) {
+                      <div class="ring small" [class.up]="timeUp()" role="timer">
+                        <svg viewBox="0 0 120 120" aria-hidden="true">
+                          <circle cx="60" cy="60" r="52" class="track" />
+                          <circle cx="60" cy="60" r="52" class="fill" [style.stroke-dashoffset]="326.7 * timerProgress()" />
+                        </svg>
+                        <span>{{ timeUp() ? ('intimate.play.timeUp' | transloco) : leftText() }}</span>
+                      </div>
+                    }
+                  </div>
+                </div>
+              </div>
+            }
+          }
+        } @else {
+          <div class="deck" aria-hidden="true">
+            <span class="d3"></span><span class="d2"></span>
+            <span class="d1"><ion-icon name="flame"></ion-icon></span>
+          </div>
+        }
+      </div>
+
+      <div class="actions">
+        @if (card(); as c) {
+          @if (c.penalty !== null) {
+            <button type="button" class="btn wide" (click)="done()"><ion-icon name="checkmark" aria-hidden="true"></ion-icon>{{ 'intimate.play.penaltyDone' | transloco }}</button>
+          } @else {
+            @if (c.prompt.seconds && left() === null) {
+              <button type="button" class="btn wide ghost" (click)="send({ type: 'timer', seconds: c.prompt.seconds })">
+                <ion-icon name="timer-outline" aria-hidden="true"></ion-icon>{{ 'intimate.play.startTimer' | transloco: { time: time(c.prompt.seconds) } }}
+              </button>
+            }
+            <div class="row">
+              <button type="button" class="btn ghost" (click)="send({ type: 'pass' })">{{ 'intimate.play.pass' | transloco }}</button>
+              <button type="button" class="btn" (click)="done()"><ion-icon name="checkmark" aria-hidden="true"></ion-icon>{{ 'intimate.play.done' | transloco }}</button>
+            </div>
+          }
+        } @else {
+          <div class="row pick">
+            <button type="button" class="big truth" (click)="send({ type: 'card', kind: 'truth' })">
+              <ion-icon name="chatbubble-ellipses" aria-hidden="true"></ion-icon>{{ 'intimate.play.truth' | transloco }}
+            </button>
+            <button type="button" class="big dare" (click)="send({ type: 'card', kind: 'dare' })">
+              <ion-icon name="flash" aria-hidden="true"></ion-icon>{{ 'intimate.play.dare' | transloco }}
+            </button>
+          </div>
+        }
+      </div>
+    }
+
+    @case ('dice') {
+      <!-- As posições são para quando estão juntos. -->
+      @if (state().together) {
+      <div class="modes" role="radiogroup" [attr.aria-label]="'intimate.games.dice.title' | transloco">
+        @for (m of ['touch', 'position']; track m) {
+          <button type="button" role="radio" [class.on]="state().diceMode === m" [attr.aria-checked]="state().diceMode === m" (click)="send({ type: 'mode', mode: $any(m) })">
+            {{ 'intimate.dice.' + m | transloco }}
+          </button>
+        }
+      </div>
+      }
+
+      @if (who(); as w) {
+        @for (n of [state().dice?.n]; track n) {
+          <p class="who" [class.hidden]="rolling()">
+            <span>{{ w.a }}</span><ion-icon name="arrow-forward" aria-hidden="true"></ion-icon><span>{{ w.b }}</span>
+          </p>
+        }
+      } @else if (!state().together && state().diceMode === 'touch') {
+        <p class="hint">{{ 'intimate.dice.farHint' | transloco }}</p>
+      }
+
+      <div class="dice-row" [class.rolling]="rolling()" [class.two]="dice().length === 2" (click)="!state().dice && send({ type: 'roll' })">
+        @for (die of dice(); track $index; let i = $index) {
+          <figure class="die-slot" [style.--i]="i">
+            <div class="die-wrap">
+              <div class="cube" [class.time]="die.time" [style.transform]="'rotateX(' + die.rx + 'deg) rotateY(' + die.ry + 'deg)'">
+                @for (face of die.faces; track $index; let f = $index) {
+                  <span class="f f{{ f + 1 }}">{{ face }}</span>
+                }
+              </div>
+            </div>
+            <figcaption>{{ die.label }}</figcaption>
+          </figure>
+        }
+      </div>
+
+      @if (positionNote(); as note) {
+        <p class="note" [class.hidden]="rolling()">{{ note }}</p>
+      }
+
+      @if (left() !== null && !rolling()) {
+        <div class="ring" [class.up]="timeUp()" role="timer" aria-live="polite">
+          <svg viewBox="0 0 120 120" aria-hidden="true">
+            <circle cx="60" cy="60" r="52" class="track" />
+            <circle cx="60" cy="60" r="52" class="fill" [style.stroke-dashoffset]="326.7 * timerProgress()" />
+          </svg>
+          <span>{{ timeUp() ? ('intimate.play.timeUp' | transloco) : leftText() }}</span>
+        </div>
+      }
+
+      <div class="actions">
+        @if (state().dice; as d) {
+          @if (left() === null) {
+            <button type="button" class="btn wide" [disabled]="rolling()" (click)="send({ type: 'timer', seconds: d.seconds })">
+              <ion-icon name="timer-outline" aria-hidden="true"></ion-icon>{{ 'intimate.play.startTimer' | transloco: { time: time(d.seconds) } }}
+            </button>
+          }
+          <button type="button" class="btn wide" [class.ghost]="left() === null || !timeUp()" [disabled]="rolling()" (click)="send({ type: 'roll' })">
+            <ion-icon name="dice" aria-hidden="true"></ion-icon>{{ 'intimate.dice.again' | transloco }}
+          </button>
+        } @else {
+          <button type="button" class="btn wide" (click)="send({ type: 'roll' })"><ion-icon name="dice" aria-hidden="true"></ion-icon>{{ 'intimate.dice.roll' | transloco }}</button>
+        }
+      </div>
+    }
+  }
 
   @if (state().paused) {
     <div class="paused" role="dialog" aria-modal="true" [attr.aria-label]="'intimate.play.pausedTitle' | transloco">
       <span class="heart" aria-hidden="true">💗</span>
       <h2>{{ 'intimate.play.pausedTitle' | transloco }}</h2>
       <p>{{ 'intimate.play.pausedText' | transloco }}</p>
-      <button type="button" class="btn wide" (click)="act.emit({ type: 'resume' })"><ion-icon name="play-outline" aria-hidden="true"></ion-icon>{{ 'intimate.play.resume' | transloco }}</button>
+      <button type="button" class="btn wide" (click)="act.emit({ type: 'resume' })"><ion-icon name="play" aria-hidden="true"></ion-icon>{{ 'intimate.play.resume' | transloco }}</button>
       <button type="button" class="btn ghost wide" (click)="act.emit({ type: 'leave' })">{{ 'intimate.play.stop' | transloco }}</button>
     </div>
   }
