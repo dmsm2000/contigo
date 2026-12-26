@@ -251,7 +251,7 @@ Deno.serve(async () => {
   const { data: trips } = await admin
     .from('trips')
     .select('start_date, end_date, status, dates_confirmed, places(name)')
-    .in('status', ['drawn', 'prepared', 'ongoing'])
+    .in('status', ['drawn', 'planned', 'prepared', 'ongoing'])
     .eq('dates_confirmed', true);
 
   const candidates: Candidate[] = [

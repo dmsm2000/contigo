@@ -1,7 +1,7 @@
 // O plano de uma viagem: lógica pura, sem Angular nem rede, para se testar facilmente.
 import { isValidZone, wallParts, wallToInstant } from './timezone.logic';
 import { ExpenseCategory } from './expenses.logic';
-import { Lang, LOCALES, Trip, TripStatus } from './trips.logic';
+import { isUpcoming, Lang, LOCALES, Trip, TripStatus } from './trips.logic';
 
 /** Os estados em que a viagem ainda está a ser pensada (não começou): sorteada ou criada à mão. */
 export function isPlanning(status: TripStatus): boolean {
@@ -11,6 +11,19 @@ export function isPlanning(status: TripStatus): boolean {
 /** Os estados de uma viagem que ainda não acabou (do sorteio até ao fecho). */
 export function isLive(status: TripStatus): boolean {
   return status === 'drawn' || status === 'planned' || status === 'prepared' || status === 'ongoing';
+}
+
+/**
+ * A viagem que conta agora, quando há várias por fazer: a que está em curso; senão a mais próxima; e só no fim
+ * as que ainda têm as datas por confirmar. (A lista das viagens vem da mais tarde para a mais cedo.)
+ */
+export function currentTrip(trips: readonly Trip[], today: string): Trip | null {
+  const rank = (trip: Trip) => (trip.status === 'ongoing' ? 0 : trip.datesConfirmed ? 1 : 2);
+  return (
+    trips
+      .filter((trip) => isLive(trip.status) && (trip.status === 'ongoing' || !trip.datesConfirmed || isUpcoming(trip, today)))
+      .sort((a, b) => rank(a) - rank(b) || a.startDate.localeCompare(b.startDate))[0] ?? null
+  );
 }
 
 /** Os passos do ciclo, pela ordem: o 1.º serve para as duas origens (sorteada ou criada à mão). */

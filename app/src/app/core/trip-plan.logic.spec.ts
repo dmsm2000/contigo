@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   addMinutes,
+  currentTrip,
   legArrivalMs,
   Leg,
   tripArrivalMs,
@@ -23,6 +24,25 @@ import {
   suggestBudget,
   travellers,
 } from './trip-plan.logic';
+import { Trip } from './trips.logic';
+
+describe('currentTrip', () => {
+  const t = (id: string, startDate: string, extra: Partial<Trip> = {}) =>
+    ({ id, status: 'planned', startDate, endDate: null, datePrecision: 'day', datesConfirmed: true, ...extra }) as Trip;
+  const today = '2026-12-26';
+  it('com duas marcadas, conta a mais próxima, venha a lista como vier', () => {
+    const list = [t('roma', '2027-01-30'), t('madrid', '2026-12-31')];
+    expect(currentTrip(list, today)?.id).toBe('madrid');
+    expect(currentTrip([...list].reverse(), today)?.id).toBe('madrid');
+  });
+  it('a que está em curso passa à frente; a de datas por confirmar fica para o fim', () => {
+    expect(currentTrip([t('a', '2026-12-28'), t('b', '2026-12-25', { status: 'ongoing' })], today)?.id).toBe('b');
+    expect(currentTrip([t('a', '2026-12-27', { datesConfirmed: false }), t('b', '2027-01-30')], today)?.id).toBe('b');
+  });
+  it('as passadas e fechadas não contam', () => {
+    expect(currentTrip([t('a', '2026-12-01'), t('b', '2026-12-31', { status: 'closed' })], today)).toBeNull();
+  });
+});
 
 describe('estados', () => {
   it('sorteada e planeada são "a planear"', () => {
