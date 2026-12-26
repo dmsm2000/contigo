@@ -1,0 +1,131 @@
+:host {
+  display: block;
+  container-type: inline-size;
+}
+
+.pots {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  border-radius: 28px;
+  overflow: hidden;
+}
+
+.pot {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 11px 16px 13px;
+  color: #ffffff;
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: filter var(--ct-dur-fast) var(--ct-ease);
+
+  &:active {
+    filter: brightness(0.88);
+  }
+
+  // Por dentro: o cartão corta o que sai dos cantos.
+  &:focus-visible {
+    outline: 2px solid #ffffff;
+    outline-offset: -5px;
+    border-radius: 28px;
+  }
+
+  &--coco {
+    background: var(--ct-coco);
+
+    .label {
+      color: #ffe0d2;
+    }
+  }
+
+  &--house {
+    background: var(--ct-palm);
+
+    .label {
+      color: #d8f3e2;
+    }
+  }
+}
+
+.label {
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.value {
+  margin-top: 3px;
+  font-size: 25px;
+  line-height: 1.05;
+  white-space: nowrap;
+
+  &.low {
+    color: #ffb4b4;
+  }
+}
+
+// O desenho fica no canto, à altura do nome, para o valor ter a largura toda.
+.art {
+  position: absolute;
+  top: 5px;
+  right: 12px;
+
+  &--coco {
+    width: 26px;
+    height: 26px;
+  }
+
+  &--palm {
+    width: 34px;
+    height: 27px;
+  }
+}
+
+.bar {
+  display: block;
+  height: 6px;
+  margin-top: 8px;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.22);
+  overflow: hidden;
+
+  span {
+    display: block;
+    height: 100%;
+    border-radius: 3px;
+    background: #ffffff;
+  }
+
+  &.over span {
+    background: #ffb4b4;
+  }
+}
+
+small {
+  margin-top: 8px;
+  font-size: 13px;
+  color: #ffeee4;
+}
+
+.skel {
+  --ct-sf: rgba(255, 255, 255, 0.16);
+  --ct-ln: rgba(255, 255, 255, 0.3);
+  width: 65%;
+  height: 26px;
+  margin-top: 5px;
+  border-radius: 8px;
+}
+
+@container (min-width: 300px) {
+  .pots {
+    flex-direction: row;
+  }
+
+  .pot {
+    padding: 16px;
+  }
+}

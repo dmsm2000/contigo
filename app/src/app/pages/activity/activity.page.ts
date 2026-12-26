@@ -23,7 +23,7 @@ import {
   handLeftOutline,
   heartDislikeOutline,
   heartOutline,
-  imagesOutline,
+  imagesOutline, leafOutline,
   airplaneOutline,
   homeOutline,
   locationOutline,
@@ -75,7 +75,7 @@ export class ActivityPage {
     addIcons({
       airplaneOutline, bedOutline, bulbOutline, calendarOutline, cameraOutline, cashOutline, checkmarkCircleOutline,
       chevronBackOutline, chevronForwardOutline, createOutline, diceOutline, documentTextOutline, flagOutline,
-      heartDislikeOutline, heartOutline, imagesOutline, mapOutline, navigateOutline, receiptOutline, sparklesOutline,
+      heartDislikeOutline, heartOutline, imagesOutline, leafOutline, mapOutline, navigateOutline, receiptOutline, sparklesOutline,
       checkboxOutline, peopleOutline, checkmarkDoneOutline, checkmarkOutline, handLeftOutline, ticketOutline, homeOutline, locationOutline, timeOutline,
     });
     effect(() => {

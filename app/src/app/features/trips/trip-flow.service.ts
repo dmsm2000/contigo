@@ -4,6 +4,8 @@ import { Expense } from '../../core/expenses.logic';
 import { Task, TaskStatus } from '../../core/tasks.logic';
 import { Voucher } from '../../core/vouchers.logic';
 import { Suggestion } from '../../core/suggestions';
+import { HouseGoalModal } from '../house/house-goal.modal';
+import { HouseMoveModal } from '../house/house-move.modal';
 import { DepositModal } from '../deposits/deposit.modal';
 import { MeetingModal } from '../meetings/meeting.modal';
 import { DrawModal } from '../draw/draw.modal';
@@ -34,6 +36,16 @@ export class TripFlowService {
   /** Pôr dinheiro no coco (ou, com o id, mudar um depósito). */
   async openDeposit(depositId: string | null = null): Promise<void> {
     await this.present(() => this.modals.create({ component: DepositModal, componentProps: { depositId }, cssClass: 'ct-modal' }));
+  }
+
+  /** Pôr dinheiro no Coqueiro ou tirar (ou, com o id, corrigir um movimento). */
+  async openHouseMove(moveId: string | null = null): Promise<void> {
+    await this.present(() => this.modals.create({ component: HouseMoveModal, componentProps: { moveId }, cssClass: 'ct-modal' }));
+  }
+
+  /** O objetivo do Coqueiro. */
+  async openHouseGoal(): Promise<void> {
+    await this.present(() => this.modals.create({ component: HouseGoalModal, cssClass: 'ct-modal' }));
   }
 
   async openPastTrip(): Promise<void> {

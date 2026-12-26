@@ -37,6 +37,8 @@ const TOPIC_OF: Record<string, Topic> = {
   meeting_cancelled: 'meetings',
   expense: 'expenses',
   deposit: 'expenses',
+  house_in: 'expenses',
+  house_out: 'expenses',
   wish_added: 'ideas',
   idea_added: 'ideas',
   task_assigned: 'tasks',
@@ -72,6 +74,8 @@ const URL_OF: Record<string, string> = {
   moments: 'home',
   journeys: 'home',
   wish_added: 'us/wishlist',
+  house_in: 'us/house',
+  house_out: 'us/house',
 };
 
 const TITLE: Record<Topic, Record<Lang, string>> = {

@@ -541,135 +541,6 @@
 
 
 
-// O cartão do coco: fundo escuro de marca, o valor em grande e uma barra com o que já se gastou do mês.
-.coco {
-  position: relative;
-  display: block;
-  margin-top: 14px;
-  padding: 18px 20px 16px;
-  border-radius: 28px;
-  background: var(--ct-coco);
-  color: #ffffff;
-  text-decoration: none;
-  -webkit-tap-highlight-color: transparent;
-  transition: transform var(--ct-dur-fast) var(--ct-ease);
-
-  &:active {
-    transform: scale(0.98);
-  }
-
-  &:focus-visible {
-    outline: 2px solid var(--ct-ac);
-    outline-offset: 2px;
-  }
-}
-
-.coco-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-
-.coco-label {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 14px;
-  font-weight: 700;
-  color: #ffe0d2;
-
-  img {
-    border-radius: 6px;
-  }
-}
-
-// O coco que se enche com o que ainda há para gastar.
-.coco-art {
-  position: absolute;
-  top: 54px;
-  right: 20px;
-  width: 60px;
-  height: 60px;
-}
-
-// As duas fotos sobrepostas, como nas conversas.
-.coco-people {
-  display: inline-flex;
-
-  app-avatar {
-    border-radius: 50%;
-    box-shadow: 0 0 0 2px #74432b;
-
-    + app-avatar {
-      margin-left: -8px;
-    }
-  }
-}
-
-.coco-value {
-  margin: 10px 0 0;
-  font-size: 44px;
-  line-height: 1;
-
-  &.low {
-    color: #ffb4b4;
-  }
-}
-
-.coco-bar {
-  margin-top: 16px;
-  height: 8px;
-  border-radius: 4px;
-  background: rgba(255, 255, 255, 0.2);
-  overflow: hidden;
-
-  span {
-    display: block;
-    height: 100%;
-    border-radius: 4px;
-    background: #ffffff;
-    transform-origin: left center;
-    animation: ct-bar-grow 0.9s var(--ct-ease) 0.4s both;
-  }
-
-  &.over span {
-    background: #ffb4b4;
-  }
-}
-
-@keyframes ct-bar-grow {
-  from {
-    transform: scaleX(0);
-  }
-  to {
-    transform: none;
-  }
-}
-
-.coco-foot {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  margin: 10px 0 0;
-  font-size: 13px;
-  color: #ffeee4;
-}
-
-.coco-link {
-  display: inline-flex;
-  align-items: center;
-  flex: none;
-  font-weight: 700;
-  color: #ffffff;
-}
-
-.coco .stat-skel {
-  --ct-sf: rgba(255, 255, 255, 0.16);
-  --ct-ln: rgba(255, 255, 255, 0.3);
-  margin-top: 12px;
-}
-
 // "Para descobrir": onde fica e um + para juntar à lista.
 .card--wish .where {
   display: block;
@@ -727,42 +598,14 @@
   }
 }
 
-// O Coco e o "Madrid agora" lado a lado, como dois widgets: o Coco fica compacta.
+// Os mealheiros e o "Madrid agora" lado a lado, como dois widgets.
 .pair {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 12px;
   margin-top: 14px;
 
-  .coco {
-    margin-top: 0;
-    height: 100%;
-    box-sizing: border-box;
-    padding: 16px;
-  }
-
-  .coco-people {
-    display: none;
-  }
-
-  .coco-art {
-    top: 10px;
-    right: 12px;
-    width: 44px;
-    height: 44px;
-  }
-
-  .coco-value {
-    font-size: 30px;
-  }
-
-  .coco-bar {
-    margin-top: 12px;
-  }
-
-  .coco-foot {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 4px;
+  &--one {
+    grid-template-columns: 1fr;
   }
 }

@@ -1,0 +1,48 @@
+<ion-content>
+  <div class="sheet">
+    <header class="head">
+      <h1 class="ct-display title">{{ (moveId ? 'house.form.editTitle' : 'house.form.title') | transloco }}</h1>
+      <button class="ct-icon-btn" type="button" (click)="close()" [attr.aria-label]="'common.close' | transloco">
+        <ion-icon name="close-outline" aria-hidden="true"></ion-icon>
+      </button>
+    </header>
+
+    <div class="kinds" role="group" [attr.aria-label]="'house.form.kind' | transloco">
+      <button type="button" [class.on]="kind() === 'in'" [attr.aria-pressed]="kind() === 'in'" (click)="pick('in')">{{ 'house.form.in' | transloco }}</button>
+      <button type="button" [class.on]="kind() === 'out'" [attr.aria-pressed]="kind() === 'out'" (click)="pick('out')">{{ 'house.form.out' | transloco }}</button>
+    </div>
+
+    <form id="house-form" (ngSubmit)="save()" novalidate>
+      <section class="block">
+        <label class="label" for="house-amount">{{ 'deposit.amount' | transloco }}</label>
+        <input #field id="house-amount" name="amount" type="text" inputmode="decimal" autocomplete="off" placeholder="100" [(ngModel)]="amount" (ngModelChange)="error.set(null)" />
+      </section>
+
+      <section class="block">
+        <label class="label" for="house-day">{{ 'deposit.day' | transloco }}</label>
+        <input id="house-day" name="day" type="date" [max]="today" [(ngModel)]="day" (ngModelChange)="error.set(null)" />
+      </section>
+
+      <section class="block">
+        <label class="label" for="house-note">{{ 'deposit.note' | transloco }} <em>({{ 'trip.form.optional' | transloco }})</em></label>
+        <input id="house-note" name="note" type="text" [attr.maxlength]="noteMax" [placeholder]="'house.form.notePlaceholder' | transloco" [(ngModel)]="note" />
+      </section>
+
+      @if (error(); as key) {
+        <p class="error" role="alert">{{ key | transloco }}</p>
+      }
+
+      @if (moveId) {
+        <button class="remove" type="button" (click)="confirmDelete()">
+          <ion-icon name="trash-outline" aria-hidden="true"></ion-icon>{{ 'house.form.delete' | transloco }}
+        </button>
+      }
+    </form>
+  </div>
+</ion-content>
+
+<ion-footer class="form-footer">
+  <button class="ct-btn save" type="submit" form="house-form" [disabled]="saving()">
+    {{ (saving() ? 'trip.form.saving' : moveId ? 'deposit.save' : kind() === 'in' ? 'house.put' : 'house.form.out') | transloco }}
+  </button>
+</ion-footer>

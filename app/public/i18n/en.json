@@ -1206,6 +1206,42 @@
       "save": "Couldn't save. Try again."
     }
   },
+  "house": {
+    "title": "Palm tree",
+    "subtitle": "For our home",
+    "percent": "{{percent}}% of {{goal}}",
+    "reached": "You reached {{goal}}! 🏡",
+    "missing": "{{amount}} to go",
+    "put": "Water the palm tree",
+    "people": "What each of you saved",
+    "apart": "The Palm tree is separate from the Coconut: what you put here does not touch the travel money.",
+    "moves": "Movements",
+    "defaultIn": "For our home",
+    "defaultOut": "Taken from the Palm tree",
+    "showAll": "See all",
+    "empty": "It is still tiny. Water it with your first deposit.",
+    "loadError": "The Palm tree could not be opened. Try again in a little while.",
+    "retry": "Try again",
+    "goal": {
+      "title": "The goal for our home",
+      "set": "Set a goal",
+      "change": "Change the goal",
+      "intro": "How much do you want to save? The palm tree grows towards it, with one coconut for every 10%.",
+      "hint": "It is the same for both of you. Leave it empty to remove it."
+    },
+    "form": {
+      "title": "Water the palm tree",
+      "editTitle": "Edit the movement",
+      "kind": "Put in or take out",
+      "in": "Put in",
+      "out": "Take out",
+      "notePlaceholder": "E.g. January savings",
+      "balance": "There is not that much money in the Palm tree.",
+      "delete": "Delete the movement",
+      "deleteTitle": "Delete this movement?",
+      "deleteText": "It stops counting in the Palm tree."
+    }
+  },
   "activity": {
     "title": "Updates",
     "intro": "What your partner has been doing in the app. You only see what changed since you last looked.",
@@ -1233,6 +1269,8 @@
       "expense_one": "{{who}} logged {{amount}} on {{category}} ({{trip}})",
       "expense_other": "{{who}} logged {{count}} expenses ({{amount}}) for {{trip}}",
       "deposit": "{{who}} put {{amount}} in the coconut",
+      "house_in": "{{who}} watered the Palm tree with {{amount}}",
+      "house_out": "{{who}} took {{amount}} from the Palm tree",
       "meeting_added": "{{who}} set up a meet-up: {{place}}, {{when}}",
       "meeting_cancelled": "{{who}} cancelled the meet-up on {{when}}",
       "trip_planned": "{{who}} started planning {{trip}}",

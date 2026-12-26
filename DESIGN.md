@@ -64,7 +64,7 @@ O guia e o Quarto têm paletas próprias e não mudaram com o coco.
 - **Surpresas:** as sugestões da Conti·GO vivem no fim da página "Por ir", com um interruptor que explica a fatia do sorteio ("cerca de 1 em cada 4 vezes").
 - **Calendário da Disponibilidade:** um mês de cada vez, a começar na segunda-feira, com setas e deslize para mudar de mês. Cada dia tem a cor do tipo de turno de quem está a ver; o dia do outro aparece como um ponto no canto, e um aro cor-de-rosa marca os dias livres para os dois. Tocar num dia seleciona-o, tocar noutro estende a seleção; abre-se um painel colado ao fundo com os tipos (um toque aplica), "Novo tipo" e "Limpar marcação". As janelas em comum listam-se por baixo e a próxima aparece no cartão principal do Início.
 - **Histórias e viagens:** o topo do Início tem as 8 viagens mais recentes (por data de registo) como histórias em ecrã inteiro (toque à direita passa, à esquerda volta, segurar pausa, deslizar para baixo fecha; cada viagem mostra todas as suas fotos e, se houver nota, o cartão final) e, a seguir, "Ver todas", que abre `/trips`: uma grelha de todas as viagens com a capa e o nome por cima, e um botão para as ver como histórias. As Memórias do Início mostram só as 4 primeiras e um "Ver tudo". No computador, "Viagens" tem entrada própria no menu lateral.
-- **Cartão do coco** (Início): largo, em gradiente escuro de marca. O valor em grande, as fotos de perfil dos dois sobrepostas, uma barra com o que já se gastou do mês e, por baixo, "Para gastar este mês" e "Ver despesas". O cartão do ano ocupa a largura toda, com os 12 meses numa linha.
+- **Cartão do coco** (Início): (substituído a 26 dez pelo cartão dos dois mealheiros, ver "O Coqueiro") largo, em gradiente escuro de marca. O valor em grande, as fotos de perfil dos dois sobrepostas, uma barra com o que já se gastou do mês e, por baixo, "Para gastar este mês" e "Ver despesas". O cartão do ano ocupa a largura toda, com os 12 meses numa linha.
 - **Foto de perfil** (Nós): toca no círculo para escolher (galeria ou câmara); fica recortada em quadrado e pequena. Sem foto, a inicial sobre o gradiente. Aparece no cartão do coco.
 - **Mapa**: filtros numa fila que desliza (Já fomos, Por ir, Voltávamos, A seguir). As casas mostram a foto de perfil de quem lá mora (escolhido em Nós › Onde moras; sem escolha, a casinha). Os pins dos sítios visitados usam a capa da última viagem quando há fotos. A viagem sorteada é um pin maior com halo a pulsar.
 - **Despesas** (`/expenses`): o cartão do **Coco** no Início leva a este ecrã. Em cima, o coco em grande ("+2264,50 €", em vermelho claro se for negativa) com "o que sobrou dos N meses anteriores" e, por baixo, "Para gastar este mês" (a dotação, mais o coco, menos o que já se gastou); a dotação mensal de cada um (toca para mudar a tua); depois o gasto por categoria (barras), por viagem (toca para abrir a viagem) e as últimas despesas, com apagar. O **+** do ecrã e a ação **Despesa** do menu + abrem o ecrã de nova despesa (valor, categoria, viagem, nota, dia).
@@ -283,6 +283,24 @@ O ecrã Despesas mostra a conta à vista (de trás, dotações, depósitos, gast
 depósitos (`onion_deposits`) são dinheiro avulso, com dia e nota, que conta para o mês desse dia; um depósito marcado
 para depois de hoje só conta quando chegar. A lógica vive em `core/expenses.logic.ts` (`coco`, `monthlyLedger`) e
 `core/deposits.logic.ts`.
+
+## O Coqueiro (o mealheiro da casa)
+
+Pedido a 26 dez `[confirmado]`: além do Coco, que é das viagens, um **Coqueiro** para juntar dinheiro para a casa dos dois.
+O resto desta secção é `[proposta]`.
+
+- **À parte do Coco:** nada passa de um para o outro, e as contas do Coco não mudam. É um registo, não é dinheiro real.
+- **O desenho** (`app-palm`): um coqueiro que cresce até ao objetivo, com um coco por cada 10%. A casa ao lado está
+  apagada e acende-se quando se chega lá. Gradiente próprio `--ct-palm`, `135deg, #0B3B2C → #1B7748`.
+- **O ecrã** (`/house`): o total, a barra e o que falta, "Regar o coqueiro" (pôr), o objetivo, o que cada um juntou e os
+  movimentos. No mesmo formulário escolhe-se Pôr ou Tirar; não se tira mais do que lá está. Tocar num movimento corrige-o.
+- **O objetivo é opcional** e um só para os dois. Sem ele, mostra-se o total e o coqueiro fica pequeno.
+- **No Início, um só cartão para os dois mealheiros** (`app-pots-card`, pedido a 26 dez `[confirmado]`): o Coco em cima e o
+  Coqueiro em baixo, ao lado de "Madrid agora"; cada metade abre o seu ecrã. O gasto do mês por extenso fica nas Despesas.
+- **Onde se chega:** cartão no Início, linha em Nós e entrada no menu do computador.
+- **Novidades e avisos:** pôr ou tirar avisa o outro, no assunto Despesas (`house_in`, `house_out`).
+- **Base de dados:** `house_savings` e `house_goal` (`supabase/manual/coqueiro.sql`). Sem o SQL corrido, a metade dele no
+  Início não aparece e o ecrã diz que não abriu; o resto da app não é afetado.
 
 ## Voltar (gesto do sistema)
 

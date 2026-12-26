@@ -161,52 +161,13 @@
     <!-- "A caminho": só aparece nos dias de ida e de volta, ou quando o outro vai a caminho. -->
     <app-journey-card class="ct-rise" style="--i: 4" />
 
-    <!-- O Coco; ao lado, se o outro tiver cidade, a hora e o tempo de lá ("Madrid agora"), os dois a meia largura. -->
-    @if (partnerHome(); as home) {
-      <div class="pair ct-rise" style="--i: 4">
-        <ng-container [ngTemplateOutlet]="cocoCard" />
+    <!-- Os dois mealheiros num cartão; ao lado, se o outro tiver cidade, a hora e o tempo de lá, os dois a meia largura. -->
+    <div class="pair ct-rise" [class.pair--one]="!partnerHome()" style="--i: 4">
+      <app-pots-card />
+      @if (partnerHome(); as home) {
         <app-partner-weather [city]="home.city" [userId]="home.userId" />
-      </div>
-    } @else {
-      <div class="ct-rise" style="--i: 4"><ng-container [ngTemplateOutlet]="cocoCard" /></div>
-    }
-    <ng-template #cocoCard>
-<a class="coco" routerLink="/expenses">
-        <div class="coco-head">
-          <span class="coco-label">{{ 'home.coco' | transloco }}</span>
-          @if (expenses.loaded()) {
-            <app-coco-level class="coco-art" [level]="expenses.coco().available > 0 ? 1 - spentShare() : 0" />
-          }
-          <span class="coco-people" aria-hidden="true">
-            @for (person of people(); track person.id) {
-              <app-avatar [userId]="person.id" [size]="30" />
-            }
-          </span>
-        </div>
-        @if (expenses.loaded()) {
-          <p class="ct-display coco-value" [class.low]="expenses.coco().amount < 0">{{ cocoText() }}</p>
-          @if (expenses.items().length) {
-            <div class="coco-bar" [class.over]="expenses.coco().available < 0" role="img" [attr.aria-label]="'home.cocoSpent' | transloco: { amount: spentText() }">
-              <span [style.width.%]="spentShare() * 100"></span>
-            </div>
-            <p class="coco-foot">
-              <span>{{ 'home.cocoSpent' | transloco: { amount: spentText() } }}</span>
-              <span class="coco-link">{{ 'home.cocoSeeExpenses' | transloco }}<ion-icon name="chevron-forward-outline" aria-hidden="true"></ion-icon></span>
-            </p>
-          } @else {
-            <p class="coco-foot">
-              <span>{{ 'home.cocoNow' | transloco }}</span>
-              <span class="coco-link">{{ 'home.cocoSeeExpenses' | transloco }}<ion-icon name="chevron-forward-outline" aria-hidden="true"></ion-icon></span>
-            </p>
-          }
-        } @else {
-          <div class="stat-skel" aria-hidden="true">
-            <span class="ct-skeleton a"></span>
-            <span class="ct-skeleton b"></span>
-          </div>
-        }
-      </a>
-    </ng-template>
+      }
+    </div>
 
     <!-- Momentos: fotos que desaparecem em 24 h. -->
     <app-moments-card class="ct-rise" style="--i: 5" />

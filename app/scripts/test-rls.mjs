@@ -449,6 +449,31 @@ try {
   check('a imagem de um sítio pode ter um número de versão no nome', !imgVersioned.error, imgVersioned.error?.message);
   await a.storage.from('place-images').remove([versioned]);
   await a.storage.from('place-images').remove([placeFile]);
+
+  // O Coqueiro (o mealheiro da casa): dos dois, cada um só regista em seu nome, e há um só objetivo.
+  const hsA = await a.from('house_savings').insert({ amount: 100 }).select('id, created_by').single();
+  check('A põe dinheiro no Coqueiro', !hsA.error, hsA.error?.message);
+  const hsB = await b.from('house_savings').select('id').eq('id', hsA.data?.id);
+  check('B vê o que A pôs no Coqueiro', hsB.data?.length === 1);
+  const hsFake = await b.from('house_savings').insert({ amount: 5, created_by: hsA.data?.created_by });
+  check('B não põe dinheiro no Coqueiro em nome de A', Boolean(hsFake.error));
+  const hsSwap = await a.from('house_savings').update({ created_by: null }).eq('id', hsA.data?.id);
+  check('não se muda quem pôs o dinheiro no Coqueiro', Boolean(hsSwap.error));
+  const hsZero = await a.from('house_savings').insert({ amount: 0 });
+  check('um movimento de zero é recusado', Boolean(hsZero.error));
+  const hsActivity = await b.from('activity').select('id').eq('kind', 'house_in').eq('data->>move', hsA.data?.id);
+  check('pôr dinheiro no Coqueiro dá uma novidade', hsActivity.data?.length === 1);
+  const goalA = await a.from('house_goal').upsert({ id: 1, amount: 20000 });
+  const goalB = await b.from('house_goal').upsert({ id: 1, amount: 25000 });
+  check('os dois mudam o objetivo da casa', !goalA.error && !goalB.error, goalA.error?.message ?? goalB.error?.message);
+  const goalTwo = await a.from('house_goal').insert({ id: 2, amount: 1 });
+  check('só há um objetivo da casa', Boolean(goalTwo.error));
+  const hsAnon = await anon.from('house_savings').select('id');
+  check('sem sessão não se vê o Coqueiro', Boolean(hsAnon.error) || hsAnon.data?.length === 0);
+  await b.from('house_savings').delete().eq('id', hsA.data?.id);
+  const hsGone = await a.from('activity').select('id').eq('kind', 'house_in').eq('data->>move', hsA.data?.id);
+  check('apagar o movimento apaga a novidade', hsGone.data?.length === 0);
+  await a.from('house_goal').delete().eq('id', 1);
 } finally {
   for (const id of created) await admin.auth.admin.deleteUser(id);
 }

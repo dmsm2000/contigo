@@ -4,7 +4,7 @@ import { RouterLink } from '@angular/router';
 import { IonContent, IonIcon } from '@ionic/angular';
 import { TranslocoPipe } from '@jsverse/transloco';
 import { addIcons } from 'ionicons';
-import { checkboxOutline, cameraOutline, chevronForwardOutline, heartOutline, settingsOutline, ticketOutline, walletOutline } from 'ionicons/icons';
+import { checkboxOutline, cameraOutline, chevronForwardOutline, heartOutline, leafOutline, settingsOutline, ticketOutline, walletOutline } from 'ionicons/icons';
 import { AuthService } from '../../core/auth.service';
 import { relativeTime } from '../../core/audit.logic';
 import { todayIso } from '../../core/availability.logic';
@@ -56,7 +56,7 @@ export class UsPage {
   protected readonly avatarFailed = signal(false);
 
   constructor() {
-    addIcons({ checkboxOutline, cameraOutline, chevronForwardOutline, heartOutline, settingsOutline, ticketOutline, walletOutline });
+    addIcons({ checkboxOutline, cameraOutline, chevronForwardOutline, heartOutline, leafOutline, settingsOutline, ticketOutline, walletOutline });
     // A hora a que o outro entrou muda enquanto estás aqui: lê-se ao abrir Nós, e volta a ler-se de minuto a minuto.
     void this.profile.refreshPeople();
     const timer = setInterval(() => void this.profile.refreshPeople(), 60_000);

@@ -31,6 +31,8 @@ describe('messageFor', () => {
   });
   it('despesas e coco, com o valor e a categoria', () => {
     expect(messageFor({ kind: 'expense', data: { amount: 12.5, category: 'food' } }, ctx, 'pt')?.body).toBe('Lucía registou 12,50 € em comida (Salamanca)');
+    expect(messageFor({ kind: 'house_in', data: { amount: 50 } }, ctx, 'pt')).toMatchObject({ topic: 'expenses', body: 'Lucía regou o Coqueiro com 50,00 €', url: 'us/house' });
+    expect(messageFor({ kind: 'house_out', data: { amount: 5 } }, ctx, 'es')).toMatchObject({ body: 'Lucía sacó 5,00 € del Cocotero' });
     expect(messageFor({ kind: 'deposit', data: { amount: 30 } }, ctx, 'pt')).toMatchObject({ topic: 'expenses', body: 'Lucía pôs 30,00 € no coco', url: 'us/expenses' });
   });
   it('viagens: o sítio, o estado, o transporte e a direção', () => {

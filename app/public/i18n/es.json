@@ -1206,6 +1206,42 @@
       "save": "No se pudo guardar. Inténtalo otra vez."
     }
   },
+  "house": {
+    "title": "Cocotero",
+    "subtitle": "Para nuestra casa",
+    "percent": "{{percent}}% de {{goal}}",
+    "reached": "¡Habéis llegado a {{goal}}! 🏡",
+    "missing": "Faltan {{amount}}",
+    "put": "Regar el cocotero",
+    "people": "Lo que ha juntado cada uno",
+    "apart": "El Cocotero va aparte del Coco: lo que ponéis aquí no toca el dinero de los viajes.",
+    "moves": "Movimientos",
+    "defaultIn": "Para la casa",
+    "defaultOut": "Sacado del Cocotero",
+    "showAll": "Ver todos",
+    "empty": "Todavía es pequeñito. Regadlo con el primer depósito.",
+    "loadError": "No se ha podido abrir el Cocotero. Inténtalo dentro de un rato.",
+    "retry": "Intentar otra vez",
+    "goal": {
+      "title": "El objetivo de la casa",
+      "set": "Poner un objetivo",
+      "change": "Cambiar el objetivo",
+      "intro": "¿Cuánto queréis juntar? El cocotero crece hasta ahí y gana un coco por cada 10%.",
+      "hint": "Es el mismo para los dos. Déjalo vacío para quitarlo."
+    },
+    "form": {
+      "title": "Regar el cocotero",
+      "editTitle": "Corregir el movimiento",
+      "kind": "Poner o sacar",
+      "in": "Poner",
+      "out": "Sacar",
+      "notePlaceholder": "Ej.: ahorro de enero",
+      "balance": "No hay tanto dinero en el Cocotero.",
+      "delete": "Borrar el movimiento",
+      "deleteTitle": "¿Borrar este movimiento?",
+      "deleteText": "Deja de contar en el Cocotero."
+    }
+  },
   "activity": {
     "title": "Novedades",
     "intro": "Lo que tu amor fue haciendo en la app. Ves solo lo que cambió desde la última vez que miraste.",
@@ -1233,6 +1269,8 @@
       "expense_one": "{{who}} registró {{amount}} en {{category}} ({{trip}})",
       "expense_other": "{{who}} registró {{count}} gastos ({{amount}}) en {{trip}}",
       "deposit": "{{who}} puso {{amount}} en el coco",
+      "house_in": "{{who}} regó el Cocotero con {{amount}}",
+      "house_out": "{{who}} sacó {{amount}} del Cocotero",
       "meeting_added": "{{who}} marcó un encuentro: {{place}}, {{when}}",
       "meeting_cancelled": "{{who}} canceló el encuentro de {{when}}",
       "trip_planned": "{{who}} empezó a planear {{trip}}",

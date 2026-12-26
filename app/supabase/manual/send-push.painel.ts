@@ -12,6 +12,8 @@ const PUSH_TEXTS = {
     "kinds": {
       "expense": "{who} registou {amount} em {category} ({trip})",
       "deposit": "{who} pôs {amount} no coco",
+      "house_in": "{who} regou o Coqueiro com {amount}",
+      "house_out": "{who} tirou {amount} do Coqueiro",
       "meeting_added": "{who} marcou um encontro: {place}, {when}",
       "meeting_cancelled": "{who} cancelou o encontro de {when}",
       "trip_planned": "{who} começou a planear {trip}",
@@ -87,6 +89,8 @@ const PUSH_TEXTS = {
     "kinds": {
       "expense": "{who} registró {amount} en {category} ({trip})",
       "deposit": "{who} puso {amount} en el coco",
+      "house_in": "{who} regó el Cocotero con {amount}",
+      "house_out": "{who} sacó {amount} del Cocotero",
       "meeting_added": "{who} marcó un encuentro: {place}, {when}",
       "meeting_cancelled": "{who} canceló el encuentro de {when}",
       "trip_planned": "{who} empezó a planear {trip}",
@@ -162,6 +166,8 @@ const PUSH_TEXTS = {
     "kinds": {
       "expense": "{who} logged {amount} on {category} ({trip})",
       "deposit": "{who} put {amount} in the coconut",
+      "house_in": "{who} watered the Palm tree with {amount}",
+      "house_out": "{who} took {amount} from the Palm tree",
       "meeting_added": "{who} set up a meet-up: {place}, {when}",
       "meeting_cancelled": "{who} cancelled the meet-up on {when}",
       "trip_planned": "{who} started planning {trip}",
@@ -273,6 +279,8 @@ const TOPIC_OF: Record<string, Topic> = {
   meeting_cancelled: 'meetings',
   expense: 'expenses',
   deposit: 'expenses',
+  house_in: 'expenses',
+  house_out: 'expenses',
   wish_added: 'ideas',
   idea_added: 'ideas',
   task_assigned: 'tasks',
@@ -308,6 +316,8 @@ const URL_OF: Record<string, string> = {
   moments: 'home',
   journeys: 'home',
   wish_added: 'us/wishlist',
+  house_in: 'us/house',
+  house_out: 'us/house',
 };
 
 const TITLE: Record<Topic, Record<Lang, string>> = {

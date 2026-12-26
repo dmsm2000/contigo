@@ -91,6 +91,8 @@ export type ActivityTarget = { type: 'trip'; tripId: string } | { type: 'page'; 
 
 const PAGE_OF: Record<string, string> = {
   deposit: '/expenses',
+  house_in: '/house',
+  house_out: '/house',
   meeting_added: '/availability',
   meeting_cancelled: '/availability',
   wish_added: '/wishlist',
@@ -123,6 +125,8 @@ export function targetOf(item: Pick<ActivityItem, 'kind' | 'tripId'>): ActivityT
 const ICONS: Record<string, string> = {
   expense: 'receipt-outline',
   deposit: 'cash-outline',
+  house_in: 'leaf-outline',
+  house_out: 'leaf-outline',
   meeting_added: 'heart-outline',
   meeting_cancelled: 'heart-dislike-outline',
   trip_planned: 'airplane-outline',

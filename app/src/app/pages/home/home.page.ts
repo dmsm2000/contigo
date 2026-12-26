@@ -1,11 +1,10 @@
 import { LongPressDirective } from '../../shared/long-press.directive';
-import { NgTemplateOutlet } from '@angular/common';
 import { PartnerWeatherComponent } from '../../features/profile/partner-weather.component';
 import { JourneyCardComponent } from '../../features/journey/journey-card.component';
 import { MomentsCardComponent } from '../../features/moments/moments-card.component';
 import { ThinkingHeartComponent } from '../../features/thoughts/thinking-heart.component';
 import { UpdateBannerComponent } from '../../features/version/update-banner.component';
-import { CocoLevelComponent } from '../../features/coco/coco-level.component';
+import { PotsCardComponent } from '../../features/house/pots-card.component';
 import { Component, computed, DestroyRef, effect, inject, signal } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { IonContent, IonIcon } from '@ionic/angular';
@@ -22,13 +21,12 @@ import { DrawService } from '../../core/draw.service';
 import { FirstScreenService } from '../../core/first-screen.service';
 import { clockParts, instantCountdown, Meeting, meetingCountdown, meetingSpan, nextEncounter } from '../../core/meetings.logic';
 import { MeetingsService } from '../../core/meetings.service';
-import { ExpensesService } from '../../core/expenses.service';
 import { LanguageService } from '../../core/language.service';
 import { StoriesService } from '../../core/stories.service';
 import { ProfileService } from '../../core/profile.service';
 import { ThemeService } from '../../core/theme.service';
 import { liveDayOf } from '../../core/trip-live.logic';
-import { byRecentlyAdded, formatCost, formatTripDate, placeSubtitle, tileColors, Trip, tripCountdown, yearStats } from '../../core/trips.logic';
+import { byRecentlyAdded, formatTripDate, placeSubtitle, tileColors, Trip, tripCountdown, yearStats } from '../../core/trips.logic';
 import { TripsService } from '../../core/trips.service';
 import { Suggestion } from '../../core/suggestions';
 import { averageStars, nearestOrigin, WishlistItem } from '../../core/wishlist.logic';
@@ -36,7 +34,6 @@ import { WishlistService } from '../../core/wishlist.service';
 import { TripLiveComponent } from '../../features/trips/live/trip-live.component';
 import { TripFlowService } from '../../features/trips/trip-flow.service';
 import { TripLabels } from '../../features/trips/trip-labels.service';
-import { AvatarComponent } from '../../features/profile/avatar.component';
 import { CountLeafComponent } from '../../features/home/count-leaf.component';
 import { TasksCardComponent } from '../../features/tasks/tasks-card.component';
 import { VouchersCardComponent } from '../../features/vouchers/vouchers-card.component';
@@ -53,14 +50,13 @@ const DISCOVER_SHOWN = 8;
 
 @Component({
   selector: 'app-home',
-  imports: [CocoLevelComponent, LongPressDirective, IonContent, IonIcon, RouterLink, TranslocoPipe, StarsComponent, AvatarComponent, CountLeafComponent, TripLiveComponent, TasksCardComponent, VouchersCardComponent, UpdateBannerComponent, ThinkingHeartComponent, MomentsCardComponent, JourneyCardComponent, PartnerWeatherComponent, NgTemplateOutlet],
+  imports: [PotsCardComponent, LongPressDirective, IonContent, IonIcon, RouterLink, TranslocoPipe, StarsComponent, CountLeafComponent, TripLiveComponent, TasksCardComponent, VouchersCardComponent, UpdateBannerComponent, ThinkingHeartComponent, MomentsCardComponent, JourneyCardComponent, PartnerWeatherComponent],
   templateUrl: './home.page.html',
   styleUrl: './home.page.scss',
 })
 export class HomePage {
   private readonly roomRouter = inject(Router);
   private readonly profile = inject(ProfileService);
-  protected readonly people = computed(() => this.profile.people());
   /** A cidade do outro (para o cartão "Madrid agora"), se a escolheu. */
   protected readonly partnerHome = computed(() => {
     const partner = this.profile.partner();
@@ -74,7 +70,6 @@ export class HomePage {
   protected readonly labels = inject(TripLabels);
   protected readonly wishlist = inject(WishlistService);
   protected readonly stories = inject(StoriesService);
-  protected readonly expenses = inject(ExpensesService);
   private readonly availability = inject(AvailabilityService);
   protected readonly draws = inject(DrawService);
   private readonly meetings = inject(MeetingsService);
@@ -92,20 +87,6 @@ export class HomePage {
   protected readonly heroLoading = computed(
     () => !(this.draws.loaded() && (this.availability.loaded() || this.availability.loadFailed())),
   );
-  /** O coco com sinal ("+140 €"): tudo o que têm para gastar agora. */
-  protected readonly cocoText = computed(() => {
-    const { amount } = this.expenses.coco();
-    return `${amount < 0 ? '−' : '+'}${formatCost(Math.abs(amount), this.language())}`;
-  });
-  /** O que já se gastou este mês, formatado. */
-  protected readonly spentText = computed(() => formatCost(this.expenses.coco().spentThisMonth, this.language()));
-  /** A parte do que se pode gastar que já se gastou, de 0 a 1: enche a barra. */
-  protected readonly spentShare = computed(() => {
-    const { available, spentThisMonth } = this.expenses.coco();
-    const total = spentThisMonth + Math.max(0, available);
-    return total > 0 ? Math.min(1, spentThisMonth / total) : 0;
-  });
-
   protected readonly hasMore = computed(() => this.trips.done().length > STORIES_SHOWN);
   /** As memórias que se veem no Início; as outras abrem-se em "Ver tudo". */
   protected readonly memories = computed(() => this.trips.done().slice(0, MEMORIES_SHOWN));

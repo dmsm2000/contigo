@@ -1,0 +1,37 @@
+<div class="pots">
+  <a class="pot pot--coco" routerLink="/expenses">
+    <span class="label">{{ 'home.coco' | transloco }}</span>
+    @if (expenses.loaded()) {
+      <app-coco-level class="art art--coco" [level]="expenses.coco().available > 0 ? 1 - spentShare() : 0" />
+      <strong class="ct-display value" [class.low]="expenses.coco().amount < 0">{{ cocoText() }}</strong>
+      @if (expenses.items().length) {
+        <span class="bar" [class.over]="expenses.coco().available < 0" role="img" [attr.aria-label]="'home.cocoSpent' | transloco: { amount: spentText() }">
+          <span [style.width.%]="spentShare() * 100"></span>
+        </span>
+      }
+      <!-- Sozinho (o Coqueiro ainda não carregou), há espaço para o dizer por extenso. -->
+      @if (!house.loaded()) {
+        <small>{{ (expenses.items().length ? 'home.cocoSpent' : 'home.cocoNow') | transloco: { amount: spentText() } }}</small>
+      }
+    } @else {
+      <span class="ct-skeleton skel" aria-hidden="true"></span>
+    }
+  </a>
+
+  @if (house.loaded()) {
+    <a class="pot pot--house" routerLink="/house">
+      <span class="label">{{ 'house.title' | transloco }}</span>
+      <app-palm class="art art--palm" [share]="house.progress().share" [coconuts]="house.progress().coconuts" [done]="house.progress().reached" />
+      <strong class="ct-display value">{{ houseText() }}</strong>
+      @if (house.progress().percent !== null) {
+        <span
+          class="bar"
+          role="img"
+          [attr.aria-label]="(house.progress().reached ? 'house.reached' : 'house.percent') | transloco: { percent: house.progress().percent, goal: goalText() }"
+        >
+          <span [style.width.%]="(house.progress().share ?? 0) * 100"></span>
+        </span>
+      }
+    </a>
+  }
+</div>

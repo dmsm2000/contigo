@@ -102,6 +102,7 @@ No computador, o painel de overview deixa de subir por baixo e passa a uma colun
 - **O coco:** o que sobra de cada viagem e dos meses sem viagem acumula-se num número no ecrã inicial ("+140€ de coco"), para uma viagem maior. Se uma viagem passar o teto, o coco desce: a app avisa, mas não impede. `[confirmado: o nome; regras a testar na prática]`
 - **Sem contas por pessoa na v1:** não registamos quem pagou nem fazemos acertos, só o total por viagem e por categoria. Se fizer falta, acrescenta-se. `[confirmado]`
 - O coco é só um registo, não é dinheiro real.
+- **O Coqueiro:** um mealheiro à parte, para juntar para a casa dos dois. `[confirmado, 26 dez]` Cresce até um objetivo opcional. `[proposta]` Não mexe no coco.
 
 ## 8. Preços
 

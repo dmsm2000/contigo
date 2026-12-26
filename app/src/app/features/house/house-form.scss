@@ -1,0 +1,78 @@
+@use '../shared/form';
+
+
+.date {
+  display: block;
+  min-width: 0;
+}
+
+.date-label {
+  display: block;
+  margin: 0 4px 4px;
+  font-size: 12px;
+  color: var(--ct-mu);
+}
+
+// No iPhone o campo de data tem uma largura própria que o faz sair do ecrã: aqui obedece à coluna.
+input[type='date'],
+input[type='time'] {
+  display: block;
+  min-width: 0;
+  max-width: 100%;
+  -webkit-appearance: none;
+  appearance: none;
+  text-align: left;
+  line-height: 52px;
+}
+
+.intro {
+  margin: 8px 0 0;
+}
+
+.remove {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 28px auto 0;
+  padding: 10px 14px;
+  border: none;
+  background: none;
+  color: var(--ct-mu);
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+// Pôr ou tirar.
+.kinds {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  margin-top: 18px;
+  padding: 4px;
+  border-radius: 26px;
+  background: var(--ct-sf);
+
+  button {
+    min-height: 44px;
+    border: none;
+    border-radius: 22px;
+    background: transparent;
+    color: var(--ct-mu);
+    font: 600 15px var(--ion-font-family);
+    cursor: pointer;
+    transition:
+      background var(--ct-dur-fast) var(--ct-ease),
+      color var(--ct-dur-fast) var(--ct-ease);
+
+    &.on {
+      background: var(--ct-bg);
+      color: var(--ct-tx);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--ct-ac);
+      outline-offset: 2px;
+    }
+  }
+}

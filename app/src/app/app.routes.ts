@@ -15,6 +15,7 @@ const TAB_ROUTES: Routes = [
 const DETAIL_ROUTES: Routes = [
   { path: 'trips', loadComponent: () => import('./pages/trips/trips.page').then((m) => m.TripsPage) },
   { path: 'expenses', loadComponent: () => import('./pages/expenses/expenses.page').then((m) => m.ExpensesPage) },
+  { path: 'house', loadComponent: () => import('./pages/house/house.page').then((m) => m.HousePage) },
   { path: 'wishlist', loadComponent: () => import('./pages/wishlist/wishlist.page').then((m) => m.WishlistPage) },
   { path: 'vouchers', loadComponent: () => import('./pages/vouchers/vouchers.page').then((m) => m.VouchersPage) },
   { path: 'tasks', loadComponent: () => import('./pages/tasks/tasks.page').then((m) => m.TasksPage) },

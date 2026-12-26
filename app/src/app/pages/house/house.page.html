@@ -1,0 +1,78 @@
+<ion-content>
+  <div class="ct-page">
+    <header class="top ct-rise" style="--i: 0">
+      <button class="ct-icon-btn back" type="button" appBack="/us" [attr.aria-label]="'nav.us' | transloco">
+        <ion-icon name="chevron-back-outline" aria-hidden="true"></ion-icon>
+      </button>
+      <h1 class="ct-page-title">{{ 'house.title' | transloco }}</h1>
+    </header>
+
+    @if (house.loaded()) {
+      <section class="hero ct-rise" style="--i: 1">
+        <app-palm class="palm" [share]="progress().share" [coconuts]="progress().coconuts" [done]="progress().reached" />
+        <p class="label">{{ 'house.subtitle' | transloco }}</p>
+        <p class="ct-display value">{{ money(house.total()) }}</p>
+
+        @if (progress().percent !== null) {
+          <div class="bar" aria-hidden="true"><span [style.width.%]="(progress().share ?? 0) * 100"></span></div>
+          <p class="status">
+            <span>{{ (progress().reached ? 'house.reached' : 'house.percent') | transloco: { percent: progress().percent, goal: money(house.goal() ?? 0) } }}</span>
+            @if (!progress().reached) {
+              <strong>{{ 'house.missing' | transloco: { amount: money(progress().missing ?? 0) } }}</strong>
+            }
+          </p>
+        }
+
+        <div class="actions">
+          <button class="put" type="button" (click)="openMove()"><ion-icon name="water-outline" aria-hidden="true"></ion-icon>{{ 'house.put' | transloco }}</button>
+          <button class="goal" type="button" (click)="openGoal()">{{ (house.goal() ? 'house.goal.change' : 'house.goal.set') | transloco }}</button>
+        </div>
+      </section>
+
+      <section class="ct-card people ct-rise" style="--i: 2">
+        <h2>{{ 'house.people' | transloco }}</h2>
+        <ul>
+          @for (person of people(); track person.id) {
+            <li>
+              <app-avatar [userId]="person.id" [size]="36" />
+              <span>{{ person.name || ((person.mine ? 'wish.you' : 'wish.theOther') | transloco) }}</span>
+              <strong>{{ money(person.amount) }}</strong>
+            </li>
+          }
+        </ul>
+        <p>{{ 'house.apart' | transloco }}</p>
+      </section>
+
+      <section class="block ct-rise" style="--i: 3">
+        <h2 class="ct-display section-title">{{ 'house.moves' | transloco }}</h2>
+        @if (rows().length) {
+          <ul class="rows">
+            @for (row of rows(); track row.id) {
+              <li>
+                <button class="ct-card row" type="button" (click)="openMove(row.id)">
+                  <span class="row-text">
+                    <strong>{{ row.note || ((row.amount > 0 ? 'house.defaultIn' : 'house.defaultOut') | transloco) }}</strong>
+                    <small>{{ row.who || ((row.mine ? 'wish.you' : 'wish.theOther') | transloco) }} · {{ row.date }}</small>
+                  </span>
+                  <span class="amount" [class.in]="row.amount > 0">{{ row.amount > 0 ? '+' : '−' }}{{ money(abs(row.amount)) }}</span>
+                </button>
+              </li>
+            }
+          </ul>
+          @if (house.newest().length > rows().length) {
+            <button class="more" type="button" (click)="showAll.set(true)">{{ 'house.showAll' | transloco }}</button>
+          }
+        } @else {
+          <p class="ct-card empty">{{ 'house.empty' | transloco }}</p>
+        }
+      </section>
+    } @else if (house.loadFailed()) {
+      <div class="ct-card empty" role="alert">
+        <p>{{ 'house.loadError' | transloco }}</p>
+        <button class="more" type="button" (click)="house.load()">{{ 'house.retry' | transloco }}</button>
+      </div>
+    } @else {
+      <div class="ct-skeleton skel" aria-hidden="true"></div>
+    }
+  </div>
+</ion-content>

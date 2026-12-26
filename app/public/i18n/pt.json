@@ -1206,6 +1206,42 @@
       "save": "Não foi possível guardar. Tenta outra vez."
     }
   },
+  "house": {
+    "title": "Coqueiro",
+    "subtitle": "Para a nossa casa",
+    "percent": "{{percent}}% de {{goal}}",
+    "reached": "Chegaram aos {{goal}}! 🏡",
+    "missing": "Faltam {{amount}}",
+    "put": "Regar o coqueiro",
+    "people": "O que cada um juntou",
+    "apart": "O Coqueiro é à parte do Coco: o que se põe aqui não mexe no dinheiro das viagens.",
+    "moves": "Movimentos",
+    "defaultIn": "Para a casa",
+    "defaultOut": "Tirado do Coqueiro",
+    "showAll": "Ver todos",
+    "empty": "Ainda está pequenino. Reguem-no com o primeiro depósito.",
+    "loadError": "Não foi possível abrir o Coqueiro. Tenta daqui a pouco.",
+    "retry": "Tentar outra vez",
+    "goal": {
+      "title": "O objetivo da casa",
+      "set": "Definir um objetivo",
+      "change": "Mudar o objetivo",
+      "intro": "Quanto querem juntar? O coqueiro cresce até lá e ganha um coco por cada 10%.",
+      "hint": "É o mesmo para os dois. Deixa vazio para o tirar."
+    },
+    "form": {
+      "title": "Regar o coqueiro",
+      "editTitle": "Corrigir o movimento",
+      "kind": "Pôr ou tirar",
+      "in": "Pôr",
+      "out": "Tirar",
+      "notePlaceholder": "Ex.: poupança de janeiro",
+      "balance": "Não há tanto dinheiro no Coqueiro.",
+      "delete": "Apagar o movimento",
+      "deleteTitle": "Apagar este movimento?",
+      "deleteText": "Deixa de contar no Coqueiro."
+    }
+  },
   "activity": {
     "title": "Novidades",
     "intro": "O que o teu amor foi fazendo na app. Vês só o que mudou desde a última vez que olhaste.",
@@ -1233,6 +1269,8 @@
       "expense_one": "{{who}} registou {{amount}} em {{category}} ({{trip}})",
       "expense_other": "{{who}} registou {{count}} despesas ({{amount}}) em {{trip}}",
       "deposit": "{{who}} pôs {{amount}} no coco",
+      "house_in": "{{who}} regou o Coqueiro com {{amount}}",
+      "house_out": "{{who}} tirou {{amount}} do Coqueiro",
       "meeting_added": "{{who}} marcou um encontro: {{place}}, {{when}}",
       "meeting_cancelled": "{{who}} cancelou o encontro de {{when}}",
       "trip_planned": "{{who}} começou a planear {{trip}}",
