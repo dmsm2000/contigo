@@ -9,16 +9,21 @@ import {
   Moment,
   momentPaths,
   MomentRow,
+  MomentReply,
+  MomentReplyRow,
   MomentView,
   MomentViewRow,
   toMoment,
+  toMomentReply,
   toMomentView,
   unseenMoments,
   videoExtension,
+  videoType,
   viewOf,
 } from './moments.logic';
 import { checkFile, MOMENT_PROFILE } from './photos.logic';
 import { closeShownNotifications } from './shown-notifications';
+import { putWithProgress } from './upload-progress';
 import { readVideo } from './video-poster';
 import { SupabaseService } from './supabase.service';
 
@@ -33,6 +38,9 @@ export class MomentError extends Error {
 }
 /** Os links das fotos duram mais do que a vida de um momento não precisa: uma hora chega e renova-se ao recarregar. */
 const URL_TTL_SECONDS = 60 * 60;
+/** Renovam-se antes de acabarem: com a app aberta há muito tempo, a foto ou o vídeo deixavam de abrir. */
+const URL_RENEW_MS = 45 * 60_000;
+const READ_KEY = 'contigo.moments.repliesRead';
 
 /**
  * Os momentos: fotos que um partilha com o outro e que desaparecem ao fim de 24 horas. Depois de partilhado, um momento
@@ -43,11 +51,18 @@ export class MomentsService {
   private readonly supabase = inject(SupabaseService).client;
   private readonly auth = inject(AuthService);
   private channel: RealtimeChannel | null = null;
+  private repliesChannel: RealtimeChannel | null = null;
 
   private readonly all = signal<Moment[]>([]);
   readonly views = signal<MomentView[]>([]);
+  readonly replies = signal<MomentReply[]>([]);
+  /** Dá para responder? Não, enquanto a base de dados não tiver as respostas (momentos-respostas.sql por correr). */
+  readonly canReply = signal(false);
+  /** Até quando li as respostas de cada momento (fica neste telemóvel). */
+  readonly repliesRead = signal<Readonly<Record<string, string>>>(readStored());
   readonly loaded = signal(false);
   private readonly urls = signal<ReadonlyMap<string, string>>(new Map());
+  private readonly signedAt = new Map<string, number>();
   /** Agora (ms), de minuto a minuto: um momento que passa das 24 horas sai sozinho do ecrã. */
   private readonly now = signal(Date.now());
 
@@ -68,23 +83,31 @@ export class MomentsService {
           this.stopListening();
           this.all.set([]);
           this.views.set([]);
+          this.replies.set([]);
           this.loaded.set(false);
         }
       });
     });
-    setInterval(() => this.now.set(Date.now()), 60_000);
+    setInterval(() => {
+      this.now.set(Date.now());
+      void this.sign(this.active().flatMap((m) => [m.thumbPath, m.path]));
+    }, 60_000);
   }
 
   async load(): Promise<void> {
     if (this.auth.stale()) return;
-    const [moments, views] = await Promise.all([
+    const [moments, views, replies] = await Promise.all([
       this.supabase.from('moments').select('*').order('created_at').returns<MomentRow[]>(),
       this.supabase.from('moment_views').select('*').returns<MomentViewRow[]>(),
+      this.supabase.from('moment_replies').select('*').order('created_at').returns<MomentReplyRow[]>(),
     ]);
     if (moments.error || views.error) return;
     const list = (moments.data ?? []).map(toMoment);
     this.all.set(list);
     this.views.set((views.data ?? []).map(toMomentView));
+    // Sem respostas (o SQL por correr), os momentos funcionam na mesma.
+    this.canReply.set(!replies.error);
+    this.replies.set((replies.data ?? []).map(toMomentReply));
     this.now.set(Date.now());
     this.loaded.set(true);
     await this.sign(list.flatMap((m) => [m.thumbPath, m.path]));
@@ -102,7 +125,7 @@ export class MomentsService {
    * Partilha uma foto (comprimida, mas em muito melhor qualidade do que as das viagens) ou um vídeo (tal como foi gravado, até 30 s e 50 MB, com a
    * primeira imagem como capa). Se algo falhar a meio, não fica lixo no bucket.
    */
-  async add(file: File, caption: string | null): Promise<Moment> {
+  async add(file: File, caption: string | null, onProgress: (share: number) => void = () => undefined): Promise<Moment> {
     const me = this.auth.userId();
     if (!me) throw new MomentError('upload');
     const id = crypto.randomUUID();
@@ -121,8 +144,11 @@ export class MomentsService {
       }
       const check = checkVideo(file.size, info.durationMs);
       if (check !== 'ok') throw new MomentError(check);
-      const paths = momentPaths(me, id, videoExtension(file.type, file.name));
-      main = { path: paths.path, body: file, type: file.type || 'video/quicktime' };
+      const extension = videoExtension(file.type, file.name);
+      const paths = momentPaths(me, id, extension);
+      // O armazenamento lê o tipo do próprio ficheiro: tem de ir certo lá dentro.
+      const type = videoType(extension);
+      main = { path: paths.path, body: file.slice(0, file.size, type), type };
       thumb = { path: paths.thumbPath, body: info.poster };
       row = { id, path: paths.path, thumb_path: paths.thumbPath, width: info.width, height: info.height, caption, kind: 'video', duration_ms: info.durationMs };
     } else {
@@ -140,8 +166,7 @@ export class MomentsService {
       row = { id, path: paths.path, thumb_path: paths.thumbPath, width: compressed.width, height: compressed.height, caption };
     }
 
-    const uploaded = await storage.upload(main.path, main.body, { contentType: main.type, upsert: false });
-    if (uploaded.error) throw new MomentError(/size|large|exceed/i.test(uploaded.error.message) ? 'videoTooBig' : 'upload');
+    await this.upload(main.path, main.body, onProgress);
     const small = await storage.upload(thumb.path, thumb.body, { contentType: 'image/jpeg', upsert: false });
     if (small.error) {
       await storage.remove([main.path]);
@@ -157,6 +182,46 @@ export class MomentsService {
     this.all.update((list) => [...list.filter((m) => m.id !== moment.id), moment]);
     await this.sign([moment.thumbPath, moment.path]);
     return moment;
+  }
+
+  /** Envia o ficheiro grande, a dizer quanto já foi. Se a rede cair a meio, tenta mais uma vez. */
+  private async upload(path: string, body: Blob, onProgress: (share: number) => void): Promise<void> {
+    const storage = this.supabase.storage.from(BUCKET);
+    for (let attempt = 1; ; attempt++) {
+      const { data, error } = await storage.createSignedUploadUrl(path, { upsert: false });
+      if (data && !error) {
+        const answer = await putWithProgress(data.signedUrl, body, onProgress).catch(() => null);
+        if (answer && answer.status < 300) return;
+        // Chegou à primeira e só a resposta se perdeu: já lá está.
+        if (answer && attempt > 1 && /duplicate|already exists/i.test(answer.body)) return;
+        if (answer && (answer.status === 413 || /size|large|exceed/i.test(answer.body))) throw new MomentError('videoTooBig');
+        if (answer && /mime/i.test(answer.body)) throw new MomentError('unsupported');
+      } else if (attempt > 1 && /duplicate|already exists/i.test(error?.message ?? '')) return;
+      if (attempt === 2) throw new MomentError('upload');
+      onProgress(0);
+    }
+  }
+
+  /** Responde a um momento (meu ou do outro): aparece logo aos dois e desaparece com ele. */
+  async reply(moment: Moment, body: string): Promise<void> {
+    const { data, error } = await this.supabase.from('moment_replies').insert({ moment_id: moment.id, body }).select('*').single<MomentReplyRow>();
+    if (error || !data) throw error ?? new Error('Não foi possível responder.');
+    const reply = toMomentReply(data);
+    this.replies.update((list) => [...list.filter((r) => r.id !== reply.id), reply]);
+  }
+
+  /** Li a conversa deste momento até à última resposta. */
+  markRepliesRead(momentId: string, thread: readonly MomentReply[]): void {
+    const last = thread.at(-1)?.createdAt;
+    if (!last || untracked(this.repliesRead)[momentId] === last) return;
+    const alive = new Set(untracked(this.all).map((m) => m.id));
+    this.repliesRead.update((read) => ({ ...Object.fromEntries(Object.entries(read).filter(([id]) => alive.has(id))), [momentId]: last }));
+    try {
+      localStorage.setItem(READ_KEY, JSON.stringify(this.repliesRead()));
+    } catch {
+      // Sem armazenamento, só se perde o "já li" ao fechar a app.
+    }
+    void closeShownNotifications('moment_replied');
   }
 
   /** Apaga um momento meu: primeiro o registo (deixa de aparecer aos dois) e depois as fotos. */
@@ -201,12 +266,17 @@ export class MomentsService {
   }
 
   private async sign(paths: string[]): Promise<void> {
-    const wanted = paths.filter((p) => !this.urls().has(p));
+    const now = Date.now();
+    const wanted = paths.filter((p) => now - (this.signedAt.get(p) ?? 0) > URL_RENEW_MS);
     if (!wanted.length) return;
     const { data, error } = await this.supabase.storage.from(BUCKET).createSignedUrls(wanted, URL_TTL_SECONDS);
     if (error || !data) return;
     const next = new Map(this.urls());
-    for (const item of data) if (item.path && item.signedUrl) next.set(item.path, item.signedUrl);
+    for (const item of data) {
+      if (!item.path || !item.signedUrl) continue;
+      next.set(item.path, item.signedUrl);
+      this.signedAt.set(item.path, now);
+    }
     this.urls.set(next);
   }
 
@@ -217,11 +287,26 @@ export class MomentsService {
       .on('postgres_changes', { event: '*', schema: 'public', table: 'moments' }, () => void this.load())
       .on('postgres_changes', { event: '*', schema: 'public', table: 'moment_views' }, () => void this.load())
       .subscribe();
+    // À parte: enquanto a tabela das respostas não existir, não estraga o tempo real dos momentos.
+    this.repliesChannel = this.supabase
+      .channel('contigo-moment-replies')
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'moment_replies' }, () => void this.load())
+      .subscribe();
   }
 
   private stopListening(): void {
     if (!this.channel) return;
     void this.supabase.removeChannel(this.channel);
     this.channel = null;
+    if (this.repliesChannel) void this.supabase.removeChannel(this.repliesChannel);
+    this.repliesChannel = null;
+  }
+}
+
+function readStored(): Record<string, string> {
+  try {
+    return (JSON.parse(localStorage.getItem(READ_KEY) ?? '{}') as Record<string, string>) ?? {};
+  } catch {
+    return {};
   }
 }

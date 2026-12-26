@@ -47,6 +47,7 @@ const TOPIC_OF: Record<string, Topic> = {
   thought: 'thoughts',
   moment_added: 'moments',
   moment_loved: 'moments',
+  moment_replied: 'moments',
   journey_departed: 'journeys',
   journey_landed: 'journeys',
   journey_arrived: 'journeys',

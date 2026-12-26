@@ -15,9 +15,9 @@ export class MomentsFlowService {
 
   /**
    * Partilhar um momento. Por defeito abre logo a câmara (a de trás; no iPhone dá para trocar para a da frente);
-   * com 'library', a galeria. Tem de ser chamado diretamente de um toque, senão o iPhone não abre nada.
+   * com 'library' ou 'ask' não se força a câmara: o iPhone pergunta ele próprio (tirar foto ou vídeo, ou a galeria). Tem de ser chamado diretamente de um toque, senão o iPhone não abre nada.
    */
-  share(source: 'camera' | 'library' = 'camera'): void {
+  share(source: 'camera' | 'library' | 'ask' = 'camera'): void {
     const input = this.picker();
     // "capture" faz o telemóvel abrir a câmara diretamente, em vez de perguntar de onde vem a foto.
     if (source === 'camera') input.setAttribute('capture', 'environment');
@@ -50,9 +50,10 @@ export class MomentsFlowService {
     return input;
   }
 
-  async view(authorId: string): Promise<void> {
+  /** Ver momentos de uma pessoa: os de `ids`, por essa ordem, a começar em `startId`. */
+  async view(authorId: string, ids: readonly string[], startId: string): Promise<void> {
     await this.present(() =>
-      this.modals.create({ component: MomentViewerModal, componentProps: { authorId }, cssClass: 'ct-modal' }),
+      this.modals.create({ component: MomentViewerModal, componentProps: { authorId, ids, startId }, cssClass: 'ct-modal' }),
     );
   }
 

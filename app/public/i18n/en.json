@@ -341,6 +341,7 @@
     "places_one": "{{count}} place",
     "places_other": "{{count}} places",
     "memories": "Memories",
+    "playMemories": "Play",
     "memoriesEmpty": "Your trips will show up here, with the photos and the best moment of each one.",
     "registerPastTrip": "Add a past trip",
     "wishlist": "Wishlist",
@@ -1309,6 +1310,7 @@
       "moment_added_one": "{{who}} shared a moment 📸",
       "moment_added_other": "{{who}} shared {{count}} moments 📸",
       "moment_loved": "{{who}} loved your moment 💗",
+      "moment_replied": "{{who}} replied to a moment: “{{body}}”",
       "journey_departed": "{{who}} is on the way 🧳💗",
       "journey_landed": "{{who}} is in the city 📍",
       "journey_arrived": "{{who}} has arrived! 💗",
@@ -1552,13 +1554,6 @@
     "love": "Love it",
     "leftHours": "gone in {{h}} h",
     "leftMinutes": "gone in {{m}} min",
-    "tapToSee": "Tap to see",
-    "newCount": "{{count}} new",
-    "allSeen": "You've seen everything",
-    "lastGoes": "The last one disappears at {{time}}",
-    "emptyTitle": "Share a moment",
-    "emptyText": "A photo or video for your partner, for 24 h.",
-    "yours": "Yours: {{seen}} of {{count}} seen by {{name}}",
     "errors": {
       "tooLong": "The caption can be up to {{max}} characters.",
       "notImage": "This image can't be opened. Try another one.",
@@ -1566,13 +1561,28 @@
       "upload": "Couldn't share it. Try again.",
       "videoTooLong": "The video is longer than 30 seconds. Record a shorter one.",
       "videoTooBig": "The video is too big (50 MB max). Try recording in 1080p.",
-      "videoUnsupported": "This video can't be opened. Try another one."
+      "videoUnsupported": "This video can't be opened. Try another one.",
+      "reply": "Could not send. Try again.",
+      "videoPlay": "This video does not open on this phone."
     },
     "takePhoto": "Take a photo",
     "fromLibrary": "Choose from library",
     "videoAlt": "A video",
     "mute": "Mute",
-    "unmute": "Unmute"
+    "unmute": "Unmute",
+    "online": "online",
+    "ago": {
+      "now": "now",
+      "min": "{{n}} min ago",
+      "hour": "{{n}} h ago",
+      "day": "{{n}} d ago"
+    },
+    "openNew": "A moment to see",
+    "none": "No moments yet. You go first.",
+    "mine": "Yours",
+    "reply": "Reply…",
+    "replyWith": "Reply with",
+    "send": "Send"
   },
   "weather": {
     "clear": "clear",

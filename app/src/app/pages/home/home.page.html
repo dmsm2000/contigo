@@ -26,42 +26,8 @@
       <app-trip-live [trip]="trip" />
     }
 
-    <ul class="stories">
-      <li class="ct-rise" style="--i: 1">
-        <button class="story" type="button" (click)="addPastTrip()">
-          <span class="ring ring--dashed"><span class="inner"><ion-icon name="add" aria-hidden="true"></ion-icon></span></span>
-          <span class="story-label">{{ 'home.pastTrip' | transloco }}</span>
-        </button>
-      </li>
-      @if (!trips.loaded()) {
-        @for (n of [1, 2, 3, 4]; track n) {
-          <li aria-hidden="true">
-            <span class="story">
-              <span class="ring ct-skeleton skel-ring"></span>
-              <span class="ct-skeleton skel-label"></span>
-            </span>
-          </li>
-        }
-      }
-      @for (trip of recent(); track trip.id; let i = $index) {
-        <li class="ct-rise" [style.--i]="2 + i">
-          <button class="story" type="button" (click)="openStory(i)">
-            <span class="ring" [class.ring--new]="!stories.isSeen(trip.id)" [class.ring--seen]="stories.isSeen(trip.id)">
-              <span class="inner inner--tile" [style.background]="labels.cover(trip)">{{ labels.hasCover(trip) ? '' : labels.initial(trip.place) }}</span>
-            </span>
-            <span class="story-label">{{ trip.place.name }}</span>
-          </button>
-        </li>
-      }
-      @if (hasMore()) {
-        <li class="ct-rise" [style.--i]="2 + recent().length">
-          <a class="story" routerLink="/trips">
-            <span class="ring ring--dashed"><span class="inner"><ion-icon name="chevron-forward-outline" aria-hidden="true"></ion-icon></span></span>
-            <span class="story-label">{{ 'home.seeAll' | transloco }}</span>
-          </a>
-        </li>
-      }
-    </ul>
+    <!-- O topo: partilhar um momento, o outro (online ou há quanto tempo) e os momentos. -->
+    <app-moments-bar />
 
     @if (!live()) {
     <section class="hero ct-rise" style="--i: 3">
@@ -171,9 +137,6 @@
       }
     </div>
 
-    <!-- Momentos: fotos que desaparecem em 24 h. -->
-    <app-moments-card class="ct-rise" style="--i: 5" />
-
     <!-- Os vales: o que cada um tem para usar, à vista. -->
     <app-vouchers-card class="ct-rise" style="--i: 5" />
 
@@ -202,6 +165,7 @@
       <div class="section-head">
         <h2 class="ct-display section-title">{{ 'home.memories' | transloco }}</h2>
         @if (trips.done().length) {
+          <button class="see-all" type="button" (click)="openStories()"><ion-icon name="play" aria-hidden="true"></ion-icon>{{ 'home.playMemories' | transloco }}</button>
           <a class="see-all" routerLink="/trips">{{ 'home.wishlistAll' | transloco }}</a>
         }
       </div>

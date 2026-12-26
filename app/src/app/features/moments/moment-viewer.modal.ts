@@ -1,4 +1,4 @@
-import { Component, ElementRef, HostListener, Input, OnInit, computed, effect, inject, signal, untracked, viewChild } from '@angular/core';
+import { Component, DestroyRef, ElementRef, HostListener, Input, OnInit, computed, effect, inject, signal, untracked, viewChild } from '@angular/core';
 import { AlertController, IonIcon, ModalController } from '@ionic/angular';
 import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 import { addIcons } from 'ionicons';
@@ -6,12 +6,13 @@ import { addOutline, closeOutline, eyeOutline, heart, heartOutline, trashOutline
 import { relativeTime } from '../../core/audit.logic';
 import { AuthService } from '../../core/auth.service';
 import { LanguageService } from '../../core/language.service';
-import { firstUnseenIndex, Moment, timeLeft, viewOf } from '../../core/moments.logic';
+import { Moment, timeLeft, viewOf } from '../../core/moments.logic';
 import { MomentsService } from '../../core/moments.service';
 import { ProfileService } from '../../core/profile.service';
 import { SettingsService } from '../../core/settings.service';
 import { tapAction } from '../../core/stories.logic';
 import { AvatarComponent } from '../profile/avatar.component';
+import { MomentRepliesComponent } from './moment-replies.component';
 import { MomentsFlowService } from './moments-flow.service';
 
 /** Um toque que dura mais do que isto é "segurar": pausa em vez de passar. */
@@ -23,12 +24,12 @@ const HOLD_MS = 220;
  */
 @Component({
   selector: 'app-moment-viewer',
-  imports: [IonIcon, TranslocoPipe, AvatarComponent],
+  imports: [IonIcon, TranslocoPipe, AvatarComponent, MomentRepliesComponent],
   template: `
     @if (moment(); as current) {
       <div
         class="stories"
-        [class.is-held]="held()"
+        [class.is-held]="paused()"
         (pointerdown)="pressStart($event)"
         (pointerup)="pressEnd($event)"
         (pointercancel)="pressCancel()"
@@ -52,8 +53,11 @@ const HOLD_MS = 220;
                     [attr.aria-label]="current.caption ?? ('moments.videoAlt' | transloco)"
                     (playing)="loaded(current)"
                     (ended)="next()"
-                    (error)="ready.set(true)"
+                    (error)="videoFailed.set(true)"
                   ></video>
+                  @if (videoFailed()) {
+                    <p class="no-video" role="alert">{{ 'moments.errors.videoPlay' | transloco }}</p>
+                  }
                 } @else {
                   <img class="photo" [src]="full" [alt]="current.caption ?? ('moments.alt' | transloco)" (load)="loaded(current)" (error)="ready.set(true)" />
                 }
@@ -70,7 +74,7 @@ const HOLD_MS = 220;
                     class="fill"
                     [class.done]="i < index()"
                     [class.active]="i === index()"
-                    [class.paused]="held() || !ready()"
+                    [class.paused]="paused() || !ready()"
                     [style.animation-duration.ms]="item.kind === 'video' && item.durationMs ? item.durationMs : slideMs()"
                     (animationend)="item.kind === 'video' ? null : next()"
                   ></span>
@@ -98,7 +102,13 @@ const HOLD_MS = 220;
             <p class="caption">{{ caption }}</p>
           }
 
-          <footer class="moment-foot" (pointerdown)="$event.stopPropagation()" (pointerup)="$event.stopPropagation()">
+          <footer class="moment-foot" [class.is-mine]="mine()" [style.bottom.px]="keyboard()" (pointerdown)="$event.stopPropagation()" (pointerup)="$event.stopPropagation()">
+            @if (moments.canReply()) {
+              @for (key of [current.id]; track key) {
+                <app-moment-replies [moment]="current" [open]="replying()" (opened)="replying.set($event)" />
+              }
+            }
+            <div class="foot-row">
             @if (mine()) {
               <span class="seen">
                 <ion-icon name="eye-outline" aria-hidden="true"></ion-icon>
@@ -120,6 +130,7 @@ const HOLD_MS = 220;
                 <ion-icon [name]="myView()?.lovedAt ? 'heart' : 'heart-outline'" aria-hidden="true"></ion-icon>
               </button>
             }
+            </div>
           </footer>
         </div>
       </div>
@@ -154,10 +165,27 @@ const HOLD_MS = 220;
       right: 0;
       bottom: 0;
       display: flex;
-      align-items: center;
+      align-items: flex-end;
       justify-content: flex-end;
-      gap: 6px;
+      gap: 8px;
       padding: 12px 16px calc(16px + env(safe-area-inset-bottom));
+    }
+    /* Nos meus, quem viu e os botões ficam por baixo da conversa. */
+    .moment-foot.is-mine {
+      flex-direction: column;
+      align-items: stretch;
+    }
+    .foot-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .no-video {
+      position: absolute;
+      margin: 0;
+      padding: 0 32px;
+      text-align: center;
+      font-size: 15px;
     }
     .seen {
       flex: 1;
@@ -181,9 +209,7 @@ const HOLD_MS = 220;
       cursor: pointer;
     }
     .love {
-      width: 56px;
-      height: 56px;
-      font-size: 30px;
+      font-size: 27px;
     }
     .love.on {
       color: #ff6b9a;
@@ -194,14 +220,19 @@ const HOLD_MS = 220;
         transform: scale(1.3);
       }
     }
+    /* A legenda fica debaixo do nome: em baixo é a conversa. */
     .caption {
-      bottom: calc(86px + env(safe-area-inset-bottom));
+      top: calc(82px + env(safe-area-inset-top));
+      bottom: auto;
     }
   `,
 })
 export class MomentViewerModal implements OnInit {
   /** De quem são os momentos que se veem. */
   @Input() authorId = '';
+  /** Que momentos, pela ordem em que se veem (fica como estava ao abrir), e por onde se começa. */
+  @Input() ids: readonly string[] = [];
+  @Input() startId = '';
 
   private readonly modalCtrl = inject(ModalController);
   private readonly alerts = inject(AlertController);
@@ -215,6 +246,12 @@ export class MomentViewerModal implements OnInit {
 
   protected readonly index = signal(0);
   protected readonly held = signal(false);
+  /** A responder: o momento espera. */
+  protected readonly replying = signal(false);
+  protected readonly paused = computed(() => this.held() || this.replying());
+  protected readonly videoFailed = signal(false);
+  /** Quanto o teclado tapa em baixo (no iPhone o ecrã não encolhe com ele). */
+  protected readonly keyboard = signal(0);
   /** A foto grande já chegou? Até lá o tempo não corre. */
   protected readonly ready = signal(false);
   /** O som dos vídeos: ligado, a não ser que o telemóvel não deixe tocar com som sem um toque (aí começa sem som). */
@@ -225,7 +262,10 @@ export class MomentViewerModal implements OnInit {
   private holdTimer: ReturnType<typeof setTimeout> | undefined;
   private start: { x: number; y: number } | null = null;
 
-  protected readonly list = computed(() => this.moments.active().filter((m) => m.createdBy === this.authorId));
+  protected readonly list = computed(() => {
+    const active = new Map(this.moments.active().map((m) => [m.id, m]));
+    return this.ids.flatMap((id) => active.get(id) ?? []);
+  });
   protected readonly moment = computed(() => this.list()[Math.min(this.index(), this.list().length - 1)] ?? null);
   protected readonly mine = computed(() => this.authorId === this.auth.userId());
   protected readonly authorName = computed(() => this.profile.people().find((p) => p.id === this.authorId)?.name ?? '');
@@ -255,10 +295,24 @@ export class MomentViewerModal implements OnInit {
 
   constructor() {
     addIcons({ addOutline, closeOutline, eyeOutline, heart, heartOutline, trashOutline, volumeHighOutline, volumeMuteOutline });
+    const viewport = window.visualViewport;
+    if (viewport) {
+      const measure = () => this.keyboard.set(Math.max(0, Math.round(window.innerHeight - viewport.height - viewport.offsetTop)));
+      viewport.addEventListener('resize', measure);
+      viewport.addEventListener('scroll', measure);
+      inject(DestroyRef).onDestroy(() => {
+        viewport.removeEventListener('resize', measure);
+        viewport.removeEventListener('scroll', measure);
+      });
+    }
     // Cada momento novo espera pela sua foto.
     effect(() => {
       this.index();
-      untracked(() => this.ready.set(false));
+      untracked(() => {
+        this.ready.set(false);
+        this.videoFailed.set(false);
+        this.replying.set(false);
+      });
     });
     // Um vídeo começa a tocar quando aparece; se o telemóvel não o deixar tocar com som, começa sem som.
     effect(() => {
@@ -268,16 +322,16 @@ export class MomentViewerModal implements OnInit {
         element.play().catch(() => {
           this.muted.set(true);
           element.muted = true;
-          void element.play().catch(() => this.ready.set(true));
+          void element.play().catch(() => undefined);
         });
       });
     });
     // Segurar pausa também o vídeo.
     effect(() => {
       const element = this.video()?.nativeElement;
-      const held = this.held();
+      const paused = this.paused();
       if (!element) return;
-      if (held) element.pause();
+      if (paused) element.pause();
       else if (element.paused && !element.ended && this.ready()) void element.play().catch(() => undefined);
     });
     // Se o último momento desaparecer (apagado ou passaram as 24 h), fecha.
@@ -287,7 +341,7 @@ export class MomentViewerModal implements OnInit {
   }
 
   ngOnInit(): void {
-    this.index.set(firstUnseenIndex(this.list(), this.moments.views(), this.auth.userId()));
+    this.index.set(Math.max(0, this.list().findIndex((m) => m.id === this.startId)));
   }
 
   protected loaded(moment: Moment): void {
@@ -343,9 +397,9 @@ export class MomentViewerModal implements OnInit {
     this.held.set(false);
   }
 
-  /** Juntar outro: fecha e abre logo a câmara (o toque ainda conta como gesto). */
+  /** Juntar outro: fecha e abre a escolha (o toque ainda conta como gesto). */
   protected addAnother(): void {
-    this.flow.share('camera');
+    this.flow.share('ask');
     this.close();
   }
 
@@ -362,6 +416,8 @@ export class MomentViewerModal implements OnInit {
     this.start = null;
     this.held.set(false);
     if (!start) return;
+    // A responder, tocar na foto só fecha a conversa.
+    if (this.replying()) return this.stopReplying();
     const dx = event.clientX - start.x;
     const dy = event.clientY - start.y;
     if (dy > 90 && Math.abs(dx) < 80) return this.close();
@@ -369,6 +425,11 @@ export class MomentViewerModal implements OnInit {
     const rect = (event.currentTarget as HTMLElement).getBoundingClientRect();
     if (tapAction(event.clientX - rect.left, rect.width) === 'previous') this.previous();
     else this.next();
+  }
+
+  private stopReplying(): void {
+    (document.activeElement as HTMLElement | null)?.blur();
+    this.replying.set(false);
   }
 
   protected pressCancel(): void {
@@ -379,6 +440,10 @@ export class MomentViewerModal implements OnInit {
 
   @HostListener('document:keydown', ['$event'])
   protected onKey(event: KeyboardEvent): void {
+    if (this.replying()) {
+      if (event.key === 'Escape') this.stopReplying();
+      return;
+    }
     if (event.key === 'ArrowRight') this.next();
     else if (event.key === 'ArrowLeft') this.previous();
     else if (event.key === 'Escape') this.close();

@@ -7,7 +7,7 @@ import {
   bedOutline,
   bulbOutline,
   calendarOutline,
-  cameraOutline,
+  cameraOutline, chatbubbleOutline,
   cashOutline,
   checkmarkCircleOutline,
   checkmarkDoneOutline,
@@ -73,7 +73,7 @@ export class ActivityPage {
 
   constructor() {
     addIcons({
-      airplaneOutline, bedOutline, bulbOutline, calendarOutline, cameraOutline, cashOutline, checkmarkCircleOutline,
+      airplaneOutline, bedOutline, bulbOutline, calendarOutline, cameraOutline, chatbubbleOutline, cashOutline, checkmarkCircleOutline,
       chevronBackOutline, chevronForwardOutline, createOutline, diceOutline, documentTextOutline, flagOutline,
       heartDislikeOutline, heartOutline, imagesOutline, leafOutline, mapOutline, navigateOutline, receiptOutline, sparklesOutline,
       checkboxOutline, peopleOutline, checkmarkDoneOutline, checkmarkOutline, handLeftOutline, ticketOutline, homeOutline, locationOutline, timeOutline,

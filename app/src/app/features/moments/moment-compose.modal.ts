@@ -45,7 +45,7 @@ import { MomentError } from '../../core/moments.service';
         />
         @if (error(); as key) {<p class="error" role="alert">{{ key | transloco: { max } }}</p>}
         <button class="ct-btn share" type="submit" [disabled]="busy()">
-          {{ (busy() ? 'moments.sharing' : 'moments.share') | transloco }}
+          {{ (busy() ? 'moments.sharing' : 'moments.share') | transloco }}@if (busy() && progress()) { {{ progress() }}% }
         </button>
       </form>
     </div>
@@ -153,6 +153,8 @@ export class MomentComposeModal implements OnInit, OnDestroy {
   protected readonly max = MAX_MOMENT_CAPTION;
   protected readonly preview = signal<string | null>(null);
   protected readonly busy = signal(false);
+  /** Quanto já foi enviado, em percentagem (um vídeo pode demorar). */
+  protected readonly progress = signal(0);
   protected readonly error = signal<string | null>(null);
   protected caption = '';
   protected isVideo = false;
@@ -183,8 +185,10 @@ export class MomentComposeModal implements OnInit, OnDestroy {
       return;
     }
     this.busy.set(true);
+    this.progress.set(0);
+    this.error.set(null);
     try {
-      await this.moments.add(this.file, caption);
+      await this.moments.add(this.file, caption, (share) => this.progress.set(Math.round(share * 100)));
       await this.modalCtrl.dismiss(null, 'shared');
     } catch (error) {
       const reason = error instanceof MomentError ? error.reason : 'upload';

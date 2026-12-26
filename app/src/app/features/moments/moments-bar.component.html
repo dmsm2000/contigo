@@ -1,0 +1,85 @@
+<ul class="bar" [attr.aria-label]="'moments.title' | transloco">
+  <li class="ct-rise" style="--i: 1">
+    <button class="item" type="button" (click)="flow.share('ask')" [attr.aria-label]="'moments.shareNew' | transloco">
+      <span class="ring ring--dashed"><span class="inner"><ion-icon name="add" aria-hidden="true"></ion-icon></span></span>
+      <span class="label">{{ 'moments.share' | transloco }}</span>
+    </button>
+  </li>
+
+  @if (profile.partner(); as partner) {
+    <li class="ct-rise" style="--i: 2">
+      <a class="item" routerLink="/us" [attr.aria-label]="partner.name">
+        <span class="ring" [class.ring--online]="online()">
+          <span class="inner inner--avatar"><app-avatar [userId]="partner.id" [size]="80" /></span>
+          @if (online()) {
+            <i class="dot" aria-hidden="true"></i>
+          }
+        </span>
+        <span class="label" [class.label--online]="online()">
+          @if (online()) {
+            {{ 'moments.online' | transloco }}
+          } @else if (seen(); as ago) {
+            {{ 'moments.ago.' + ago.unit | transloco: { n: ago.n } }}
+          } @else {
+            {{ partner.name }}
+          }
+        </span>
+      </a>
+    </li>
+  }
+
+  @if (moments.loaded()) {
+    @for (bubble of bubbles(); track bubble.moment.id; let i = $index) {
+      <li class="ct-rise" [style.--i]="3 + i">
+        <button
+          class="item"
+          type="button"
+          (click)="open(bubble.moment)"
+          [attr.aria-label]="(bubble.fresh ? 'moments.openNew' : 'moments.alt') | transloco"
+        >
+          <span class="ring" [class.ring--new]="bubble.fresh">
+            <span class="inner">
+              @if (bubble.thumb; as thumb) {
+                <!-- Por ver, fica desfocado: é surpresa. -->
+                <img [class.blurred]="bubble.fresh" [src]="thumb" alt="" draggable="false" />
+              }
+              @if (bubble.moment.kind === 'video') {
+                <ion-icon class="play" name="play" aria-hidden="true"></ion-icon>
+              }
+            </span>
+            @if (bubble.replies) {
+              <b class="badge">{{ bubble.replies }}</b>
+            }
+          </span>
+          <span class="label">{{ 'moments.ago.' + bubble.ago.unit | transloco: { n: bubble.ago.n } }}</span>
+        </button>
+      </li>
+    } @empty {
+      @if (profile.partner()) {
+        <li class="none ct-rise" style="--i: 3">{{ 'moments.none' | transloco }}</li>
+      }
+    }
+
+    @if (mine(); as own) {
+      <li class="ct-rise" [style.--i]="4 + bubbles().length">
+        <button class="item" type="button" (click)="openMine(own.list)">
+          <span class="ring">
+            <span class="inner">
+              @if (own.thumb; as thumb) {
+                <img [src]="thumb" alt="" draggable="false" />
+              }
+            </span>
+            @if (own.replies) {
+              <b class="badge">{{ own.replies }}</b>
+            }
+          </span>
+          <span class="label">{{ 'moments.mine' | transloco }}</span>
+        </button>
+      </li>
+    }
+  } @else {
+    @for (n of [1, 2, 3]; track n) {
+      <li class="item" aria-hidden="true"><span class="ring ct-skeleton"></span></li>
+    }
+  }
+</ul>

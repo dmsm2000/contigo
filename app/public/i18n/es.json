@@ -341,6 +341,7 @@
     "places_one": "{{count}} sitio",
     "places_other": "{{count}} sitios",
     "memories": "Recuerdos",
+    "playMemories": "Pasar",
     "memoriesEmpty": "Vuestros viajes aparecerán aquí, con las fotos y el mejor momento de cada uno.",
     "registerPastTrip": "Registrar un viaje hecho",
     "wishlist": "Por ir",
@@ -1309,6 +1310,7 @@
       "moment_added_one": "{{who}} ha compartido un momento 📸",
       "moment_added_other": "{{who}} ha compartido {{count}} momentos 📸",
       "moment_loved": "A {{who}} le encanta tu momento 💗",
+      "moment_replied": "{{who}} respondió a un momento: «{{body}}»",
       "journey_departed": "{{who}} va de camino 🧳💗",
       "journey_landed": "{{who}} ya está en la ciudad 📍",
       "journey_arrived": "¡{{who}} ha llegado! 💗",
@@ -1552,13 +1554,6 @@
     "love": "Me encanta",
     "leftHours": "desaparece en {{h}} h",
     "leftMinutes": "desaparece en {{m}} min",
-    "tapToSee": "Toca para ver",
-    "newCount": "{{count}} nuevos",
-    "allSeen": "Ya lo has visto todo",
-    "lastGoes": "El último desaparece a las {{time}}",
-    "emptyTitle": "Comparte un momento",
-    "emptyText": "Una foto o vídeo para tu amor, durante 24 h.",
-    "yours": "Los tuyos: {{seen}} de {{count}} vistos por {{name}}",
     "errors": {
       "tooLong": "El pie puede tener hasta {{max}} letras.",
       "notImage": "Esta imagen no se puede abrir. Prueba con otra.",
@@ -1566,13 +1561,28 @@
       "upload": "No se pudo compartir. Inténtalo otra vez.",
       "videoTooLong": "El vídeo dura más de 30 segundos. Graba uno más corto.",
       "videoTooBig": "El vídeo es demasiado grande (máximo 50 MB). Prueba a grabar en 1080p.",
-      "videoUnsupported": "Este vídeo no se puede abrir. Prueba con otro."
+      "videoUnsupported": "Este vídeo no se puede abrir. Prueba con otro.",
+      "reply": "No se ha podido enviar. Inténtalo otra vez.",
+      "videoPlay": "Este vídeo no se abre en este móvil."
     },
     "takePhoto": "Hacer foto",
     "fromLibrary": "Elegir de la galería",
     "videoAlt": "Un vídeo",
     "mute": "Quitar el sonido",
-    "unmute": "Poner el sonido"
+    "unmute": "Poner el sonido",
+    "online": "en línea",
+    "ago": {
+      "now": "ahora",
+      "min": "hace {{n}} min",
+      "hour": "hace {{n}} h",
+      "day": "hace {{n}} d"
+    },
+    "openNew": "Un momento por ver",
+    "none": "Todavía sin momentos. Empieza tú.",
+    "mine": "Los tuyos",
+    "reply": "Responder…",
+    "replyWith": "Responder con",
+    "send": "Enviar"
   },
   "weather": {
     "clear": "despejado",

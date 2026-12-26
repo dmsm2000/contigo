@@ -54,6 +54,7 @@ describe('messageFor', () => {
   });
   it('momentos: um novo e um coração', () => {
     expect(messageFor({ kind: 'moment_added', data: {} }, ctx, 'pt')).toEqual({ topic: 'moments', title: 'Momentos 📸', body: 'Lucía partilhou um momento 📸', url: 'home' });
+    expect(messageFor({ kind: 'moment_replied', data: { body: '😂' } }, ctx, 'pt')).toMatchObject({ topic: 'moments', body: 'Lucía respondeu a um momento: «😂»', url: 'home' });
     expect(messageFor({ kind: 'moment_loved', data: {} }, ctx, 'pt')?.body).toBe('Lucía adorou o teu momento 💗');
     expect(messageFor({ kind: 'moment_loved', data: {} }, ctx, 'es')?.body).toBe('A Lucía le encanta tu momento 💗');
   });

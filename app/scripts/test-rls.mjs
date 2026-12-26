@@ -474,6 +474,26 @@ try {
   const hsGone = await a.from('activity').select('id').eq('kind', 'house_in').eq('data->>move', hsA.data?.id);
   check('apagar o movimento apaga a novidade', hsGone.data?.length === 0);
   await a.from('house_goal').delete().eq('id', 1);
+
+  // Respostas aos momentos: dos dois, em nome próprio, só a momentos vivos, e desaparecem com o momento.
+  const { data: { user: replyUser } } = await b.auth.getUser();
+  const mrPath = `${replyUser.id}/${crypto.randomUUID()}`;
+  const mrMoment = await b.from('moments').insert({ path: `${mrPath}.jpg`, thumb_path: `${mrPath}_t.jpg` }).select('id').single();
+  const mrA = await a.from('moment_replies').insert({ moment_id: mrMoment.data?.id, body: 'olá' }).select('id').single();
+  check('A responde a um momento de B', !mrA.error, mrA.error?.message);
+  const mrB = await b.from('moment_replies').select('id').eq('moment_id', mrMoment.data?.id);
+  check('B vê a resposta', mrB.data?.length === 1);
+  const mrFake = await a.from('moment_replies').insert({ moment_id: mrMoment.data?.id, body: 'x', author: replyUser.id });
+  check('A não responde em nome de B', Boolean(mrFake.error));
+  const mrEdit = await a.from('moment_replies').update({ body: 'y' }).eq('id', mrA.data?.id);
+  check('uma resposta não se muda', Boolean(mrEdit.error));
+  const mrDel = await b.from('moment_replies').delete().eq('id', mrA.data?.id).select('id');
+  check('B não apaga a resposta de A', !mrDel.data?.length);
+  const mrAnon = await anon.from('moment_replies').select('id');
+  check('sem sessão não se veem respostas', Boolean(mrAnon.error) || mrAnon.data?.length === 0);
+  await b.from('moments').delete().eq('id', mrMoment.data?.id);
+  const mrGone = await a.from('activity').select('id').eq('kind', 'moment_replied').eq('data->>reply', mrA.data?.id);
+  check('apagado o momento, a resposta sai também das novidades', mrGone.data?.length === 0);
 } finally {
   for (const id of created) await admin.auth.admin.deleteUser(id);
 }

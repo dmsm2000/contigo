@@ -341,6 +341,7 @@
     "places_one": "{{count}} sítio",
     "places_other": "{{count}} sítios",
     "memories": "Memórias",
+    "playMemories": "Passar",
     "memoriesEmpty": "As vossas viagens vão aparecer aqui, com as fotos e o melhor momento de cada uma.",
     "registerPastTrip": "Registar uma viagem feita",
     "wishlist": "Por ir",
@@ -1309,6 +1310,7 @@
       "moment_added_one": "{{who}} partilhou um momento 📸",
       "moment_added_other": "{{who}} partilhou {{count}} momentos 📸",
       "moment_loved": "{{who}} adorou o teu momento 💗",
+      "moment_replied": "{{who}} respondeu a um momento: «{{body}}»",
       "journey_departed": "{{who}} vai a caminho 🧳💗",
       "journey_landed": "{{who}} já chegou à cidade 📍",
       "journey_arrived": "{{who}} chegou! 💗",
@@ -1552,13 +1554,6 @@
     "love": "Adorei",
     "leftHours": "desaparece em {{h}} h",
     "leftMinutes": "desaparece em {{m}} min",
-    "tapToSee": "Toca para ver",
-    "newCount": "{{count}} novos",
-    "allSeen": "Já viste tudo",
-    "lastGoes": "O último desaparece às {{time}}",
-    "emptyTitle": "Partilha um momento",
-    "emptyText": "Uma foto ou vídeo para o teu amor, por 24 h.",
-    "yours": "Os teus: {{seen}} de {{count}} vistos por {{name}}",
     "errors": {
       "tooLong": "A legenda pode ter até {{max}} letras.",
       "notImage": "Esta imagem não se consegue abrir. Experimenta outra.",
@@ -1566,13 +1561,28 @@
       "upload": "Não deu para partilhar. Tenta outra vez.",
       "videoTooLong": "O vídeo tem mais de 30 segundos. Grava um mais curto.",
       "videoTooBig": "O vídeo é grande demais (máximo 50 MB). Experimenta gravar em 1080p.",
-      "videoUnsupported": "Este vídeo não se consegue abrir. Experimenta outro."
+      "videoUnsupported": "Este vídeo não se consegue abrir. Experimenta outro.",
+      "reply": "Não deu para enviar. Tenta outra vez.",
+      "videoPlay": "Este vídeo não abre neste telemóvel."
     },
     "takePhoto": "Tirar foto",
     "fromLibrary": "Escolher da galeria",
     "videoAlt": "Um vídeo",
     "mute": "Tirar o som",
-    "unmute": "Pôr o som"
+    "unmute": "Pôr o som",
+    "online": "online",
+    "ago": {
+      "now": "agora",
+      "min": "há {{n}} min",
+      "hour": "há {{n}} h",
+      "day": "há {{n}} d"
+    },
+    "openNew": "Um momento por ver",
+    "none": "Ainda sem momentos. Começa tu.",
+    "mine": "Os teus",
+    "reply": "Responder…",
+    "replyWith": "Responder com",
+    "send": "Enviar"
   },
   "weather": {
     "clear": "céu limpo",

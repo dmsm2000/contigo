@@ -101,12 +101,6 @@ export function checkVideo(sizeBytes: number, durationMs: number): VideoCheck {
   return 'ok';
 }
 
-/** "0:23" a partir de milissegundos. */
-export function formatClip(ms: number): string {
-  const total = Math.max(0, Math.round(ms / 1000));
-  return `${Math.floor(total / 60)}:${String(total % 60).padStart(2, '0')}`;
-}
-
 /** Os momentos ainda vivos de uma pessoa (ou de todos), do mais antigo para o mais recente (a ordem em que se veem). */
 export function activeMoments(moments: readonly Moment[], now: number, author?: string | null): Moment[] {
   return moments
@@ -124,21 +118,10 @@ export function unseenMoments(moments: readonly Moment[], views: readonly Moment
   return activeMoments(moments, now).filter((m) => m.createdBy !== me && !viewOf(views, m.id, me));
 }
 
-/** Por onde se começa a ver os momentos de alguém: no primeiro que ainda não vi; se já vi todos, no primeiro. */
-export function firstUnseenIndex(list: readonly Moment[], views: readonly MomentView[], me: string | null): number {
-  const index = list.findIndex((m) => m.createdBy !== me && !viewOf(views, m.id, me));
-  return index < 0 ? 0 : index;
-}
-
 /** Quanto falta para desaparecer, em horas e minutos (nunca negativo). */
 export function timeLeft(expiresAt: string, now: number): { h: number; m: number } {
   const minutes = Math.max(0, Math.floor((Date.parse(expiresAt) - now) / 60_000));
   return { h: Math.floor(minutes / 60), m: minutes % 60 };
-}
-
-/** O momento que desaparece primeiro (para dizer "o último desaparece às…" é o que acaba mais tarde). */
-export function lastExpiry(moments: readonly Moment[]): string | null {
-  return moments.reduce<string | null>((latest, m) => (latest === null || m.expiresAt > latest ? m.expiresAt : latest), null);
 }
 
 /** Tira espaços a mais da legenda. Vazia fica sem legenda; comprida demais devolve 'tooLong'. */
@@ -146,4 +129,68 @@ export function cleanCaption(input: string): string | null | 'tooLong' {
   const text = input.replace(/\s+/g, ' ').trim();
   if (!text) return null;
   return text.length > MAX_MOMENT_CAPTION ? 'tooLong' : text;
+}
+
+/** O tipo a gravar com o vídeo: sai da extensão, porque o do telemóvel às vezes vem vazio ou é um que o armazenamento recusa. */
+export function videoType(extension: string): string {
+  return extension === 'mov' ? 'video/quicktime' : extension === 'webm' ? 'video/webm' : 'video/mp4';
+}
+
+/** Pela ordem da barra: primeiro os que ainda não vi, depois os vistos; em cada grupo, do mais antigo para o mais recente. */
+export function unseenFirst(list: readonly Moment[], views: readonly MomentView[], me: string | null): Moment[] {
+  const seen = (moment: Moment) => viewOf(views, moment.id, me) !== null;
+  return [...list.filter((moment) => !seen(moment)), ...list.filter(seen)];
+}
+
+/** Está cá agora: a app diz que está aberta de minuto a minuto, por isso dois minutos sem notícias é porque saiu. */
+export const ONLINE_MS = 2 * 60_000;
+
+export function isOnline(lastSeenAt: string | null, now: number): boolean {
+  return lastSeenAt !== null && now - Date.parse(lastSeenAt) < ONLINE_MS;
+}
+
+/** Há quanto tempo, em curto, para caber debaixo de um círculo: 0 min é "agora". */
+export function shortAgo(iso: string, now: number): { unit: 'now' | 'min' | 'hour' | 'day'; n: number } {
+  const minutes = Math.max(0, Math.floor((now - Date.parse(iso)) / 60_000));
+  if (minutes < 1) return { unit: 'now', n: 0 };
+  if (minutes < 60) return { unit: 'min', n: minutes };
+  if (minutes < 24 * 60) return { unit: 'hour', n: Math.floor(minutes / 60) };
+  return { unit: 'day', n: Math.floor(minutes / (24 * 60)) };
+}
+
+export const MAX_REPLY = 300;
+/** As respostas de um toque. */
+export const QUICK_REPLIES: readonly string[] = ['😂', '😍', '🥹', '🔥', '😮', '😘'];
+
+export interface MomentReplyRow {
+  id: string;
+  moment_id: string;
+  author: string;
+  body: string;
+  created_at: string;
+}
+
+export interface MomentReply {
+  id: string;
+  momentId: string;
+  author: string;
+  body: string;
+  createdAt: string;
+}
+
+export function toMomentReply(row: MomentReplyRow): MomentReply {
+  return { id: row.id, momentId: row.moment_id, author: row.author, body: row.body, createdAt: row.created_at };
+}
+
+export function repliesOf(replies: readonly MomentReply[], momentId: string): MomentReply[] {
+  return replies.filter((r) => r.momentId === momentId).sort((a, b) => Date.parse(a.createdAt) - Date.parse(b.createdAt));
+}
+
+/** Quantas respostas do outro chegaram a este momento depois da última que li. */
+export function unreadReplies(replies: readonly MomentReply[], momentId: string, me: string | null, readAt: string | undefined): number {
+  return replies.filter((r) => r.momentId === momentId && r.author !== me && (!readAt || Date.parse(r.createdAt) > Date.parse(readAt))).length;
+}
+
+export function cleanReply(input: string): string | null {
+  return input.replace(/\s+/g, ' ').trim().slice(0, MAX_REPLY) || null;
 }

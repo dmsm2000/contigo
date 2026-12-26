@@ -1,7 +1,7 @@
 import { LongPressDirective } from '../../shared/long-press.directive';
 import { PartnerWeatherComponent } from '../../features/profile/partner-weather.component';
 import { JourneyCardComponent } from '../../features/journey/journey-card.component';
-import { MomentsCardComponent } from '../../features/moments/moments-card.component';
+import { MomentsBarComponent } from '../../features/moments/moments-bar.component';
 import { ThinkingHeartComponent } from '../../features/thoughts/thinking-heart.component';
 import { UpdateBannerComponent } from '../../features/version/update-banner.component';
 import { PotsCardComponent } from '../../features/house/pots-card.component';
@@ -10,7 +10,7 @@ import { Router, RouterLink } from '@angular/router';
 import { IonContent, IonIcon } from '@ionic/angular';
 import { TranslocoPipe } from '@jsverse/transloco';
 import { addIcons } from 'ionicons';
-import { add, chevronForwardOutline, heartOutline, imagesOutline, moonOutline, notificationsOutline, sunnyOutline } from 'ionicons/icons';
+import { add, chevronForwardOutline, heartOutline, imagesOutline, moonOutline, notificationsOutline, play, sunnyOutline } from 'ionicons/icons';
 import { daysUntil, formatWeekdays, formatWindow, leafParts, monthInitials, todayIso } from '../../core/availability.logic';
 import { ActivityService } from '../../core/activity.service';
 import { AvailabilityService } from '../../core/availability.service';
@@ -23,7 +23,6 @@ import { clockParts, instantCountdown, isMeetingOngoing, Meeting, meetingCountdo
 import { EndMeetingService } from '../../features/meetings/end-meeting.service';
 import { MeetingsService } from '../../core/meetings.service';
 import { LanguageService } from '../../core/language.service';
-import { StoriesService } from '../../core/stories.service';
 import { ProfileService } from '../../core/profile.service';
 import { ThemeService } from '../../core/theme.service';
 import { liveDayOf } from '../../core/trip-live.logic';
@@ -40,7 +39,7 @@ import { TasksCardComponent } from '../../features/tasks/tasks-card.component';
 import { VouchersCardComponent } from '../../features/vouchers/vouchers-card.component';
 import { StarsComponent } from '../../features/wishlist/stars.component';
 
-/** Quantas histórias cabem no topo, e quantas memórias na lista, antes do "Ver todas". */
+/** Quantas viagens passam nas histórias, e quantas memórias na lista, antes do "Ver todas". */
 const STORIES_SHOWN = 8;
 const MEMORIES_SHOWN = 8;
 
@@ -51,7 +50,7 @@ const DISCOVER_SHOWN = 8;
 
 @Component({
   selector: 'app-home',
-  imports: [PotsCardComponent, LongPressDirective, IonContent, IonIcon, RouterLink, TranslocoPipe, StarsComponent, CountLeafComponent, TripLiveComponent, TasksCardComponent, VouchersCardComponent, UpdateBannerComponent, ThinkingHeartComponent, MomentsCardComponent, JourneyCardComponent, PartnerWeatherComponent],
+  imports: [PotsCardComponent, LongPressDirective, IonContent, IonIcon, RouterLink, TranslocoPipe, StarsComponent, CountLeafComponent, TripLiveComponent, TasksCardComponent, VouchersCardComponent, UpdateBannerComponent, ThinkingHeartComponent, MomentsBarComponent, JourneyCardComponent, PartnerWeatherComponent],
   templateUrl: './home.page.html',
   styleUrl: './home.page.scss',
 })
@@ -70,7 +69,6 @@ export class HomePage {
   protected readonly trips = inject(TripsService);
   protected readonly labels = inject(TripLabels);
   protected readonly wishlist = inject(WishlistService);
-  protected readonly stories = inject(StoriesService);
   private readonly availability = inject(AvailabilityService);
   protected readonly draws = inject(DrawService);
   private readonly meetings = inject(MeetingsService);
@@ -83,13 +81,12 @@ export class HomePage {
   protected readonly year = new Date().getFullYear();
   /** Os sítios diferentes do ano e os meses em que houve viagem. */
   protected readonly stats = computed(() => yearStats(this.trips.done(), this.year));
-  /** As viagens mais recentes aparecem como "histórias"; as outras ficam na página "Ver todas". */
+  /** As viagens mais recentes, que se veem como histórias a partir das Memórias. */
   protected readonly recent = computed(() => byRecentlyAdded(this.trips.done()).slice(0, STORIES_SHOWN));
   /** O cartão grande espera pelo sorteio e pela disponibilidade, para não mostrar "sem janelas" antes de saber. */
   protected readonly heroLoading = computed(
     () => !(this.draws.loaded() && (this.availability.loaded() || this.availability.loadFailed())),
   );
-  protected readonly hasMore = computed(() => this.trips.done().length > STORIES_SHOWN);
   /** As memórias que se veem no Início; as outras abrem-se em "Ver tudo". */
   protected readonly memories = computed(() => this.trips.done().slice(0, MEMORIES_SHOWN));
   /** A próxima janela em que os dois estão livres, se já houver. */
@@ -206,7 +203,7 @@ export class HomePage {
     effect(() => {
       if (!this.heroLoading() && this.trips.loaded()) this.firstScreen.ready();
     });
-    addIcons({ add, chevronForwardOutline, heartOutline, imagesOutline, moonOutline, notificationsOutline, sunnyOutline });
+    addIcons({ add, chevronForwardOutline, heartOutline, imagesOutline, moonOutline, notificationsOutline, play, sunnyOutline });
     // O relógio do contador: de segundo a segundo só quando há horas a contar; senão, de minuto a minuto (para a data virar à meia-noite).
     let lastMinute = 0;
     const timer = setInterval(() => {
@@ -262,9 +259,9 @@ export class HomePage {
     void this.flow.openPastTrip();
   }
 
-  /** Abre as histórias a começar na viagem tocada; passam por todas as que estão no topo. */
-  protected openStory(index: number): void {
-    void this.flow.openStories(this.recent().map((trip) => trip.id), index);
+  /** Passa as viagens mais recentes como histórias. */
+  protected openStories(): void {
+    void this.flow.openStories(this.recent().map((trip) => trip.id), 0);
   }
 
   protected openDraw(): void {

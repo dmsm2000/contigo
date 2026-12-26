@@ -2,12 +2,9 @@ import { describe, expect, it } from 'vitest';
 import {
   activeMoments,
   checkVideo,
-  formatClip,
   isVideoFile,
   videoExtension,
   cleanCaption,
-  firstUnseenIndex,
-  lastExpiry,
   Moment,
   momentPaths,
   MomentView,
@@ -15,6 +12,14 @@ import {
   toMoment,
   unseenMoments,
   viewOf,
+  videoType,
+  unseenFirst,
+  isOnline,
+  shortAgo,
+  MomentReply,
+  repliesOf,
+  unreadReplies,
+  cleanReply,
 } from './moments.logic';
 
 const EU = 'eu';
@@ -58,10 +63,10 @@ describe('vídeos', () => {
     expect(checkVideo(20 * 1024 * 1024, 31_000)).toBe('videoTooLong');
     expect(checkVideo(60 * 1024 * 1024, 10_000)).toBe('videoTooBig');
   });
-  it('a duração como "0:23"', () => {
-    expect(formatClip(23_400)).toBe('0:23');
-    expect(formatClip(30_000)).toBe('0:30');
-    expect(formatClip(800)).toBe('0:01');
+  it('o tipo gravado sai da extensão, nunca de um que o armazenamento recuse', () => {
+    expect(videoType(videoExtension('', 'IMG_1.MOV'))).toBe('video/quicktime');
+    expect(videoType(videoExtension('video/x-m4v', 'a.m4v'))).toBe('video/mp4');
+    expect(videoType(videoExtension('video/webm'))).toBe('video/webm');
   });
 });
 
@@ -88,10 +93,10 @@ describe('vistos', () => {
     expect(unseenMoments(all, [], ELA, NOW).map((x) => x.id)).toEqual(['c']);
     expect(unseenMoments(all, views, null, NOW)).toEqual([]);
   });
-  it('começa no primeiro por ver; se já vi tudo, no primeiro', () => {
+  it('na barra, os por ver vêm primeiro', () => {
     const dela = activeMoments(all, NOW, ELA);
-    expect(firstUnseenIndex(dela, views, EU)).toBe(1);
-    expect(firstUnseenIndex(dela, [v('a', EU), v('b', EU)], EU)).toBe(0);
+    expect(unseenFirst(dela, views, EU).map((x) => x.id)).toEqual(['b', 'a']);
+    expect(unseenFirst(dela, [], EU).map((x) => x.id)).toEqual(['a', 'b']);
   });
   it('quem viu o quê', () => {
     expect(viewOf(views, 'a', EU)).toEqual(v('a', EU));
@@ -104,9 +109,18 @@ describe('tempo', () => {
     expect(timeLeft('2026-12-06T14:30:00Z', NOW)).toEqual({ h: 2, m: 30 });
     expect(timeLeft('2026-12-06T11:00:00Z', NOW)).toEqual({ h: 0, m: 0 });
   });
-  it('o que desaparece mais tarde', () => {
-    expect(lastExpiry([m('a', EU, 'x', '2026-12-07T01:00:00Z'), m('b', EU, 'x', '2026-12-07T05:00:00Z')])).toBe('2026-12-07T05:00:00Z');
-    expect(lastExpiry([])).toBeNull();
+  it('há quanto tempo, em curto', () => {
+    const ago = (minutes: number) => shortAgo(new Date(NOW - minutes * 60_000).toISOString(), NOW);
+    expect(ago(0)).toEqual({ unit: 'now', n: 0 });
+    expect(ago(59)).toEqual({ unit: 'min', n: 59 });
+    expect(ago(150)).toEqual({ unit: 'hour', n: 2 });
+    expect(ago(60 * 24 * 3)).toEqual({ unit: 'day', n: 3 });
+    expect(ago(-5)).toEqual({ unit: 'now', n: 0 });
+  });
+  it('online só com notícias dos últimos dois minutos', () => {
+    expect(isOnline(new Date(NOW - 90_000).toISOString(), NOW)).toBe(true);
+    expect(isOnline(new Date(NOW - 130_000).toISOString(), NOW)).toBe(false);
+    expect(isOnline(null, NOW)).toBe(false);
   });
 });
 
@@ -115,5 +129,23 @@ describe('cleanCaption', () => {
     expect(cleanCaption('  olá   amor  ')).toBe('olá amor');
     expect(cleanCaption('   ')).toBeNull();
     expect(cleanCaption('x'.repeat(81))).toBe('tooLong');
+  });
+});
+
+describe('respostas', () => {
+  const r = (id: string, author: string, createdAt: string, momentId = 'a'): MomentReply => ({ id, momentId, author, body: id, createdAt });
+  const all = [r('2', ELA, '2026-12-06T11:00:00Z'), r('1', EU, '2026-12-06T10:00:00Z'), r('3', ELA, '2026-12-06T11:30:00Z', 'b')];
+  it('as de um momento, por ordem', () => {
+    expect(repliesOf(all, 'a').map((x) => x.id)).toEqual(['1', '2']);
+  });
+  it('por ler: só as do outro, depois da última que li', () => {
+    expect(unreadReplies(all, 'a', EU, undefined)).toBe(1);
+    expect(unreadReplies(all, 'a', EU, '2026-12-06T11:00:00Z')).toBe(0);
+    expect(unreadReplies(all, 'a', ELA, '2026-12-06T09:00:00Z')).toBe(1);
+  });
+  it('limpa espaços; vazia não se envia', () => {
+    expect(cleanReply('  que   lindo ')).toBe('que lindo');
+    expect(cleanReply('  ')).toBeNull();
+    expect(cleanReply('x'.repeat(400))).toHaveLength(300);
   });
 });
