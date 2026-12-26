@@ -529,6 +529,7 @@
     "togetherSince_one": "El último encuentro fue ayer",
     "togetherSince_other": "El último encuentro fue hace {{count}} días",
     "togetherNow": "Estáis juntos ahora",
+    "togetherToday": "El último encuentro ha sido hoy",
     "togetherNever": "Marcad los encuentros para contar los días juntos.",
     "togetherTotal": "En total, {{count}} días juntos",
     "datingLabel": "Nuestro noviazgo",
@@ -962,7 +963,13 @@
     "keep": "Mantener",
     "time": "Hora de llegada (opcional)",
     "timeHint": "Con la hora de llegada, el Inicio cuenta las horas y los minutos que faltan hasta entonces.",
-    "pastTitle": "Ya pasaron"
+    "pastTitle": "Ya pasaron",
+    "end": "Terminar encuentro",
+    "endTitle": "¿Terminar el encuentro?",
+    "endText": "Deja ya de aparecer como en curso. El día de hoy cuenta igual como día juntos.",
+    "endKeep": "Todavía no",
+    "endedToday": "Terminado hoy",
+    "reopen": "Reabrir"
   },
   "links": {
     "open": "Abrir"

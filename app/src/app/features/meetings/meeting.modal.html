@@ -8,6 +8,17 @@
     </header>
     <p class="hint intro">{{ 'meeting.intro' | transloco }}</p>
 
+    @if (ongoing) {
+      <button class="ct-btn ct-btn--ghost end" type="button" (click)="endNow()">
+        <ion-icon name="checkmark-done-outline" aria-hidden="true"></ion-icon>{{ 'meeting.end' | transloco }}
+      </button>
+    } @else if (endedToday) {
+      <div class="ended">
+        <span>{{ 'meeting.endedToday' | transloco }}</span>
+        <button type="button" [disabled]="saving()" (click)="save(true)">{{ 'meeting.reopen' | transloco }}</button>
+      </div>
+    }
+
     <form id="meeting-form" (ngSubmit)="save()" novalidate>
       <section class="block ct-rise" style="--i: 0">
         <span class="label" id="meeting-where">{{ 'meeting.where' | transloco }}</span>

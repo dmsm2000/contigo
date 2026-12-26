@@ -529,6 +529,7 @@
     "togetherSince_one": "You last met yesterday",
     "togetherSince_other": "You last met {{count}} days ago",
     "togetherNow": "You are together now",
+    "togetherToday": "You last met today",
     "togetherNever": "Mark your meet-ups to count the days together.",
     "togetherTotal": "In total, {{count}} days together",
     "datingLabel": "Our relationship",
@@ -962,7 +963,13 @@
     "keep": "Keep it",
     "time": "Arrival time (optional)",
     "timeHint": "With an arrival time, Home counts the hours and minutes left until then.",
-    "pastTitle": "Past"
+    "pastTitle": "Past",
+    "end": "End meet-up",
+    "endTitle": "End the meet-up?",
+    "endText": "It stops showing as happening now. Today still counts as a day together.",
+    "endKeep": "Not yet",
+    "endedToday": "Ended today",
+    "reopen": "Reopen"
   },
   "links": {
     "open": "Open"

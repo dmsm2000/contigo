@@ -2,7 +2,7 @@ import { computed, effect, inject, Injectable, signal, untracked } from '@angula
 import { RealtimeChannel } from '@supabase/supabase-js';
 import { AuthService } from './auth.service';
 import { todayIso } from './availability.logic';
-import { Meeting, MeetingPlace, MeetingRow, pastMeetings, toMeeting, upcomingMeetings } from './meetings.logic';
+import { endMeetingNow, Meeting, MeetingPlace, MeetingRow, pastMeetings, toMeeting, upcomingMeetings } from './meetings.logic';
 import { SupabaseService } from './supabase.service';
 
 export interface MeetingInput {
@@ -11,6 +11,8 @@ export interface MeetingInput {
   place: MeetingPlace;
   note: string | null;
   startTime: string | null;
+  /** Nulo reabre um encontro terminado; sem ele, fica como estava. */
+  endedAt?: null;
 }
 
 /** Os encontros dos dois (visitas sem ser viagem). Atualiza-se sozinha quando o outro marca ou muda um. */
@@ -70,7 +72,7 @@ export class MeetingsService {
   }
 
   async update(id: string, input: MeetingInput): Promise<void> {
-    const { data, error } = await this.supabase.from('meetings').update(this.toRow(input)).eq('id', id).select('*').single<MeetingRow>();
+    const { data, error } = await this.supabase.from('meetings').update(input.endedAt === null ? { ...this.toRow(input), ended_at: null } : this.toRow(input)).eq('id', id).select('*').single<MeetingRow>();
     if (error || !data) throw error ?? new Error('Não foi possível guardar o encontro.');
     this.items.update((items) => items.map((item) => (item.id === id ? toMeeting(data) : item)));
   }
@@ -79,6 +81,16 @@ export class MeetingsService {
     const { error } = await this.supabase.from('meetings').delete().eq('id', id);
     if (error) throw error;
     this.items.update((items) => items.filter((item) => item.id !== id));
+  }
+
+  /** Dá o encontro por terminado agora. */
+  async end(id: string): Promise<void> {
+    const meeting = this.byId(id);
+    if (!meeting) return;
+    const { endDate, endedAt } = endMeetingNow(meeting, new Date());
+    const { data, error } = await this.supabase.from('meetings').update({ end_date: endDate, ended_at: endedAt }).eq('id', id).select('*').single<MeetingRow>();
+    if (error || !data) throw error ?? new Error('Não foi possível terminar o encontro.');
+    this.items.update((items) => items.map((item) => (item.id === id ? toMeeting(data) : item)));
   }
 
   private toRow(input: MeetingInput) {

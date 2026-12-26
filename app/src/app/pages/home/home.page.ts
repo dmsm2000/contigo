@@ -19,7 +19,8 @@ import { TripPlanService } from '../../core/trip-plan.service';
 import { tripArrivalMs } from '../../core/trip-plan.logic';
 import { DrawService } from '../../core/draw.service';
 import { FirstScreenService } from '../../core/first-screen.service';
-import { clockParts, instantCountdown, Meeting, meetingCountdown, meetingSpan, nextEncounter } from '../../core/meetings.logic';
+import { clockParts, instantCountdown, isMeetingOngoing, Meeting, meetingCountdown, meetingSpan, nextEncounter } from '../../core/meetings.logic';
+import { EndMeetingService } from '../../features/meetings/end-meeting.service';
 import { MeetingsService } from '../../core/meetings.service';
 import { LanguageService } from '../../core/language.service';
 import { StoriesService } from '../../core/stories.service';
@@ -73,6 +74,7 @@ export class HomePage {
   private readonly availability = inject(AvailabilityService);
   protected readonly draws = inject(DrawService);
   private readonly meetings = inject(MeetingsService);
+  private readonly ending = inject(EndMeetingService);
   private readonly plan = inject(TripPlanService);
   private readonly language = inject(LanguageService).language;
   private readonly clock = inject(ClockService);
@@ -110,6 +112,11 @@ export class HomePage {
   private readonly viewportHeight = signal(typeof window === 'undefined' ? 852 : window.innerHeight);
   protected readonly leafSize = computed(() => Math.round(Math.min(72, Math.max(56, this.viewportHeight() * 0.076))));
   protected readonly encounter = computed(() => nextEncounter(this.meetings.items(), this.draws.active(), todayIso(new Date(this.now()))));
+  /** O encontro do cartão está a decorrer: pode terminar-se dali. */
+  protected readonly ongoing = computed(() => {
+    const encounter = this.encounter();
+    return encounter?.kind === 'meeting' && isMeetingOngoing(encounter.meeting, new Date(this.now()));
+  });
 
   /**
    * A viagem em curso, se hoje é um dia dela: toma o lugar do cartão do próximo encontro e passa a ser o guia do dia.
@@ -245,6 +252,10 @@ export class HomePage {
 
   protected openMeeting(id: string): void {
     void this.flow.openMeeting(id);
+  }
+
+  protected endMeeting(id: string): void {
+    void this.ending.ask(id);
   }
 
   protected addPastTrip(): void {

@@ -120,7 +120,9 @@
           @if (encounter(); as enc) {
             @if (enc.kind === 'meeting') {
               <button class="ct-btn ct-btn--light" type="button" (click)="openMeeting(enc.meeting.id)">{{ 'home.viewMeeting' | transloco }}</button>
-              @if (draws.active(); as active) {
+              @if (ongoing()) {
+                <button class="draw-link" type="button" (click)="endMeeting(enc.meeting.id)">{{ 'meeting.end' | transloco }}</button>
+              } @else if (draws.active(); as active) {
                 <button class="draw-link" type="button" (click)="open(active)">{{ active.place.name }}@if (!active.datesConfirmed) { · ? }</button>
               } @else {
                 <button class="draw-link" type="button" (click)="openDraw()">{{ 'home.drawNow' | transloco }}</button>

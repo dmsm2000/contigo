@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { clockParts, instantCountdown, Meeting, meetingCountdown, nextEncounter, pastMeetings, togetherStats, upcomingMeetings } from './meetings.logic';
+import { clockParts, endMeetingNow, expenseMeetings, instantCountdown, isMeetingOngoing, Meeting, meetingCountdown, nextEncounter, pastMeetings, togetherStats, upcomingMeetings } from './meetings.logic';
 import { Trip } from './trips.logic';
 
 const meeting = (id: string, startDate: string, endDate: string | null = null): Meeting => ({
@@ -10,6 +10,7 @@ const meeting = (id: string, startDate: string, endDate: string | null = null): 
   note: null,
   startTime: null,
   createdBy: null,
+  endedAt: null,
 });
 
 const trip = (startDate: string, endDate: string | null, datesConfirmed = true) =>
@@ -60,7 +61,7 @@ describe('togetherStats', () => {
     ({ status: 'past', withPartner: true, datePrecision: 'day', startDate, endDate, ...extra }) as Trip;
 
   it('sem nada, zero dias e sem último encontro', () => {
-    expect(togetherStats([], [], today)).toEqual({ daysThisYear: 0, daysTotal: 0, daysSince: null });
+    expect(togetherStats([], [], today)).toEqual({ daysThisYear: 0, daysTotal: 0, daysSince: null, now: false });
   });
 
   it('soma os dias dos encontros e das viagens, sem contar duas vezes os que se sobrepõem', () => {
@@ -75,7 +76,7 @@ describe('togetherStats', () => {
       [past('2026-05-01', '2026-05-04', { withPartner: false }), past('2026-06-01', null, { datePrecision: 'month' })],
       today,
     );
-    expect(stats).toEqual({ daysThisYear: 0, daysTotal: 0, daysSince: null });
+    expect(stats).toEqual({ daysThisYear: 0, daysTotal: 0, daysSince: null, now: false });
   });
 
   it('só conta os dias do ano em curso', () => {
@@ -86,7 +87,7 @@ describe('togetherStats', () => {
 
   it('um encontro a decorrer conta até hoje e o último foi hoje', () => {
     const stats = togetherStats([meeting('a', '2026-11-14', '2026-11-18')], [], today);
-    expect(stats).toEqual({ daysThisYear: 2, daysTotal: 2, daysSince: 0 });
+    expect(stats).toEqual({ daysThisYear: 2, daysTotal: 2, daysSince: 0, now: true });
   });
 });
 
@@ -154,5 +155,41 @@ describe('pastMeetings', () => {
   it('só os que já acabaram, do mais recente para o mais antigo', () => {
     const list = [meeting('a', '2026-10-01'), meeting('b', '2026-11-10', '2026-11-12'), meeting('c', '2026-12-01'), meeting('d', '2026-11-14', '2026-11-16')];
     expect(pastMeetings(list, '2026-11-15').map((m) => m.id)).toEqual(['b', 'a']);
+  });
+});
+
+describe('terminar um encontro', () => {
+  const morning = new Date(2026, 10, 15, 10, 0);
+  const today = '2026-11-15';
+  const ended = { ...meeting('a', '2026-11-13', today), endedAt: morning.toISOString() };
+
+  it('terminado, deixa de ser o de agora e passa logo para os que já passaram', () => {
+    expect(nextEncounter([ended, meeting('b', '2026-12-01')], null, today)).toMatchObject({ meeting: { id: 'b' } });
+    expect(upcomingMeetings([ended], today)).toEqual([]);
+    expect(pastMeetings([ended], today)).toHaveLength(1);
+  });
+
+  it('o dia de hoje conta, mas já não estão juntos agora', () => {
+    expect(togetherStats([ended], [], today)).toEqual({ daysThisYear: 3, daysTotal: 3, daysSince: 0, now: false });
+  });
+
+  it('ainda se lhe juntam despesas no próprio dia', () => {
+    expect(expenseMeetings([ended], today)).toHaveLength(1);
+    expect(expenseMeetings([ended], '2026-11-16')).toEqual([]);
+  });
+
+  it('os dias que faltavam caem: o último passa a ser hoje', () => {
+    expect(endMeetingNow(meeting('a', '2026-11-13', '2026-11-18'), morning)).toEqual({ endDate: today, endedAt: morning.toISOString() });
+    expect(endMeetingNow(meeting('a', today, '2026-11-18'), morning).endDate).toBeNull();
+    expect(endMeetingNow(meeting('a', today), morning).endDate).toBeNull();
+    expect(endMeetingNow(meeting('a', '2026-11-13', today), morning).endDate).toBe(today);
+  });
+
+  it('só está a decorrer entre a hora de começo e o fim', () => {
+    expect(isMeetingOngoing(meeting('a', '2026-11-14', '2026-11-16'), morning)).toBe(true);
+    expect(isMeetingOngoing(meeting('a', '2026-11-16'), morning)).toBe(false);
+    expect(isMeetingOngoing({ ...meeting('a', today), startTime: '18:30' }, morning)).toBe(false);
+    expect(isMeetingOngoing({ ...meeting('a', today), startTime: '09:00' }, morning)).toBe(true);
+    expect(isMeetingOngoing(ended, morning)).toBe(false);
   });
 });

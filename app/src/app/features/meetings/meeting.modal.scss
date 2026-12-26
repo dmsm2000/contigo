@@ -48,3 +48,33 @@ input[type='time'] {
   font-size: 14px;
   cursor: pointer;
 }
+
+// Terminar o encontro que está a decorrer, ou reabrir o que se terminou hoje.
+.end {
+  width: 100%;
+  margin-top: 16px;
+  gap: 8px;
+}
+
+.ended {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 16px;
+  padding: 6px 8px 6px 16px;
+  border-radius: 18px;
+  background: var(--ct-sf);
+  font-size: 14px;
+
+  button {
+    flex: none;
+    min-height: 44px;
+    padding: 0 10px;
+    border: none;
+    background: none;
+    color: var(--ct-ac);
+    font: 700 14px var(--ion-font-family);
+    cursor: pointer;
+  }
+}

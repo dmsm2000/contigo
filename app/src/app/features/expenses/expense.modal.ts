@@ -10,7 +10,7 @@ import { cleanExpenseNote, EXPENSE_CATEGORIES, Expense, ExpenseCategory, parseAm
 import { ExpensesService, OfflineError } from '../../core/expenses.service';
 import { LanguageService } from '../../core/language.service';
 import { MeetingsService } from '../../core/meetings.service';
-import { meetingSpan, upcomingMeetings } from '../../core/meetings.logic';
+import { meetingSpan, expenseMeetings } from '../../core/meetings.logic';
 import { formatTripDate, isDone, isUpcoming } from '../../core/trips.logic';
 import { TripsService } from '../../core/trips.service';
 
@@ -74,7 +74,7 @@ export class ExpenseModal implements OnInit, AfterViewInit {
   /** Os encontros que estão a decorrer ou vêm aí, o mais próximo primeiro: "Em Madrid · 14 de novembro de 2026". */
   protected readonly meetingOptions = computed(() => {
     const keep = this.pinned();
-    const upcoming = upcomingMeetings(this.meetings.items(), todayIso());
+    const upcoming = expenseMeetings(this.meetings.items(), todayIso());
     const kept = this.meetings.items().filter((meeting) => keep === `meeting:${meeting.id}` && !upcoming.includes(meeting));
     return [...kept, ...upcoming].map((meeting) => ({
       value: `meeting:${meeting.id}`,

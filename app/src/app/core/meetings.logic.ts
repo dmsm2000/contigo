@@ -13,6 +13,8 @@ export interface Meeting {
   /** A hora a que começa ('18:30'), se se sabe. */
   startTime: string | null;
   createdBy: string | null;
+  /** Quando se deu por terminado antes da hora (instante ISO); nulo se segue só as datas. */
+  endedAt: string | null;
 }
 
 export interface MeetingRow {
@@ -23,6 +25,7 @@ export interface MeetingRow {
   note: string | null;
   start_time?: string | null;
   created_by: string | null;
+  ended_at?: string | null;
 }
 
 export function toMeeting(row: MeetingRow): Meeting {
@@ -35,6 +38,7 @@ export function toMeeting(row: MeetingRow): Meeting {
     // O Postgres devolve '18:30:00'.
     startTime: row.start_time ? row.start_time.slice(0, 5) : null,
     createdBy: row.created_by,
+    endedAt: row.ended_at ?? null,
   };
 }
 
@@ -48,17 +52,42 @@ function startKey(meeting: Pick<Meeting, 'startDate' | 'startTime'>): string {
   return `${meeting.startDate}T${meeting.startTime ?? '00:00'}`;
 }
 
+/** Já acabou: o último dia passou, ou os dois já se despediram. */
+export function isMeetingOver(meeting: Pick<Meeting, 'startDate' | 'endDate' | 'endedAt'>, today: string): boolean {
+  return meeting.endedAt !== null || lastDayOf(meetingSpan(meeting)) < today;
+}
+
+/** Está a decorrer agora: já começou (à hora marcada, se a tem) e ninguém o terminou. */
+export function isMeetingOngoing(meeting: Meeting, now: Date): boolean {
+  const today = todayIso(now);
+  return !isMeetingOver(meeting, today) && meeting.startDate <= today && (meetingStartMs(meeting) ?? 0) <= now.getTime();
+}
+
+/** O que muda ao terminar um encontro agora: a hora, e o último dia passa a ser hoje se ainda faltavam dias. */
+export function endMeetingNow(meeting: Pick<Meeting, 'startDate' | 'endDate'>, now: Date): Pick<Meeting, 'endDate' | 'endedAt'> {
+  const today = todayIso(now);
+  const cut = meeting.endDate !== null && meeting.endDate > today;
+  return { endedAt: now.toISOString(), endDate: cut ? (meeting.startDate < today ? today : null) : meeting.endDate };
+}
+
+/** Os encontros a que ainda se juntam despesas: os que vêm aí e os de hoje, mesmo terminados (o bilhete da volta). */
+export function expenseMeetings(meetings: readonly Meeting[], today: string): Meeting[] {
+  return meetings
+    .filter((meeting) => lastDayOf(meetingSpan(meeting)) >= today)
+    .sort((a, b) => startKey(a).localeCompare(startKey(b)) || a.id.localeCompare(b.id));
+}
+
 /** Os encontros que ainda não acabaram (hoje ainda conta), do mais próximo para o mais distante. */
 export function upcomingMeetings(meetings: readonly Meeting[], today: string): Meeting[] {
   return meetings
-    .filter((meeting) => lastDayOf(meetingSpan(meeting)) >= today)
+    .filter((meeting) => !isMeetingOver(meeting, today))
     .sort((a, b) => startKey(a).localeCompare(startKey(b)) || a.id.localeCompare(b.id));
 }
 
 /** Os encontros que já acabaram, do mais recente para o mais antigo. */
 export function pastMeetings(meetings: readonly Meeting[], today: string): Meeting[] {
   return meetings
-    .filter((meeting) => lastDayOf(meetingSpan(meeting)) < today)
+    .filter((meeting) => isMeetingOver(meeting, today))
     .sort((a, b) => startKey(b).localeCompare(startKey(a)) || a.id.localeCompare(b.id));
 }
 
@@ -90,6 +119,8 @@ export interface TogetherStats {
   daysTotal: number;
   /** Há quantos dias foi o último dia juntos (0 = hoje); null se ainda não há nenhum. */
   daysSince: number | null;
+  /** Estão juntos agora: há um encontro ou viagem de hoje que ainda não terminou. */
+  now: boolean;
 }
 
 /**
@@ -101,9 +132,10 @@ export function togetherStats(
   trips: readonly Pick<Trip, 'status' | 'withPartner' | 'datePrecision' | 'startDate' | 'endDate'>[],
   today: string,
 ): TogetherStats {
-  const spans: { from: string; to: string }[] = meetings.map((meeting) => ({
+  const spans: { from: string; to: string; ended?: boolean }[] = meetings.map((meeting) => ({
     from: meeting.startDate,
     to: lastDayOf(meetingSpan(meeting)),
+    ended: meeting.endedAt !== null,
   }));
   for (const trip of trips) {
     const counts = trip.withPartner && trip.datePrecision === 'day' && ['past', 'closed', 'ongoing'].includes(trip.status);
@@ -114,8 +146,10 @@ export function togetherStats(
   const days = new Set<string>();
   const all = new Set<string>();
   let last: string | null = null;
+  let now = false;
   for (const span of spans) {
     if (span.from > today) continue;
+    if (span.to >= today && !span.ended) now = true;
     const to = span.to < today ? span.to : today;
     if (last === null || to > last) last = to;
     for (let day = span.from; day <= to; day = addDays(day, 1)) {
@@ -123,7 +157,7 @@ export function togetherStats(
       if (day.startsWith(year)) days.add(day);
     }
   }
-  return { daysThisYear: days.size, daysTotal: all.size, daysSince: last === null ? null : daysUntil(today, last) };
+  return { daysThisYear: days.size, daysTotal: all.size, daysSince: last === null ? null : daysUntil(today, last), now };
 }
 
 const DAY_MS = 86_400_000;

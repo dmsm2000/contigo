@@ -68,8 +68,10 @@
         <p class="together-since">
           @if (together().daysSince === null) {
             {{ 'us.togetherNever' | transloco }}
-          } @else if (together().daysSince === 0) {
+          } @else if (together().now) {
             {{ 'us.togetherNow' | transloco }}
+          } @else if (together().daysSince === 0) {
+            {{ 'us.togetherToday' | transloco }}
           } @else {
             {{ (together().daysSince === 1 ? 'us.togetherSince_one' : 'us.togetherSince_other') | transloco: { count: together().daysSince } }}
           }

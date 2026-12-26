@@ -3,11 +3,12 @@ import { FormsModule } from '@angular/forms';
 import { AlertController, IonContent, IonFooter, IonIcon, ModalController } from '@ionic/angular';
 import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 import { addIcons } from 'ionicons';
-import { closeOutline, trashOutline } from 'ionicons/icons';
+import { checkmarkDoneOutline, closeOutline, trashOutline } from 'ionicons/icons';
 import { todayIso } from '../../core/availability.logic';
-import { MeetingPlace } from '../../core/meetings.logic';
+import { isMeetingOngoing, MeetingPlace } from '../../core/meetings.logic';
 import { ExpensesService } from '../../core/expenses.service';
 import { MeetingsService } from '../../core/meetings.service';
+import { EndMeetingService } from './end-meeting.service';
 
 const PLACES: MeetingPlace[] = ['porto', 'madrid', 'other'];
 
@@ -24,6 +25,7 @@ export class MeetingModal implements OnInit {
   private readonly transloco = inject(TranslocoService);
   private readonly meetings = inject(MeetingsService);
   private readonly expenses = inject(ExpensesService);
+  private readonly ending = inject(EndMeetingService);
 
   /** O encontro a mudar; sem id, é um novo. */
   @Input() meetingId: string | null = null;
@@ -36,11 +38,18 @@ export class MeetingModal implements OnInit {
   protected time = '';
   protected note = '';
 
+  /** Está a decorrer: pode terminar-se já. */
+  protected ongoing = false;
+  /** Terminado hoje: pode reabrir-se. */
+  protected endedToday = false;
+  /** Quando se terminou, e o dia em que acabava então: marcar mais dias volta a abri-lo. */
+  private ended: { lastDay: string } | null = null;
+
   protected readonly saving = signal(false);
   protected readonly error = signal<string | null>(null);
 
   constructor() {
-    addIcons({ closeOutline, trashOutline });
+    addIcons({ checkmarkDoneOutline, closeOutline, trashOutline });
   }
 
   ngOnInit(): void {
@@ -51,6 +60,10 @@ export class MeetingModal implements OnInit {
     this.end = existing.endDate ?? '';
     this.time = existing.startTime ?? '';
     this.note = existing.note ?? '';
+    this.ongoing = isMeetingOngoing(existing, new Date());
+    const lastDay = existing.endDate ?? existing.startDate;
+    this.ended = existing.endedAt ? { lastDay } : null;
+    this.endedToday = existing.endedAt !== null && lastDay >= this.today;
   }
 
   protected close(): void {
@@ -62,12 +75,18 @@ export class MeetingModal implements OnInit {
     this.error.set(null);
   }
 
-  protected async save(): Promise<void> {
+  protected async endNow(): Promise<void> {
+    if (this.meetingId && (await this.ending.ask(this.meetingId))) await this.modalCtrl.dismiss();
+  }
+
+  protected async save(reopen = false): Promise<void> {
     if (!this.start) {
       this.error.set('meeting.errors.start');
       return;
     }
+    const lastDay = this.end && this.end > this.start ? this.end : this.start;
     const input = {
+      ...(this.ended && (reopen || lastDay > this.ended.lastDay) ? { endedAt: null } : {}),
       startDate: this.start,
       endDate: this.end && this.end > this.start ? this.end : null,
       place: this.place(),

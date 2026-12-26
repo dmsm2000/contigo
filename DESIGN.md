@@ -189,6 +189,11 @@ O `#splash` ultrapassa 120 px o ecrã em cima e em baixo (cobre a zona do indica
 
 Tabela `meetings` (`20261115150000_meetings.sql`): dias em que estão juntos sem ser uma viagem. Tem `at_place` (`porto`, `madrid`, `other`), por isso serve nos dois sentidos (ela vem ao Porto ou ele vai a Madrid) e lê-se bem a partir dos dois telemóveis. O contador do Início conta para o próximo momento juntos: o que estiver a decorrer ou o que começar primeiro entre os encontros e a viagem sorteada (só com datas confirmadas); `nextEncounter` em `meetings.logic.ts`. Marcar: menu "+", botão no cartão do Início e secção "Encontros" na página Datas. Sem nada marcado, a folha mostra "dias ?".
 
+**Terminar antes da hora (26 dez)** `[confirmado]`: enquanto o encontro decorre, o cartão do Início e o próprio encontro têm
+"Terminar encontro", com confirmação. Guarda-se em `meetings.ended_at` (`supabase/manual/terminar-encontro.sql`); se faltavam
+dias, o último passa a ser hoje. O Início passa logo ao próximo encontro, o dia de hoje conta como dia juntos, e o cartão "A caminho" da
+volta e as despesas de hoje continuam disponíveis. No próprio dia dá para "Reabrir".
+
 ## Dias juntos (página Nós)
 
 Cartão entre o cartão do outro e os atalhos: "23 dias juntos em 2026" e "O último encontro foi há 9 dias". `togetherStats` (`meetings.logic.ts`) junta os dias dos encontros e das viagens feitas a dois com o dia exato (as só com o mês ficam de fora), sem duplicar sobreposições, só até hoje e só do ano em curso. Sem nada marcado mostra 0 e um convite a marcar encontros.

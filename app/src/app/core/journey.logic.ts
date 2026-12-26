@@ -152,6 +152,8 @@ export function targetsToday(input: {
     if (!travelsToMeeting(meeting.place, input.home)) continue;
     const last = meeting.endDate ?? meeting.startDate;
     for (const direction of travelDays(meeting.startDate, last, input.today)) {
+      // Terminado, já só falta voltar.
+      if (direction === 'out' && meeting.endedAt) continue;
       targets.push({
         kind: 'meeting',
         id: meeting.id,
