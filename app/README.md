@@ -1,4 +1,4 @@
-# Contigo · pão e cebola
+# Contigo · a dois e um coco
 
 Uma app só para dois: um sítio novo por mês, com orçamento, sorteio, disponibilidade e memórias.
 PWA feita com Angular, Ionic e Supabase.

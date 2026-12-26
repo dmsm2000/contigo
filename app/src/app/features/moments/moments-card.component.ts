@@ -104,7 +104,7 @@ import { MomentsFlowService } from './moments-flow.service';
     :host {
       display: block;
     }
-    /* Um cartão como os outros do Início (Cebola, Vales): o título e o "+" lá dentro. */
+    /* Um cartão como os outros do Início (Coco, Vales): o título e o "+" lá dentro. */
     .moments {
       display: block;
       margin-top: 14px;
@@ -138,7 +138,7 @@ import { MomentsFlowService } from './moments-flow.service';
     .m-count {
       padding: 3px 10px;
       border-radius: 12px;
-      background: var(--ct-ac);
+      background: var(--ct-btn);
       color: #fff;
       font-size: 12px;
       font-weight: 700;
@@ -149,7 +149,7 @@ import { MomentsFlowService } from './moments-flow.service';
       height: 36px;
       border: none;
       border-radius: 18px;
-      background: var(--ct-ac);
+      background: var(--ct-btn);
       color: #fff;
       font-size: 18px;
       display: grid;
@@ -169,7 +169,7 @@ import { MomentsFlowService } from './moments-flow.service';
       border: none;
       border-radius: 20px;
       overflow: hidden;
-      background: #2a1d26;
+      background: #2a1d17;
       color: #fff;
       cursor: pointer;
       transition: transform var(--ct-dur-fast, 120ms) var(--ct-ease);

@@ -1,16 +1,14 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 120 120">
-  <title>Conti·GO</title>
-  <rect width="120" height="120" fill="#FBEAD3"/>
-  <g transform="translate(11.6 12.4) scale(0.78)">
-    <g transform="rotate(-12 60 66)">
-      <path d="M60 32C69 43 97 48 97 76C97 98 81 110 60 110C39 110 23 98 23 76C23 48 51 43 60 32Z" fill="#C2306F"/>
-      <g fill="none" stroke="#F3B4D3" stroke-width="5" stroke-linecap="round">
-        <path d="M43 62C34 70 31 81 35 93"/>
-        <path d="M53 52C45 58 41 66 41 75"/>
-        <path d="M79 66C85 74 85 84 80 94"/>
-      </g>
-      <path d="M60 35C53 29 50 25 50 21.5A10 10 0 1 1 70 21.5C70 25 67 29 60 35Z" fill="#3FA864"/>
-      <circle cx="60" cy="21.5" r="3.8" fill="#FFFFFF"/>
-    </g>
-  </g>
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 120 120" role="img">
+<title>Conti·GO</title>
+<rect width="120" height="120" rx="28" fill="#FFE3C7"/>
+<g transform="translate(12.0 8.8) scale(0.8)">
+<path d="M20 61C20 93 38 110 60 110C82 110 100 93 100 61Z" fill="#74432B"/>
+<path d="M100 61C100 93 82 110 60 110C54 110 49 109 44 106C68 105 84 89 86 61Z" fill="#54301F"/>
+<g fill="none" stroke="#A8714E" stroke-width="3.6" stroke-linecap="round"><path d="M30 80C32 86 35 91 39 95"/><path d="M43 83C45 89 48 93 52 96"/></g>
+<ellipse cx="60" cy="61" rx="40" ry="12.5" fill="#FFF8EA"/>
+<ellipse cx="60" cy="62" rx="30" ry="7.8" fill="#F8D59B"/>
+<path d="M73 71C73 76 72 80 72 83.5A5.2 5.2 0 0 0 82.4 83.5C82.4 79 82 74 82.5 69.5C79.5 70.3 76.5 70.7 73 71Z" fill="#F5B23D"/>
+<g fill="none" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"><path d="M49 62L36 23L26 20" stroke="#F0654A"/><path d="M71 62L84 23L94 20" stroke="#F5B23D"/></g>
+<path d="M60 63C50 54 46 49 46 42.5A14 14 0 1 1 74 42.5C74 49 70 54 60 63Z" fill="#2F9E62"/><circle cx="60" cy="42.5" r="5.2" fill="#FFFFFF"/>
+</g>
 </svg>

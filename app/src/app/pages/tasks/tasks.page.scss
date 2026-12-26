@@ -157,14 +157,14 @@
 
   &.late {
     border-color: transparent;
-    background: rgba(214, 69, 69, 0.14);
-    color: #d64545;
+    background: rgba(180, 18, 63, 0.14);
+    color: #b4123f;
     font-weight: 700;
   }
 }
 
 :host-context(.ion-palette-dark) .chip.late {
-  color: #ff8a8a;
+  color: #ff8fa8;
 }
 
 .none {

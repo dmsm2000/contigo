@@ -146,7 +146,7 @@
   }
 
   .status--error {
-    color: #d64545;
+    color: #b4123f;
   }
 
   .status--ok {
@@ -160,7 +160,7 @@
 
 :host-context(.ion-palette-dark) .password-form {
   .status--error {
-    color: #ff8a8a;
+    color: #ff8fa8;
   }
 
   .status--ok {
@@ -183,12 +183,12 @@
   font-size: 14px;
   font-weight: 600;
   text-align: center;
-  color: #d64545;
+  color: #b4123f;
   animation: ct-rise var(--ct-dur) var(--ct-ease) both;
 }
 
 :host-context(.ion-palette-dark) .sign-out-note {
-  color: #ff8a8a;
+  color: #ff8fa8;
 }
 
 .skel-name {

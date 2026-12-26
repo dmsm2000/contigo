@@ -30,7 +30,7 @@ Tudo aqui é `[proposta]` até dizermos que sim. O objetivo é a solução mais 
 | Tempo real | Supabase Realtime | Cada um vê o que o outro marcou. |
 | Mapa | MapLibre GL com os estilos gratuitos do CARTO (um claro e um escuro) | Sem chave nem custo por visita, e o estilo troca com o modo claro/escuro. Os pins são botões criados à mão. O worker do MapLibre é copiado para `maplibre/` pelo `angular.json`, e o endereço dele é calculado a partir da base da app (no GitHub Pages é uma subpasta). A pesquisa de sítios é o Photon (ver mais abaixo). `[feito]` |
 | Línguas | Transloco | Troca de língua em tempo real, por pessoa. O i18n embutido do Angular gera uma versão da app por língua, o que não serve para cada um escolher a sua. Português por defeito, espanhol e inglês em ficheiros à parte. |
-| Componentes | Ionic, com tema próprio | Traz o painel que sobe a vários níveis (o overview do ecrã inicial, com o mapa por trás), separadores, gestos e transições de app. O aspeto vem do tema (as cores da cebola e a Fredoka). O mapa, o calendário de disponibilidade e a cerimónia do sorteio são componentes nossos. |
+| Componentes | Ionic, com tema próprio | Traz o painel que sobe a vários níveis (o overview do ecrã inicial, com o mapa por trás), separadores, gestos e transições de app. O aspeto vem do tema (as cores do coco e a Fredoka). O mapa, o calendário de disponibilidade e a cerimónia do sorteio são componentes nossos. |
 | Alojamento | GitHub Pages, para já | É o mais simples: o deploy faz-se com o GitHub Actions. Cada página precisa de um `404.html` igual ao `index.html`, para os links diretos (como o convite para ela) não darem erro. Pode passar para a Vercel mais tarde sem mexer na app. |
 | Código | GitHub | Ligado ao deploy do Pages. |
 
@@ -86,9 +86,9 @@ Tudo aqui é `[proposta]` até dizermos que sim. O objetivo é a solução mais 
 - **Sorteios:** mês, candidatos, resultado e vetos usados.
 - **Ideias** (`ideas`, já feito): texto (1 a 500 caracteres), autor e estado (`open` por ver, `planned` a fazer, `done` feita). Os dois leem tudo e qualquer um muda o estado; o texto só o muda quem o escreveu (um gatilho na base de dados recusa o resto) e só o autor apaga. É para o que lhes ocorrer, seja para a app ou para as viagens: é o que ela usa na apresentação para deixar ideias.
 
-A **cebola** calcula-se a partir das dotações e dos gastos das viagens, em vez de se guardar um saldo. Assim nunca fica desalinhada.
+O **coco** calcula-se a partir das dotações e dos gastos das viagens, em vez de se guardar um saldo. Assim nunca fica desalinhada.
 
-**Despesas e cebola (feito):** tabela `expenses` (viagem, autor, valor até 100 000 €, categoria `transport|stay|food|activities|other`, nota até 200 caracteres, dia do gasto; migração `20261114100000_expenses.sql`) e `profiles.monthly_allowance` (200 € por defeito; cada um muda a sua). Os dois leem, registam em seu nome, corrigem e apagam qualquer despesa; a viagem e o autor não mudam (gatilho). A cebola é `cebola()` em `core/expenses.logic.ts`: o que sobra de cada mês **já fechado** (as dotações dos dois menos o que se gastou nesse mês; se se gastou a mais, deixa um buraco) e passa para os meses seguintes. O mês de hoje não entra na cebola: gasta-se da dotação deste mês mais a cebola de trás ("para gastar este mês" = dotação + cebola − gasto até agora). Conta desde o mês do primeiro gasto: antes disso vale 0, porque a app não sabe o que se passou. Ainda não há teto por viagem nem aviso ao passá-lo.
+**Despesas e coco (feito):** tabela `expenses` (viagem, autor, valor até 100 000 €, categoria `transport|stay|food|activities|other`, nota até 200 caracteres, dia do gasto; migração `20261114100000_expenses.sql`) e `profiles.monthly_allowance` (200 € por defeito; cada um muda a sua). Os dois leem, registam em seu nome, corrigem e apagam qualquer despesa; a viagem e o autor não mudam (gatilho). O coco é `coco()` em `core/expenses.logic.ts`: o que sobra de cada mês **já fechado** (as dotações dos dois menos o que se gastou nesse mês; se se gastou a mais, deixa um buraco) e passa para os meses seguintes. O mês de hoje não entra no coco: gasta-se da dotação deste mês mais o coco de trás ("para gastar este mês" = dotação + coco − gasto até agora). Conta desde o mês do primeiro gasto: antes disso vale 0, porque a app não sabe o que se passou. Ainda não há teto por viagem nem aviso ao passá-lo.
 
 **Foto de perfil (feito):** `profiles.avatar_path` e o bucket privado `avatars` (só JPEG, até 1 MB; migração `20261114110000_avatars.sql`). Cada um só escreve na pasta com o seu id (`<id>/<instante>.jpg`, nome novo a cada troca para não haver cache velha); os dois leem. A app recorta o centro em quadrado de 320 px (`compressAvatar`), mostra-a por link temporário (`ProfileService.avatarUrl`) e o componente `app-avatar` cai para a inicial enquanto a foto não chega. `profiles.home` (`porto|madrid`, migração `20261114120000_profile_home.sql`) diz onde mora cada um, para o mapa pôr a foto na casa certa. Os marcadores do mapa que dependem de dados esperam pelo sinal `mapCreated` (o evento `load` do MapLibre pode nunca chegar).
 
@@ -153,7 +153,7 @@ Madrid está uma hora à frente de Portugal continental. Por isso:
 6. Sorteio com cerimónia. (feito, sem o filtro por teto, que depende dos custos estimados)
 7. Convite para ela, lista de ideias, ícone e identidade. (a lista de ideias está feita; faltam o convite e a identidade final)
 
-**Fase 1 (a primeira viagem nova):** sorteio filtrado, viagem (offline, fotos, despesas, anel do orçamento), cebola e links de preços.
+**Fase 1 (a primeira viagem nova):** sorteio filtrado, viagem (offline, fotos, despesas, anel do orçamento), coco e links de preços.
 
 ## 10. Por decidir
 

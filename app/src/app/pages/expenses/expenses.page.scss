@@ -27,27 +27,36 @@
   }
 }
 
-.onion {
+.coco {
+  position: relative;
   padding: 20px;
   border-radius: 28px;
-  background: var(--ct-hero);
+  background: var(--ct-coco);
   color: #ffffff;
 }
 
-.onion-label {
+.coco-art {
+  position: absolute;
+  top: 16px;
+  right: 20px;
+  width: 84px;
+  height: 84px;
+}
+
+.coco-label {
   display: inline-flex;
   align-items: center;
   gap: 8px;
   font-size: 14px;
   font-weight: 600;
-  color: #ffd9e8;
+  color: #ffe0d2;
 
   img {
     border-radius: 6px;
   }
 }
 
-.onion-value {
+.coco-value {
   margin: 6px 0 4px;
   font-size: 48px;
   line-height: 1.05;
@@ -57,14 +66,14 @@
   }
 }
 
-.onion-text {
+.coco-text {
   margin: 0;
   font-size: 14px;
   line-height: 1.45;
-  color: #ffe9f1;
+  color: #ffeee4;
 }
 
-.onion-available {
+.coco-available {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
@@ -84,7 +93,7 @@
   }
 }
 
-.onion-bar {
+.coco-bar {
   margin-top: 12px;
   height: 8px;
   border-radius: 4px;
@@ -114,13 +123,13 @@
   }
 }
 
-.onion-small {
+.coco-small {
   margin: 4px 0 0;
   font-size: 12px;
-  color: #ffd9e8;
+  color: #ffe0d2;
 }
 
-.onion-skel {
+.coco-skel {
   --ct-sf: rgba(255, 255, 255, 0.16);
   --ct-ln: rgba(255, 255, 255, 0.3);
   display: flex;
@@ -230,7 +239,7 @@
   justify-content: center;
 
   &--meeting {
-    background: linear-gradient(135deg, #ff6fa5, #ff9a6f);
+    background: linear-gradient(135deg, #ff8c73, #ffc46b);
     font-size: 22px;
   }
 }
@@ -263,13 +272,13 @@
     color: var(--ct-act);
 
     &.sync--failed {
-      color: #d64545;
+      color: #b4123f;
     }
   }
 }
 
 :host-context(.ion-palette-dark) .expense-body .sync--failed {
-  color: #ff8a8a;
+  color: #ff8fa8;
 }
 
 .amount {
@@ -400,7 +409,7 @@
   color: var(--ct-mu);
 }
 
-// Mês a mês: entrou, gastou-se e o que ficou (a cebola a crescer).
+// Mês a mês: entrou, gastou-se e o que ficou (o coco a crescer).
 .months {
   list-style: none;
   margin: 0;
@@ -458,12 +467,12 @@
   }
 
   &.low {
-    color: #d64545;
+    color: #b4123f;
   }
 }
 
 :host-context(.ion-palette-dark) .month-balance.low {
-  color: #ff8a8a;
+  color: #ff8fa8;
 }
 
 .more {
@@ -478,8 +487,8 @@
   cursor: pointer;
 }
 
-// A conta da cebola, à vista: de trás, o que entrou, os depósitos e o que se gastou.
-.onion-sum {
+// A conta do coco, à vista: de trás, o que entrou, os depósitos e o que se gastou.
+.coco-sum {
   list-style: none;
   margin: 14px 0 0;
   padding: 12px 0 0;
@@ -494,7 +503,7 @@
     justify-content: space-between;
     gap: 12px;
     font-size: 14px;
-    color: #ffe9f1;
+    color: #ffeee4;
   }
 
   strong {
@@ -507,7 +516,7 @@
   }
 }
 
-.onion-actions {
+.coco-actions {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -516,7 +525,7 @@
   margin-top: 16px;
 }
 
-.onion-btn {
+.coco-btn {
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -525,7 +534,7 @@
   border: none;
   border-radius: 999px;
   background: #ffffff;
-  color: #b3235f;
+  color: #a93a27;
   font: 700 15px var(--ion-font-family);
   cursor: pointer;
 
@@ -534,24 +543,24 @@
   }
 }
 
-.onion-link {
-  color: #ffe9f1;
+.coco-link {
+  color: #ffeee4;
   font-size: 14px;
   font-weight: 600;
   text-decoration: underline;
   text-underline-offset: 3px;
 }
 
-.onion-how {
+.coco-how {
   margin-top: 14px;
   font-size: 13px;
   line-height: 1.5;
-  color: #ffe9f1;
+  color: #ffeee4;
 
   summary {
     cursor: pointer;
     font-weight: 600;
-    color: #ffd9e8;
+    color: #ffe0d2;
   }
 
   p {

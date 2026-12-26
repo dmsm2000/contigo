@@ -10,33 +10,36 @@
       </button>
     </header>
 
-    <!-- A cebola: tudo o que têm para gastar agora (o que sobrou, mais o que entrou este mês, menos o que se gastou). -->
-    <section class="onion ct-rise" style="--i: 1">
-      <span class="onion-label"><img src="icons/icon.svg" alt="" width="22" height="22" />{{ 'expenses.cebola' | transloco }}</span>
+    <!-- O coco: tudo o que têm para gastar agora (o que sobrou, mais o que entrou este mês, menos o que se gastou). -->
+    <section class="coco ct-rise" style="--i: 1">
       @if (expenses.loaded()) {
-        <p class="ct-display onion-value" [class.low]="cebola().amount < 0">{{ cebolaText() }}</p>
-        <p class="onion-text">{{ 'expenses.cebolaNow' | transloco }}</p>
-        <ul class="onion-sum">
-          @if (cebola().months) {
-            <li><span>{{ 'expenses.sumCarried' | transloco }}</span><strong [class.low]="cebola().carried < 0">{{ signed(cebola().carried) }}</strong></li>
+        <app-coco-level class="coco-art" [level]="coco().available > 0 ? 1 - spentShare() : 0" />
+      }
+      <span class="coco-label">{{ 'expenses.coco' | transloco }}</span>
+      @if (expenses.loaded()) {
+        <p class="ct-display coco-value" [class.low]="coco().amount < 0">{{ cocoText() }}</p>
+        <p class="coco-text">{{ 'expenses.cocoNow' | transloco }}</p>
+        <ul class="coco-sum">
+          @if (coco().months) {
+            <li><span>{{ 'expenses.sumCarried' | transloco }}</span><strong [class.low]="coco().carried < 0">{{ signed(coco().carried) }}</strong></li>
           }
-          <li><span>{{ 'expenses.sumMonthly' | transloco }}</span><strong>{{ signed(cebola().monthly) }}</strong></li>
-          @if (cebola().depositsThisMonth) {
-            <li><span>{{ 'expenses.sumDeposits' | transloco }}</span><strong>{{ signed(cebola().depositsThisMonth) }}</strong></li>
+          <li><span>{{ 'expenses.sumMonthly' | transloco }}</span><strong>{{ signed(coco().monthly) }}</strong></li>
+          @if (coco().depositsThisMonth) {
+            <li><span>{{ 'expenses.sumDeposits' | transloco }}</span><strong>{{ signed(coco().depositsThisMonth) }}</strong></li>
           }
-          <li><span>{{ 'expenses.sumSpent' | transloco }}</span><strong>{{ signed(-cebola().spentThisMonth) }}</strong></li>
+          <li><span>{{ 'expenses.sumSpent' | transloco }}</span><strong>{{ signed(-coco().spentThisMonth) }}</strong></li>
         </ul>
-        <div class="onion-bar" [class.over]="cebola().available < 0" aria-hidden="true"><span [style.width.%]="spentShare() * 100"></span></div>
-        <div class="onion-actions">
-          <button class="onion-btn" type="button" (click)="deposit()"><ion-icon name="add" aria-hidden="true"></ion-icon>{{ 'expenses.deposit' | transloco }}</button>
-          <a class="onion-link" routerLink="/settings">{{ 'expenses.changeAllowance' | transloco }}</a>
+        <div class="coco-bar" [class.over]="coco().available < 0" aria-hidden="true"><span [style.width.%]="spentShare() * 100"></span></div>
+        <div class="coco-actions">
+          <button class="coco-btn" type="button" (click)="deposit()"><ion-icon name="add" aria-hidden="true"></ion-icon>{{ 'expenses.deposit' | transloco }}</button>
+          <a class="coco-link" routerLink="/settings">{{ 'expenses.changeAllowance' | transloco }}</a>
         </div>
-        <details class="onion-how">
+        <details class="coco-how">
           <summary>{{ 'expenses.howTitle' | transloco }}</summary>
           <p>{{ 'expenses.howText' | transloco }}</p>
         </details>
       } @else {
-        <div class="onion-skel" aria-hidden="true">
+        <div class="coco-skel" aria-hidden="true">
           <span class="ct-skeleton a"></span>
           <span class="ct-skeleton b"></span>
         </div>
@@ -72,7 +75,7 @@
       </div>
       @if (expenses.items().length) {
         <p class="pot-spent">
-          {{ 'expenses.potSpent' | transloco: { total: money(cebola().spentThisMonth) } }}
+          {{ 'expenses.potSpent' | transloco: { total: money(coco().spentThisMonth) } }}
           @for (person of pot(); track person.id) {
             @if (person.spent > 0) {
               · {{ person.name }} {{ money(person.spent) }}

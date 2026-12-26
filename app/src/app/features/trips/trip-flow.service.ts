@@ -31,7 +31,7 @@ export class TripFlowService {
     await this.present(() => this.modals.create({ component: MeetingModal, componentProps: { meetingId }, cssClass: 'ct-modal' }));
   }
 
-  /** Pôr dinheiro na cebola (ou, com o id, mudar um depósito). */
+  /** Pôr dinheiro no coco (ou, com o id, mudar um depósito). */
   async openDeposit(depositId: string | null = null): Promise<void> {
     await this.present(() => this.modals.create({ component: DepositModal, componentProps: { depositId }, cssClass: 'ct-modal' }));
   }

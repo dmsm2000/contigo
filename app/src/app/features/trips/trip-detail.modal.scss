@@ -105,7 +105,7 @@ ion-content {
 .danger {
   width: 100%;
   margin-top: 28px;
-  color: #d64545;
+  color: #b4123f;
 
   ion-icon {
     font-size: 20px;
@@ -113,7 +113,7 @@ ion-content {
 }
 
 :host-context(.ion-palette-dark) .danger {
-  color: #ff8a8a;
+  color: #ff8fa8;
 }
 
 .gone {
@@ -305,7 +305,7 @@ ion-content {
     color: var(--ct-act);
 
     &.sync--failed {
-      color: #d64545;
+      color: #b4123f;
     }
   }
 }

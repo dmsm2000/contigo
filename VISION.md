@@ -1,4 +1,4 @@
-# Contigo · *pão e cebola*
+# Contigo · *a dois e um coco*
 
 **Visão do projeto — rascunho v0.1 (13 nov 2026)**
 
@@ -24,15 +24,15 @@ A ideia de partida: uma viagem curta por mês, com orçamento fixo, alojamento t
 
 - **Nome:** Contigo. É igual em português e em espanhol e diz o essencial. `[confirmado]`
 - **Logótipo:** **Conti·GO**, com o "GO" numa cor de destaque. Funciona nas três línguas, porque "go" também é inglês. `[confirmado]`
-  - Desenho em [`brand/`](brand/): cebola redonda e inclinada, com os anéis só de um lado e sem raízes (a primeira versão, simétrica e com uma fenda ao meio, lia-se como uma imagem obscena), magenta `#C2306F` com pin verde `#3FA864`, GO a magenta e Fredoka no nome. `[confirmado: versão A]`
-- **Lema:** *pão e cebola*, do provérbio "Contigo, pão e cebola" / "Contigo, pan y cebolla" (viver com o mínimo, desde que seja contigo). É a piada certa para 200€ e comida de supermercado. `[confirmado]` Se ela não conhecer o provérbio, explica-se na apresentação.
-- **Mascote:** uma cebola com um pin de mapa. É o ícone da app. `[confirmado]`
+  - Desenho em [`brand/`](brand/): meio coco castanho com uma bebida cremosa e uma gota dourada de óleo de coco, duas palhinhas (coral e amarela) e o pin de mapa verde ao meio; GO a coral e Fredoka no nome. `[confirmado: versão A, 26 dez]`
+- **Lema:** *a dois e um coco*. `[confirmado, 26 dez]` Em espanhol "dos y un coco" e em inglês "two straws, one coconut" `[proposta]`. Substitui o "pão e cebola" do início do projeto.
+- **Mascote:** meio coco com duas palhinhas, uma para cada um, e um pin de mapa. É o ícone da app. `[confirmado, 26 dez]` Nos textos não se fala de "água de coco". Substitui a cebola.
 - **Visual:** moderno, com as fotos em primeiro lugar, ao estilo do Instagram, em modo claro e escuro. Detalhes em [DESIGN.md](DESIGN.md) e no protótipo. `[confirmado: direção]`
 - **Tom de voz:** a app fala como nós, com humor e nunca com tom de contabilista. Exemplos:
   - Sorteio: "O destino falou. Vamos a **Salamanca**!"
   - Veto: "Veto gasto. Esperamos que tenha sido por uma boa causa."
-  - Abaixo do teto: "Sobraram 37€. A cebola agradece."
-  - Acima do teto: "Passámos 12€. Foi o pão ou foi a cebola?"
+  - Abaixo do teto: "Sobraram 37€. O coco agradece."
+  - Acima do teto: "Passámos 12€. Quem bebeu o coco todo?"
 - **Línguas:** português, espanhol e inglês. `[confirmado]` O português é a língua principal (ela fala português) e é o que tem de estar perfeito desde o Marco 0. O espanhol e o inglês ficam suportados desde o início na estrutura, com cada pessoa a escolher a língua da sua interface e as notas e os diários a aparecerem como foram escritos, mas sem pressa. O humor não se traduz palavra a palavra, por isso as frases de cada língua escrevem-se à parte quando lá chegarmos.
 
 ## 4. Princípios
@@ -69,7 +69,7 @@ Estados: *Sorteada → Preparada → Em curso → Fechada*.
 
 - **Preparar:** lista leve do que queremos ver, fazer e comer, e o custo estimado contra o teto.
 - **Durante:** diário do dia (fotos e uma linha), despesas em segundos por categoria (transporte, alojamento, supermercado, restaurante, atividades, outros) e o **anel do orçamento** ("312 de 400€").
-- **Fecho:** capa da viagem, melhores momentos, "voltávamos?", "ficámos dentro do teto?" e onde gastámos mais. A sobra (ou a falta) vai para a cebola.
+- **Fecho:** capa da viagem, melhores momentos, "voltávamos?", "ficámos dentro do teto?" e onde gastámos mais. A sobra (ou a falta) vai para o coco.
 
 ### Guardar — memórias
 
@@ -91,17 +91,17 @@ O **mapa** é o palco: pins cheios são os sítios onde já fomos e pins vazios 
 | Em curso | O dia de hoje: o gasto de hoje e atalhos para foto e despesa |
 | Fechada | A capa da viagem e o "voltávamos?" |
 
-Sempre visíveis: o progresso do ano ("3 de 12") e a cebola.
+Sempre visíveis: o progresso do ano ("3 de 12") e o coco.
 
 No computador, o painel de overview deixa de subir por baixo e passa a uma coluna fixa à esquerda, com o mapa ao lado, como no Google Maps. `[proposta]`
 
 ## 7. O dinheiro, em pequeno
 
 - **Dotação mensal:** o que cada um põe por mês. Por defeito 200€ cada, configurável nas definições. `[confirmado: configurável]`
-- **Teto da viagem:** configurável em cada viagem. É a dotação mais o que decidirmos tirar da cebola (ex.: "400€ + 100€ da cebola"). `[confirmado: configurável]`
-- **A cebola:** o que sobra de cada viagem e dos meses sem viagem acumula-se num número no ecrã inicial ("+140€ de cebola"), para uma viagem maior. Se uma viagem passar o teto, a cebola desce: a app avisa, mas não impede. `[confirmado: o nome; regras a testar na prática]`
+- **Teto da viagem:** configurável em cada viagem. É a dotação mais o que decidirmos tirar do coco (ex.: "400€ + 100€ do coco"). `[confirmado: configurável]`
+- **O coco:** o que sobra de cada viagem e dos meses sem viagem acumula-se num número no ecrã inicial ("+140€ de coco"), para uma viagem maior. Se uma viagem passar o teto, o coco desce: a app avisa, mas não impede. `[confirmado: o nome; regras a testar na prática]`
 - **Sem contas por pessoa na v1:** não registamos quem pagou nem fazemos acertos, só o total por viagem e por categoria. Se fizer falta, acrescenta-se. `[confirmado]`
-- A cebola é só um registo, não é dinheiro real.
+- O coco é só um registo, não é dinheiro real.
 
 ## 8. Preços
 
@@ -124,9 +124,9 @@ Não é um Splitwise, nem um Booking, nem um planeador de roteiros minuto a minu
 
 ## 10. Fases
 
-- **Marco 0: a apresentação a ela** (sem data: quando estiver pronta o suficiente para a apresentarmos juntos e ela dar ideias). A app abre já com o mapa preenchido, com as viagens que já fizemos registadas como primeiras entradas, para termos o que mostrar. Precisa de login para os dois (com convite para ela), registo de viagens passadas, mapa com pins, uma wishlist com alguns sítios, o menu de Disponibilidade (ela cria os seus tipos de turno, marca dias e janelas, e a app mostra as janelas em comum), o sorteio com a sua cerimónia e a identidade (nome, logótipo, cebola). `[confirmado]`
+- **Marco 0: a apresentação a ela** (sem data: quando estiver pronta o suficiente para a apresentarmos juntos e ela dar ideias). A app abre já com o mapa preenchido, com as viagens que já fizemos registadas como primeiras entradas, para termos o que mostrar. Precisa de login para os dois (com convite para ela), registo de viagens passadas, mapa com pins, uma wishlist com alguns sítios, o menu de Disponibilidade (ela cria os seus tipos de turno, marca dias e janelas, e a app mostra as janelas em comum), o sorteio com a sua cerimónia e a identidade (nome, logótipo, coco). `[confirmado]`
   - **Pronta o suficiente** quer dizer que ela consegue entrar com a conta dela, ver o mapa com as viagens feitas, acrescentar um sítio à wishlist, criar um tipo de turno e marcar alguns dias na Disponibilidade, ver o sorteio acontecer e deixar ideias (uma lista de "Ideias" na app, ou anotamos nós). Não precisa de estar completa nem perfeita: é para desenharmos o resto com ela. `[proposta]`
-- **Fase 1: a primeira viagem nova, marcada com a app** (sem data: a primeira viagem é marcada usando a própria app). Tudo o do Marco 0, mais o sorteio filtrado pelas janelas e pelo teto e a viagem (checklist, diário com fotos, despesas, anel do orçamento), a cebola, os links de preços e o funcionamento offline. `[confirmado: a Disponibilidade no Marco 0; proposta: o sorteio filtrado na Fase 1, porque é com ele que marcamos a primeira viagem]`
+- **Fase 1: a primeira viagem nova, marcada com a app** (sem data: a primeira viagem é marcada usando a própria app). Tudo o do Marco 0, mais o sorteio filtrado pelas janelas e pelo teto e a viagem (checklist, diário com fotos, despesas, anel do orçamento), o coco, os links de preços e o funcionamento offline. `[confirmado: a Disponibilidade no Marco 0; proposta: o sorteio filtrado na Fase 1, porque é com ele que marcamos a primeira viagem]`
 - **Fase 2: estimativas e preços.** Custo estimado por origem (Porto e Madrid) e calendário de preços de voos.
 - **Fase 3: guardar a sério.** Linha do tempo, retrospetiva anual, mapa de regiões visitadas (distritos e províncias) e gostos.
 

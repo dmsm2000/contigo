@@ -8,7 +8,7 @@ import { todayIso } from '../../core/availability.logic';
 import { checkDeposit, DEPOSIT_NOTE_MAX } from '../../core/deposits.logic';
 import { DepositsService } from '../../core/deposits.service';
 
-/** Pôr dinheiro na cebola (ou mudar um depósito): vale para o mês do dia escolhido, além da dotação mensal. */
+/** Pôr dinheiro no coco (ou mudar um depósito): vale para o mês do dia escolhido, além da dotação mensal. */
 @Component({
   selector: 'app-deposit-modal',
   imports: [IonContent, IonFooter, IonIcon, FormsModule, TranslocoPipe],

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 120 120" role="img">
+<title>Conti·GO: meio coco com duas palhinhas</title>
+<desc>Meio coco com uma bebida cremosa, uma gota de óleo dourada, duas palhinhas e um pin de mapa verde.</desc>
+<path d="M20 61C20 93 38 110 60 110C82 110 100 93 100 61Z" fill="#74432B"/>
+<path d="M100 61C100 93 82 110 60 110C54 110 49 109 44 106C68 105 84 89 86 61Z" fill="#54301F"/>
+<g fill="none" stroke="#A8714E" stroke-width="3.6" stroke-linecap="round"><path d="M30 80C32 86 35 91 39 95"/><path d="M43 83C45 89 48 93 52 96"/></g>
+<ellipse cx="60" cy="61" rx="40" ry="12.5" fill="#FFF8EA"/>
+<ellipse cx="60" cy="62" rx="30" ry="7.8" fill="#F8D59B"/>
+<path d="M73 71C73 76 72 80 72 83.5A5.2 5.2 0 0 0 82.4 83.5C82.4 79 82 74 82.5 69.5C79.5 70.3 76.5 70.7 73 71Z" fill="#F5B23D"/>
+<g fill="none" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"><path d="M49 62L36 23L26 20" stroke="#F0654A"/><path d="M71 62L84 23L94 20" stroke="#F5B23D"/></g>
+<path d="M60 63C50 54 46 49 46 42.5A14 14 0 1 1 74 42.5C74 49 70 54 60 63Z" fill="#2F9E62"/><circle cx="60" cy="42.5" r="5.2" fill="#FFFFFF"/>
+</svg>

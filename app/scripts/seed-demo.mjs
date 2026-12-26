@@ -104,7 +104,7 @@ const createdTrips = await run(
   'criar viagens',
 );
 
-// Despesas de três viagens (a cebola conta a partir do mês da primeira).
+// Despesas de três viagens (o coco conta a partir do mês da primeira).
 const tripOf = (name, start) => createdTrips.find((row) => row.place_id === placeId(name) && row.start_date === start).id;
 const spent = (name, start, amount_eur, category, note, spent_on, user_id) => ({ trip_id: tripOf(name, start), amount_eur, category, note, spent_on, user_id });
 await run(

@@ -10,28 +10,33 @@ Protótipo navegável (privado): https://claude.ai/artifact/8gWXEbBg5hYeD5QHLSEs
 
 ## 1. Direção
 
-Moderna, com as fotos em primeiro lugar, ao estilo do Instagram: histórias no topo, um feed de memórias e ecrãs imersivos para o sorteio e o dia de viagem. Divertida (a cebola, os confetes do sorteio), mas fácil de usar: uma ação principal por ecrã, alvos de toque de pelo menos 44 px e um botão **+** sempre à mão. `[confirmado: direção]`
+Moderna, com as fotos em primeiro lugar, ao estilo do Instagram: histórias no topo, um feed de memórias e ecrãs imersivos para o sorteio e o dia de viagem. Divertida (o coco, os confetes do sorteio), mas fácil de usar: uma ação principal por ecrã, alvos de toque de pelo menos 44 px e um botão **+** sempre à mão. `[confirmado: direção]`
 
 ## 2. Cores
 
 | Token | Claro | Escuro | Uso |
 |---|---|---|---|
-| `bg` | `#FFFFFF` | `#0E0C11` | Fundo |
-| `sf` | `#F5F2F6` | `#1A171E` | Cartões e campos |
-| `ln` | `#ECE6EE` | `#2B2631` | Linhas e contornos |
-| `tx` | `#17121B` | `#F6F2F8` | Texto |
-| `mu` | `#6C6472` | `#A89FAE` | Texto secundário |
-| `ac` | `#C2306F` | `#F2649F` | Acento: texto, ícones, links |
-| `acs` | `#FCE7F0` | `#3A1428` | Fundo de destaque |
-| `act` | `#8E1F52` | `#FF9DC6` | Texto sobre o fundo de destaque |
-| `btn` | `#C2306F` | `#C2306F` | Botão principal, com texto branco |
+| `bg` | `#FFFFFF` | `#120D0B` | Fundo |
+| `sf` | `#FAF4EE` | `#1F1714` | Cartões e campos |
+| `ln` | `#EFE4DA` | `#352923` | Linhas e contornos |
+| `tx` | `#21150F` | `#FAF3EE` | Texto |
+| `mu` | `#705F55` | `#B8A79D` | Texto secundário |
+| `ac` | `#C43D2B` | `#FF8C73` | Acento: texto, ícones, links |
+| `acs` | `#FDE9E2` | `#3B1A12` | Fundo de destaque |
+| `act` | `#8A2A1A` | `#FFB39F` | Texto sobre o fundo de destaque |
+| `btn` | `#C43D2B` | `#C43D2B` | Botão principal, com texto branco |
 
 **Turnos** (fundo / texto): manhã `#FFF0DA` / `#8A4A00`, tarde `#EEEAFE` / `#4936A6`, intermédio `#E3EFFC` / `#1B5BA6`, folga `#E2F5E9` / `#17683C`. No escuro: `#33230E` / `#FFC47E`, `#241E45` / `#BCB1FF`, `#0F2A45` / `#93C5FF`, `#12301F` / `#86E3AC`.
 
 **Gradientes:**
 
-- Marca: `135deg, #C2306F → #EE5A62 → #F7A55A`. Só decorativo (aros das histórias, botão +, barras de progresso), nunca por trás de texto pequeno, porque o laranja não dá contraste.
-- Cartão principal: `125deg, #5E1747 → #9E2462 → #D8455E`, escuro o suficiente para texto branco.
+- Marca: `135deg, #C43D2B → #EE6A4A → #F5B23D`. Só decorativo (aros das histórias, botão +, barras de progresso), nunca por trás de texto pequeno, porque o laranja não dá contraste.
+- Cartão principal: `125deg, #5A2417 → #A93A27 → #CF4E31`, escuro o suficiente para texto branco.
+- Coco (o cartão do dinheiro, no Início e nas Despesas): `135deg, #3E2418 → #74432B`, castanho de casca.
+
+**Erros e apagar:** framboesa, `#B4123F` no claro e `#FF8FA8` no escuro, para não se confundir com o coral dos botões.
+
+O guia e o Quarto têm paletas próprias e não mudaram com o coco.
 
 ## 3. Tipografia
 
@@ -59,10 +64,10 @@ Moderna, com as fotos em primeiro lugar, ao estilo do Instagram: histórias no t
 - **Surpresas:** as sugestões da Conti·GO vivem no fim da página "Por ir", com um interruptor que explica a fatia do sorteio ("cerca de 1 em cada 4 vezes").
 - **Calendário da Disponibilidade:** um mês de cada vez, a começar na segunda-feira, com setas e deslize para mudar de mês. Cada dia tem a cor do tipo de turno de quem está a ver; o dia do outro aparece como um ponto no canto, e um aro cor-de-rosa marca os dias livres para os dois. Tocar num dia seleciona-o, tocar noutro estende a seleção; abre-se um painel colado ao fundo com os tipos (um toque aplica), "Novo tipo" e "Limpar marcação". As janelas em comum listam-se por baixo e a próxima aparece no cartão principal do Início.
 - **Histórias e viagens:** o topo do Início tem as 8 viagens mais recentes (por data de registo) como histórias em ecrã inteiro (toque à direita passa, à esquerda volta, segurar pausa, deslizar para baixo fecha; cada viagem mostra todas as suas fotos e, se houver nota, o cartão final) e, a seguir, "Ver todas", que abre `/trips`: uma grelha de todas as viagens com a capa e o nome por cima, e um botão para as ver como histórias. As Memórias do Início mostram só as 4 primeiras e um "Ver tudo". No computador, "Viagens" tem entrada própria no menu lateral.
-- **Cartão da cebola** (Início): largo, em gradiente escuro de marca. O valor em grande, as fotos de perfil dos dois sobrepostas, uma barra com o que já se gastou do mês e, por baixo, "Para gastar este mês" e "Ver despesas". O cartão do ano ocupa a largura toda, com os 12 meses numa linha.
-- **Foto de perfil** (Nós): toca no círculo para escolher (galeria ou câmara); fica recortada em quadrado e pequena. Sem foto, a inicial sobre o gradiente. Aparece no cartão da cebola.
+- **Cartão do coco** (Início): largo, em gradiente escuro de marca. O valor em grande, as fotos de perfil dos dois sobrepostas, uma barra com o que já se gastou do mês e, por baixo, "Para gastar este mês" e "Ver despesas". O cartão do ano ocupa a largura toda, com os 12 meses numa linha.
+- **Foto de perfil** (Nós): toca no círculo para escolher (galeria ou câmara); fica recortada em quadrado e pequena. Sem foto, a inicial sobre o gradiente. Aparece no cartão do coco.
 - **Mapa**: filtros numa fila que desliza (Já fomos, Por ir, Voltávamos, A seguir). As casas mostram a foto de perfil de quem lá mora (escolhido em Nós › Onde moras; sem escolha, a casinha). Os pins dos sítios visitados usam a capa da última viagem quando há fotos. A viagem sorteada é um pin maior com halo a pulsar.
-- **Despesas** (`/expenses`): o cartão da **Cebola** no Início leva a este ecrã. Em cima, a cebola em grande ("+2264,50 €", em vermelho claro se for negativa) com "o que sobrou dos N meses anteriores" e, por baixo, "Para gastar este mês" (a dotação, mais a cebola, menos o que já se gastou); a dotação mensal de cada um (toca para mudar a tua); depois o gasto por categoria (barras), por viagem (toca para abrir a viagem) e as últimas despesas, com apagar. O **+** do ecrã e a ação **Despesa** do menu + abrem o ecrã de nova despesa (valor, categoria, viagem, nota, dia).
+- **Despesas** (`/expenses`): o cartão do **Coco** no Início leva a este ecrã. Em cima, o coco em grande ("+2264,50 €", em vermelho claro se for negativa) com "o que sobrou dos N meses anteriores" e, por baixo, "Para gastar este mês" (a dotação, mais o coco, menos o que já se gastou); a dotação mensal de cada um (toca para mudar a tua); depois o gasto por categoria (barras), por viagem (toca para abrir a viagem) e as últimas despesas, com apagar. O **+** do ecrã e a ação **Despesa** do menu + abrem o ecrã de nova despesa (valor, categoria, viagem, nota, dia).
 - **Ideias:** uma lista de cartões com filtros por estado (Todas, Por ver, A fazer, Feitas, cada um com a sua contagem). Cada cartão tem o texto, quem o escreveu e quando, e três botões de estado com as cores dos turnos (por ver âmbar, a fazer azul, feita verde); quem escreveu também tem os ícones de mudar e apagar. Abre-se a partir de **Nós** e do menu lateral, e o **+** abre logo o ecrã de escrever.
 - **Fotos:** no detalhe da viagem, uma grelha de miniaturas quadradas (3 colunas no telemóvel, 4 no computador) com um quadrado a tracejado para juntar mais; a primeira foto é a capa no topo do ecrã, na história e no cartão de memória do Início, em vez da letra do sítio. Tocar numa miniatura abre-a em ecrã inteiro sobre preto (deslizar ou usar as setas para passar de uma a outra, um contador, a legenda, que se muda com um toque, e o caixote do lixo). Juntar fotos mostra uma barra de progresso e uma linha por foto, com o motivo e "tentar outra vez" se alguma falhar. O **+** pede primeiro a viagem.
 - **Folhas que sobem:** no mapa (sítios que cabem), na nova despesa, na viagem já feita e no sítio por ir.
@@ -82,7 +87,7 @@ Mais animação, sem pesar na interface. Tudo usa os tokens e utilitários de `s
 - **Vida própria:** o dado do cartão principal flutua, o aro de "Sortear" pulsa e as barras do ano acendem-se uma a uma.
 - **Erros:** o campo abana uma vez e a mensagem sobe.
 - **Movimento reduzido:** quem tem "reduzir movimento" ligado no sistema não vê animações nem transições.
-- Nas funcionalidades novas: pins a cair no mapa, confetes no sorteio, anel do orçamento a encher-se e número da cebola a subir.
+- Nas funcionalidades novas: pins a cair no mapa, confetes no sorteio, anel do orçamento a encher-se e número do coco a subir.
 
 ## 7. Modo claro e escuro
 
@@ -90,10 +95,11 @@ Segue o sistema por defeito, com interruptor manual. As fotos e os ecrãs imersi
 
 ## 7b. Nome e ícone `[confirmado]`
 
-- **A cebola** é redonda e ligeiramente inclinada, com três traços de camadas só de um lado, sem raízes e com o pin verde no topo. Foi escolhida entre três alternativas para evitar a silhueta simétrica e a fenda vertical da primeira versão. Os ficheiros estão em `brand/` e, para a app, em `app/public/` (`favicon.svg` e `icons/`).
+- **O coco** (26 dez, substitui a cebola): meio coco castanho com o interior branco bem à vista, bebida cremosa, uma gota dourada de óleo, duas palhinhas (coral e amarela) e o pin verde. Foi escolhido entre três alternativas (coco verde; coco com coração). Não se fala de "água de coco" nem se desenha água. Um coco inteiro em pequeno era só uma bola castanha.
+- **O coco enche-se** (`app-coco-level`): nos cartões do Início e das Despesas, um meio coco em corte mostra o que ainda há para gastar este mês (cheio = não se gastou nada; vazio = acabou). Com movimento reduzido não anima. Os ficheiros estão em `brand/` e, para a app, em `app/public/` (`favicon.svg` e `icons/`).
 
 - Em todo o lado onde o nome aparece (título do separador, manifesto da PWA, nome no ecrã inicial do telemóvel) escreve-se **Conti·GO**, com o GO em maiúsculas.
-- O ícone do separador é `favicon.svg`: a cebola maior sobre um tile creme, para se ler a 16 px. Tem PNG de reserva (16, 32 e 48 px) para o Safari e outros browsers que ignoram SVG, e `apple-touch-icon.png` para o iPhone.
+- O ícone do separador é `favicon.svg`: um coco simplificado (sem fibras nem gota, palhinhas direitas e grossas), para se ler a 16 px. Tem PNG de reserva (16, 32 e 48 px) para o Safari e outros browsers que ignoram SVG, e `apple-touch-icon.png` para o iPhone.
 
 ## 8. Imagens
 
@@ -102,10 +108,10 @@ O protótipo usa ilustrações provisórias. Na app entram as vossas fotos verda
 ## 9. Por rever
 
 1. **Ecrã inicial:** no protótipo passou a ser o Início (histórias, cartão principal, memórias) e o mapa passou a ser o segundo separador. Na visão o mapa era o ecrã inicial. `[proposta]`
-2. **Separador Nós:** por desenhar (cebola, retrospetiva, ideias, definições).
+2. **Separador Nós:** por desenhar (coco, retrospetiva, ideias, definições).
 3. **Ecrãs em falta:** registo de viagem passada (prioridade do Marco 0), convite e login, lista e detalhe de sítios, ideias.
 
-**Ecrã de abertura (feito):** o `#splash` vive no `index.html` (CSS e logo inline, sem depender do Angular), por isso aparece no primeiro desenho: ícone com um salto, "Conti·GO" com o gradiente e "PÃO E CEBOLA". Segue o tema guardado (ou o do telemóvel). Sai com um fade depois de pelo menos 0,9 s e de se saber se há sessão (`AuthService.ready`, em `main.ts`), para não aparecer o login por engano. Com movimento reduzido não anima. No iOS, o ecrã que o sistema mostra *antes* disto continua a ser só a cor de fundo do manifesto; uma imagem própria (`apple-touch-startup-image`) pede um ficheiro por tamanho de ecrã e ficou de fora.
+**Ecrã de abertura (feito):** o `#splash` vive no `index.html` (CSS e logo inline, sem depender do Angular), por isso aparece no primeiro desenho: ícone com um salto, "Conti·GO" com o gradiente e o lema. Segue o tema guardado (ou o do telemóvel). Sai com um fade depois de pelo menos 0,9 s e de se saber se há sessão (`AuthService.ready`, em `main.ts`), para não aparecer o login por engano. Com movimento reduzido não anima. No iOS, o ecrã que o sistema mostra *antes* disto continua a ser só a cor de fundo do manifesto; uma imagem própria (`apple-touch-startup-image`) pede um ficheiro por tamanho de ecrã e ficou de fora.
 
 **Nós e Definições (feito, 14 nov):** **Nós** ficou só com as pessoas (a minha foto e nome, a outra pessoa) e quatro portas: Por ir, Ideias, Despesas e Definições. Tudo o que se configura passou para `/settings`, em grupos: **Dinheiro** (a minha dotação mensal, com a da outra pessoa e o total só para ler), **Histórias** (tempo de cada ecrã: 3, 5, 8 ou 12 s; guardado só neste telemóvel em `SettingsService`, por defeito 5 s), **Idioma e tema**, **Perfil** (nome, onde moras) e **Conta** (palavra-passe, sair). A foto de perfil continua em Nós, onde se vê.
 
@@ -117,7 +123,7 @@ O protótipo usa ilustrações provisórias. Na app entram as vossas fotos verda
 
 **Viagem individual (feito, 14 nov):** o detalhe ganhou **Corrigir a viagem** (lápis no topo; o mesmo formulário da viagem já feita, aberto preenchido: sítio, mês, com quem, voltávamos, nota; `TripsService.updatePastTrip`, e o gatilho regista quem corrigiu) e uma secção **Despesas** (total, as 5 mais recentes e **Nova despesa** com a viagem já escolhida). O "Gastámos X" passou a ser uma só fonte (`TripLabels.cost`): a soma das despesas registadas e, só se não houver nenhuma, o valor escrito à mão na viagem. Viagens sorteadas não têm lápis.
 
-**Despesas (feito, 14 nov):** tocar numa despesa abre-a para corrigir (valor, categoria, nota, dia; a viagem não muda), na página e no detalhe da viagem; o cartão da cebola ganhou a barra do que já se gastou este mês; a dotação passou a ser uma linha que leva às Definições (onde se muda); as últimas despesas mostram só o sítio e uma linha curta de autoria ("Diogo · há 6 horas · editada"). A autoria só diz "atualizado" quando há quem tenha alterado (linhas anteriores à funcionalidade não aparecem como atualizadas; a migração `audit` acerta o `updated_at` das despesas antigas).
+**Despesas (feito, 14 nov):** tocar numa despesa abre-a para corrigir (valor, categoria, nota, dia; a viagem não muda), na página e no detalhe da viagem; o cartão do coco ganhou a barra do que já se gastou este mês; a dotação passou a ser uma linha que leva às Definições (onde se muda); as últimas despesas mostram só o sítio e uma linha curta de autoria ("Diogo · há 6 horas · editada"). A autoria só diz "atualizado" quando há quem tenha alterado (linhas anteriores à funcionalidade não aparecem como atualizadas; a migração `audit` acerta o `updated_at` das despesas antigas).
 
 **Formulário "Viagem já feita" (feito, 14 nov):** ordem nova (onde, quando, **fotos**, com quem, voltávamos, nota, gasto); as fotos escolhem-se ao registar (até 12, fila com miniaturas e ×) e enviam-se a seguir à viagem, com o botão a dizer "A enviar fotos 1/3…" (se alguma falhar, a viagem fica guardada e avisa-se); o botão de guardar vive num `<ion-footer class="form-footer">` (em `shared/_form.scss`, para os outros formulários usarem) com fundo sólido e linha em cima, fora da área que desliza, e submete o formulário pelo atributo `form`; o campo do gasto diz que, havendo despesas registadas, contam elas. Ao corrigir uma viagem não há fotos no formulário (juntam-se na galeria da viagem).
 
@@ -127,7 +133,7 @@ O protótipo usa ilustrações provisórias. Na app entram as vossas fotos verda
 
 **Formulário "Despesa" (feito, 14 nov):** abre com o teclado no valor (uma despesa nova começa por aí), as categorias têm ícone (comboio, cama, talheres, bilhete, reticências) e o botão de guardar está no `ion-footer.form-footer`, como no da viagem.
 
-**Dinheiro dos dois (feito, 14 nov):** no ecrã Despesas, o cartão "Dinheiro dos dois" mostra o que cada um põe por mês (a minha linha leva às Definições), o total dos dois e o que se gastou este mês, com a parte de cada um (quem registou a despesa). A secção "Mês a mês" (`monthlyLedger`, `core/expenses.logic.ts`) lista cada mês desde o primeiro gasto: o que entrou, o que se gastou e o que ficou (a cebola a crescer; o mês de hoje diz "para gastar" e bate certo com o cartão de cima). Mostram-se os 6 mais recentes, com "Ver todos os meses". As dotações têm histórico (`allowance_history`, migração `20261114160000`): quando alguém muda a sua, o gatilho guarda a mudança com o mês de hoje, e cada mês usa a dotação que valia nessa altura (`monthlyIncome`); a cebola e o mês a mês usam o mesmo histórico. Mudar duas vezes no mesmo mês fica com o último valor, e quem muda só afeta daí para a frente.
+**Dinheiro dos dois (feito, 14 nov):** no ecrã Despesas, o cartão "Dinheiro dos dois" mostra o que cada um põe por mês (a minha linha leva às Definições), o total dos dois e o que se gastou este mês, com a parte de cada um (quem registou a despesa). A secção "Mês a mês" (`monthlyLedger`, `core/expenses.logic.ts`) lista cada mês desde o primeiro gasto: o que entrou, o que se gastou e o que ficou (o coco a crescer; o mês de hoje diz "para gastar" e bate certo com o cartão de cima). Mostram-se os 6 mais recentes, com "Ver todos os meses". As dotações têm histórico (`allowance_history`, migração `20261114160000`): quando alguém muda a sua, o gatilho guarda a mudança com o mês de hoje, e cada mês usa a dotação que valia nessa altura (`monthlyIncome`); o coco e o mês a mês usam o mesmo histórico. Mudar duas vezes no mesmo mês fica com o último valor, e quem muda só afeta daí para a frente.
 
 **Sítio por ir + imagem do sítio (feito, 14 nov):** ao escolher um sítio na pesquisa (viagem ou por ir, e também nas sugestões), a app vai buscar uma imagem dele à Wikipédia (`core/place-image.service.ts`: pesquisa na língua da app e, depois, em inglês; `place-image.logic.ts` escolhe o artigo que é mesmo o sítio, com coordenadas até 30 km e nome igual, e nunca bandeiras, brasões, mapas nem endereços fora do Wikimedia). A pré-visualização mostra a imagem logo ("Imagem encontrada (Wikipédia)"); ao guardar, a app descarrega-a, reduz-a em JPEG e guarda-a no bucket público `place-images` como `<id do sítio>.jpg`, com o caminho em `places.image_path` (migração `20261114170000_place_images.sql`). É melhor esforço: se falhar, o sítio guarda-se na mesma e fica com as cores. Aparece como faixa no cartão do Por ir, no carrossel do Início, nas histórias, como capa do detalhe e do feed quando a viagem ainda não tem fotos. O formulário do Por ir usa o rodapé fixo `form-footer`. Os sítios que já existiam não têm imagem; só a ganham quando alguém os voltar a escolher na pesquisa.
 
@@ -155,7 +161,7 @@ O protótipo usa ilustrações provisórias. Na app entram as vossas fotos verda
 
 **Retoques nas memórias e nas histórias (feito, 15 nov):** na linha de ações do cartão da viagem (`trip-post`) o "Voltávamos", as bolinhas e o custo passaram a ter uma zona cada, por isso as bolinhas já não tapam o "Voltávamos"; mostram-se no máximo 7, e a janela acompanha a foto atual. Nas histórias, mudar de viagem tem agora uma transição própria: o painel da viagem nova gira para dentro (de lado, como o cubo do Instagram; ao voltar atrás entra pelo outro lado) e o avatar faz um pequeno salto; passar de foto na mesma viagem continua sem animação. Com movimento reduzido não anima.
 
-**Ecrã de arranque sem branco (feito, 15 nov):** o iOS mostra, ao abrir a app instalada e antes de a página carregar, uma imagem própria; sem ela é sempre branco (o `background_color` do manifesto não conta no iPhone). Há agora 22 imagens em `public/splash/` (11 tamanhos de iPhone × claro e escuro, com o ícone, "Conti·GO" e "PÃO E CEBOLA" ao centro, na mesma posição do splash da página para a passagem não saltar) ligadas no `index.html` com `apple-touch-startup-image` e `prefers-color-scheme`. Gerar de novo: `zsh scripts/make-splash.sh` (a partir de `app/`, usa o Chrome). O iOS só lê isto quando a app é adicionada ao ecrã principal: é preciso apagar e adicionar outra vez. Falta o iPad (a app é pensada para o telemóvel).
+**Ecrã de arranque sem branco (feito, 15 nov):** o iOS mostra, ao abrir a app instalada e antes de a página carregar, uma imagem própria; sem ela é sempre branco (o `background_color` do manifesto não conta no iPhone). Há agora 22 imagens em `public/splash/` (11 tamanhos de iPhone × claro e escuro, com o ícone, "Conti·GO" e o lema ao centro, na mesma posição do splash da página para a passagem não saltar) ligadas no `index.html` com `apple-touch-startup-image` e `prefers-color-scheme`. Gerar de novo (e aos ícones PNG): `node scripts/make-images.mjs` (a partir de `app/`, precisa do Playwright). O nome e o lema são curvas (`scripts/splash-word.svg`), iguais na imagem e na página. O iOS só lê isto quando a app é adicionada ao ecrã principal: é preciso apagar e adicionar outra vez. Falta o iPad (a app é pensada para o telemóvel).
 
 **Apagar uma viagem sorteada (feito, 15 nov):** o detalhe da viagem sorteada ganhou o botão "Apagar viagem" por baixo do veto, com um aviso próprio ("sai do sorteio e do plano; podem sortear outra vez"). Antes só havia o veto.
 
@@ -228,7 +234,7 @@ O roteiro deixou de ter o passo "aceitar" e passou a poder mudar-se depois de ex
 Uma terceira conta que só serve para o puzzle: ao entrar, a app abre o **guia** (`/guide`, fora da app dos dois, sem menu; só tem uma seta no canto que volta ao ecrã de entrada, a terminar a sessão) em vez do Início.
 - A conta é marcada à mão na tabela `guide_accounts` (sem políticas de escrita: ninguém a muda pela app; ver `supabase/manual/conta-guia.sql`, que também diz como a criar). **Esta conta é sempre o guia: nunca volta à app normal**, nem quando o puzzle acabar (o fim do puzzle será um ecrã do próprio guia). Nada de emails no código: o repositório é público.
 - `GuideService.isGuide()` pergunta uma vez por conta (e lembra a resposta no telemóvel, para abrir no sítio certo sem rede). `authGuard` manda a conta do guia para `/guide`; `guideGuard` devolve as outras ao Início.
-- **O servidor também a fecha:** `is_guide()` mais uma política restritiva `guia: sem acesso` em todas as tabelas (e em `storage.objects`, exceto num bucket `guide` para as imagens do puzzle) deixam a conta sem ler nem escrever nada dos dois. Os perfis: os dois não veem o do guia, e o guia só vê o seu (por isso não entra nas contas da cebola nem em "Nós"). **Tabelas novas da app dos dois não ficam protegidas sozinhas:** volta-se a correr o ciclo do `conta-guia.sql` (é repetível) depois de as criar.
+- **O servidor também a fecha:** `is_guide()` mais uma política restritiva `guia: sem acesso` em todas as tabelas (e em `storage.objects`, exceto num bucket `guide` para as imagens do puzzle) deixam a conta sem ler nem escrever nada dos dois. Os perfis: os dois não veem o do guia, e o guia só vê o seu (por isso não entra nas contas do coco nem em "Nós"). **Tabelas novas da app dos dois não ficam protegidas sozinhas:** volta-se a correr o ciclo do `conta-guia.sql` (é repetível) depois de as criar.
 - **Pistas no ecrã de entrada:** ao escrever o email do guia, aparece por cima da palavra-passe uma pista; com 2 tentativas falhadas, a seguinte (`guide_login_hints`, função `guide_login_hint(email, falhas)`, ver `supabase/manual/pistas-do-guia.sql`). As pistas vivem na base de dados: a função só responde para o email do guia (para os outros vem vazia) e a tabela não se lê diretamente. As tentativas falhadas contam-se na página (recomeçam ao recarregar). **A palavra-passe do guia nunca fica no repositório.** O Supabase exige um tamanho mínimo de palavra-passe (8): por isso a palavra-passe do guia no Supabase é a palavra escrita duas vezes, e o ecrã de entrada completa o que a pessoa escreve (`guidePassword`: sem espaços, em minúsculas, repetido) **só quando o email é o do guia** (`is_guide_email`); para todos os outros a palavra-passe vai como foi escrita.
 - O guia é um puzzle por passos (ver "O puzzle do guia").
 - Conta de teste local: `guia@contigo.test` (criada por `scripts/create-local-users.mjs`, que a marca como guia).
@@ -269,13 +275,13 @@ Um passo de cada vez, num único telemóvel (o do guia). Tudo o que é conteúdo
 - Apagar a viagem apaga também os ficheiros do bucket (`TripDocsService.removeFilesOfTrip`).
 - SQL: `app/supabase/migrations/20261118100000_trip_documents.sql` e a versão repetível `app/supabase/manual/documentos.sql`.
 
-## A cebola e os depósitos
+## O coco e os depósitos
 
-A cebola é **tudo o que os dois têm para gastar agora**: o que sobrou dos meses fechados, mais o que entrou este mês
+O coco é **tudo o que os dois têm para gastar agora**: o que sobrou dos meses fechados, mais o que entrou este mês
 (as dotações de cada um e os depósitos), menos o que já se gastou. Pôr dinheiro faz o número subir no mesmo instante.
-O ecrã Despesas mostra a conta à vista (de trás, dotações, depósitos, gasto) e tem "Como funciona a cebola". Os
+O ecrã Despesas mostra a conta à vista (de trás, dotações, depósitos, gasto) e tem "Como funciona o coco". Os
 depósitos (`onion_deposits`) são dinheiro avulso, com dia e nota, que conta para o mês desse dia; um depósito marcado
-para depois de hoje só conta quando chegar. A lógica vive em `core/expenses.logic.ts` (`cebola`, `monthlyLedger`) e
+para depois de hoje só conta quando chegar. A lógica vive em `core/expenses.logic.ts` (`coco`, `monthlyLedger`) e
 `core/deposits.logic.ts`.
 
 ## Voltar (gesto do sistema)
@@ -342,7 +348,7 @@ vê nada. Lógica em `core/vouchers.logic.ts`; SQL para o remoto em `supabase/ma
 
 - **Tudo o que está no sininho (Novidades) vira um aviso no telemóvel**, com a mesma frase. Cada novidade (tabela `activity`) dispara um gatilho (`activity_push`) que chama a Edge Function `send-push` através do pg_net. A função marca a novidade como enviada (`push_sent_at`, uma vez cada), escolhe o texto na língua de quem recebe e envia ao outro membro do casal, só aos telemóveis com esse assunto ligado. Se o serviço de push diz 404/410, a subscrição é apagada. Avisos do mesmo tipo substituem-se uns aos outros (`tag`), para uma rajada não encher o ecrã de bloqueio.
 - As frases vêm das traduções das novidades (`public/i18n`): `node scripts/make-push-texts.mjs` gera `supabase/functions/_shared/push-texts.ts`, e `node scripts/bundle-functions.mjs` gera os ficheiros para colar no painel (`supabase/manual/*.painel.ts`).
-- Assuntos, ligados ou desligados por telemóvel em Definições › Notificações (uma linha "Escolher que avisos · 6 de 6 ligados" que abre uma lista com um interruptor por assunto): Vales, Encontros, Despesas (despesas e cebola), Viagens (tudo o que é de uma viagem: planos, alojamentos, transportes, roteiro, documentos, post-its, fotos), Ideias e sítios, e Contagem (ver abaixo).
+- Assuntos, ligados ou desligados por telemóvel em Definições › Notificações (uma linha "Escolher que avisos · 6 de 6 ligados" que abre uma lista com um interruptor por assunto): Vales, Encontros, Despesas (despesas e coco), Viagens (tudo o que é de uma viagem: planos, alojamentos, transportes, roteiro, documentos, post-its, fotos), Ideias e sítios, e Contagem (ver abaixo).
 - **O número no ícone é o do sininho**: as novidades por ver. Cada aviso leva esse número e o service worker (`public/sw.js`: o do Angular mais um `setAppBadge`) põe-no no ícone; com a app aberta, `BadgeService` mantém-no certo e apaga-o quando se veem as novidades. O aviso da contagem não mexe no número. O iPhone só mostra o número com as notificações autorizadas, e só muda quando chega um aviso ou se abre a app.
 - O service worker abre a página certa ao tocar (`navigateLastFocusedOrOpen`, relativo ao âmbito da app).
 - No iPhone só funciona com a app instalada no ecrã principal, e a autorização só se pede a partir de um toque. Ao abrir a app, se este telemóvel ainda pode ligar os avisos, aparece um cartão em baixo (\"Não percas nenhum aviso\") com \"Ativar notificações\" e \"Agora não\" (volta ao fim de 7 dias).
@@ -386,7 +392,7 @@ vê nada. Lógica em `core/vouchers.logic.ts`; SQL para o remoto em `supabase/ma
 
 ## Momentos (fotos que duram 24 horas)
 
-- **No Início**, um cartão próprio ("Momentos") ao estilo dos outros (título e "+" dentro do cartão), a seguir ao par Cebola/tempo (e antes dos Vales), com três estados:
+- **No Início**, um cartão próprio ("Momentos") ao estilo dos outros (título e "+" dentro do cartão), a seguir ao par Coco/tempo (e antes dos Vales), com três estados:
   - **Há momentos do outro por ver:** a foto mais recente **desfocada** (surpresa) num retângulo dentro do cartão, "Toca para ver", quem e há quanto tempo, e "3 novos" no título.
   - **Já vi tudo:** uma linha com as miniaturas e "O último desaparece às 21:40".
   - **Não há nada:** o convite "Partilha um momento".
@@ -407,16 +413,16 @@ vê nada. Lógica em `core/vouchers.logic.ts`; SQL para o remoto em `supabase/ma
 ## O dia do outro
 
 - Na página Nós, no cartão do outro, por baixo da cidade: "18:35 · ☁️ 9° · nublado", a hora e o tempo agora na cidade dele (Porto ou Madrid, a "casa" do perfil).
-- **No Início, um cartão "Madrid agora"** (a cidade do outro) ao lado da Cebola, os dois a meia largura como widgets: a cidade e a fotografia do outro, a hora em grande, e o tempo (emoji, temperatura e "nublado"). As cores do cartão são as do céu de lá: azul de dia, azul-noite de noite, cinzento com chuva, etc. Toca para ir ao cartão do outro, em Nós. A Cebola, ao lado, fica compacta (sem as fotografias, número mais pequeno). A cidade do outro é a que ele escolheu no perfil; se não escolheu, assume-se a contrária à minha (um no Porto, o outro em Madrid, `ProfileService.partnerHome`). Sem nenhuma das duas, o cartão não aparece e a Cebola volta à largura toda. (Antes experimentou-se uma linha fina por baixo da barra de cima, e não agradou.)
+- **No Início, um cartão "Madrid agora"** (a cidade do outro) ao lado do Coco, os dois a meia largura como widgets: a cidade e a fotografia do outro, a hora em grande, e o tempo (emoji, temperatura e "nublado"). As cores do cartão são as do céu de lá: azul de dia, azul-noite de noite, cinzento com chuva, etc. Toca para ir ao cartão do outro, em Nós. A Coco, ao lado, fica compacta (sem as fotografias, número mais pequeno). A cidade do outro é a que ele escolheu no perfil; se não escolheu, assume-se a contrária à minha (um no Porto, o outro em Madrid, `ProfileService.partnerHome`). Sem nenhuma das duas, o cartão não aparece e o Coco volta à largura toda. (Antes experimentou-se uma linha fina por baixo da barra de cima, e não agradou.)
 - A hora é a do fuso da cidade (Madrid uma hora à frente de Lisboa no inverno) e muda ao minuto. O tempo vem do Open-Meteo (gratuito, sem conta, sem chave): só lhe vai o centro da cidade, nada sobre vocês. Pergunta-se de 15 em 15 minutos (é quando o serviço atualiza) e quando a app volta ao primeiro plano; o último fica guardado no telemóvel para aparecer logo, e deixa de se mostrar se tiver mais de 3 horas (sem rede).
 - De noite, céu limpo é 🌙. Os tipos de tempo vêm dos códigos meteorológicos (WMO), traduzidos em pt, es e en (`core/weather.logic.ts`).
 
 ## Início compacto (cabem três cartões)
 
-- Objetivo: num iPhone 17 (402×874) e num 15 Plus (430×932), com a barra de estado e o indicador de início, ver de uma vez o cartão do próximo encontro, os Momentos e a Cebola/"Madrid agora".
+- Objetivo: num iPhone 17 (402×874) e num 15 Plus (430×932), com a barra de estado e o indicador de início, ver de uma vez o cartão do próximo encontro, os Momentos e o Coco/"Madrid agora".
 - As medidas verticais principais **acompanham a altura do ecrã**, com mínimo e máximo: o número grande do encontro (56–72 px, 7,6 % da altura), os círculos das histórias (`--ring`: 58–74 px), as margens de cima e de baixo do cartão do encontro e o espaço antes do botão. O texto não muda de tamanho (ficaria ilegível num ecrã pequeno).
 - O cartão do encontro tem a data numa linha só (com "…"), um botão um pouco mais baixo e margens mais justas (215 → ~180 px). O aviso das novidades fica numa linha ("Lucía fez uma coisa…" e a seta). Os Momentos vazios são uma linha só.
-- Medido: no iPhone 17 o par Cebola/Madrid acaba 35 px antes da barra de baixo; no 15 Plus, 84 px.
+- Medido: no iPhone 17 o par Coco/Madrid acaba 35 px antes da barra de baixo; no 15 Plus, 84 px.
 
 **Momentos e avisos (feito, 7 dez):** ver um momento do outro limpa o aviso dele sem ser preciso abrir as Novidades: o sininho e o número no ícone só contam avisos de "momento novo" cujo momento ainda não vi (`momentHandled`, em `activity.logic.ts`; o aviso e o momento têm o mesmo instante, por nascerem na mesma transação). Um momento que já desapareceu também deixa de contar. Ao ver o último, fecha-se o aviso que ficou no ecrã do telemóvel (`tag: moment_added`, via `getNotifications`). O coração que recebes num momento teu continua a limpar-se ao abrir as Novidades.
 

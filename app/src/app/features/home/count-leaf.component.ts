@@ -75,7 +75,7 @@ function inkOffset(text: string, font: string, letterSpacing: string): number {
       font-size: 0.42em;
       font-weight: 700;
       letter-spacing: 0;
-      color: #ffd9e8;
+      color: #ffe0d2;
     }
     .unit {
       margin-top: 8px;
@@ -86,7 +86,7 @@ function inkOffset(text: string, font: string, letterSpacing: string): number {
       padding-left: 0.22em;
       text-align: center;
       text-transform: uppercase;
-      color: #ffd9e8;
+      color: #ffe0d2;
     }
     .near {
       animation: beat 1.8s ease-in-out infinite;

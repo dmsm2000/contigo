@@ -40,7 +40,7 @@ interface Piece {
 
 /** Quantos frames tem a roleta antes de parar. */
 const REEL_FRAMES = 18;
-const CONFETTI_COLORS = ['#c2306f', '#ee5a62', '#f7a55a', '#3fa864', '#fbead3', '#ffffff'];
+const CONFETTI_COLORS = ['#c43d2b', '#ee6a4a', '#f5b23d', '#3fa864', '#fff8ea', '#ffffff'];
 
 const sleep = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms));
 

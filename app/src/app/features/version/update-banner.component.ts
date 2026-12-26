@@ -51,7 +51,7 @@ import { VersionService } from '../../core/version.service';
       padding: 0 16px;
       border: none;
       border-radius: 20px;
-      background: var(--ct-btn, #c2306f);
+      background: var(--ct-btn, #c43d2b);
       color: #fff;
       font: 700 14px var(--ion-font-family);
       cursor: pointer;

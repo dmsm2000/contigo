@@ -257,9 +257,9 @@ export function yearStats(trips: Pick<Trip, 'placeId' | 'startDate'>[], year: nu
 }
 
 const TILE_COLORS: readonly [string, string][] = [
-  ['#C2306F', '#EE5A62'],
-  ['#EE5A62', '#F7A55A'],
-  ['#8E1F52', '#C2306F'],
+  ['#C43D2B', '#EE6A4A'],
+  ['#EE6A4A', '#F5B23D'],
+  ['#8A2A1A', '#C43D2B'],
   ['#3FA864', '#8AD3A0'],
   ['#5B6CD6', '#9AA6F0'],
   ['#8E5BD6', '#C3A0F2'],
