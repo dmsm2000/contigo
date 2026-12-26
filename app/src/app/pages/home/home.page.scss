@@ -167,7 +167,7 @@
   margin: 0;
   font-size: 13px;
   font-weight: 600;
-  color: #ffd9e8;
+  color: #ffe0d2;
 }
 
 .hero-title {
@@ -185,7 +185,7 @@
   margin: 8px 0 16px;
   font-size: 14px;
   line-height: 1.45;
-  color: #ffe9f1;
+  color: #ffeee4;
   max-width: 85%;
 }
 
@@ -450,7 +450,7 @@
   border-radius: 18px;
   overflow: hidden;
   background: #ffffff;
-  color: #2a1020;
+  color: #2a1710;
   text-align: center;
   box-shadow: 0 6px 16px rgba(0, 0, 0, 0.22);
 
@@ -491,7 +491,7 @@
   padding: 12px 6px;
   border: none;
   background: transparent;
-  color: #ffe9f1;
+  color: #ffeee4;
   font: 600 14px var(--ion-font-family);
   text-decoration: underline;
   text-underline-offset: 3px;
@@ -541,13 +541,14 @@
 
 
 
-// O cartão da cebola: fundo escuro de marca, o valor em grande e uma barra com o que já se gastou do mês.
-.onion {
+// O cartão do coco: fundo escuro de marca, o valor em grande e uma barra com o que já se gastou do mês.
+.coco {
+  position: relative;
   display: block;
   margin-top: 14px;
   padding: 18px 20px 16px;
   border-radius: 28px;
-  background: var(--ct-onion, linear-gradient(135deg, #3b1b4a 0%, #7a2a5c 55%, #c2476b 100%));
+  background: var(--ct-coco);
   color: #ffffff;
   text-decoration: none;
   -webkit-tap-highlight-color: transparent;
@@ -563,32 +564,41 @@
   }
 }
 
-.onion-head {
+.coco-head {
   display: flex;
   align-items: center;
   justify-content: space-between;
 }
 
-.onion-label {
+.coco-label {
   display: inline-flex;
   align-items: center;
   gap: 8px;
   font-size: 14px;
   font-weight: 700;
-  color: #ffd9e8;
+  color: #ffe0d2;
 
   img {
     border-radius: 6px;
   }
 }
 
+// O coco que se enche com o que ainda há para gastar.
+.coco-art {
+  position: absolute;
+  top: 54px;
+  right: 20px;
+  width: 60px;
+  height: 60px;
+}
+
 // As duas fotos sobrepostas, como nas conversas.
-.onion-people {
+.coco-people {
   display: inline-flex;
 
   app-avatar {
     border-radius: 50%;
-    box-shadow: 0 0 0 2px #7a2a5c;
+    box-shadow: 0 0 0 2px #74432b;
 
     + app-avatar {
       margin-left: -8px;
@@ -596,7 +606,7 @@
   }
 }
 
-.onion-value {
+.coco-value {
   margin: 10px 0 0;
   font-size: 44px;
   line-height: 1;
@@ -606,7 +616,7 @@
   }
 }
 
-.onion-bar {
+.coco-bar {
   margin-top: 16px;
   height: 8px;
   border-radius: 4px;
@@ -636,17 +646,17 @@
   }
 }
 
-.onion-foot {
+.coco-foot {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
   margin: 10px 0 0;
   font-size: 13px;
-  color: #ffe9f1;
+  color: #ffeee4;
 }
 
-.onion-link {
+.coco-link {
   display: inline-flex;
   align-items: center;
   flex: none;
@@ -654,7 +664,7 @@
   color: #ffffff;
 }
 
-.onion .stat-skel {
+.coco .stat-skel {
   --ct-sf: rgba(255, 255, 255, 0.16);
   --ct-ln: rgba(255, 255, 255, 0.3);
   margin-top: 12px;
@@ -717,33 +727,40 @@
   }
 }
 
-// A Cebola e o "Madrid agora" lado a lado, como dois widgets: a Cebola fica compacta.
+// O Coco e o "Madrid agora" lado a lado, como dois widgets: o Coco fica compacta.
 .pair {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 12px;
   margin-top: 14px;
 
-  .onion {
+  .coco {
     margin-top: 0;
     height: 100%;
     box-sizing: border-box;
     padding: 16px;
   }
 
-  .onion-people {
+  .coco-people {
     display: none;
   }
 
-  .onion-value {
+  .coco-art {
+    top: 10px;
+    right: 12px;
+    width: 44px;
+    height: 44px;
+  }
+
+  .coco-value {
     font-size: 30px;
   }
 
-  .onion-bar {
+  .coco-bar {
     margin-top: 12px;
   }
 
-  .onion-foot {
+  .coco-foot {
     flex-direction: column;
     align-items: flex-start;
     gap: 4px;

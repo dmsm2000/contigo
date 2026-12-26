@@ -11,7 +11,7 @@ const PUSH_TEXTS = {
   "pt": {
     "kinds": {
       "expense": "{who} registou {amount} em {category} ({trip})",
-      "deposit": "{who} pôs {amount} na cebola",
+      "deposit": "{who} pôs {amount} no coco",
       "meeting_added": "{who} marcou um encontro: {place}, {when}",
       "meeting_cancelled": "{who} cancelou o encontro de {when}",
       "trip_planned": "{who} começou a planear {trip}",
@@ -86,7 +86,7 @@ const PUSH_TEXTS = {
   "es": {
     "kinds": {
       "expense": "{who} registró {amount} en {category} ({trip})",
-      "deposit": "{who} puso {amount} en la cebolla",
+      "deposit": "{who} puso {amount} en el coco",
       "meeting_added": "{who} marcó un encuentro: {place}, {when}",
       "meeting_cancelled": "{who} canceló el encuentro de {when}",
       "trip_planned": "{who} empezó a planear {trip}",
@@ -161,7 +161,7 @@ const PUSH_TEXTS = {
   "en": {
     "kinds": {
       "expense": "{who} logged {amount} on {category} ({trip})",
-      "deposit": "{who} put {amount} in the onion",
+      "deposit": "{who} put {amount} in the coconut",
       "meeting_added": "{who} set up a meet-up: {place}, {when}",
       "meeting_cancelled": "{who} cancelled the meet-up on {when}",
       "trip_planned": "{who} started planning {trip}",

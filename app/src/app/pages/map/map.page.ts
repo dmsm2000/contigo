@@ -355,7 +355,7 @@ export class MapPage implements AfterViewInit, OnDestroy {
       type: 'line',
       source: 'raia',
       layout: { 'line-cap': 'round' },
-      paint: { 'line-color': '#C2306F', 'line-width': 2.5, 'line-opacity': 0.9, 'line-dasharray': [1.5, 2] },
+      paint: { 'line-color': '#C43D2B', 'line-width': 2.5, 'line-opacity': 0.9, 'line-dasharray': [1.5, 2] },
     });
   }
 

@@ -210,7 +210,7 @@ ion-tab-button {
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  box-shadow: 0 6px 16px rgba(194, 48, 111, 0.35);
+  box-shadow: 0 6px 16px rgba(196, 61, 43, 0.35);
   -webkit-tap-highlight-color: transparent;
   transition:
     transform var(--ct-dur) var(--ct-ease-spring),
@@ -238,7 +238,7 @@ ion-tab-button {
 @media (hover: hover) {
   .add-button:hover {
     transform: translateX(-50%) translateY(-3px);
-    box-shadow: 0 10px 22px rgba(194, 48, 111, 0.45);
+    box-shadow: 0 10px 22px rgba(196, 61, 43, 0.45);
   }
 }
 

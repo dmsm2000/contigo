@@ -31,7 +31,7 @@ export class ThemeService {
       root.classList.toggle('ion-palette-dark', dark);
       document
         .querySelector('meta[name="theme-color"]')
-        ?.setAttribute('content', dark ? '#0E0C11' : '#FFFFFF');
+        ?.setAttribute('content', dark ? '#120D0B' : '#FFFFFF');
     });
   }
 

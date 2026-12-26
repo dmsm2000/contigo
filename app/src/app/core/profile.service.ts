@@ -250,7 +250,7 @@ export class ProfileService {
   }
 
   /**
-   * Os perfis e as dotações da última vez, para aparecerem logo e sem rede: sem as dotações, a cebola (que sai das
+   * Os perfis e as dotações da última vez, para aparecerem logo e sem rede: sem as dotações, o coco (que sai das
    * despesas e do que cada um põe) mostraria valores errados.
    */
   private restore(userId: string): void {

@@ -92,7 +92,7 @@ export class MeetingModal implements OnInit {
     const t = (key: string) => this.transloco.translate(key);
     const alert = await this.alerts.create({
       header: t('meeting.deleteTitle'),
-      // Apagar o encontro apaga as despesas dele: diz-se, porque a cebola muda.
+      // Apagar o encontro apaga as despesas dele: diz-se, porque o coco muda.
       message: t(this.expenses.items().some((item) => item.meetingId === id) ? 'meeting.deleteWithExpenses' : 'meeting.deleteText'),
       buttons: [
         { text: t('meeting.keep'), role: 'cancel' },

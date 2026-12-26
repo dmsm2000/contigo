@@ -396,7 +396,7 @@ button.row-card {
   }
 
   &.over span {
-    background: #d64545;
+    background: #b4123f;
   }
 }
 
@@ -409,7 +409,7 @@ button.row-card {
     color: var(--ct-tx);
 
     &.low {
-      color: #d64545;
+      color: #b4123f;
     }
   }
 }
@@ -489,7 +489,7 @@ button.row-card {
 }
 
 :host-context(.ion-palette-dark) .ring-text strong.low {
-  color: #ff8a8a;
+  color: #ff8fa8;
 }
 
 // ---- as 3 decisões e a aprovação dos dois ----

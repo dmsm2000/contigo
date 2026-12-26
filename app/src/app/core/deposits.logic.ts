@@ -1,4 +1,4 @@
-// Depósitos na cebola: dinheiro que um dos dois mete de uma vez, além da dotação mensal.
+// Depósitos no coco: dinheiro que um dos dois mete de uma vez, além da dotação mensal.
 import { parseAmount } from './expenses.logic';
 
 export const DEPOSIT_NOTE_MAX = 120;

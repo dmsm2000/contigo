@@ -1,4 +1,4 @@
-// Lógica pura das despesas e da cebola: sem Angular nem rede, para se testar facilmente.
+// Lógica pura das despesas e do coco: sem Angular nem rede, para se testar facilmente.
 import type { Deposit } from './deposits.logic';
 
 export type ExpenseCategory = 'transport' | 'stay' | 'food' | 'activities' | 'other';
@@ -198,8 +198,8 @@ export function monthlyIncome(history: readonly AllowanceChange[], userIds: read
   return roundCents(total);
 }
 
-export interface Cebola {
-  /** A cebola: tudo o que têm para gastar agora. O que sobrou dos meses fechados, mais o que entrou este mês (dotações e depósitos), menos o que já se gastou. Pode ser negativa. */
+export interface Coco {
+  /** O coco: tudo o que têm para gastar agora. O que sobrou dos meses fechados, mais o que entrou este mês (dotações e depósitos), menos o que já se gastou. Pode ser negativa. */
   amount: number;
   /** O que sobrou dos meses que já acabaram e passou para este (pode ser negativo). */
   carried: number;
@@ -213,7 +213,7 @@ export interface Cebola {
   depositsThisMonth: number;
   /** O que já se gastou neste mês. */
   spentThisMonth: number;
-  /** O mesmo que `amount`: o que se pode gastar ainda (a cebola é o que há para gastar). */
+  /** O mesmo que `amount`: o que se pode gastar ainda (o coco é o que há para gastar). */
   available: number;
 }
 
@@ -233,11 +233,11 @@ function firstMonth(expenses: readonly Expense[], deposits: readonly { madeOn: s
 }
 
 /**
- * A cebola: o dinheiro dos dois, a crescer. Cada mês entra a dotação dos dois e o que depositarem, gasta-se, e o que
- * sobra (ou falta) passa ao mês seguinte. O que entra este mês conta logo: pôr dinheiro faz a cebola subir no mesmo
+ * O coco: o dinheiro dos dois, a crescer. Cada mês entra a dotação dos dois e o que depositarem, gasta-se, e o que
+ * sobra (ou falta) passa ao mês seguinte. O que entra este mês conta logo: pôr dinheiro faz o coco subir no mesmo
  * instante. Conta a partir do mês do primeiro gasto ou depósito (antes disso a app não sabe o que se passou).
  */
-export function cebola(expenses: readonly Expense[], income: Income, today: string, deposits: readonly Deposit[] = []): Cebola {
+export function coco(expenses: readonly Expense[], income: Income, today: string, deposits: readonly Deposit[] = []): Coco {
   const thisMonth = monthOf(today);
   const monthly = incomeOf(income, thisMonth);
   // Um depósito marcado para depois de hoje só conta quando chegar o dia.
@@ -280,9 +280,9 @@ export interface LedgerMonth {
   deposits: number;
   /** O que se gastou neste mês. */
   spent: number;
-  /** A cebola que vinha de trás quando o mês começou. */
+  /** O coco que vinha de trás quando o mês começou. */
   carried: number;
-  /** O que ficou no fim do mês (ou o que há agora, se for o mês de hoje): a cebola que passa ao seguinte. */
+  /** O que ficou no fim do mês (ou o que há agora, se for o mês de hoje): o coco que passa ao seguinte. */
   balance: number;
   /** É o mês de hoje (ainda a decorrer). */
   current: boolean;
@@ -290,7 +290,7 @@ export interface LedgerMonth {
 
 /**
  * O dinheiro dos dois mês a mês, do primeiro gasto ou depósito até hoje, com o mais recente primeiro. Cada mês recebe
- * a dotação dos dois e os depósitos, gasta-se, e o que sobra (ou falta) passa ao mês seguinte: é a cebola a crescer.
+ * a dotação dos dois e os depósitos, gasta-se, e o que sobra (ou falta) passa ao mês seguinte: é o coco a crescer.
  */
 export function monthlyLedger(expenses: readonly Expense[], income: Income, today: string, deposits: readonly Deposit[] = []): LedgerMonth[] {
   const thisMonth = monthOf(today);

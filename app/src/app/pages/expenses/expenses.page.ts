@@ -1,3 +1,4 @@
+import { CocoLevelComponent } from '../../features/coco/coco-level.component';
 import { Component, computed, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { AlertController, IonContent, IonIcon, ToastController } from '@ionic/angular';
@@ -20,11 +21,11 @@ import { TripLabels } from '../../features/trips/trip-labels.service';
 import { AuditLineComponent } from '../../features/audit/audit-line.component';
 import { AvatarComponent } from '../../features/profile/avatar.component';
 
-/** Quanto se gastou, por viagem e por categoria, e a cebola: o que sobra das dotações. */
+/** Quanto se gastou, por viagem e por categoria, e o coco: o que sobra das dotações. */
 import { BackDirective } from '../../shared/back.directive';
 @Component({
   selector: 'app-expenses',
-  imports: [BackDirective, IonContent, IonIcon, RouterLink, TranslocoPipe, AuditLineComponent, AvatarComponent],
+  imports: [CocoLevelComponent, BackDirective, IonContent, IonIcon, RouterLink, TranslocoPipe, AuditLineComponent, AvatarComponent],
   templateUrl: './expenses.page.html',
   styleUrl: './expenses.page.scss',
 })
@@ -42,7 +43,7 @@ export class ExpensesPage {
   protected readonly labels = inject(TripLabels);
 
   private readonly auth = inject(AuthService);
-  protected readonly cebola = this.expenses.cebola;
+  protected readonly coco = this.expenses.coco;
 
   /** Os dois, com o que cada um põe por mês e o que gastou este mês. */
   protected readonly pot = computed(() => {
@@ -67,7 +68,7 @@ export class ExpensesPage {
 
   /** Quanto do que havia para este mês já foi gasto (0 a 1; passa de 1 quando se gastou a mais). */
   protected readonly spentShare = computed(() => {
-    const { available, spentThisMonth } = this.cebola();
+    const { available, spentThisMonth } = this.coco();
     const budget = available + spentThisMonth;
     return budget > 0 ? Math.min(1, spentThisMonth / budget) : spentThisMonth > 0 ? 1 : 0;
   });
@@ -91,9 +92,9 @@ export class ExpensesPage {
     });
   });
 
-  /** O valor da cebola com sinal: "+140 €" ou "−30 €". */
-  protected readonly cebolaText = computed(() => {
-    const { amount } = this.cebola();
+  /** O valor do coco com sinal: "+140 €" ou "−30 €". */
+  protected readonly cocoText = computed(() => {
+    const { amount } = this.coco();
     return `${amount < 0 ? '−' : '+'}${this.money(Math.abs(amount))}`;
   });
 

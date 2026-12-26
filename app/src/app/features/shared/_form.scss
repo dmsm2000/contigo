@@ -130,12 +130,12 @@ ion-content {
   margin: 18px 4px 0;
   font-size: 14px;
   font-weight: 600;
-  color: #d64545;
+  color: #b4123f;
   animation: ct-rise var(--ct-dur) var(--ct-ease) both;
 }
 
 :host-context(.ion-palette-dark) .error {
-  color: #ff8a8a;
+  color: #ff8fa8;
 }
 
 .save {

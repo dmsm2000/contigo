@@ -29,7 +29,7 @@ import { TripsService } from '../../../core/trips.service';
               <p class="summary-line" [class.low]="spent() > t.budgetCapEur">
                 {{ (spent() > t.budgetCapEur ? 'plan.close.over' : 'plan.close.within') | transloco: { cap: money(t.budgetCapEur), diff: money(spent() > t.budgetCapEur ? spent() - t.budgetCapEur : t.budgetCapEur - spent()) } }}
               </p>
-              <p class="hint">{{ 'plan.close.cebolaHint' | transloco }}</p>
+              <p class="hint">{{ 'plan.close.cocoHint' | transloco }}</p>
             }
           </section>
         }

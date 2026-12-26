@@ -4,7 +4,7 @@ import { DepositsService } from './deposits.service';
 import { AuthService } from './auth.service';
 import { ConnectivityService } from './connectivity.service';
 import {
-  cebola,
+  coco,
   Expense,
   ExpenseCategory,
   ExpenseRow,
@@ -44,7 +44,7 @@ interface DraftExpense {
 }
 
 /**
- * As despesas das viagens e dos encontros, e a cebola que delas sai. Atualiza-se sozinha quando o outro regista, corrige ou apaga uma.
+ * As despesas das viagens e dos encontros, e o coco que delas sai. Atualiza-se sozinha quando o outro regista, corrige ou apaga uma.
  * Registar uma despesa nova funciona sem rede: fica guardada no telemóvel, conta logo nos totais e envia-se sozinha
  * quando a rede volta.
  */
@@ -73,7 +73,7 @@ export class ExpensesService {
   readonly byTrip = computed(() => totalsByTrip(this.items()));
   readonly byMeeting = computed(() => totalsByMeeting(this.items()));
   readonly byCategory = computed(() => totalsByCategory(this.items()));
-  readonly cebola = computed(() => cebola(this.items(), this.profile.incomeFor, todayIso(), this.deposits.items()));
+  readonly coco = computed(() => coco(this.items(), this.profile.incomeFor, todayIso(), this.deposits.items()));
   /** Quantas despesas ainda não chegaram ao servidor. */
   readonly pendingCount = computed(() => this.pending().length);
 

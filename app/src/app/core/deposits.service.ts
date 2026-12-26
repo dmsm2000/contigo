@@ -10,7 +10,7 @@ export interface DepositInput {
   note: string | null;
 }
 
-/** Os depósitos na cebola dos dois. Atualiza-se sozinha quando o outro mete dinheiro ou corrige um depósito. */
+/** Os depósitos no coco dos dois. Atualiza-se sozinha quando o outro mete dinheiro ou corrige um depósito. */
 @Injectable({ providedIn: 'root' })
 export class DepositsService {
   private readonly supabase = inject(SupabaseService).client;

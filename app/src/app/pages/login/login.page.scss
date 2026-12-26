@@ -81,7 +81,7 @@ input {
   transition: border-color var(--ct-dur-fast);
 
   &[aria-invalid='true'] {
-    border-color: #d64545;
+    border-color: #b4123f;
     // Abana uma vez quando o erro aparece.
     animation: ct-shake 400ms var(--ct-ease);
   }
@@ -141,12 +141,12 @@ input {
 .error {
   margin: 8px 2px 0;
   font-size: 14px;
-  color: #d64545;
+  color: #b4123f;
   animation: ct-rise var(--ct-dur) var(--ct-ease) both;
 }
 
 :host-context(.ion-palette-dark) .error {
-  color: #ff8a8a;
+  color: #ff8fa8;
 }
 
 .submit {

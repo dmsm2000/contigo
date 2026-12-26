@@ -5,6 +5,7 @@ import { JourneyCardComponent } from '../../features/journey/journey-card.compon
 import { MomentsCardComponent } from '../../features/moments/moments-card.component';
 import { ThinkingHeartComponent } from '../../features/thoughts/thinking-heart.component';
 import { UpdateBannerComponent } from '../../features/version/update-banner.component';
+import { CocoLevelComponent } from '../../features/coco/coco-level.component';
 import { Component, computed, DestroyRef, effect, inject, signal } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { IonContent, IonIcon } from '@ionic/angular';
@@ -52,7 +53,7 @@ const DISCOVER_SHOWN = 8;
 
 @Component({
   selector: 'app-home',
-  imports: [LongPressDirective, IonContent, IonIcon, RouterLink, TranslocoPipe, StarsComponent, AvatarComponent, CountLeafComponent, TripLiveComponent, TasksCardComponent, VouchersCardComponent, UpdateBannerComponent, ThinkingHeartComponent, MomentsCardComponent, JourneyCardComponent, PartnerWeatherComponent, NgTemplateOutlet],
+  imports: [CocoLevelComponent, LongPressDirective, IonContent, IonIcon, RouterLink, TranslocoPipe, StarsComponent, AvatarComponent, CountLeafComponent, TripLiveComponent, TasksCardComponent, VouchersCardComponent, UpdateBannerComponent, ThinkingHeartComponent, MomentsCardComponent, JourneyCardComponent, PartnerWeatherComponent, NgTemplateOutlet],
   templateUrl: './home.page.html',
   styleUrl: './home.page.scss',
 })
@@ -91,16 +92,16 @@ export class HomePage {
   protected readonly heroLoading = computed(
     () => !(this.draws.loaded() && (this.availability.loaded() || this.availability.loadFailed())),
   );
-  /** A cebola com sinal ("+140 €"): tudo o que têm para gastar agora. */
-  protected readonly cebolaText = computed(() => {
-    const { amount } = this.expenses.cebola();
+  /** O coco com sinal ("+140 €"): tudo o que têm para gastar agora. */
+  protected readonly cocoText = computed(() => {
+    const { amount } = this.expenses.coco();
     return `${amount < 0 ? '−' : '+'}${formatCost(Math.abs(amount), this.language())}`;
   });
   /** O que já se gastou este mês, formatado. */
-  protected readonly spentText = computed(() => formatCost(this.expenses.cebola().spentThisMonth, this.language()));
+  protected readonly spentText = computed(() => formatCost(this.expenses.coco().spentThisMonth, this.language()));
   /** A parte do que se pode gastar que já se gastou, de 0 a 1: enche a barra. */
   protected readonly spentShare = computed(() => {
-    const { available, spentThisMonth } = this.expenses.cebola();
+    const { available, spentThisMonth } = this.expenses.coco();
     const total = spentThisMonth + Math.max(0, available);
     return total > 0 ? Math.min(1, spentThisMonth / total) : 0;
   });

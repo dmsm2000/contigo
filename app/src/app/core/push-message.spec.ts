@@ -29,9 +29,9 @@ describe('messageFor', () => {
     expect(messageFor({ kind: 'meeting_added', data: { start: '2026-12-14', end: '2026-12-16', place: 'madrid' } }, ctx, 'pt')?.body).toBe('Lucía marcou um encontro: Em Madrid, 14–16 dez');
     expect(messageFor({ kind: 'meeting_cancelled', data: { start: '2026-12-14' } }, ctx, 'pt')?.body).toBe('Lucía cancelou o encontro de 14 dez');
   });
-  it('despesas e cebola, com o valor e a categoria', () => {
+  it('despesas e coco, com o valor e a categoria', () => {
     expect(messageFor({ kind: 'expense', data: { amount: 12.5, category: 'food' } }, ctx, 'pt')?.body).toBe('Lucía registou 12,50 € em comida (Salamanca)');
-    expect(messageFor({ kind: 'deposit', data: { amount: 30 } }, ctx, 'pt')).toMatchObject({ topic: 'expenses', body: 'Lucía pôs 30,00 € na cebola', url: 'us/expenses' });
+    expect(messageFor({ kind: 'deposit', data: { amount: 30 } }, ctx, 'pt')).toMatchObject({ topic: 'expenses', body: 'Lucía pôs 30,00 € no coco', url: 'us/expenses' });
   });
   it('viagens: o sítio, o estado, o transporte e a direção', () => {
     expect(messageFor({ kind: 'trip_planned', data: {} }, ctx, 'pt')).toMatchObject({ topic: 'trips', title: 'Viagens', body: 'Lucía começou a planear Salamanca', url: 'us/trips' });
